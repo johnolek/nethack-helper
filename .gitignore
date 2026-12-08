@@ -1,0 +1,9 @@
+# Reference material kept next to the site, too big or with its own history
+nethack-git/
+nethackwiki_current.xml
+sokoban/
+
+.DS_Store
+.idea/
+.claude/settings.local.json
+site-backup-*/
