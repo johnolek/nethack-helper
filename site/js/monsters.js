@@ -243,50 +243,50 @@
   /* What its attacks do, most severe first.  A badge earned only by a passive
      attack (one that happens when you hit it) is drawn outlined. */
   var BADGES = [
-    { label: 'stoning', color: 'red', ads: ['ston'], tip: 'Turns you to stone.' },
-    { label: 'slime', color: 'red', ads: ['slim'], tip: 'Turns you into green slime.' },
-    { label: 'death', color: 'red', ads: ['deth'], tip: 'Its touch can kill you outright.' },
-    { label: 'disease', color: 'red', ads: ['dise', 'pest'], tip: 'Makes you ill. The illness kills you unless you cure it.' },
-    { label: 'digests', color: 'red', ads: ['dgst'], tip: 'Swallows you. You die if it finishes digesting you.' },
-    { label: 'drowns', color: 'red', ads: ['wrap'], notKinds: ['engl'], tip: 'Wraps around you. If it is in water, it can drown you.' },
-    { label: 'disintegrates', color: 'red', ads: ['disn'], tip: 'Disintegrates your shield, or your body armor if you have no shield. With neither, it kills you. Disintegration resistance stops it.',
+    { label: 'stoning', icon: 'mountain', color: 'red', ads: ['ston'], tip: 'Turns you to stone.' },
+    { label: 'slime', icon: 'biohazard', color: 'red', ads: ['slim'], tip: 'Turns you into green slime.' },
+    { label: 'death', icon: 'skull', color: 'red', ads: ['deth'], tip: 'Its touch can kill you outright.' },
+    { label: 'disease', icon: 'virus', color: 'red', ads: ['dise', 'pest'], tip: 'Makes you ill. The illness kills you unless you cure it.' },
+    { label: 'digests', icon: 'bone', color: 'red', ads: ['dgst'], tip: 'Swallows you. You die if it finishes digesting you.' },
+    { label: 'drowns', icon: 'ripple', color: 'red', ads: ['wrap'], notKinds: ['engl'], tip: 'Wraps around you. If it is in water, it can drown you.' },
+    { label: 'disintegrates', icon: 'atom-2', color: 'red', ads: ['disn'], tip: 'Disintegrates your shield, or your body armor if you have no shield. With neither, it kills you. Disintegration resistance stops it.',
       short: 'Destroys your shield or body armor. With neither, it kills you.' },
-    { label: 'drains levels', color: 'magenta', ads: ['drli'], tip: 'Takes away experience levels.' },
-    { label: 'eats brain', color: 'magenta', ads: ['drin'], tip: 'Lowers Intelligence. It can also make you forget spells and lose weapon skill. At minimum Intelligence, it kills you.',
+    { label: 'drains levels', icon: 'arrow-big-down-lines', color: 'magenta', ads: ['drli'], tip: 'Takes away experience levels.' },
+    { label: 'eats brain', icon: 'brain', color: 'magenta', ads: ['drin'], tip: 'Lowers Intelligence. It can also make you forget spells and lose weapon skill. At minimum Intelligence, it kills you.',
       short: 'Lowers Intelligence. At minimum Intelligence, it kills you.' },
-    { label: 'disenchants', color: 'magenta', ads: ['ench'], tip: 'Lowers the enchantment of your armor or a ring.' },
-    { label: 'steals intrinsic', color: 'magenta', ads: ['curs'], tip: 'At night, can take away an intrinsic such as a resistance.' },
-    { label: 'lycanthropy', color: 'magenta', ads: ['were'], tip: 'Gives you lycanthropy.' },
-    { label: 'polymorphs', color: 'magenta', ads: ['poly'], tip: 'Polymorphs you.' },
-    { label: 'poison', color: 'green', ads: ['drst', 'drdx', 'drco'], tip: 'Poison lowers a stat or takes extra HP. Rarely, it kills outright. Poison resistance stops it.',
+    { label: 'disenchants', icon: 'diamond-off', color: 'magenta', ads: ['ench'], tip: 'Lowers the enchantment of your armor or a ring.' },
+    { label: 'steals intrinsic', icon: 'dna', color: 'magenta', ads: ['curs'], tip: 'At night, can take away an intrinsic such as a resistance.' },
+    { label: 'lycanthropy', icon: 'moon', color: 'magenta', ads: ['were'], tip: 'Gives you lycanthropy.' },
+    { label: 'polymorphs', icon: 'masks-theater', color: 'magenta', ads: ['poly'], tip: 'Polymorphs you.' },
+    { label: 'poison', icon: 'flask', color: 'green', ads: ['drst', 'drdx', 'drco'], tip: 'Poison lowers a stat or takes extra HP. Rarely, it kills outright. Poison resistance stops it.',
       short: 'Lowers a stat or takes extra HP. Poison resistance stops it.' },
-    { label: 'paralysis', color: 'yellow', ads: ['plys'], tip: 'Paralyzes you.' },
-    { label: 'sleep', color: 'yellow', ads: ['slee'], tip: 'Puts you to sleep. Sleep resistance stops it.' },
-    { label: 'engulfs', color: 'yellow', kinds: ['engl'], tip: 'Swallows you. You stay inside until you kill it or it lets you out.' },
-    { label: 'grabs', color: 'yellow', ads: ['stck'], kinds: ['hugs'], tip: 'Holds you. You cannot move away until it lets go.' },
-    { label: 'stuns', color: 'yellow', ads: ['stun'], tip: 'Stuns you. While stunned, you move in random directions.' },
-    { label: 'confuses', color: 'yellow', ads: ['conf'], tip: 'Confuses you.' },
-    { label: 'blinds', color: 'yellow', ads: ['blnd'], tip: 'Blinds you.' },
-    { label: 'slows', color: 'yellow', ads: ['slow'], tip: 'Can take away intrinsic speed.' },
-    { label: 'hallucination', color: 'yellow', ads: ['halu'], tip: 'Makes you hallucinate.' },
-    { label: 'wounds legs', color: 'yellow', ads: ['legs'], tip: 'Wounds your legs. Wounded legs stop you kicking and lower how much you can carry.' },
-    { label: 'teleports you', color: 'yellow', ads: ['tlpt'], tip: 'Teleports you somewhere else on the level.' },
-    { label: 'drains power', color: 'yellow', ads: ['dren'], tip: 'Drains your spell power.' },
-    { label: 'hunger', color: 'yellow', ads: ['famn'], tip: 'Makes you much hungrier.' },
-    { label: 'steals', color: 'cyan', ads: ['sgld', 'sitm', 'sedu', 'samu'], tip: 'Steals from you.' },
-    { label: 'seduces', color: 'cyan', ads: ['ssex'], tip: 'Seduces you. It may talk you out of your armor.' },
-    { label: 'rusts', color: 'cyan', ads: ['rust'], tip: 'Rusts your metal armor or weapon.' },
-    { label: 'corrodes', color: 'cyan', ads: ['corr'], tip: 'Corrodes your armor or weapon.' },
-    { label: 'rots', color: 'cyan', ads: ['dcay'], tip: 'Rots your leather or wooden armor.' },
-    { label: 'fire', color: 'white', ads: ['fire'], tip: 'Fire damage. Can burn scrolls, potions and spellbooks. Fire resistance stops the damage.' },
-    { label: 'cold', color: 'white', ads: ['cold'], tip: 'Cold damage. Can freeze and shatter potions. Cold resistance stops the damage.' },
-    { label: 'shock', color: 'white', ads: ['elec'], tip: 'Shock damage. Can blow up rings and wands. Shock resistance stops the damage.' },
-    { label: 'acid', color: 'white', ads: ['acid'], tip: 'Acid damage on about 1 hit in 3. Acid resistance stops it.' },
-    { label: 'magic missile', color: 'white', ads: ['magm'], tip: 'Magic missile damage. Magic resistance stops it.' },
-    { label: 'breath', color: 'white', ads: ['rbre'], tip: 'Breathes a random kind of dragon breath.' },
-    { label: 'explodes', color: 'white', kinds: ['boom'], tip: 'Explodes when it dies. The blast hurts everything next to it.' },
-    { label: 'spells', color: 'blue', ads: ['clrc', 'spel'], tip: 'Casts spells.' },
-    { label: 'heals you', color: 'bright-green', ads: ['heal'], tip: 'Heals you while you wield no weapon and wear no armor.' }
+    { label: 'paralysis', icon: 'clock-pause', color: 'yellow', ads: ['plys'], tip: 'Paralyzes you.' },
+    { label: 'sleep', icon: 'zzz', color: 'yellow', ads: ['slee'], tip: 'Puts you to sleep. Sleep resistance stops it.' },
+    { label: 'engulfs', icon: 'pacman', color: 'yellow', kinds: ['engl'], tip: 'Swallows you. You stay inside until you kill it or it lets you out.' },
+    { label: 'grabs', icon: 'hand-grab', color: 'yellow', ads: ['stck'], kinds: ['hugs'], tip: 'Holds you. You cannot move away until it lets go.' },
+    { label: 'stuns', icon: 'stars', color: 'yellow', ads: ['stun'], tip: 'Stuns you. While stunned, you move in random directions.' },
+    { label: 'confuses', icon: 'spiral', color: 'yellow', ads: ['conf'], tip: 'Confuses you.' },
+    { label: 'blinds', icon: 'eye-off', color: 'yellow', ads: ['blnd'], tip: 'Blinds you.' },
+    { label: 'slows', icon: 'snail', color: 'yellow', ads: ['slow'], tip: 'Can take away intrinsic speed.' },
+    { label: 'hallucination', icon: 'mood-crazy-happy', color: 'yellow', ads: ['halu'], tip: 'Makes you hallucinate.' },
+    { label: 'wounds legs', icon: 'shoe-off', color: 'yellow', ads: ['legs'], tip: 'Wounds your legs. Wounded legs stop you kicking and lower how much you can carry.' },
+    { label: 'teleports you', icon: 'transfer', color: 'yellow', ads: ['tlpt'], tip: 'Teleports you somewhere else on the level.' },
+    { label: 'drains power', icon: 'bolt-off', color: 'yellow', ads: ['dren'], tip: 'Drains your spell power.' },
+    { label: 'hunger', icon: 'tools-kitchen-2', color: 'yellow', ads: ['famn'], tip: 'Makes you much hungrier.' },
+    { label: 'steals', icon: 'backpack-off', color: 'cyan', ads: ['sgld', 'sitm', 'sedu', 'samu'], tip: 'Steals from you.' },
+    { label: 'seduces', icon: 'shirt-off', color: 'cyan', ads: ['ssex'], tip: 'Seduces you. It may talk you out of your armor.' },
+    { label: 'rusts', icon: 'droplet-half', color: 'cyan', ads: ['rust'], tip: 'Rusts your metal armor or weapon.' },
+    { label: 'corrodes', icon: 'droplets', color: 'cyan', ads: ['corr'], tip: 'Corrodes your armor or weapon.' },
+    { label: 'rots', icon: 'leaf-off', color: 'cyan', ads: ['dcay'], tip: 'Rots your leather or wooden armor.' },
+    { label: 'fire', icon: 'flame', color: 'white', ads: ['fire'], tip: 'Fire damage. Can burn scrolls, potions and spellbooks. Fire resistance stops the damage.' },
+    { label: 'cold', icon: 'snowflake', color: 'white', ads: ['cold'], tip: 'Cold damage. Can freeze and shatter potions. Cold resistance stops the damage.' },
+    { label: 'shock', icon: 'bolt', color: 'white', ads: ['elec'], tip: 'Shock damage. Can blow up rings and wands. Shock resistance stops the damage.' },
+    { label: 'acid', icon: 'droplet', color: 'white', ads: ['acid'], tip: 'Acid damage on about 1 hit in 3. Acid resistance stops it.' },
+    { label: 'magic missile', icon: 'meteor', color: 'white', ads: ['magm'], tip: 'Magic missile damage. Magic resistance stops it.' },
+    { label: 'breath', icon: 'wind', color: 'white', ads: ['rbre'], tip: 'Breathes a random kind of dragon breath.' },
+    { label: 'explodes', icon: 'bomb', color: 'white', kinds: ['boom'], tip: 'Explodes when it dies. The blast hurts everything next to it.' },
+    { label: 'spells', icon: 'wand', color: 'blue', ads: ['clrc', 'spel'], tip: 'Casts spells.' },
+    { label: 'heals you', icon: 'lifebuoy', color: 'bright-green', ads: ['heal'], tip: 'Heals you while you wield no weapon and wear no armor.' }
   ];
   /* An attack earns a badge by its effect (ads) or its kind (kinds). */
   function badgeAttacks(m, b) {
@@ -318,10 +318,6 @@
     if (!foodTameable(m)) return null;
     return badgeEl('b-bright-green', 'Throwing the right food at it tames it.', 'tame: food', attrs);
   }
-  function magicBadge(m, attrs) {
-    if (!magicTameable(m)) return null;
-    return badgeEl('b-green', 'A scroll of taming, the charm monster spell or a magic harp can tame it.', 'tame: magic', attrs);
-  }
   function untameableBadge(m, attrs) {
     if (tameable(m)) return null;
     return badgeEl('b-gray', 'Neither food nor taming magic makes it a pet.', 'untameable', attrs);
@@ -332,8 +328,6 @@
   }
   function traitBadges(m, attrs) {
     var out = [];
-    if (m.speed > 12) out.push(badgeEl('b-gray', 'Speed ' + m.speed + '. You move at 12 without intrinsic speed.', 'fast', attrs));
-    if (m.speed === 0) out.push(badgeEl('b-gray', 'It never moves.', 'never moves', attrs));
     if (m.atk.some(function (a) { return ranged(a) || a[0] === 'gaze'; })) out.push(badgeEl('b-gray', 'Attacks from a distance.', 'ranged', attrs));
     if (m.gen.indexOf('lgroup') >= 0) out.push(badgeEl('b-gray', 'Turns up in a group. Two times in three the group is large.', 'large groups', attrs));
     else if (m.gen.indexOf('sgroup') >= 0) out.push(badgeEl('b-gray', 'Half the time it turns up with a small group.', 'groups', attrs));
@@ -363,10 +357,18 @@
     if (!shown.length) return null;
     return h('span', { class: 'mc-badges' }, shown);
   }
-  // Elbereth has its own box on the full card
+  // Elbereth has its own line on the full card. Most monsters can be tamed with magic.
   function cardBadges(m) {
     var attrs = { tabindex: 0 };
-    return badgeRow(attackBadges(m, attrs).concat(traitBadges(m, attrs), foodBadge(m, attrs), magicBadge(m, attrs), untameableBadge(m, attrs), corpseBadges(m, attrs)));
+    return badgeRow(traitBadges(m, attrs).concat(foodBadge(m, attrs), untameableBadge(m, attrs), corpseBadges(m, attrs)));
+  }
+  function effectIcons(m, attrs) {
+    var found = badges(m);
+    if (!found.length) return null;
+    return h('span', { class: 'mc-effects' }, found.map(function (x) {
+      var cls = 'mc-effect b-' + x.badge.color + (x.passive ? ' passive' : '');
+      return h('span', Object.assign({ class: cls, 'data-tip': badgeTip(x) }, attrs), [NH.icon(x.badge.icon), h('span', { class: 'visually-hidden' }, x.badge.label)]);
+    }));
   }
   // Most monsters can be tamed with magic and respect Elbereth
   function miniBadges(m) {
@@ -413,6 +415,14 @@
     var x = hpAt(m, m.level), label = x.fixed != null ? 'hp' : 'hp ≈' + Math.round(x.avg);
     return h('span', Object.assign({ class: 'mc-box', 'data-tip': hpTip(m) }, attrs), [h('small', null, label), hpText(x)]);
   }
+  function damageCell(m, attrs) {
+    var d = damage(m), label = d.max ? 'dmg ≈' + Math.round(d.avg) : 'dmg';
+    return h('span', Object.assign({ 'data-tip': hitTip(m) }, attrs), [NH.icon('sword'), h('b', null, damageText(m)), h('small', null, label)]);
+  }
+  function hpCell(m, attrs) {
+    var x = hpAt(m, m.level), label = x.fixed != null ? 'hp' : 'hp ≈' + Math.round(x.avg);
+    return h('span', Object.assign({ 'data-tip': hpTip(m) }, attrs), [NH.icon('heart'), h('b', null, hpText(x)), h('small', null, label)]);
+  }
   function hpTip(m) {
     var x = hpAt(m, m.level);
     if (x.fixed != null) return 'Always ' + x.fixed + ' hit points.';
@@ -431,31 +441,71 @@
     });
   }
 
+  // ------------------------------------------------------------ stat bars --
+  // A monster at speed 12, your own speed without intrinsic speed, fills half the bar
+  var SPEED_FULL = 24;
+  function speedFill(m) { return Math.min(1, m.speed / SPEED_FULL); }
+  // Monster AC runs from 10 down to -10
+  function acFill(m) { return Math.max(0, Math.min(1, (10 - m.ac) / 20)); }
+  function mrFill(m) { return Math.min(1, m.mr / 100); }
+  function statBars(m) {
+    return [
+      { icon: 'run', label: 'Speed', value: String(m.speed), fill: speedFill(m), mark: 12 / SPEED_FULL,
+        tip: 'Speed ' + m.speed + '. The mark on the bar is 12, your speed without intrinsic speed.' },
+      { icon: 'shield', label: 'AC', value: String(m.ac), fill: acFill(m), tip: 'Armor class ' + m.ac + '. Lower is harder to hit. The bar fills as AC drops.' },
+      { icon: 'sparkles', label: 'MR', value: m.mr + '%', fill: mrFill(m), tip: 'Magic resistance ' + m.mr + '%: how often it shrugs off wands and spells.' }
+    ];
+  }
+  /* A stat as one line of text in inverse video up to its value, the way the
+     game's hitpointbar option draws HP on the status line. */
+  function barText(bar, width) {
+    var text = bar.label + ' '.repeat(width - bar.label.length - bar.value.length) + bar.value;
+    var filled = Math.round(bar.fill * width);
+    var markAt = bar.mark == null ? null : Math.round(bar.mark * width);
+    var cuts = [0, filled, width].concat(markAt == null ? [] : [markAt, markAt + 1]);
+    cuts.sort(function (a, b) { return a - b; });
+    var runs = [];
+    for (var i = 0; i + 1 < cuts.length; i++) {
+      var start = cuts[i], end = cuts[i + 1];
+      if (end === start) continue;
+      var cls = (start === markAt ? 'mark ' : '') + (start < filled ? 'inv' : '');
+      runs.push(h('span', { class: cls.trim() || null }, text.slice(start, end)));
+    }
+    return h('span', { class: 'mc-bar-text' }, runs);
+  }
+  function statLines(m, width, attrs) {
+    return statBars(m).map(function (bar) {
+      return h('span', Object.assign({ class: 'mc-bar', 'data-tip': bar.tip }, attrs), [NH.icon(bar.icon), barText(bar, width)]);
+    });
+  }
+  var CARD_BAR_WIDTH = 32;
+  function cardStats(m) {
+    var elb = ignoresElbereth(m);
+    var more = h('span', { class: 'mc-more' }, [
+      h('span', { tabindex: 0, 'data-tip': 'Difficulty ' + m.diff + ': it can turn up at random once (dungeon level + your level) ÷ 2 reaches this.' },
+        [NH.icon('stairs-down'), 'Diff', h('b', null, String(m.diff))]),
+      h('span', { tabindex: 0, 'data-tip': elb ? 'Elbereth does not scare it.' : 'Elbereth scares it while you stand on the engraving.' },
+        [NH.icon('writing-sign'), 'Elbereth', h('b', null, elb ? 'no' : 'yes')])]);
+    var gen = h('span', { class: 'mc-gen', tabindex: 0, 'data-tip': genTip(m) }, appears(m));
+    return h('div', { class: 'mc-stats' }, statLines(m, CARD_BAR_WIDTH, { tabindex: 0 }).concat(more, gen));
+  }
+
   /* The full card on a monster's page. */
   function card(m) {
-    return h('article', { class: 'mcard', 'aria-label': 'Card: ' + cap(nameOf(m)) }, [
-      h('header', { class: 'mc-head' }, [h('h2', { class: 'mc-name' }, cap(nameOf(m))),
+    var name = cap(nameOf(m));
+    return h('article', { class: 'mcard', 'aria-label': 'Card: ' + name }, [
+      h('header', { class: 'mc-head' }, [h('h2', { class: 'mc-name', 'data-tip': name.length > 20 ? name : null }, name),
+        effectIcons(m, { tabindex: 0 }),
         h('span', { class: 'mc-lvl', tabindex: 0, 'data-tip': levelTip(m), 'aria-label': 'Level ' + m.level }, String(m.level))]),
       h('div', { class: 'mc-art' }, NH.tile(m.tile, 192, cap(m.name))),
       h('div', { class: 'mc-type' }, [h('span', null, cap(m.cls)),
         h('span', { class: 'mc-sym ' + colorClass(m.color), tabindex: 0, 'data-tip': 'On the map: ' + (m.sym === ' ' ? 'a blank space' : m.sym) + ' in ' + colorWords(m.color) + '.',
           'aria-label': 'Map symbol ' + m.sym }, symText(m))]),
-      h('div', { class: 'mc-stats' }, [
-        stat('Speed', m.speed, 'Speed ' + m.speed + '. Ordinary walking speed is 12.'),
-        stat('AC', m.ac, 'Armor class ' + m.ac + '. Lower is harder to hit.'),
-        stat('MR', m.mr + '%', 'Magic resistance ' + m.mr + '%: how often it shrugs off wands and spells.'),
-        stat('Diff', m.diff, 'Difficulty ' + m.diff + ': it can turn up at random once (dungeon level + your level) ÷ 2 reaches this.'),
-        stat('Elb', ignoresElbereth(m) ? 'no' : 'yes', ignoresElbereth(m) ? 'Elbereth does not scare it.' : 'Elbereth scares it while you stand on the engraving.')]),
-      h('div', { class: 'mc-sum' }, [
-        h('span', { class: 'mc-gen', tabindex: 0, 'data-tip': genTip(m) }, appears(m)),
-        dmgBox(m, { tabindex: 0 }),
-        hpBox(m, { tabindex: 0 })]),
+      h('div', { class: 'mc-damage-hp' }, [damageCell(m, { tabindex: 0 }), hpCell(m, { tabindex: 0 })]),
+      cardStats(m),
       cardBadges(m),
       h('div', { class: 'mc-text' }, encyclopedia(m))
     ]);
-  }
-  function stat(label, v, tip) {
-    return h('span', { tabindex: 0, 'data-tip': tip }, [h('small', null, label), h('b', null, String(v))]);
   }
 
   /* The small card in the grid: a link to the monster's page. */
