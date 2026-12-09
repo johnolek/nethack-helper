@@ -311,9 +311,6 @@
   function badgeEl(cls, tip, label, attrs) {
     return h('span', Object.assign({ class: 'mbadge ' + cls, 'data-tip': tip }, attrs), label);
   }
-  function attackBadges(m, attrs) {
-    return badges(m).map(function (x) { return badgeEl('b-' + x.badge.color + (x.passive ? ' passive' : ''), badgeTip(x), x.badge.label, attrs); });
-  }
   function foodBadge(m, attrs) {
     if (!foodTameable(m)) return null;
     return badgeEl('b-bright-green', 'Throwing the right food at it tames it.', 'tame: food', attrs);
@@ -372,7 +369,7 @@
   }
   // Most monsters can be tamed with magic and respect Elbereth
   function miniBadges(m) {
-    return badgeRow(attackBadges(m, {}).concat(elberethBadge(m, {}), traitBadges(m, {}), foodBadge(m, {}), untameableBadge(m, {}), corpseBadges(m, {})));
+    return badgeRow([elberethBadge(m, {})].concat(traitBadges(m, {}), foodBadge(m, {}), untameableBadge(m, {}), corpseBadges(m, {})));
   }
 
   var FREQ = ['never at random', 'very rare', 'rare', 'uncommon', 'common', 'very common', 'very common', 'very common'];
@@ -406,14 +403,6 @@
     var d = damage(m);
     if (!d.max) return (armed(m) ? 'Its damage comes from whatever weapon it holds.' : 'No attacks that take HP when it is next to you.') + rangedTip(m);
     return 'HP it takes in one turn next to you if every attack hits. Average ' + Math.round(d.avg) + '.' + (armed(m) ? ' Plus the weapon it holds.' : '');
-  }
-  function dmgBox(m, attrs) {
-    var d = damage(m), label = d.max ? 'dmg ≈' + Math.round(d.avg) : 'dmg';
-    return h('span', Object.assign({ class: 'mc-box', 'data-tip': hitTip(m) }, attrs), [h('small', null, label), damageText(m)]);
-  }
-  function hpBox(m, attrs) {
-    var x = hpAt(m, m.level), label = x.fixed != null ? 'hp' : 'hp ≈' + Math.round(x.avg);
-    return h('span', Object.assign({ class: 'mc-box', 'data-tip': hpTip(m) }, attrs), [h('small', null, label), hpText(x)]);
   }
   function damageCell(m, attrs) {
     var d = damage(m), label = d.max ? 'dmg ≈' + Math.round(d.avg) : 'dmg';
@@ -511,19 +500,22 @@
   /* The small card in the grid: a link to the monster's page. */
   function miniLabel(m, badgeEls) {
     var words = [cap(nameOf(m)), 'level ' + m.level, 'damage ' + damageText(m).replace('+', ' plus weapon'), 'hit points ' + hpText(hpAt(m, m.level))];
+    var effects = badges(m).map(function (x) { return x.badge.label; });
     var labels = badgeEls ? Array.prototype.map.call(badgeEls.children, function (b) { return b.textContent; }) : [];
-    return words.concat(labels).join(', ');
+    return words.concat(effects, labels).join(', ');
   }
+  var MINI_BAR_WIDTH = 18;
   function mini(m) {
     var name = cap(nameOf(m)), badgeEls = miniBadges(m);
     return h('a', { class: 'mcard mini', href: '#/monster/' + NH.monSlug(m), 'aria-label': miniLabel(m, badgeEls) }, [
       h('span', { class: 'mc-head' }, [h('span', { class: 'mc-name', 'data-tip': name.length > 13 ? name : null }, name),
         h('span', { class: 'mc-lvl', 'data-tip': levelTip(m) }, String(m.level))]),
-      h('span', { class: 'mc-art' }, NH.tile(m.tile, 64)),
-      h('span', { class: 'mc-sum' }, [
+      h('span', { class: 'mc-art' }, [NH.tile(m.tile, 64), effectIcons(m, {})]),
+      h('span', { class: 'mc-damage-hp' }, [
         h('span', { class: 'mc-sym ' + colorClass(m.color), 'data-tip': cap(m.cls) + '. On the map: ' + (m.sym === ' ' ? 'a blank space' : m.sym) + ' in ' + colorWords(m.color) + '.' }, symText(m)),
-        dmgBox(m, {}),
-        hpBox(m, {})]),
+        damageCell(m, {}),
+        hpCell(m, {})]),
+      h('span', { class: 'mc-stats' }, statLines(m, MINI_BAR_WIDTH, {})),
       badgeEls
     ]);
   }
@@ -600,7 +592,7 @@
     sort.addEventListener('change', function () { st.sort = sort.value; save(); apply(); });
 
     view.appendChild(h('h1', null, [h('span', { class: 'g c-red', 'aria-hidden': 'true' }, 'd'), 'Monsters']));
-    view.appendChild(h('p', { class: 'intro' }, 'A card for every monster. The circle is its level. The two boxes are the HP it takes in a turn when every attack hits and its own hit points. Each box also shows the average. Badges show what its attacks do. An outlined badge only happens when you hit it. Point at anything on a card for what it means. Open a card for attacks, corpse and taming.'));
+    view.appendChild(h('p', { class: 'intro' }, 'A card for every monster. The circle is its level. The squares on the picture show what its attacks do. An outlined square only happens when you hit it. Under the picture are the HP it takes in a turn when every attack hits and its own hit points. The bars show its speed, armor class and magic resistance. Point at anything on a card for what it means. Open a card for attacks, corpse and taming.'));
     view.appendChild(h('div', { class: 'filterbar mfilters' }, [q, syms, show, sort]));
     view.appendChild(count);
     view.appendChild(out);
