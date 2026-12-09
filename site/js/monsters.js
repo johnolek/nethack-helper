@@ -98,15 +98,15 @@
   function hpText(hp) { return hp.fixed != null ? String(hp.fixed) : hp.min + '–' + hp.max; }
   function hpNotes(m) {
     var r = levelRange(m), out = [];
-    if (GOLEM_HP[m.id]) out.push('Golems always have the same HP, whatever their level.');
-    else if (RIDERS[m.id]) out.push('The Riders roll 10d8 HP however strong they are.');
-    else if (adultDragon(m)) out.push('Adult dragons roll 4 × level + level d4. On the Planes they always have 8 × level.');
-    else if (m.level === 0) out.push('Level 0 monsters roll 1d4, and a 1 counts as 2.');
-    else out.push('Rolls level d8. If every die shows 1 it gets one more HP.');
-    if (ELEMENTALS[m.id]) out.push('On its own elemental plane it has three times as much.');
-    if (m.id === 'WIZARD_OF_YENDOR') out.push('He comes back one level stronger each time he is killed, up to 49.');
+    if (GOLEM_HP[m.id]) out.push('Golems have the same HP at every level.');
+    else if (RIDERS[m.id]) out.push('The Riders roll 10d8 HP at every level.');
+    else if (adultDragon(m)) out.push('Adult dragons roll 4 × level + level d4.', 'On the Planes: always 8 × level.');
+    else if (m.level === 0) out.push('Level 0 monsters roll 1d4. A 1 counts as 2.');
+    else out.push('Rolls level d8.', 'If every die shows 1, it gets 1 more HP.');
+    if (ELEMENTALS[m.id]) out.push('On its own elemental plane: three times as much.');
+    if (m.id === 'WIZARD_OF_YENDOR') out.push('Each time he is killed he comes back one level higher, up to 49.');
     else if (r[1] > r[0] && !GOLEM_HP[m.id] && !RIDERS[m.id])
-      out.push('It can be created at level ' + r[0] + ' to ' + r[1] + ': stronger deep in the dungeon and when your experience level is well above its own.');
+      out.push('Created at level ' + r[0] + ' to ' + r[1] + '.', 'Higher deep in the dungeon and when your experience level is well above its own.');
     return out;
   }
 
@@ -174,17 +174,22 @@
   /* Taming, checked against the 5.0 source: befriend_with_obj in include/mondata.h,
      dogfood() and tamedog() in src/dog.c, the thrown-food branch in src/dothrow.c,
      maybe_tame() in src/read.c and resist() in src/zap.c. */
+  /* The facts about taming it with thrown food, or null when food cannot tame it. */
   function foodTaming(m) {
     if (m.id === 'MONKEY' || m.id === 'APE')
-      return 'Yes: throw (t) a banana at it. Nothing else works, and other food does not even make it peaceful.';
-    if (!flag(m, 'domestic', 'm2')) return '';
+      return ['Throw (t) a banana at it.', 'Other food does nothing, not even peace.'];
+    if (!flag(m, 'domestic', 'm2')) return null;
     if (m.sym === 'u')
-      return 'Yes: throw (t) an apple or carrot (its favorites). Any other fruit or vegetable, garlic, wolfsbane or a fresh lichen corpse also works. ' +
-        'Food rations, lembas, cram and other prepared food only make it peaceful; meat does nothing.';
-    var s = 'Yes: throw (t) a tripe ration, meatball or meat stick (its favorites). A fresh meat corpse (under 50 turns old, not poisonous or acidic) ' +
-      'also works, as does prepared food such as a food ration, though that wastes good food. Fruit, vegetables and tins only make it peaceful.';
-    if (/^(LITTLE_DOG|DOG|LARGE_DOG)$/.test(m.id)) s += ' On a full-moon night a dog usually refuses (it still turns peaceful).';
-    return s;
+      return ['Throw (t) an apple or carrot, its favorites.',
+        'Also works: any other fruit or vegetable, garlic, wolfsbane, a fresh lichen corpse.',
+        'Food rations, lembas, cram and other prepared food: peaceful only.',
+        'Meat: nothing.'];
+    var facts = ['Throw (t) a tripe ration, meatball or meat stick, its favorites.',
+      'Also works: a fresh meat corpse (under 50 turns old, not poisonous or acidic).',
+      'Also works: prepared food such as a food ration.',
+      'Fruit, vegetables and tins: peaceful only.'];
+    if (/^(LITTLE_DOG|DOG|LARGE_DOG)$/.test(m.id)) facts.push('On a full-moon night a dog usually refuses and only turns peaceful.');
+    return facts;
   }
   /* Chance it resists a scroll of taming: rn2(100 + 9 - level) < magic resistance. */
   function resistPct(m) {
@@ -199,31 +204,31 @@
   }
   function foodTameable(m) { return !!foodTaming(m); }
   function magicTaming(m) {
-    if (immuneToTaming(m)) return 'No. Taming magic has no effect at all.';
+    if (immuneToTaming(m)) return ['No. Taming magic has no effect.'];
     var r = resistPct(m);
-    if (r >= 100) return 'No. It always resists taming magic.';
-    var rs = r > 0 ? ' Resists a scroll of taming about ' + r + '% of the time.' : '';
-    if (flag(m, 'human', 'm2')) return 'No: humans can only be made peaceful, never tame.' + rs;
-    if (flag(m, 'demon', 'm2')) return 'No: demons can only be made peaceful, unless you are polymorphed into a demon yourself.' + rs;
-    if (covetous(m)) return 'No: it is after the Amulet or an invocation item, so it can only be made peaceful.' + rs;
-    var how = 'Yes, with a scroll of taming, the charm monster spell or a magic harp.';
-    if (flag(m, 'minion', 'm2')) how = 'Yes if it turned up on its own; one sent by a god is only made peaceful.';
-    return how + rs;
+    if (r >= 100) return ['No. It always resists taming magic.'];
+    var facts = ['Yes: scroll of taming, charm monster spell or magic harp.'];
+    if (flag(m, 'minion', 'm2')) facts = ['Yes if it turned up on its own.', 'One sent by a god: peaceful only.'];
+    if (flag(m, 'human', 'm2')) facts = ['No. Humans: peaceful only.'];
+    else if (flag(m, 'demon', 'm2')) facts = ['No. Demons: peaceful only, unless you are polymorphed into a demon.'];
+    else if (covetous(m)) facts = ['No. It is after the Amulet or an invocation item: peaceful only.'];
+    if (r > 0) facts.push('Resists a scroll of taming about ' + r + '% of the time.');
+    return facts;
   }
   function tameable(m) { return foodTameable(m) || magicTameable(m); }
   function petDiet(m) {
     var c = flag(m, 'carnivore') || flag(m, 'omnivore'), v = flag(m, 'herbivore') || flag(m, 'omnivore');
-    if (flag(m, 'metallivore')) return 'Never gets hungry. Eats metal items lying around, iron that can rust above all.';
-    if (!c && !v) return 'Never eats and never gets hungry, so feeding it cannot make it tamer.';
+    if (flag(m, 'metallivore')) return ['Never gets hungry.', 'Eats metal items lying around, rustable iron first.'];
+    if (!c && !v) return ['Never eats and never gets hungry.', 'Feeding it cannot make it tamer.'];
     var fav = [];
     if (c) fav.push('tripe rations', 'meatballs', 'meat sticks');
     if (v) fav.push('apples', 'carrots');
     if (v && m.sym === 'Y') fav.push('bananas');
-    var s = 'Favorite treats: ' + fav.join(', ') + '. ';
-    if (c && v) s += 'Also eats fresh corpses and most other food.';
-    else if (c) s += 'Also eats fresh meat corpses and, when hungry, prepared food like food rations. Ignores fruit and vegetables unless starving.';
-    else s += 'Also eats other fruit, vegetables and lichen corpses. Never eats meat; eats prepared food like food rations only when starving.';
-    return s;
+    var facts = ['Favorite treats: ' + fav.join(', ') + '.'];
+    if (c && v) facts.push('Also eats fresh corpses and most other food.');
+    else if (c) facts.push('Also eats fresh meat corpses.', 'When hungry: prepared food like food rations.', 'Fruit and vegetables: only when starving.');
+    else facts.push('Also eats other fruit, vegetables and lichen corpses.', 'Never eats meat.', 'Prepared food like food rations: only when starving.');
+    return facts;
   }
   function alignText(a) {
     if (a === 'unaligned') return 'Unaligned';
@@ -321,7 +326,7 @@
   }
   function elberethBadge(m, attrs) {
     if (!ignoresElbereth(m)) return null;
-    return badgeEl('b-gray', 'Elbereth does not scare it.', 'no Elbereth', attrs);
+    return badgeEl('b-red passive', 'Elbereth does not scare it.', 'no Elbereth', attrs);
   }
   function traitBadges(m, attrs) {
     var out = [];
@@ -373,25 +378,28 @@
   }
 
   var FREQ = ['never at random', 'very rare', 'rare', 'uncommon', 'common', 'very common', 'very common', 'very common'];
-  function appears(m) {
+  function randomlyGenerated(m) { return m.freq > 0 && m.gen.indexOf('nogen') < 0 && m.gen.indexOf('uniq') < 0; }
+  function frequencyWord(m) {
+    if (m.gen.indexOf('uniq') >= 0) return 'Unique';
+    if (!randomlyGenerated(m)) return 'Never at random';
+    return cap(FREQ[m.freq]);
+  }
+  function groupsAndPlaces(m) {
     var g = [];
-    if (m.gen.indexOf('uniq') >= 0) g.push('Unique');
-    else if (m.gen.indexOf('nogen') >= 0 || !m.freq) g.push('Never at random');
-    else g.push(FREQ[m.freq].charAt(0).toUpperCase() + FREQ[m.freq].slice(1));
     if (m.gen.indexOf('lgroup') >= 0) g.push('in large groups');
     else if (m.gen.indexOf('sgroup') >= 0) g.push('in small groups');
     if (m.gen.indexOf('hell') >= 0) g.push('only in Gehennom');
     else if (m.gen.indexOf('nohell') >= 0) g.push('not in Gehennom');
-    return g.join(', ');
+    return g;
   }
+  function appears(m) { return [frequencyWord(m)].concat(groupsAndPlaces(m)).join(', '); }
   function genTip(m) {
-    if (m.gen.indexOf('uniq') >= 0 || m.gen.indexOf('nogen') >= 0 || !m.freq) return 'The game never creates it as a random monster.';
-    return 'Frequency ' + m.freq + ' on a scale of 1 to 5. Among monsters that can appear on the same level, one at 4 turns up twice as often as one at 2.';
+    if (!randomlyGenerated(m)) return 'Never created as a random monster.';
+    return 'Frequency ' + m.freq + ' of 5. On the same level, a 4 appears twice as often as a 2.';
   }
   function nameOf(m) { return m.male ? m.male + ' / ' + m.female : m.name; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  // ------------------------------------------------------------ the cards --
   // ------------------------------------------------------------ the cards --
   var N = function (m) { return (NH.monsterNotes || {})[m.id]; };
   function symText(m) { return m.sym === ' ' ? ' ' : m.sym; }
@@ -420,7 +428,7 @@
   function levelTip(m) {
     var r = levelRange(m);
     if (r[0] === r[1]) return 'Level ' + m.level + '.';
-    return 'Level ' + m.level + '. It can be created at level ' + r[0] + ' to ' + r[1] + ', stronger deeper down and when your own level is well above it.';
+    return 'Level ' + m.level + '. Created at level ' + r[0] + ' to ' + r[1] + ': higher deeper down and when your level is well above its own.';
   }
   function encyclopedia(m) {
     var t = (NH.monsterText || {})[m.id];
@@ -437,28 +445,40 @@
   // Monster AC runs from 10 down to -10
   function acFill(m) { return Math.max(0, Math.min(1, (10 - m.ac) / 20)); }
   function mrFill(m) { return Math.min(1, m.mr / 100); }
+  // 14 of the 385 monsters are above difficulty 30
+  var DIFF_FULL = 30;
+  function diffFill(m) { return Math.min(1, m.diff / DIFF_FULL); }
   function statBars(m) {
     return [
       { icon: 'run', label: 'Speed', value: String(m.speed), fill: speedFill(m), mark: 12 / SPEED_FULL,
-        tip: 'Speed ' + m.speed + '. The mark on the bar is 12, your speed without intrinsic speed.' },
+        tip: 'Speed ' + m.speed + '. The mark is 12, your speed without intrinsic speed.' },
       { icon: 'shield', label: 'AC', value: String(m.ac), fill: acFill(m), tip: 'Armor class ' + m.ac + '. Lower is harder to hit. The bar fills as AC drops.' },
-      { icon: 'sparkles', label: 'MR', value: m.mr + '%', fill: mrFill(m), tip: 'Magic resistance ' + m.mr + '%: how often it shrugs off wands and spells.' }
+      { icon: 'sparkles', label: 'MR', value: m.mr + '%', fill: mrFill(m), tip: 'Magic resistance ' + m.mr + '%: how often it resists wands and spells.' },
+      { icon: 'stairs-down', label: 'Diff', value: String(m.diff), fill: diffFill(m),
+        tip: 'Difficulty ' + m.diff + '. It can appear at random once (dungeon level + your level) ÷ 2 reaches ' + m.diff + '. The bar is full at ' + DIFF_FULL + '.' }
     ];
+  }
+  // A bar too long to leave room after it keeps the value inside its end
+  function valueStart(bar, filled, width) {
+    var after = Math.max(bar.label.length, filled) + 1;
+    if (after + bar.value.length <= width) return after;
+    return filled - bar.value.length;
   }
   /* A stat as one line of text in inverse video up to its value, the way the
      game's hitpointbar option draws HP on the status line. */
   function barText(bar, width) {
-    var text = bar.label + ' '.repeat(width - bar.label.length - bar.value.length) + bar.value;
     var filled = Math.round(bar.fill * width);
+    var start = valueStart(bar, filled, width);
+    var text = (bar.label + ' '.repeat(start - bar.label.length) + bar.value).padEnd(width);
     var markAt = bar.mark == null ? null : Math.round(bar.mark * width);
     var cuts = [0, filled, width].concat(markAt == null ? [] : [markAt, markAt + 1]);
     cuts.sort(function (a, b) { return a - b; });
     var runs = [];
     for (var i = 0; i + 1 < cuts.length; i++) {
-      var start = cuts[i], end = cuts[i + 1];
-      if (end === start) continue;
-      var cls = (start === markAt ? 'mark ' : '') + (start < filled ? 'inv' : '');
-      runs.push(h('span', { class: cls.trim() || null }, text.slice(start, end)));
+      var from = cuts[i], to = cuts[i + 1];
+      if (to === from) continue;
+      var cls = (from === markAt ? 'mark ' : '') + (from < filled ? 'inv' : '');
+      runs.push(h('span', { class: cls.trim() || null }, text.slice(from, to)));
     }
     return h('span', { class: 'mc-bar-text' }, runs);
   }
@@ -467,16 +487,27 @@
       return h('span', Object.assign({ class: 'mc-bar', 'data-tip': bar.tip }, attrs), [NH.icon(bar.icon), barText(bar, width)]);
     });
   }
+  function elberethLine(m) {
+    var ignores = ignoresElbereth(m);
+    return h('span', { class: 'mc-elbereth', tabindex: 0, 'data-tip': ignores ? 'Elbereth does not scare it.' : 'Elbereth scares it while you stand on the engraving.' },
+      [NH.icon('writing-sign'), 'Elbereth', h('b', { class: ignores ? 'c-red' : 'c-green' }, ignores ? 'ignores it' : 'scares it')]);
+  }
+  var RARITY_COLORS = [null, 'magenta', 'blue', 'cyan', 'green', 'gray'];
+  function rarityColor(m) { return randomlyGenerated(m) ? RARITY_COLORS[Math.min(5, m.freq)] : 'gray'; }
+  /* Five pips, one lit for each step of the game's 1 to 5 frequency. */
+  function rarityPips(m) {
+    if (!randomlyGenerated(m)) return null;
+    var pips = [];
+    for (var step = 1; step <= 5; step++) pips.push(h('span', { class: step <= m.freq ? 'on' : null }));
+    return h('span', { class: 'mc-pips', 'aria-hidden': 'true' }, pips);
+  }
+  function rarityLine(m) {
+    var rest = groupsAndPlaces(m).map(function (words) { return ', ' + words; }).join('');
+    return h('span', { class: 'mc-gen b-' + rarityColor(m), tabindex: 0, 'data-tip': genTip(m) }, [rarityPips(m), h('b', null, frequencyWord(m)), rest]);
+  }
   var CARD_BAR_WIDTH = 32;
   function cardStats(m) {
-    var elb = ignoresElbereth(m);
-    var more = h('span', { class: 'mc-more' }, [
-      h('span', { tabindex: 0, 'data-tip': 'Difficulty ' + m.diff + ': it can turn up at random once (dungeon level + your level) ÷ 2 reaches this.' },
-        [NH.icon('stairs-down'), 'Diff', h('b', null, String(m.diff))]),
-      h('span', { tabindex: 0, 'data-tip': elb ? 'Elbereth does not scare it.' : 'Elbereth scares it while you stand on the engraving.' },
-        [NH.icon('writing-sign'), 'Elbereth', h('b', null, elb ? 'no' : 'yes')])]);
-    var gen = h('span', { class: 'mc-gen', tabindex: 0, 'data-tip': genTip(m) }, appears(m));
-    return h('div', { class: 'mc-stats' }, statLines(m, CARD_BAR_WIDTH, { tabindex: 0 }).concat(more, gen));
+    return h('div', { class: 'mc-stats' }, statLines(m, CARD_BAR_WIDTH, { tabindex: 0 }).concat(elberethLine(m), rarityLine(m)));
   }
 
   /* The full card on a monster's page. */
@@ -565,14 +596,14 @@
       var rows = all.filter(function (m) {
         if (st.syms.length && st.syms.indexOf(m.sym) < 0) return false;
         if (s && (m.name + ' ' + (m.male || '') + ' ' + (m.female || '')).toLowerCase().indexOf(s) < 0) return false;
-        if (st.show === 'food') return !!foodTaming(m);
-        if (st.show === 'random') return m.freq > 0 && m.gen.indexOf('nogen') < 0 && m.gen.indexOf('uniq') < 0;
+        if (st.show === 'food') return foodTameable(m);
+        if (st.show === 'random') return randomlyGenerated(m);
         if (st.show === 'geno') return m.gen.indexOf('geno') >= 0;
         return true;
       });
       out.textContent = '';
       count.textContent = rows.length === all.length ? 'All ' + all.length + ' monsters' : rows.length + ' of ' + all.length + ' monsters';
-      if (!rows.length) { out.appendChild(h('p', { class: 'empty' }, 'No monster matches. Clear the name or the symbols to see more.')); return; }
+      if (!rows.length) { out.appendChild(h('p', { class: 'empty' }, 'No monster matches.')); return; }
       if (st.sort === 'game') {
         var groups = [], by = {};
         rows.forEach(function (m) { if (!by[m.sym]) { by[m.sym] = []; groups.push(m.sym); } by[m.sym].push(m); });
@@ -592,7 +623,6 @@
     sort.addEventListener('change', function () { st.sort = sort.value; save(); apply(); });
 
     view.appendChild(h('h1', null, [h('span', { class: 'g c-red', 'aria-hidden': 'true' }, 'd'), 'Monsters']));
-    view.appendChild(h('p', { class: 'intro' }, 'A card for every monster. The circle is its level. The squares on the picture show what its attacks do. An outlined square only happens when you hit it. Under the picture are the HP it takes in a turn when every attack hits and its own hit points. The bars show its speed, armor class and magic resistance. Point at anything on a card for what it means. Open a card for attacks, corpse and taming.'));
     view.appendChild(h('div', { class: 'filterbar mfilters' }, [q, syms, show, sort]));
     view.appendChild(count);
     view.appendChild(out);
@@ -648,8 +678,8 @@
   }
   function damageSummary(m) {
     var d = damage(m);
-    return 'Next to you it takes ' + d.min + ' to ' + d.max + ' HP a turn if every attack hits. The average is ' + Math.round(d.avg) + '.' +
-      (armed(m) ? ' The weapon it holds adds more.' : '');
+    return d.min + ' to ' + d.max + ' HP a turn next to you if every attack hits. Average ' + Math.round(d.avg) + '.' +
+      (armed(m) ? ' Its weapon adds more.' : '');
   }
   function monsterPage(view, p) {
     var m = NH.monBySlug(p.slug);
@@ -669,12 +699,12 @@
     view.appendChild(h('h1', null, cap(nameOf(m))));
     var body = h('div', { class: 'mdetail-body' });
     var parts = [];
-    if (n) parts = parts.concat(section('Notes', [dl([['What it does', n.does], ['Eating it', n.corpse]])]));
+    if (n) parts = parts.concat(section('Notes', [dl([['What it does', n.does.length && NH.factList(n.does)], ['Eating it', n.corpse.length && NH.factList(n.corpse)]])]));
     parts = parts.concat(
-      section('Hit points', [hpTable(m)].concat(hpNotes(m).map(function (t) { return h('p', { class: 'mute' }, t); }), NH.sources('Hit points · src/makemon.c newmonhp()'))),
+      section('Hit points', [hpTable(m), NH.factList(hpNotes(m))].concat(NH.sources('Hit points · src/makemon.c newmonhp()'))),
       section('Attacks', [attackTable(m), maxHit(m) ? h('p', { class: 'mute' }, damageSummary(m)) : null, effectList(m), NH.sources('src/mhitu.c mattacku()')]),
       section('Eating it', [h('p', null, corpse(m)), NH.sources('Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit()')]),
-      section('Taming', [dl([['With food', foodTaming(m) || 'No.'], ['With magic', magicTaming(m)], ['As a pet', tameable(m) ? petDiet(m) : '']]), NH.sources('Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()')]),
+      section('Taming', [dl([['With food', foodTameable(m) ? NH.factList(foodTaming(m)) : 'No.'], ['With magic', NH.factList(magicTaming(m))], ['As a pet', tameable(m) ? NH.factList(petDiet(m)) : '']]), NH.sources('Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()')]),
       section('Everything else', [dl([
         ['Elbereth', elbereth(m)],
         ['Alignment', alignText(m.align)],

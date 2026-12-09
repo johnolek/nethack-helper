@@ -40,9 +40,9 @@
     var live = items.filter(function (o) { return !fixedLook(o); });
     var total = live.reduce(function (s, o) { return s + (o.prob || 0); }, 0);
     return h('span', { class: 'chips' }, items.map(function (o) {
-      var n = NH.note(o), fixed = fixedLook(o);
+      var fixed = fixedLook(o);
       var c = h('a', { class: 'chip', href: NH.itemHref(o),
-        title: n ? n.note : '', style: 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' ? 'holy or unholy water' : o.name);
+        title: NH.noteText(o), style: 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' ? 'holy or unholy water' : o.name);
       if (fixed)
         c.appendChild(h('small', { class: 'mute' }, 'always "' + o.desc + '"'));
       else if (opts.pct !== false && total > 0 && live.length > 1)
@@ -129,7 +129,7 @@
           });
         }
         if (!hits.length) {
-          out.appendChild(h('p', null, 'No ' + CLASS_LABEL[c].toLowerCase() + ' match ' + p + ' with these settings. Check the Charisma band, the stack size, and whether the shopkeeper sees you as a tourist.'));
+          out.appendChild(h('p', null, 'No ' + CLASS_LABEL[c].toLowerCase() + ' match ' + p + ' with these settings.'));
         } else {
           hits.forEach(function (x) {
             out.appendChild(h('div', { class: 'match' }, [
@@ -138,8 +138,8 @@
             ]));
           });
           if (hits.length > 1) out.appendChild(h('p', { class: 'mute' }, mode.value === 'sell'
-            ? 'Two groups fit. Each shopkeeper either always offers the lower price or never does. Another offer from the same shopkeeper gives the same answer.'
-            : 'Two groups fit. Whether an item carries the one-third markup is fixed for that item. Another item of the same kind can carry a different markup.'));
+            ? 'Two groups fit. A shopkeeper either always offers the lower price or never does.'
+            : 'Two groups fit. The one-third markup is fixed per item. Another item of the same kind can differ.'));
         }
       }
       // reference table for these settings
@@ -161,14 +161,16 @@
   }
 
   // -------------------------------------------------------- per-class table --
-  function noteCol() {
-    return { k: 'note', label: 'What it does', sort: false, get: function (o) { var n = NH.note(o); return n ? n.note : ''; },
-      html: function (o) { var n = NH.note(o); return h('span', null, [n ? n.note : '', NH.objectSources(o, n)]); } };
+  /* What the item does and where that comes from, shown under its row. */
+  function noteBelow(o) {
+    var n = NH.note(o);
+    if (!n) return null;
+    return h('div', null, [NH.factList(n.note), NH.objectSources(o, n)]);
   }
   /* The item's name with its tile.  Shuffled looks show their class's plain tile. */
   function nameCol(label) {
     return { k: 'name', label: label || 'Name', cls: 'name', get: function (o) { return o.name; },
-      html: function (o) { return h('span', { class: 'itemname' }, [NH.tile(NH.itemTile(o), 32), o.name]); } };
+      html: function (o) { return h('span', { class: 'itemname' }, [NH.tile(NH.itemTile(o), 24), o.name]); } };
   }
   function chanceCol(items) {
     var total = items.reduce(function (s, o) { return s + (o.prob || 0); }, 0);
@@ -178,21 +180,21 @@
   var DIR = { nodir: 'no direction', immediate: 'beam', ray: 'ray' };
   var COLS = {
     scroll: function (it) { return [nameCol('Scroll'), { k: 'cost', label: 'Base', num: true }, chanceCol(it),
-      { k: 'ink', label: 'Marker ink', num: true, get: function (o) { return NH.ink(o); } }, noteCol()]; },
-    potion: function (it) { return [nameCol('Potion'), { k: 'cost', label: 'Base', num: true }, chanceCol(it), noteCol()]; },
+      { k: 'ink', label: 'Marker ink', num: true, get: function (o) { return NH.ink(o); } }]; },
+    potion: function (it) { return [nameCol('Potion'), { k: 'cost', label: 'Base', num: true }, chanceCol(it)]; },
     ring: function () { return [nameCol('Ring'), { k: 'cost', label: 'Base', num: true },
-      { k: 'charged', label: 'Has +/−', get: function (o) { return o.charged ? 'yes' : ''; } }, noteCol()]; },
+      { k: 'charged', label: 'Has +/−', get: function (o) { return o.charged ? 'yes' : ''; } }]; },
     wand: function (it) { return [nameCol('Wand'), { k: 'cost', label: 'Base', num: true }, chanceCol(it),
-      { k: 'dir', label: 'Zap type', get: function (o) { return DIR[o.dir] || ''; } }, noteCol()]; },
+      { k: 'dir', label: 'Zap type', get: function (o) { return DIR[o.dir] || ''; } }]; },
     spellbook: function (it) { return [nameCol('Spell'), { k: 'level', label: 'Level', num: true, get: function (o) { return o.level || 0; }, html: function (o) { return o.level || '–'; } },
       { k: 'cost', label: 'Base', num: true }, { k: 'school', label: 'School', get: function (o) { return o.school === 'none' ? '' : (o.school || ''); } },
-      chanceCol(it), { k: 'ink', label: 'Marker ink', num: true, get: function (o) { return NH.ink(o); } }, noteCol()]; },
-    amulet: function (it) { return [nameCol('Amulet'), { k: 'cost', label: 'Base', num: true }, chanceCol(it), noteCol()]; },
+      chanceCol(it), { k: 'ink', label: 'Marker ink', num: true, get: function (o) { return NH.ink(o); } }]; },
+    amulet: function (it) { return [nameCol('Amulet'), { k: 'cost', label: 'Base', num: true }, chanceCol(it)]; },
     armor: function (it) { return [nameCol('Armor'), { k: 'desc', label: 'Unidentified look', cls: 'app', get: function (o) { return o.kn === 0 ? o.desc : ''; } },
       { k: 'slot', label: 'Slot' }, { k: 'ac', label: 'AC', num: true }, { k: 'mc', label: 'MC', num: true }, { k: 'wt', label: 'Weight', num: true },
-      { k: 'cost', label: 'Base', num: true }, noteCol()]; },
+      { k: 'cost', label: 'Base', num: true }]; },
     tool: function (it) { return [nameCol('Tool'), { k: 'desc', label: 'Unidentified look', cls: 'app', get: function (o) { return o.kn === 0 ? o.desc : ''; } },
-      { k: 'wt', label: 'Weight', num: true }, { k: 'cost', label: 'Base', num: true }, chanceCol(it), noteCol()]; },
+      { k: 'wt', label: 'Weight', num: true }, { k: 'cost', label: 'Base', num: true }, chanceCol(it)]; },
     weapon: function (it) { return [nameCol('Weapon'), { k: 'desc', label: 'Unidentified look', cls: 'app', get: function (o) { return o.kn === 0 ? o.desc : ''; } },
       { k: 'skill', label: 'Skill' }, { k: 'sdam', label: 'Damage (small / large)', num: true, html: function (o) { return 'd' + o.sdam + ' / d' + o.ldam; } },
       { k: 'hit', label: 'To-hit', num: true, html: function (o) { return o.hit ? (o.hit > 0 ? '+' : '') + o.hit : ''; } },
@@ -200,10 +202,10 @@
       { k: 'wt', label: 'Weight', num: true }, { k: 'cost', label: 'Base', num: true }, { k: 'mat', label: 'Made of' }]; },
     food: function (it) { return [nameCol('Food'), { k: 'nutr', label: 'Nutrition', num: true }, { k: 'delay', label: 'Turns to eat', num: true },
       { k: 'np', label: 'Per weight', num: true, get: function (o) { return o.wt ? Math.round(10 * o.nutr / o.wt) / 10 : 0; } },
-      { k: 'wt', label: 'Weight', num: true }, { k: 'cost', label: 'Base', num: true }, chanceCol(it), noteCol()]; },
+      { k: 'wt', label: 'Weight', num: true }, { k: 'cost', label: 'Base', num: true }, chanceCol(it)]; },
     gem: function (it) { return [nameCol('Stone'), { k: 'desc', label: 'Looks like', cls: 'app', get: function (o) { return o.desc || ''; } },
       { k: 'cost', label: 'Base', num: true }, { k: 'mohs', label: 'Hardness', num: true },
-      { k: 'wt', label: 'Weight', num: true }, chanceCol(it), noteCol()]; }
+      { k: 'wt', label: 'Weight', num: true }, chanceCol(it)]; }
   };
 
   function mountItems(el) {
@@ -211,13 +213,13 @@
     var q = h('input', { type: 'search', placeholder: 'Filter ' + CLASS_LABEL[cls].toLowerCase(), 'aria-label': 'Filter' });
     var t = NH.table({
       sort: { k: el.getAttribute('data-sort') || 'cost', dir: el.getAttribute('data-dir') === 'desc' ? -1 : 1 }, rows: items, cols: COLS[cls](items),
-      rowAttrs: function (o) { return { id: NH.slug(o.name) }; }
+      rowAttrs: function (o) { return { id: NH.slug(o.name) }; },
+      below: cls === 'weapon' ? null : noteBelow
     });
     q.addEventListener('input', function () {
       var s = q.value.trim().toLowerCase();
       t.setRows(items.filter(function (o) {
-        var n = NH.note(o);
-        return !s || (o.name + ' ' + (o.desc || '') + ' ' + (o.slot || '') + ' ' + (o.school || '') + ' ' + (n ? n.note : '')).toLowerCase().indexOf(s) >= 0;
+        return !s || (o.name + ' ' + (o.desc || '') + ' ' + (o.slot || '') + ' ' + (o.school || '') + ' ' + NH.noteText(o)).toLowerCase().indexOf(s) >= 0;
       }));
     });
     el.appendChild(h('div', { class: 'filterbar' }, q));
@@ -282,7 +284,7 @@
       el.appendChild(h('p', { class: 'mute' }, 'Possible looks: ' + items.map(function (o) { return o.desc; }).sort().join(', ') + '.'));
       el.appendChild(NH.table({ sort: { k: 'cost', dir: 1 }, rows: items,
         cols: [nameCol('Item'), { k: 'cost', label: 'Base', num: true }, { k: 'ac', label: 'AC', num: true }, { k: 'wt', label: 'Weight', num: true },
-          chanceCol(items), noteCol()],
+          chanceCol(items)],
         rowAttrs: function (o) { return { id: 'g-' + NH.slug(o.name) }; } }));
     });
   }
@@ -300,7 +302,7 @@
       tb.appendChild(h('tr', null, [
         r.first ? h('td', { class: 'app', rowspan: r.n }, r.d) : null,
         h('td', { class: 'name' }, r.o.name), h('td', { class: 'num' }, r.o.cost), h('td', { class: 'num' }, r.o.wt),
-        h('td', null, [n ? n.note : '', NH.objectSources(r.o, n)])]));
+        h('td', null, [n ? NH.factList(n.note) : null, NH.objectSources(r.o, n)])]));
     });
     el.appendChild(h('div', { class: 'table-wrap' }, h('table', null, [
       h('thead', null, h('tr', null, [h('th', null, 'Looks like'), h('th', null, 'Could be'), h('th', { class: 'num' }, 'Base'),
@@ -412,7 +414,6 @@
     var content = NH.content[opts.base + '/' + tab.k];
     NH.setTitle(opts.title + (tab.k === opts.tabs[0].k ? '' : ': ' + tab.t));
     view.appendChild(h('h1', null, [h('span', { class: 'g c-' + opts.c, 'aria-hidden': 'true' }, opts.g), opts.title]));
-    view.appendChild(h('p', { class: 'intro' }, opts.intro));
     view.appendChild(h('nav', { class: 'tabs', 'aria-label': opts.title + ' sections' }, opts.tabs.map(function (t) {
       return h('a', { href: '#/' + opts.base + '/' + t.k, 'aria-current': t.k === tab.k ? 'page' : null }, [
         h('span', { class: 'g c-' + t.c, 'aria-hidden': 'true' }, t.g), t.t]);
@@ -420,11 +421,9 @@
     view.appendChild(NH.prose(content ? content.html : ''));
   }
   NH.route('identify/:cls?', function (view, p) {
-    page(view, { key: 'nethack-helper.identify.tab', base: 'identify', title: 'Identify', g: '?', c: 'white', tabs: ID_TABS,
-      intro: 'Which kind of item is it? Each section narrows an unknown item down by its price, by a test, or by what it does when used.' }, p.cls);
+    page(view, { key: 'nethack-helper.identify.tab', base: 'identify', title: 'Identify', g: '?', c: 'white', tabs: ID_TABS }, p.cls);
   });
   NH.route('items/:cls?', function (view, p) {
-    page(view, { key: 'nethack-helper.items.tab', base: 'items', title: 'Items', g: ')', c: 'cyan', tabs: ITEM_TABS,
-      intro: 'Every object in the game by class, with its tile, weight, base price and what it does.' }, p.cls);
+    page(view, { key: 'nethack-helper.items.tab', base: 'items', title: 'Items', g: ')', c: 'cyan', tabs: ITEM_TABS }, p.cls);
   });
 })();

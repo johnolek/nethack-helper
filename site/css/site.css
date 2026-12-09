@@ -126,6 +126,7 @@ kbd { border: 1px solid var(--rule-hi); padding: 0 0.3em; color: var(--hi); whit
 .toc { font: 0.84rem/1.7 var(--mono); columns: 2; column-gap: 2rem; margin: 0 0 1.6rem; max-width: 42rem; }
 .toc a { display: block; break-inside: avoid; text-decoration: none; }
 .toc a::before { content: "- "; color: var(--mute); }
+.toc a.sub { padding-left: 2ch; }
 .toc a:hover { text-decoration: underline; }
 
 .callout { border: 1px solid var(--rule-hi); padding: 0.6rem 0.9rem; margin: 1.2rem 0; }
@@ -146,18 +147,25 @@ kbd { border: 1px solid var(--rule-hi); padding: 0 0.3em; color: var(--hi); whit
 .itemname .tile { background-color: #000; }
 
 /* --------------------------------------------------------------- tables */
-.table-wrap { overflow-x: auto; margin: 0.8rem 0 1.3rem; }
-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.table-wrap { margin: 0.8rem 0 1.3rem; }
+/* separate borders: a collapsed border does not travel with a sticky heading */
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--rule); }
 th { font: 700 0.78rem/1.4 var(--mono); color: var(--mute); white-space: nowrap; border-bottom-color: var(--rule-hi); }
+thead th { position: sticky; top: 0; z-index: 5; background: var(--bg); }
 th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { color: var(--hi); }
 th[aria-sort="ascending"]::after { content: " ^"; color: var(--cursor); }
 th[aria-sort="descending"]::after { content: " v"; color: var(--cursor); }
 td.num, th.num { text-align: right; white-space: nowrap; }
 td.num, td.name, td.app { font-family: var(--mono); font-size: 0.86rem; }
-td.name { color: var(--hi); white-space: nowrap; }
-td.app { color: var(--mute); white-space: nowrap; }
+td.name { color: var(--hi); }
+td.app { color: var(--mute); }
+table.rows td { vertical-align: middle; }
+tr.has-below > td { border-bottom: 0; padding-bottom: 0.1rem; }
+tr.below > td { padding: 0 0 0.5rem 2.5rem; font-size: 0.9rem; }
+ul.facts { margin: 0; padding-left: 1.1rem; }
+ul.facts li { margin: 0.1rem 0; }
 td .itemname { vertical-align: middle; }
 tr.clickable { cursor: pointer; }
 tr.clickable:hover td { color: var(--hi); }
@@ -318,15 +326,17 @@ a [data-tip] { cursor: pointer; }
 /* stats drawn like the game's hitpointbar: inverse video up to the value */
 .mc-stats { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; line-height: 1.55; }
 .mc-bar { display: flex; align-items: center; gap: 0.5rem; }
-.mc-bar > .ic, .mc-more .ic { color: var(--mute); }
+.mc-bar > .ic, .mc-elbereth .ic { color: var(--mute); }
 .mc-bar-text { white-space: pre; }
 .mc-bar-text .inv { background: var(--ink); color: var(--bg); }
 .mc-bar-text .mark { border-left: 1px solid var(--mute); margin-left: -1px; }
 .mc-bar-text .mark.inv { border-left: 2px solid var(--bg); margin-left: -2px; }
-.mc-more { display: flex; gap: 2ch; margin-top: 0.25rem; color: var(--mute); }
-.mc-more > span { display: inline-flex; align-items: center; gap: 0.5rem; }
-.mc-more b { color: var(--hi); }
-.mc-gen { display: block; margin-top: 0.15rem; color: var(--mute); font-size: 0.76rem; }
+.mc-elbereth { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; color: var(--mute); }
+.mc-gen { display: flex; align-items: center; margin-top: 0.15rem; padding-left: 1.5rem; color: var(--mute); }
+.mc-gen b { color: var(--b); }
+.mc-pips { flex: none; display: flex; gap: 3px; margin-right: 1ch; }
+.mc-pips span { width: 0.85rem; height: 0.7rem; border: 1px solid var(--rule-hi); }
+.mc-pips .on { background: var(--b); border-color: var(--b); }
 .mc-text { padding: 0.55rem 0.8rem 0.7rem; font: 0.94rem/1.5 var(--serif); white-space: pre-line; flex: 1; }
 .mc-text p { margin: 0.45rem 0; }
 .mc-text .cite { text-align: right; font-style: italic; color: var(--mute); }
@@ -486,6 +496,11 @@ h3.branch { margin: 1.8rem 0 0.2rem; padding: 0 0.5rem; background: var(--sel-bg
   .mgrid { grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr)); gap: 0.45rem; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd { margin-bottom: 0.5rem; }
+}
+@media (max-width: 600px) {
+  /* a wrapper that scrolls sideways is its headings' scroll container, so they cannot stick to the window */
+  .table-wrap { overflow-x: auto; }
+  thead th { position: static; }
 }
 @media print {
   #side, .filterbar, .calc, .tabs, .search-bar { display: none; }

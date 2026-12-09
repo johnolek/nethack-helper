@@ -120,7 +120,7 @@
     function runView() {
       var r = cur(), box = h('section', { class: 'run', 'aria-label': r ? r.name : 'No run selected' });
       if (!r) {
-        box.appendChild(h('p', { class: 'empty' }, 'No run selected. Start one, then add a note whenever you find something worth coming back for.'));
+        box.appendChild(h('p', { class: 'empty' }, 'No run selected.'));
         return box;
       }
       var name = h('input', { type: 'text', class: 'run-name', value: r.name, 'aria-label': 'Run name',
@@ -261,7 +261,7 @@
       var io = h('textarea', { 'aria-label': 'Saved runs', placeholder: 'Paste exported runs here, then press Import.' });
       var msg = h('span', { class: 'mute', role: 'status' });
       return h('details', { class: 'backup' }, [h('summary', null, 'Back up or move your runs'),
-        h('p', null, 'Runs are saved in this browser only. Export copies all of them as text you can keep somewhere safe or paste into another browser.'),
+        h('p', null, 'Export copies every run as text. Paste it into Import in another browser.'),
         h('div', { class: 'filterbar' }, [
           h('button', { class: 'btn', type: 'button', onclick: function () { io.value = JSON.stringify(state, null, 1); io.select(); msg.textContent = 'Exported below. Copy it somewhere safe.'; } }, 'Export'),
           h('button', { class: 'btn', type: 'button', onclick: function () {
@@ -283,7 +283,7 @@
     NH.setTitle('Runs');
     view.className = 'runs-page';
     view.appendChild(h('h1', null, [h('span', { class: 'g c-yellow', 'aria-hidden': 'true' }, '<'), 'Runs']));
-    view.appendChild(h('p', { class: 'intro' }, 'Notes for each character you play: stashes, altars, shops, what you identified, how the run ended. Saved in this browser.'));
+    view.appendChild(h('p', { class: 'intro' }, 'Notes for each character you play. Saved in this browser only.'));
     var el = h('div', { class: 'wide' });
     view.appendChild(el);
     mount(el);

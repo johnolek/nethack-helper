@@ -162,6 +162,13 @@
     var n = NH.notes && NH.notes[o.cls] && NH.notes[o.cls][o.name];
     return n || null;
   };
+  NH.noteText = function (o) {
+    var n = NH.note(o);
+    return n ? n.note.join(' ') : '';
+  };
+  NH.factList = function (facts) {
+    return h('ul', { class: 'facts' }, facts.map(function (fact) { return h('li', null, fact); }));
+  };
 
   // ---------------------------------------------------------------- sources --
   var CODE_REF = /^(src|include|dat|doc|win|util|sys)\//;
@@ -220,11 +227,12 @@
 
   // ---------------------------------------------------------- table helper --
   /* opts: { cols:[{k,label,get(row),html(row),num,cls,sort:false}], rows, sort:{k,dir},
-             rowAttrs(row), detail(row) -> Node, empty } */
+             rowAttrs(row), detail(row) -> Node, below(row) -> Node or null, empty }
+     below(row) fills a full-width row under the row's own cells. */
   NH.table = function (opts) {
     var state = { k: opts.sort && opts.sort.k, dir: (opts.sort && opts.sort.dir) || 1, rows: opts.rows, open: null };
     var thead = h('thead'), tbody = h('tbody');
-    var table = h('table', null, [thead, tbody]);
+    var table = h('table', { class: 'rows' }, [thead, tbody]);
     var wrap = h('div', { class: 'table-wrap' }, table);
     function val(c, r) { return c.get ? c.get(r) : r[c.k]; }
     function head() {
@@ -274,6 +282,11 @@
           return td;
         }));
         tbody.appendChild(tr);
+        var below = opts.below && opts.below(r);
+        if (below) {
+          tr.classList.add('has-below');
+          tbody.appendChild(h('tr', { class: 'below' }, h('td', { colspan: opts.cols.length }, below)));
+        }
         if (opts.detail && state.open === r) tbody.appendChild(h('tr', { class: 'detail' }, h('td', { colspan: opts.cols.length }, opts.detail(r))));
       });
     }
@@ -469,9 +482,9 @@
     }
     (NH.objects || []).forEach(function (o) {
       if (!o.name || o.extra_label || o.cls === 'venom' || o.sn === 'SCR_MAIL') return;
-      var n = NH.note(o), s = score(NH.fullName(o), o.desc);
+      var note = NH.noteText(o), s = score(NH.fullName(o), o.desc);
       if (s) out.push({ s: s + 3, kind: o.cls, t: NH.fullName(o), href: NH.itemHref(o),
-        d: (o.desc && o.kn === 0 ? 'Looks like: ' + o.desc + '. ' : '') + 'Base price ' + o.cost + (n && n.note ? '. ' + n.note : '') });
+        d: (o.desc && o.kn === 0 ? 'Looks like: ' + o.desc + '. ' : '') + 'Base price ' + o.cost + (note ? '. ' + note : '') });
     });
     (NH.monsters || []).forEach(function (m) {
       var s = score(m.name, m.cls);
@@ -700,9 +713,9 @@
     });
     var toc = view.querySelector('[data-toc]');
     if (toc) {
-      var hs = view.querySelectorAll('.prose > h2');
-      if (hs.length >= 4) toc.appendChild(h('nav', { class: 'toc', 'aria-label': 'On this page' },
-        Array.prototype.map.call(hs, function (el) { return h('a', { href: '#' + el.id }, el.textContent); })));
+      var hs = view.querySelectorAll('.prose > h2, .prose > h3');
+      if (view.querySelectorAll('.prose > h2').length >= 4) toc.appendChild(h('nav', { class: 'toc', 'aria-label': 'On this page' },
+        Array.prototype.map.call(hs, function (el) { return h('a', { href: '#' + el.id, class: el.tagName === 'H3' ? 'sub' : null }, el.textContent); })));
     }
     NH.mountWidgets(view);
     staticTables(view);

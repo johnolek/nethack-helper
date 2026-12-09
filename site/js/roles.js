@@ -70,7 +70,7 @@
     if (r.extras.length) prose.appendChild(h('ul', null, r.extras.map(function (e) {
       return h('li', null, e.chance === 'always' ? cap(e.item) + '.' : cap(e.item) + ': ' + e.chance + ' games.');
     })));
-    prose.appendChild(h('p', { class: 'mute' }, 'Random items are rolled when the game starts. Each chance is for one game.'));
+    prose.appendChild(h('p', { class: 'mute' }, 'Rolled once, when the game starts.'));
     prose.appendChild(NH.sources('src/u_init.c ini_inv()'));
 
     prose.appendChild(h('h2', null, 'Intrinsics by level'));
@@ -88,8 +88,8 @@
     prose.appendChild(NH.sources('Intrinsic · src/attrib.c adjabil()'));
 
     prose.appendChild(h('h2', null, 'Skills'));
-    prose.appendChild(h('p', null, ['The highest level each skill can reach. Skills not listed cannot be trained. How skills advance is on the ',
-      h('a', { href: '#/commands/how-skills-work' }, 'Commands'), ' page.']));
+    prose.appendChild(h('p', null, ['The highest level each skill can reach. Skills not listed cannot be trained. See ',
+      h('a', { href: '#/commands/how-skills-work' }, 'How skills work'), '.']));
     var groups = [['Weapons', function (s) { return !SPELL_SCHOOLS[s] && !OTHER_SKILLS[s]; }], ['Spell schools', function (s) { return SPELL_SCHOOLS[s]; }],
       ['Other', function (s) { return OTHER_SKILLS[s]; }]];
     var wrap = h('div', { class: 'skills' });
@@ -119,7 +119,7 @@
 
     var q = r.quest;
     prose.appendChild(h('h2', null, 'Quest'));
-    prose.appendChild(h('p', null, 'A magic portal on a level 6 or 7 below the Oracle leads to the quest. The leader lets you in at experience level 14 with an alignment record of at least 20.'));
+    prose.appendChild(NH.factList(['A magic portal on a level 6 or 7 below the Oracle leads to the quest.', 'The leader lets you in at experience level 14 with an alignment record of at least 20.']));
     function mon(name) {
       var m = (NH.monsters || []).filter(function (x) { return x.name === name; })[0];
       return m ? h('a', { href: '#/monster/' + NH.monSlug(m) }, cap(name)) : cap(name || '');
