@@ -437,7 +437,8 @@
       var seen = {};
       sections.push({ t: page.title, h: '#/' + page.route, p: '', x: page.summary || '', page: true });
       Array.prototype.forEach.call(tpl.content.querySelectorAll('h2, h3'), function (el) {
-        var id = uniqueId(NH.slug(el.textContent), seen), text = [], n = el.nextElementSibling;
+        var id = el.id || uniqueId(NH.slug(el.textContent), seen), text = [], n = el.nextElementSibling;
+        seen[id] = 1;
         while (n && !/^H[123]$/.test(n.tagName) && text.join(' ').length < 400) { text.push(n.textContent); n = n.nextElementSibling; }
         sections.push({ t: el.textContent.trim(), h: '#/' + page.route + '/' + id, p: page.title,
           x: text.join(' ').replace(/\s+/g, ' ').trim() });
