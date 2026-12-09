@@ -249,14 +249,17 @@
     { label: 'disease', color: 'red', ads: ['dise', 'pest'], tip: 'Makes you ill. The illness kills you unless you cure it.' },
     { label: 'digests', color: 'red', ads: ['dgst'], tip: 'Swallows you. You die if it finishes digesting you.' },
     { label: 'drowns', color: 'red', ads: ['wrap'], notKinds: ['engl'], tip: 'Wraps around you. If it is in water, it can drown you.' },
-    { label: 'disintegrates', color: 'red', ads: ['disn'], tip: 'Disintegrates your shield, or your body armor if you have no shield. With neither, it kills you. Disintegration resistance stops it.' },
+    { label: 'disintegrates', color: 'red', ads: ['disn'], tip: 'Disintegrates your shield, or your body armor if you have no shield. With neither, it kills you. Disintegration resistance stops it.',
+      short: 'Destroys your shield or body armor. With neither, it kills you.' },
     { label: 'drains levels', color: 'magenta', ads: ['drli'], tip: 'Takes away experience levels.' },
-    { label: 'eats brain', color: 'magenta', ads: ['drin'], tip: 'Lowers Intelligence. It can also make you forget spells and lose weapon skill. At minimum Intelligence, it kills you.' },
+    { label: 'eats brain', color: 'magenta', ads: ['drin'], tip: 'Lowers Intelligence. It can also make you forget spells and lose weapon skill. At minimum Intelligence, it kills you.',
+      short: 'Lowers Intelligence. At minimum Intelligence, it kills you.' },
     { label: 'disenchants', color: 'magenta', ads: ['ench'], tip: 'Lowers the enchantment of your armor or a ring.' },
     { label: 'steals intrinsic', color: 'magenta', ads: ['curs'], tip: 'At night, can take away an intrinsic such as a resistance.' },
     { label: 'lycanthropy', color: 'magenta', ads: ['were'], tip: 'Gives you lycanthropy.' },
     { label: 'polymorphs', color: 'magenta', ads: ['poly'], tip: 'Polymorphs you.' },
-    { label: 'poison', color: 'green', ads: ['drst', 'drdx', 'drco'], tip: 'Poison lowers a stat or takes extra HP. Rarely, it kills outright. Poison resistance stops it.' },
+    { label: 'poison', color: 'green', ads: ['drst', 'drdx', 'drco'], tip: 'Poison lowers a stat or takes extra HP. Rarely, it kills outright. Poison resistance stops it.',
+      short: 'Lowers a stat or takes extra HP. Poison resistance stops it.' },
     { label: 'paralysis', color: 'yellow', ads: ['plys'], tip: 'Paralyzes you.' },
     { label: 'sleep', color: 'yellow', ads: ['slee'], tip: 'Puts you to sleep. Sleep resistance stops it.' },
     { label: 'engulfs', color: 'yellow', kinds: ['engl'], tip: 'Swallows you. You stay inside until you kill it or it lets you out.' },
@@ -303,8 +306,7 @@
     return out;
   }
   function badgeTip(x) {
-    var lines = x.atks.map(function (a) { return a[0] === 'none' ? 'When you hit it: ' + (AD[a[1]] || a[1]) : attackText(a); });
-    return x.badge.tip + ' ' + lines.join('; ') + '.';
+    return cap(x.badge.label) + (x.passive ? ', when you hit it. ' : '. ') + (x.badge.short || x.badge.tip);
   }
   function badgeEl(cls, tip, label, attrs) {
     return h('span', Object.assign({ class: 'mbadge ' + cls, 'data-tip': tip }, attrs), label);
@@ -332,8 +334,7 @@
     var out = [];
     if (m.speed > 12) out.push(badgeEl('b-gray', 'Speed ' + m.speed + '. You move at 12 without intrinsic speed.', 'fast', attrs));
     if (m.speed === 0) out.push(badgeEl('b-gray', 'It never moves.', 'never moves', attrs));
-    var far = m.atk.filter(function (a) { return ranged(a) || a[0] === 'gaze'; });
-    if (far.length) out.push(badgeEl('b-gray', 'Attacks from a distance. ' + far.map(attackText).join('; ') + '.', 'ranged', attrs));
+    if (m.atk.some(function (a) { return ranged(a) || a[0] === 'gaze'; })) out.push(badgeEl('b-gray', 'Attacks from a distance.', 'ranged', attrs));
     if (m.gen.indexOf('lgroup') >= 0) out.push(badgeEl('b-gray', 'Turns up in a group. Two times in three the group is large.', 'large groups', attrs));
     else if (m.gen.indexOf('sgroup') >= 0) out.push(badgeEl('b-gray', 'Half the time it turns up with a small group.', 'groups', attrs));
     if (flag(m, 'stalk', 'm2')) out.push(badgeEl('b-gray', 'Follows you up or down stairs when it is next to you.', 'follows on stairs', attrs));
@@ -400,10 +401,9 @@
     return parts.length ? ' Only from a distance: ' + parts.join('; ') + '.' : '';
   }
   function hitTip(m) {
-    var parts = m.atk.filter(hurtsAdjacent).map(function (a) { return AT[a[0]] + ' ' + a[2] + 'd' + a[3]; }), d = damage(m);
-    if (!parts.length) return (armed(m) ? 'Its damage comes from whatever weapon it holds.' : 'No attacks that take HP when it is next to you.') + rangedTip(m);
-    return 'HP it takes in one turn next to you if every attack hits: ' + parts.join(' + ') + ' = ' + d.min + ' to ' + d.max +
-      '. Average ' + Math.round(d.avg) + '.' + (armed(m) ? ' Plus the weapon it holds.' : '') + rangedTip(m);
+    var d = damage(m);
+    if (!d.max) return (armed(m) ? 'Its damage comes from whatever weapon it holds.' : 'No attacks that take HP when it is next to you.') + rangedTip(m);
+    return 'HP it takes in one turn next to you if every attack hits. Average ' + Math.round(d.avg) + '.' + (armed(m) ? ' Plus the weapon it holds.' : '');
   }
   function dmgBox(m, attrs) {
     var d = damage(m), label = d.max ? 'dmg ≈' + Math.round(d.avg) : 'dmg';
@@ -599,6 +599,11 @@
       h('th', null, 'Attack'), h('th', { class: 'num' }, 'Dice'), h('th', { class: 'num' }, 'Most'), h('th', null, 'Effect')])), tb]);
   }
 
+  function effectList(m) {
+    var found = badges(m);
+    if (!found.length) return null;
+    return dl(found.map(function (x) { return [cap(x.badge.label), x.badge.tip]; }));
+  }
   function damageSummary(m) {
     var d = damage(m);
     return 'Next to you it takes ' + d.min + ' to ' + d.max + ' HP a turn if every attack hits. The average is ' + Math.round(d.avg) + '.' +
@@ -625,7 +630,7 @@
     if (n) parts = parts.concat(section('Notes', [dl([['What it does', n.does], ['Eating it', n.corpse]])]));
     parts = parts.concat(
       section('Hit points', [hpTable(m)].concat(hpNotes(m).map(function (t) { return h('p', { class: 'mute' }, t); }), NH.sources('Hit points · src/makemon.c newmonhp()'))),
-      section('Attacks', [attackTable(m), maxHit(m) ? h('p', { class: 'mute' }, damageSummary(m)) : null, NH.sources('src/mhitu.c mattacku()')]),
+      section('Attacks', [attackTable(m), maxHit(m) ? h('p', { class: 'mute' }, damageSummary(m)) : null, effectList(m), NH.sources('src/mhitu.c mattacku()')]),
       section('Eating it', [h('p', null, corpse(m)), NH.sources('Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit()')]),
       section('Taming', [dl([['With food', foodTaming(m) || 'No.'], ['With magic', magicTaming(m)], ['As a pet', tameable(m) ? petDiet(m) : '']]), NH.sources('Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()')]),
       section('Everything else', [dl([
