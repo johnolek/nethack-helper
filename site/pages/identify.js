@@ -527,7 +527,12 @@ NH.addContent("identify/tool", { title: "Identify: Tools", route: "identify/tool
 <li>A bag that opens normally is a sack (base 2), an oilskin sack or a bag of holding (both base 100).</li>
 <li>Bags of holding are generated four times as often as oilskin sacks.</li>
 </ul></li>
-<li>Applying a carried bag of tricks that has charges makes a monster appear.</li>
+<li>A bag of tricks starts with 3 to 20 charges.
+<ul>
+<li>Applying a carried one uses a charge and makes a monster appear next to you; 1 time in 23 it makes 2 to 8.</li>
+<li><code>#tip</code>ping it uses up every charge at once, one monster per charge.</li>
+<li>With no charges left: <span class="msg">Nothing happens.</span></li>
+</ul></li>
 <li>A bag of holding blows up when one of these is put into it: a bag of holding, a charged bag of tricks, a charged wand of cancellation.
 <ul>
 <li>The bag and the item put in are destroyed.</li>

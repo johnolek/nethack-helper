@@ -171,7 +171,12 @@ NH.addContent("guide/basics", { title: "Basics", route: "guide/basics", summary:
 <ul>
 <li><strong>HP</strong>: hit points.</li>
 <li><strong>Pw</strong>: spell power.</li>
-<li><strong>AC</strong>: armor class. Lower AC makes you harder to hit.</li>
+<li><strong>AC</strong>: armor class. Lower AC makes you harder to hit. Below 0 it also cuts damage:
+<ul>
+<li>Each melee hit you take loses a random 1 to |AC| damage, but always does at least 1. At AC &minus;9 that is 1&ndash;9 off every hit.</li>
+<li>Below 0, AC also counts for a random 1 to |AC| when a monster rolls to hit you, rather than its full value.</li>
+<li>Breath, spells, wand rays, thrown or fired missiles and traps get no damage reduction. AC only affects whether missiles and rays hit.</li>
+</ul></li>
 <li><strong>Xp</strong>: experience level.</li>
 <li><strong>$</strong>: gold carried.</li>
 <li>Your alignment (Lawful, Neutral or Chaotic) is shown.

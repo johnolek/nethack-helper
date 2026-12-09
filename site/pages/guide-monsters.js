@@ -58,6 +58,16 @@ NH.addContent("guide/monsters", { title: "Monsters and pets", route: "guide/mons
 </ul>
 <p class="src">src/uhitm.c mhitm_ad_phys() · include/objects.h WEAPON("orcish short sword"</p>
 
+<h3>Breath attacks</h3>
+<ul>
+<li>A breath weapon is a ray, used only from a distance: never while the monster is next to you.</li>
+<li>The monster must be lined up with you (same row, column or diagonal) and within 7 squares.</li>
+<li>When it can breathe, it does so 2 times in 3.</li>
+<li>After breathing at you it needs a rest only 1 time in 3: 8 to 25 turns. The other 2 times in 3 it can breathe again next turn.</li>
+<li>The ray can bounce off walls. Negative AC does not reduce its damage.</li>
+</ul>
+<p class="src">src/mhitu.c mattacku() AT_BREA · src/mthrowu.c breamm() · src/mthrowu.c linedup()</p>
+
 <h3>Monsters that hold you</h3>
 <ul>
 <li>Lichens, large and giant mimics, owlbears and other huggers can hold you.</li>

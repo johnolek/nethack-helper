@@ -97,6 +97,8 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <ul>
 <li>Only the Watch, the shopkeepers and the priest start peaceful.</li>
 <li>Gnomes and dwarves follow the usual peacefulness rule.</li>
+<li>Town Square, Alley Town, College Town and Bazaar Town are one big walled town with ordinary rooms placed around it. The up and down stairs are each in one of those outer rooms, joined to the rest by corridors. Arriving by stairs puts you in a small closed room, not in the town.</li>
+<li>Each door of those rooms is secret 1 time in 8. A room whose walls show no doorway has secret doors; searching beside the wall finds them.</li>
 </ul></li>
 <li>The temple priest sells protection; see <a href="#/guide/basics/buying-protection">Buying protection</a>.</li>
 <li>Items dropped on the temple altar show whether they are cursed; see <a href="#altars">Altars</a>.</li>
@@ -108,7 +110,7 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>Hostile orcs fill the level.</li>
 </ul></li>
 </ul>
-<p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua</p>
+<p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua · dat/minetn-4.lua · src/mklev.c dodoor()</p>
 <h4>The Watch</h4>
 <ul>
 <li>Picking a door's lock (lock pick, credit card or key) while a peaceful watchman can see you:
@@ -135,6 +137,27 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>Three layouts: the Gnome King's Wine Cellar, the Catacombs, the Mimic of the Mines.</li>
 </ul>
 <p class="src">Mines' End · dat/minend-2.lua luckstone · dat/minend-3.lua luckstone</p>
+<h4>Catacombs</h4>
+<ul>
+<li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors in the middle of its left and right walls.</li>
+<li>Everything outside that room is a dark maze of narrow passages, with a few small rooms and two fountains.</li>
+<li>Magic mapping does not work here.</li>
+<li>Placed monsters: 5 mummies, an ettin mummy, 5 zombies, 2 vampires and 4 floating eyes, plus the level's ordinary random monsters.</li>
+<li>Loot: 2 diamonds, 3 emeralds, 2 rubies, 2 amethysts and 7 random gems or glass; 5 scrolls, 4 spellbooks and 3 random objects.</li>
+<li>The luckstone and a flint stone sit at two of three spots: two niches at the far left end, or a small room at the far right. Each of those two spots also has a level teleporter. All three spots are behind secret doors.</li>
+<li>5 secret doors in all; every other wall in the fixed rooms is solid.</li>
+<li>Stepping onto a stone's spot fires its level teleporter before you can pick anything up. The trap is then gone, so the stone is there to collect when you come back.
+<ul>
+<li>Where it sends you: 1 time in 5, a random spot on this same level. Otherwise a random level from Dlvl 1 up to the one above this. You are confused for a few turns afterwards.</li>
+<li>Magic resistance stops it (<span class="msg">You feel a wrenching sensation.</span>), but then the trap stays.</li>
+<li>Teleport control lets you pick the level.</li>
+</ul></li>
+<li>The luckstone and the flint look alike (gray stones) and both weigh 10, so the kick test can&rsquo;t tell them apart. A shopkeeper can: a luckstone&rsquo;s base price is 60, a flint&rsquo;s is 1. The game gives no message when you pick up the luckstone.</li>
+<li>The level&rsquo;s random gems can also include gray stones, a loadstone among them.</li>
+<li>7 random traps. At this depth one can be a polymorph trap (see Polymorph traps under How fast it gets harder).</li>
+</ul>
+<p><img src="img/catacombs-map.png" alt="Map of the Catacombs with the five secret doors and three luckstone spots marked" style="max-width:100%"></p>
+<p class="src">Catacombs · dat/minend-3.lua · src/sp_lev.c sel_set_door() · src/teleport.c level_tele_trap() · src/teleport.c random_teleport_level() · include/objects.h ROCK("luckstone"</p>
 <h4>Mimic of the Mines</h4>
 <ul>
 <li>The level:
@@ -256,10 +279,19 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>Polymorph traps:
 <ul>
 <li>With magic resistance the trap does nothing to you.</li>
+<li>Without it the trap polymorphs you and is used up. One outcome keeps your race but rerolls you (<span class="msg">You feel like a new man!</span>):
+<ul>
+<li>Experience level changes by &minus;2 to +2, and your peak level drops with it, so restore ability and full healing can&rsquo;t undo a loss. A dip to level 0 kills you.</li>
+<li>Intrinsics tied to the lost levels go with them, each with its own message.</li>
+<li>Strength, Dexterity, Constitution and Charisma each move &minus;2 to +2, maximum included. Intelligence and Wisdom stay.</li>
+<li>Max HP and max Pw are rebuilt for the new level; current HP and Pw keep their proportion. Hunger is reset.</li>
+<li>1 time in 10 your sex changes.</li>
+</ul></li>
+<li>A monster that steps on one and fails a resistance roll turns into a random monster. The trap stays. The new form is picked from almost every monster, ignoring depth and the Gehennom-only rule, so a level with a polymorph trap can fill up with things like demons and adult dragons.</li>
 <li>Worn iron shoes become kicking boots and worn kicking boots become iron shoes, whether or not you resist. That uses up the trap.</li>
 </ul></li>
 </ul>
-<p class="src">include/monst.h monmax_difficulty · src/exper.c newuexp() · src/mklev.c traptype_rnd() · src/trap.c trapeffect_poly_trap()</p>
+<p class="src">include/monst.h monmax_difficulty · src/exper.c newuexp() · src/mklev.c traptype_rnd() · src/trap.c trapeffect_poly_trap() · src/mon.c select_newcham_form() · src/polyself.c newman() · src/attrib.c redist_attr()</p>
 <h3>Level teleporters</h3>
 <ul>
 <li>Moving onto one you have seen:
