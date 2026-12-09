@@ -694,13 +694,19 @@
     side.classList.remove('open');
     var mb = side.querySelector('.menu-btn'); if (mb) mb.setAttribute('aria-expanded', 'false');
     var target = m && m.params.sec && document.getElementById(m.params.sec);
-    if (viaLink) window.scrollTo(0, target ? target.getBoundingClientRect().top + window.scrollY - 12 : 0);
+    if (viaLink) window.scrollTo(0, target ? scrollTopFor(target) : 0);
     else if (scrolls[location.hash] != null) window.scrollTo(0, scrolls[location.hash]);
-    else window.scrollTo(0, target ? target.getBoundingClientRect().top + window.scrollY - 12 : 0);
+    else window.scrollTo(0, target ? scrollTopFor(target) : 0);
     if (target) { target.classList.add('hit'); setTimeout(function () { target.classList.remove('hit'); }, 1600); }
     if (viaLink) { var h1 = view.querySelector('h1'); if (h1 && !target) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); } }
     viaLink = false;
     rendering = false;
+  }
+  // A table row stops below its table's sticky heading
+  function scrollTopFor(target) {
+    var table = target.closest('table');
+    var headingHeight = table && table.tHead ? table.tHead.offsetHeight : 0;
+    return target.getBoundingClientRect().top + window.scrollY - 12 - headingHeight;
   }
   /* After a page is drawn: ids for its headings, a contents list when it is
      long, widgets, tables, and in-page links turned into full addresses. */

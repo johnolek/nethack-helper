@@ -488,6 +488,9 @@ h3.branch { margin: 1.8rem 0 0.2rem; padding: 0 0.5rem; background: var(--sel-bg
   }
   .search-bar .caret { color: var(--cursor); font-weight: 700; }
   .toc { columns: 1; }
+  th { white-space: normal; }
+  th, td { padding-right: 0.6rem; }
+  table.rows { font-size: 0.88rem; }
   .results a { grid-template-columns: 1fr; }
   .results .s { grid-column: 1; }
   .runs { grid-template-columns: 1fr; gap: 1.2rem; }
