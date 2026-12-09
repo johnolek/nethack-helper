@@ -434,17 +434,24 @@
       var page = NH.content[key];
       if (!page.html || !page.route) return;
       tpl.innerHTML = page.html;
-      var seen = {};
-      sections.push({ t: page.title, h: '#/' + page.route, p: '', x: page.summary || '', page: true });
-      Array.prototype.forEach.call(tpl.content.querySelectorAll('h2, h3'), function (el) {
+      var seen = {}, sectionHref = '#/' + page.route;
+      sections.push({ kind: 'page', t: page.title, h: sectionHref, p: '', x: page.summary || '' });
+      Array.prototype.forEach.call(tpl.content.querySelectorAll('h2, h3, table[data-index="cmd"]'), function (el) {
+        if (el.tagName === 'TABLE') { indexCommands(el, sectionHref); return; }
         var id = el.id || uniqueId(NH.slug(el.textContent), seen), text = [], n = el.nextElementSibling;
         seen[id] = 1;
         while (n && !/^H[123]$/.test(n.tagName) && text.join(' ').length < 400) { text.push(n.textContent); n = n.nextElementSibling; }
-        sections.push({ t: el.textContent.trim(), h: '#/' + page.route + '/' + id, p: page.title,
-          x: text.join(' ').replace(/\s+/g, ' ').trim() });
+        sectionHref = '#/' + page.route + '/' + id;
+        sections.push({ kind: 'guide', t: el.textContent.trim(), h: sectionHref, p: page.title, x: oneLine(text.join(' ')) });
       });
     });
   }
+  function indexCommands(table, sectionHref) {
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+      sections.push({ kind: 'command', t: oneLine(row.cells[0].textContent), h: sectionHref, p: '', x: oneLine(row.cells[1].textContent) });
+    });
+  }
+  function oneLine(s) { return s.replace(/\s+/g, ' ').trim(); }
   function uniqueId(s, seen) { var id = s, n = 2; while (seen[id]) id = s + '-' + n++; seen[id] = 1; return id; }
   NH.search = function (q, limit) {
     q = q.trim().toLowerCase();
@@ -477,7 +484,7 @@
     });
     sections.forEach(function (p) {
       var s = score(p.t, p.x);
-      if (s) out.push({ s: s + (p.page ? 6 : 0), kind: p.page ? 'page' : 'guide', t: p.t, href: p.h,
+      if (s) out.push({ s: s + (p.kind === 'page' ? 6 : 0), kind: p.kind, t: p.t, href: p.h,
         d: (p.p ? p.p + ': ' : '') + (p.x.length > 150 ? p.x.slice(0, 150).replace(/\s+\S*$/, '') + '…' : p.x) });
     });
     out.sort(function (a, b) { return b.s - a.s || a.t.length - b.t.length; });
