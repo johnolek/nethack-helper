@@ -137,6 +137,9 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>Three layouts: the Gnome King's Wine Cellar, the Catacombs, the Mimic of the Mines.</li>
 </ul>
 <p class="src">Mines' End · dat/minend-2.lua luckstone · dat/minend-3.lua luckstone</p>
+<h4>Gnome King's Wine Cellar</h4>
+<div data-ui="levelmap" data-level="minend-2" data-label="Map of the Gnome King's Wine Cellar with the secret doors, the treasure, the wine cellar and the squares that change marked"></div>
+<p class="src">dat/minend-2.lua Gnome King's wine cellar</p>
 <h4>Catacombs</h4>
 <ul>
 <li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors in the middle of its left and right walls.</li>
@@ -156,7 +159,7 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>The level&rsquo;s random gems can also include gray stones, a loadstone among them.</li>
 <li>7 random traps. At this depth one can be a polymorph trap (see Polymorph traps under How fast it gets harder).</li>
 </ul>
-<p><img src="img/catacombs-map.png" alt="Map of the Catacombs with the five secret doors and three luckstone spots marked" style="max-width:100%"></p>
+<div data-ui="levelmap" data-level="minend-3" data-label="Map of the Catacombs with the five secret doors and three luckstone spots marked"></div>
 <p class="src">Catacombs · dat/minend-3.lua · src/sp_lev.c sel_set_door() · src/teleport.c level_tele_trap() · src/teleport.c random_teleport_level() · include/objects.h ROCK("luckstone"</p>
 <h4>Mimic of the Mines</h4>
 <ul>
@@ -194,6 +197,7 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 </ul></li>
 <li>Touching a mimic sticks you to it.</li>
 </ul>
+<div data-ui="levelmap" data-level="minend-1" data-label="Map of the Mimic of the Mines with the seven secret doors and seven niches marked"></div>
 <p class="src">dat/minend-1.lua Mimic of the Mines · src/dokick.c really_kick_object() · src/detect.c dosearch0() · src/detect.c mfind0()</p>
 
 <h2>Sokoban</h2>

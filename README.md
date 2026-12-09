@@ -29,6 +29,7 @@ the back button work.
       js/items.js           price calculator and item tables; the Identify and Items pages
       js/monsters.js        monster cards, the card grid and one monster's page
       js/roles.js           role pages
+      js/levelmap.js        a special level's map as tiles or text, with flip buttons
       js/runs.js            the Runs page
       js/home.js js/app.js  the start page; the menu and the plain content pages
       pages/guide-*.js      guide pages, one per file, as HTML in template strings
@@ -38,12 +39,13 @@ the back button work.
       pages/roles.js        hand-written notes for each role
       data/objects.js       GENERATED: every object, with its tile
       data/monsters.js      GENERATED: every monster, with its tile
+      data/level-maps.js    GENERATED: the map of each Mines' End layout
       data/roles-data.js    GENERATED: roles' kits, intrinsics, skills, quests, ranks
       data/encyclopedia.js  GENERATED: the game's own description of each monster
       data/notes.js         hand-written item notes, engrave and sink messages
       data/monster-notes.js hand-written monster notes (what it does, its corpse)
       data/sources.js       GENERATED: the line number behind each Sources link
-    tools/build_data.py     regenerates the item, monster, role and encyclopedia data
+    tools/build_data.py     regenerates the item, monster, role, encyclopedia and level map data
     tools/build_sources.py  checks every Sources line and writes data/sources.js
     nethack-git/            NetHack source (NetHack-5.0 branch), used as the reference
     nethackwiki_current.xml wiki dump (mostly describes 3.6; check 5.0 details in the source)
