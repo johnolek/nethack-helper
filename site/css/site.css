@@ -259,8 +259,9 @@ a [data-tip] { cursor: pointer; }
   margin: 4rem auto auto; padding: 0; border: 1px solid var(--rule-hi); background: var(--bg); color: var(--ink);
 }
 .search-bar { display: none; }
-.search-box > div { padding: 1rem 1.25rem 0.25rem; }
-.search-box .results { margin-bottom: 0.75rem; }
+.search-box[open] { display: flex; flex-direction: column; }
+.search-box > div { display: flex; flex-direction: column; min-height: 0; padding: 1rem 1.25rem 0.25rem; }
+.search-box .results { min-height: 0; overflow-y: auto; margin: 0.5rem -0.5rem 0.75rem; padding: 0 0.5rem; }
 .search-box::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .search-box[open], .search-box[open]::backdrop { animation: fade-in 120ms ease-out; }
