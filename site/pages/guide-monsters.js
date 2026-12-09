@@ -12,14 +12,17 @@ NH.addContent("guide/monsters", { title: "Monsters and pets", route: "guide/mons
 <p>The <a href="#/monsters">Monsters</a> page has a card for every monster. Open one for its full page: hit points at every level it can be created at, each attack, what eating it does, how to tame it, and where the facts come from.</p>
 <ul>
 <li><strong>The circle</strong> at the top right is its level. A monster can be created a level below that, or up to half again above it. It is created stronger deeper in the dungeon, and when your experience level is well above its own.</li>
+<li><strong>The colored squares</strong> beside the circle show what its attacks do. On the Monsters page they sit on the picture. An outlined square is a passive attack. It happens to you when you attack it in melee. The full explanation of each one is under Attacks on the monster's page.</li>
 <li><strong>The glyph</strong> on the type line is how it looks on the map, in its map color.</li>
-<li><strong>Speed</strong> 12 is the speed of a character without intrinsic speed.</li>
-<li><strong>AC</strong> counts down. Lower is harder to hit.</li>
-<li><strong>MR</strong> is its magic resistance, a percentage. The higher it is, the more often it resists your wands and spells.</li>
+<li><strong>Under the type line</strong>, the first number is the HP it takes from you in one turn next to you if every attack hits, with the average. A <code>+</code> means a weapon adds more. The second number is its hit points when created at its own level, with the average.</li>
+<li><strong>The bars</strong> are drawn in inverse video, the way the game's hitpointbar option draws your HP.</li>
+<li><strong>Speed</strong> 12 is the speed of a character without intrinsic speed. The mark on the speed bar is at 12. The bar is full at 24.</li>
+<li><strong>AC</strong> counts down. Lower is harder to hit. The bar is empty at 10 and full at −10.</li>
+<li><strong>MR</strong> is its magic resistance, a percentage. The higher it is, the more often it resists your wands and spells. The bar is full at 100.</li>
 <li><strong>Diff</strong> is its difficulty. A monster can be created at random once (dungeon depth + your level) ÷ 2 reaches its difficulty.</li>
-<li><strong>Elb</strong> says whether Elbereth scares it.</li>
-<li><strong>The row under the stats</strong> says how often it is created at random, then shows two boxes. <strong>dmg</strong> is the HP it takes from you in one turn next to you if every attack hits, with the average. A <code>+</code> means a weapon adds more. <strong>hp</strong> is its hit points when created at its own level, with the average.</li>
-<li><strong>Badges</strong> say what its attacks do, plus traits such as speed, groups, taming and corpse effects. An outlined badge is a passive attack. It happens to you when you attack it in melee.</li>
+<li><strong>Elbereth</strong> says whether Elbereth scares it.</li>
+<li><strong>The line under Diff</strong> says how often it is created at random.</li>
+<li><strong>Badges</strong> show traits such as groups, taming and corpse effects.</li>
 <li><strong>The text</strong> is the game's own encyclopedia entry, the one <kbd>/</kbd> can show when you look a monster up.</li>
 <li>Pointing at any part of a card explains it.</li>
 <li>Some monster pages also have hand-written Notes on what it does and what eating it does.</li>
