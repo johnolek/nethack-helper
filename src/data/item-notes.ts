@@ -31,6 +31,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Uncursed: 1 in 5 it rolls again for 1 to 4 items, or 1 in 5 the whole pack.',
         'Blessed: always rolls again, at least 2 items while your Luck is positive.',
         'Confused: only identifies itself.',
+        'Cursed: always one item.',
+        'Cursed, with the scroll type not yet known: only identifies itself.',
         'The most common scroll.',
         'The only scroll at base 20.',
       ],
@@ -73,6 +75,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'A piece above +3 (+5 for elven) evaporates with chance (E−1)/E, where E is its enchantment.',
         'A piece enchanted past the evaporation limit vibrates: always for elven armor, 1 in 7 otherwise.',
         'Confused: makes the piece erodeproof and repairs its erosion instead.',
+        'Cursed: subtracts the roll instead and curses the piece.',
+        'Non-cursed: uncurses the piece (blessed: blesses it).',
       ],
       src: 'src/read.c seffect_enchant_armor() · src/do_wear.c some_armor()',
     },
@@ -120,6 +124,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Shows food on the level.',
         'Cursed, or read while confused: shows potions instead.',
+        'Blessed: the game also warns you before you next eat something harmful.',
       ],
       src: 'src/read.c seffect_food_detection() · src/detect.c food_detect()',
     },
@@ -127,8 +132,10 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Shows gold on the level.',
         'Cursed, or read while confused: shows traps instead.',
+        'Cursed: the traps are drawn as gold.',
+        'Blessed: also shows items made of gold.',
       ],
-      src: 'src/read.c seffect_gold_detection()',
+      src: 'src/read.c seffect_gold_detection() · src/detect.c gold_detect() · src/detect.c trap_detect()',
     },
     'magic mapping': {
       note: [
@@ -147,6 +154,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Picked up uncursed: survives the first pickup, turns to dust on the next.',
         'Picked up cursed: turns to dust.',
         'Read: monsters you can see flee unless they resist.',
+        'Read cursed, or while confused: monsters you can see wake and stop fleeing.',
       ],
       src: 'src/monmove.c onscary() · src/pickup.c pickup_object() · src/read.c seffect_scare_monster()',
     },
@@ -200,6 +208,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'The refill adds 4d4 (blessed 6d4).',
         'If that passes your maximum, the maximum rises to match.',
         'Cursed and confused: drains your spell power to 0.',
+        'Blessed: raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
+        'Uncursed: raises it to a random number from 1 up to that.',
       ],
       src: 'src/read.c seffect_charging() · src/read.c recharge()',
     },
@@ -217,6 +227,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Chains a heavy iron ball to your leg.',
         'Already chained: the ball gets heavier.',
         'Blessed, or read while confused: you only feel guilty.',
+        'Cursed, already chained: the ball gains twice the weight.',
       ],
       src: 'src/read.c seffect_punishment() · src/read.c punish()',
     },
@@ -224,8 +235,10 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Asks where to put a poison cloud.',
         'Identifies itself when read.',
+        'The cloud covers up to 15 squares (blessed 25, cursed 5).',
+        'Each turn inside costs 6 to 13 HP (blessed 6 to 17, cursed 6 to 9) unless you resist poison.',
       ],
-      src: 'src/read.c seffect_stinking_cloud()',
+      src: 'src/read.c seffect_stinking_cloud() · src/read.c do_stinking_cloud() · src/region.c inside_gas_cloud()',
     }
   },
 
@@ -235,8 +248,13 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Always "clear".',
         'Dipping into holy (blessed) water: uncurses a cursed item, blesses an uncursed one.',
         'Dipping into unholy (cursed) water: unblesses a blessed item, curses an uncursed one.',
+        'Drunk blessed: cures sickness and lycanthropy.',
+        'Drunk blessed while chaotic, undead or a demon: cures lycanthropy and does 2d6 damage.',
+        'Drunk cursed: a lycanthrope turns into the animal.',
+        'Drunk cursed while lawful: also 2d6 damage.',
+        'Drunk cursed while chaotic, undead or a demon: heals 2d6 HP.',
       ],
-      src: 'src/potion.c H2Opotion_dip()',
+      src: 'src/potion.c H2Opotion_dip() · src/potion.c peffect_water()',
     },
     'healing': {
       note: [
@@ -299,7 +317,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'hallucination': {
       note: [
         'You see random monsters and items for 600 to 799 turns (blessed 300 to 499, cursed 900 to 1099).',
-        'Non-cursed: 1 in 6 you also get the enlightenment screen.',
+        'Uncursed: 1 in 6 you also get the enlightenment screen (blessed 4 in 9).',
       ],
       src: 'src/potion.c peffect_hallucination()',
     },
@@ -343,12 +361,17 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Shows the monsters on the level.',
         'Blessed: you keep sensing them for 100 to 199 turns.',
+        'Cursed: sleeping and paralyzed monsters wake.',
       ],
-      src: 'src/potion.c peffect_monster_detection()',
+      src: 'src/potion.c peffect_monster_detection() · src/detect.c monster_detect()',
     },
     'object detection': {
-      note: ['Shows the objects on the level.'],
-      src: 'src/potion.c peffect_object_detection()',
+      note: [
+        'Shows the objects on the level.',
+        'Blessed: shows each object as if you had seen it up close.',
+        'Cursed: also shows mimics posing as objects.',
+      ],
+      src: 'src/potion.c peffect_object_detection() · src/detect.c object_detect()',
     },
     'enlightenment': {
       note: [
@@ -383,6 +406,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Turns you into a random monster.',
         'Armor that does not fit the new form can break or fall off.',
+        'Blessed, drunk in your own form: you choose the monster, and the form lasts 10 to 24 turns at most.',
       ],
       src: 'src/potion.c peffect_polymorph() · src/polyself.c break_armor()',
     },
