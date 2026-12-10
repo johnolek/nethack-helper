@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Your character";
-  export const summary = "Attributes, exercise, intrinsics, alignment record and crowning";
+  export const summary = "Attributes, exercise, intrinsics, alignment record, crowning, polymorph";
 </script>
 
 <script lang="ts">
@@ -229,4 +229,44 @@
 <li>From then on each successful prayer adds a further large random amount to your prayer timeout.</li>
 </ul>
 <p class="src">src/pray.c gcrownu() · src/pray.c pleased() · src/pray.c kick_on_butt</p>
+
+<h2>Polymorph</h2>
+<ul>
+<li>You polymorph from a polymorph trap, a wand or spell of polymorph turned on yourself, a potion of polymorph, or some corpses.</li>
+<li>Unchanging stops every one of them.</li>
+</ul>
+<p class="src">Polymorph · src/polyself.c polyself()</p>
+
+<h3>Which form</h3>
+<ul>
+<li>With polymorph control you type the monster&rsquo;s name. Being stunned or asleep loses the choice.</li>
+<li>Without it the form is random.</li>
+<li>Without it there is first a system shock roll: when a roll of 0 to 19 is higher than your Constitution, <span class="msg">You shudder for a moment.</span> You lose 1 to 30 hit points and do not change.</li>
+<li>Wearing dragon scales or dragon scale mail skips the shock roll. An uncontrolled change turns you into that dragon: <span class="msg">You merge with your scaly armor.</span></li>
+<li>A form that is human, your own race or your own role gives you a new body of your own kind in place of a monster form. See below.</li>
+</ul>
+<p class="src">src/polyself.c polyself() · src/polyself.c armor_to_dragon()</p>
+
+<h3>In a monster form</h3>
+<ul>
+<li>The form has hit points of its own: 4 per monster level plus one d4 per level.</li>
+<li>It lasts 500 to 999 turns.</li>
+<li>When its hit points run out you return to your own form. With unchanging you die.</li>
+<li>A large form breaks body armor, cloak and shirt: <span class="msg">You break out of your armor!</span></li>
+<li>A very small or bodiless form drops them: <span class="msg">Your armor falls around you!</span></li>
+<li>A form with no hands, or a very small one, drops gloves, weapon and shield.</li>
+<li>A horned form pushes a helmet off, or pierces a soft hat.</li>
+<li>Only Wisdom is exercised.</li>
+</ul>
+<p class="src">src/polyself.c polymon() · src/polyself.c break_armor() · src/polyself.c rehumanize()</p>
+
+<h3>A new body of your own kind</h3>
+<ul>
+<li><span class="msg">You feel like a new man!</span> (or woman, elf, dwarf and so on)</li>
+<li>Your experience level changes by &minus;2 to +2. Below level 1 you die.</li>
+<li>The hit points and energy you gained from levels are rolled again for the new level.</li>
+<li>Your attribute points are shuffled.</li>
+<li>1 time in 10 your sex changes.</li>
+</ul>
+<p class="src">src/polyself.c newman()</p>
 </GuidePage>
