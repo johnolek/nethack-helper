@@ -75,7 +75,6 @@
   var GOLEM_HP = { STRAW_GOLEM: 20, PAPER_GOLEM: 20, ROPE_GOLEM: 30, LEATHER_GOLEM: 40, GOLD_GOLEM: 60, WOOD_GOLEM: 50,
     FLESH_GOLEM: 40, CLAY_GOLEM: 70, STONE_GOLEM: 100, GLASS_GOLEM: 80, IRON_GOLEM: 120 };
   var RIDERS = { DEATH: 1, PESTILENCE: 1, FAMINE: 1 };
-  var ELEMENTALS = { AIR_ELEMENTAL: 1, FIRE_ELEMENTAL: 1, EARTH_ELEMENTAL: 1, WATER_ELEMENTAL: 1 };
   function adultDragon(m) { return m.sym === 'D' && !/^BABY_/.test(m.id); }
   /* The levels it can be created at.  Deeper than its level it gains 1 per 5 levels of
      difference; it gains 1 per 4 levels you are above it; it loses 1 when the dungeon level
@@ -96,19 +95,6 @@
     return { min: L + 1, max: 8 * L, avg: 4.5 * L };
   }
   function hpText(hp) { return hp.fixed != null ? String(hp.fixed) : hp.min + '–' + hp.max; }
-  function hpNotes(m) {
-    var r = levelRange(m), out = [];
-    if (GOLEM_HP[m.id]) out.push('Golems have the same HP at every level.');
-    else if (RIDERS[m.id]) out.push('The Riders roll 10d8 HP at every level.');
-    else if (adultDragon(m)) out.push('Adult dragons roll 4 × level + level d4.', 'On the Planes: always 8 × level.');
-    else if (m.level === 0) out.push('Level 0 monsters roll 1d4. A 1 counts as 2.');
-    else out.push('Rolls level d8.', 'If every die shows 1, it gets 1 more HP.');
-    if (ELEMENTALS[m.id]) out.push('On its own elemental plane: three times as much.');
-    if (m.id === 'WIZARD_OF_YENDOR') out.push('Each time he is killed he comes back one level higher, up to 49.');
-    else if (r[1] > r[0] && !GOLEM_HP[m.id] && !RIDERS[m.id])
-      out.push('Created at level ' + r[0] + ' to ' + r[1] + '.', 'Higher deep in the dungeon and when your experience level is well above its own.');
-    return out;
-  }
 
   // ------------------------------------------------------ corpse, taming --
   var RES = { fire: 'fire', cold: 'cold', sleep: 'sleep', disint: 'disintegration', elec: 'shock', poison: 'poison', acid: 'acid', stone: 'stoning' };
@@ -236,7 +222,7 @@
   }
   function traits(m) {
     var out = [], t = function (f, l, s) { if (flag(m, f, l)) out.push(s); };
-    t('fly', 'm1', 'flies'); t('swim', 'm1', 'swims'); t('amphibious', 'm1', 'amphibious'); t('walls', 'm1', 'walks through walls');
+    t('fly', 'm1', 'flies'); t('swim', 'm1', 'swims'); t('amphibious', 'm1', 'amphibious'); t('wallwalk', 'm1', 'walks through walls');
     t('tunnel', 'm1', 'digs'); t('see_invis', 'm1', 'sees invisible'); t('regen', 'm1', 'regenerates'); t('hide', 'm1', 'hides under items');
     t('conceal', 'm1', 'hides'); t('undead', 'm2', 'undead'); t('demon', 'm2', 'demon'); t('peaceful', 'm2', 'always peaceful');
     t('hostile', 'm2', 'always hostile'); t('domestic', 'm2', 'can be a pet'); t('wander', 'm2', 'wanders'); t('stalk', 'm2', 'follows you up and down stairs');
@@ -328,15 +314,36 @@
     if (!ignoresElbereth(m)) return null;
     return badgeEl('b-red passive', 'Elbereth does not scare it.', 'no Elbereth', attrs);
   }
+  // src/mondata.c hates_silver()
+  function hatesSilver(m) {
+    return flag(m, 'were', 'm2') || flag(m, 'demon', 'm2') || m.sym === 'V' || m.id === 'SHADE' || (m.sym === 'i' && m.id !== 'TENGU');
+  }
   function traitBadges(m, attrs) {
     var out = [];
     if (m.atk.some(function (a) { return ranged(a) || a[0] === 'gaze'; })) out.push(badgeEl('b-gray', 'Attacks from a distance.', 'ranged', attrs));
     if (m.gen.indexOf('lgroup') >= 0) out.push(badgeEl('b-gray', 'Turns up in a group. Two times in three the group is large.', 'large groups', attrs));
     else if (m.gen.indexOf('sgroup') >= 0) out.push(badgeEl('b-gray', 'Half the time it turns up with a small group.', 'groups', attrs));
     if (flag(m, 'stalk', 'm2')) out.push(badgeEl('b-gray', 'Follows you up or down stairs when it is next to you.', 'follows on stairs', attrs));
-    if (flag(m, 'tport')) out.push(badgeEl('b-gray', 'Teleports around the level.', 'teleports', attrs));
-    if (flag(m, 'wallwalk')) out.push(badgeEl('b-gray', 'Moves through walls and solid rock.', 'through walls', attrs));
-    if (flag(m, 'hide') || flag(m, 'conceal')) out.push(badgeEl('b-gray', 'Hides until you come close.', 'hides', attrs));
+    var t = function (on, label, tip) { if (on) out.push(badgeEl('b-gray', tip, label, attrs)); };
+    t(flag(m, 'tport'), 'teleports', 'Teleports around the level.');
+    t(covetous(m) || flag(m, 'wantsarti', 'm3'), 'covetous', 'Teleports next to you. When it is hurt, it teleports to the stairs and heals.');
+    t(flag(m, 'shapeshifter', 'm2'), 'shapeshifter', 'Turns into other monsters.');
+    t(flag(m, 'were', 'm2'), 'changes form', 'Switches between its human and animal forms.');
+    t(flag(m, 'see_invis'), 'sees invisible', 'Sees you when you are invisible.');
+    t(flag(m, 'fly'), 'flies', 'Crosses water and lava.');
+    t(flag(m, 'swim'), 'swims', 'Moves through water.');
+    t(flag(m, 'wallwalk'), 'through walls', 'Moves through walls and solid rock.');
+    t(flag(m, 'tunnel'), 'digs', flag(m, 'needpick') ? 'Digs through walls and rock while it carries a pick.' : 'Digs through walls and rock.');
+    t(flag(m, 'amorphous'), 'under doors', 'Flows under closed doors.');
+    t(flag(m, 'rockthrow', 'm2'), 'boulders', 'Throws boulders and walks through squares that hold one.');
+    t(flag(m, 'metallivore'), 'eats metal', 'Eats metal items lying on the floor.');
+    t(flag(m, 'hide') || flag(m, 'conceal'), 'hides', 'Hides until you come close.');
+    t(flag(m, 'regen'), 'regenerates', 'Regains 1 HP every turn. Other monsters regain 1 every 20 turns.');
+    t(flag(m, 'mindless'), 'mindless', 'Telepathy does not show it.');
+    t(flag(m, 'undead', 'm2'), 'undead', 'Blessed weapons do extra damage. Level drain does not affect it.');
+    t(flag(m, 'demon', 'm2'), 'demon', 'Blessed weapons do extra damage. Level drain does not affect it.');
+    t(hatesSilver(m), 'hates silver', 'Silver weapons do extra damage.');
+    t(m.res.length, 'resists ' + m.res.map(function (r) { return RES[r] || r; }).join(', '), 'Not affected by ' + m.res.map(function (r) { return RES[r] || r; }).join(', ') + '.');
     if (flag(m, 'peaceful', 'm2')) out.push(badgeEl('b-gray', 'Always peaceful when it is created.', 'peaceful', attrs));
     return out;
   }
@@ -641,23 +648,6 @@
     rows.forEach(function (r) { if (r[1]) { d.appendChild(h('dt', null, r[0])); d.appendChild(h('dd', null, r[1])); } });
     return d;
   }
-  function hpTable(m) {
-    var r = levelRange(m), rows = [];
-    if (GOLEM_HP[m.id] || RIDERS[m.id] || m.level > 49) {
-      var x = hpAt(m, m.level);
-      return h('p', null, [h('b', null, hpText(x)), x.avg ? ' hit points, about ' + Math.round(x.avg) + ' on average.' : ' hit points.']);
-    }
-    for (var L = r[0]; L <= r[1]; L++) rows.push(L);
-    if (rows.length > 12) rows = rows.slice(0, 6).concat([null], rows.slice(-2));
-    var tb = h('tbody', null, rows.map(function (L) {
-      if (L == null) return h('tr', null, h('td', { colspan: 3, class: 'mute' }, '…'));
-      var x = hpAt(m, L);
-      return h('tr', { class: L === m.level ? 'base' : null }, [h('td', { class: 'num' }, String(L) + (L === m.level ? ' (its level)' : '')),
-        h('td', { class: 'num' }, x.min + '–' + x.max), h('td', { class: 'num' }, String(Math.round(x.avg)))]);
-    }));
-    return h('table', { class: 'hp' }, [
-      h('thead', null, h('tr', null, [h('th', { class: 'num' }, 'Created at level'), h('th', { class: 'num' }, 'Hit points'), h('th', { class: 'num' }, 'Average')])), tb]);
-  }
   function attackTable(m) {
     if (!m.atk.length) return h('p', null, 'It has no attacks.');
     var tb = h('tbody', null, m.atk.map(function (a) {
@@ -701,7 +691,6 @@
     var parts = [];
     if (n) parts = parts.concat(section('Notes', [dl([['What it does', n.does.length && NH.factList(n.does)], ['Eating it', n.corpse.length && NH.factList(n.corpse)]])]));
     parts = parts.concat(
-      section('Hit points', [hpTable(m), NH.factList(hpNotes(m))].concat(NH.sources('Hit points · src/makemon.c newmonhp()'))),
       section('Attacks', [attackTable(m), maxHit(m) ? h('p', { class: 'mute' }, damageSummary(m)) : null, effectList(m), NH.sources('src/mhitu.c mattacku()')]),
       section('Eating it', [h('p', null, corpse(m)), NH.sources('Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit()')]),
       section('Taming', [dl([['With food', foodTameable(m) ? NH.factList(foodTaming(m)) : 'No.'], ['With magic', NH.factList(magicTaming(m))], ['As a pet', tameable(m) ? NH.factList(petDiet(m)) : '']]), NH.sources('Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()')]),

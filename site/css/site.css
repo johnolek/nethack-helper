@@ -437,8 +437,6 @@ h2.mgroup .g { font-size: 1.15rem; }
 dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.2rem; margin: 0.6rem 0; }
 dl.facts dt { color: var(--mute); font: 0.8rem/1.9 var(--mono); }
 dl.facts dd { margin: 0; }
-table.hp { width: auto; min-width: 20rem; }
-table.hp tr.base td { color: var(--hi); font-weight: 700; }
 .kin { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 1.2rem; }
 .kin li { margin: 0; }
 .kin a { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0; text-decoration: none; color: var(--ink); font: 0.86rem var(--mono); border-bottom: 1px solid var(--rule); }
