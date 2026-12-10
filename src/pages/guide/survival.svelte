@@ -637,6 +637,53 @@
 </ul>
 <p class="src">src/eat.c cprefx() · src/eat.c floorfood() · src/potion.c peffect_acid() · src/zap.c zapyourself()</p>
 
+<h2>Sliming</h2>
+<ul>
+<li>It starts when a green slime hits you or you eat a glob of green slime.</li>
+<li>You have 10 turns. The warnings run from <span class="msg">You are turning a little green.</span> to <span class="msg">You have become green slime.</span></li>
+<li>Fire stops it: <span class="msg">The slime burns away!</span> Fire that hits you counts, such as a scroll of fire, a fiery explosion or a monster&rsquo;s fire attack.</li>
+<li>So does a successful prayer, the spell of cure sickness, or polymorphing into a fiery form.</li>
+</ul>
+<p class="src">src/timeout.c slime_dialogue() · src/timeout.c burn_away_slime() · src/eat.c make_slimed(10L · src/pray.c The slime disappears. · src/spell.c The slime disappears! · src/polyself.c The slime burns away!</p>
+
+<h2>Strangulation</h2>
+<ul>
+<li>An amulet of strangulation kills 6 turns after you put it on: <span class="msg">You find it hard to breathe.</span> then <span class="msg">You suffocate.</span></li>
+<li>Taking the amulet off stops it. A cursed one cannot be taken off.</li>
+<li>A successful prayer destroys the amulet: <span class="msg">Your amulet vanishes!</span></li>
+</ul>
+<p class="src">src/do_wear.c Amulet_on() · src/timeout.c choke_dialogue() · src/pray.c fix_worst_trouble()</p>
+
+<h2>Drowning</h2>
+<ul>
+<li><strong>Falling into water:</strong>
+<ul>
+<li>Everything you carry gets wet. Scrolls can blank, potions can dilute and iron can rust.</li>
+<li>With teleportitis you may teleport out. It works with teleport control, and otherwise depends on Luck.</li>
+<li>Otherwise you crawl to a dry square next to you. If you carry too much you drop gear to make it: <span class="msg">You dump some of your gear to lose weight...</span></li>
+<li>With no dry square to reach, or if you cannot move, you drown.</li>
+<li>Swimming, or not needing to breathe, keeps you alive in the water.</li>
+</ul></li>
+<li><strong>Held by a monster in water</strong> (eels, krakens):
+<ul>
+<li>Each hit has a 1 in 10 chance to wrap around you.</li>
+<li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
+<li>Swimming or not needing to breathe prevents the drowning.</li>
+<li>A greased or oilskin cloak makes it slip off. A cursed one fails 1 time in 3.</li>
+</ul></li>
+</ul>
+<p class="src">src/trap.c drown() · src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free()</p>
+
+<h2>Level drain</h2>
+<ul>
+<li>A draining hit takes one experience level: <span class="msg">Goodbye level 8.</span></li>
+<li>You lose the hit points and energy that level gave you, and any intrinsic it gave.</li>
+<li>At level 1 it kills.</li>
+<li>Drain resistance prevents it.</li>
+<li>A potion of restore ability brings back one lost level, or all of them if blessed. A blessed potion of full healing brings back one.</li>
+</ul>
+<p class="src">src/exper.c losexp() · src/potion.c peffect_restore_ability() · src/potion.c peffect_full_healing()</p>
+
 <h2>When you die</h2>
 <ul>
 <li>Answering yes to <span class="msg">Do you want your possessions identified?</span> shows what every unknown item you carried was.</li>
