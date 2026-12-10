@@ -6,6 +6,8 @@
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
   import LevelMap from "../../components/LevelMap.svelte";
+  import TabPanel from "../../components/TabPanel.svelte";
+  import Tabs from "../../components/Tabs.svelte";
 </script>
 
 <GuidePage {title} glyph="&quot;" color="magenta">
@@ -77,6 +79,67 @@
 <li><strong>The vibrating square</strong> is on the level above the Sanctum. That level has no stairs down. Stepping on the square gives <span class="msg">You feel a strange vibration under your feet.</span></li>
 </ul>
 <p class="src">dat/dungeon.lua name = "Gehennom" · dat/valley.lua The altar of Moloch · dat/juiblex.lua Juiblex · dat/orcus.lua Orcus · dat/baalz.lua Baalzebub · dat/asmodeus.lua Asmodeus · dat/tower1.lua Vlad the Impaler · dat/wizard1.lua Wizard of Yendor · dat/wizard3.lua type="portal" · dat/fakewiz1.lua type="portal" · src/hack.c invocation_message()</p>
+
+<h3>Maps of Gehennom</h3>
+<p>Each of these is a fixed piece. The Valley and the Sanctum fill their level. The others sit inside a random maze.</p>
+<Tabs label="Gehennom maps">
+<TabPanel name="Valley of the Dead">
+<h4>Valley of the Dead</h4>
+<LevelMap level="valley" label="Map of the Valley of the Dead with the stairs, the temple, the graveyards and the squares that change marked" />
+<p class="src">dat/valley.lua des.map</p>
+</TabPanel>
+<TabPanel name="Orcus Town">
+<h4>Orcus Town</h4>
+<LevelMap level="orcus" label="Map of Orcus Town with the down stairs, the altar, the shop rooms and the graveyard marked" />
+<p class="src">dat/orcus.lua des.map</p>
+</TabPanel>
+<TabPanel name="Baalzebub's lair">
+<h4>Baalzebub's lair</h4>
+<LevelMap level="baalz" label="Map of Baalzebub's lair with the down stairs and the secret doors marked" />
+<p class="src">dat/baalz.lua des.map</p>
+</TabPanel>
+<TabPanel name="Sanctum">
+<h4>Sanctum</h4>
+<LevelMap level="sanctum" label="Map of Moloch's Sanctum with the up stairs, the high altar, the ring of fire traps and the secret doors marked" />
+<p class="src">dat/sanctum.lua des.map</p>
+</TabPanel>
+</Tabs>
+<h3>Vlad&rsquo;s Tower</h3>
+<Tabs label="Vlad's Tower levels">
+<TabPanel name="Bottom">
+<h4>Bottom</h4>
+<LevelMap level="tower3" label="Map of the bottom level of Vlad's Tower with the way down, the ladder up and the secret doors marked" />
+<p class="src">dat/tower3.lua des.map</p>
+</TabPanel>
+<TabPanel name="Middle">
+<h4>Middle</h4>
+<LevelMap level="tower2" label="Map of the middle level of Vlad's Tower with both ladders and the secret doors marked" />
+<p class="src">dat/tower2.lua des.map</p>
+</TabPanel>
+<TabPanel name="Top">
+<h4>Top</h4>
+<LevelMap level="tower1" label="Map of the top level of Vlad's Tower with the throne, the ladder down and the secret doors marked" />
+<p class="src">dat/tower1.lua des.map</p>
+</TabPanel>
+</Tabs>
+<h3>The Wizard&rsquo;s Tower</h3>
+<Tabs label="Wizard's Tower levels">
+<TabPanel name="Bottom">
+<h4>Bottom</h4>
+<LevelMap level="wizard3" label="Map of the bottom level of the Wizard's Tower with the portal, the ladder up and the secret doors marked" />
+<p class="src">dat/wizard3.lua des.map</p>
+</TabPanel>
+<TabPanel name="Middle">
+<h4>Middle</h4>
+<LevelMap level="wizard2" label="Map of the middle level of the Wizard's Tower with both ladders and the secret doors marked" />
+<p class="src">dat/wizard2.lua des.map</p>
+</TabPanel>
+<TabPanel name="Top">
+<h4>Top</h4>
+<LevelMap level="wizard1" label="Map of the top level of the Wizard's Tower with the Wizard, the ladder down and the secret doors marked" />
+<p class="src">dat/wizard1.lua des.map</p>
+</TabPanel>
+</Tabs>
 
 <h3>Demon lords who ask for gold</h3>
 <ul>
@@ -157,5 +220,6 @@
 <li><code>#offer</code> the Amulet on your own alignment&rsquo;s altar to win.</li>
 <li>Offering it on another alignment&rsquo;s altar ends the game without an ascension.</li>
 </ul>
+<LevelMap level="astral" label="Map of the Astral Plane with the three high altars, the arrival squares and the Riders' places marked" />
 <p class="src">dat/astral.lua A Sanctum for each alignment · dat/astral.lua Pestilence · src/do.c final_level() · src/minion.c gain_guardian_angel() · src/pray.c offer_real_amulet()</p>
 </GuidePage>
