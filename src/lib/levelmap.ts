@@ -28,6 +28,7 @@ const TERRAIN: Record<string, { tile: keyof typeof TILES; color: string }> = {
   "P": { tile: "water", color: "c-blue" },
   "W": { tile: "water", color: "c-blue" },
   "L": { tile: "lava", color: "c-red" },
+  "Z": { tile: "lava", color: "c-red" },
   "I": { tile: "ice", color: "c-cyan" },
   "A": { tile: "air", color: "c-cyan" },
   "C": { tile: "cloud", color: "c-gray" },

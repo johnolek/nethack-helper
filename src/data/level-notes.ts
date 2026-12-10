@@ -374,4 +374,51 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
       { text: "In some games the solid blocks either side of the bottom chamber are open rooms with extra monsters." },
     ],
   },
+  "bigrm-1": {
+    flips: "none",
+    legend: [{ text: "In 4 games in 5, lines of wall, iron bars, lava, trees or cloud cross the room in one of six patterns." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-2": {
+    flips: "none",
+    legend: [{ text: "Part of the room is dark. Which part differs from game to game." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-3": {
+    flips: "none",
+    legend: [{ text: "In 2 games in 3 the inner walls become iron bars, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-4": {
+    flips: "none",
+    features: [["fountain", 5, 2], ["fountain", 5, 15], ["fountain", 69, 2], ["fountain", 69, 15]],
+    legend: [{ text: "The lava squares are lava in 1 game in 10. In 4 in 10 they are floor. Otherwise they are pools, wall, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-5": {
+    flips: "none",
+    legend: [{ text: "In 1 game in 4, patches of ice or of cloud are scattered over the floor." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-6": {
+    flips: "none",
+    legend: [{ text: "Nothing in this layout changes apart from where the stairs are." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-7": {
+    legend: [{ text: "The lava squares are lava, trees, fountains or plain floor, each 1 game in 4." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-8": {
+    legend: [{ text: "In 4 games in 10 the iron bars become lava, water, trees, floor, wall or cloud." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-9": {
+    flips: "none",
+    legend: [{ text: "The level is dark apart from the middle." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-10": {
+    flips: "none",
+    legend: [{ text: "A maze of cloud. In 4 games in 10 most of the cloud becomes lava, water, trees, wall or iron bars." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-12": {
+    flips: "leftRight",
+    legend: [{ text: "The walls of water and lava, the pools and the lava each change in some games: to stone wall, to floor, or to match the other hexagon." }, { text: "The up and down stairs are placed at random." }],
+  },
+  "bigrm-13": {
+    flips: "none",
+    legend: [{ text: "Pillars of wall are added to the room in one of several patterns." }, { text: "The up and down stairs are placed at random." }],
+  },
 };

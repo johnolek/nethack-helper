@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Special levels";
-  export const summary = "The Gnomish Mines, Minetown, Mines' End, Sokoban, Fort Ludios, Medusa";
+  export const summary = "The Gnomish Mines, Minetown, Mines' End, Sokoban, the Big Room, Fort Ludios, Medusa";
 </script>
 
 <script lang="ts">
@@ -240,6 +240,76 @@
 <li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 3 times in 4 and the other 1 time in 4.</li>
 </ul>
 <p class="src">Sokoban · dat/soko1-1.lua bag of holding · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
+
+<h2>The Big Room</h2>
+<ul>
+<li>One huge open level, on dungeon level 10 to 12, in 40% of games.</li>
+<li>Thirteen layouts. Twelve are drawn from a map. The other is a maze of wide corridors scattered with boulders.</li>
+<li>Monsters, items and traps are placed at random on all of them.</li>
+</ul>
+<p class="src">Big Room · dat/dungeon.lua name = "bigrm" · dat/bigrm-11.lua Boulder "maze" with wide corridors</p>
+<Tabs label="Big Room layouts">
+<TabPanel name="Layout 1">
+<h4>Layout 1</h4>
+<LevelMap level="bigrm-1" label="Map of the Big Room, layout 1" />
+<p class="src">dat/bigrm-1.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 2">
+<h4>Layout 2</h4>
+<LevelMap level="bigrm-2" label="Map of the Big Room, layout 2" />
+<p class="src">dat/bigrm-2.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 3">
+<h4>Layout 3</h4>
+<LevelMap level="bigrm-3" label="Map of the Big Room, layout 3" />
+<p class="src">dat/bigrm-3.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 4">
+<h4>Layout 4</h4>
+<LevelMap level="bigrm-4" label="Map of the Big Room, layout 4" />
+<p class="src">dat/bigrm-4.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 5">
+<h4>Layout 5</h4>
+<LevelMap level="bigrm-5" label="Map of the Big Room, layout 5" />
+<p class="src">dat/bigrm-5.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 6">
+<h4>Layout 6</h4>
+<LevelMap level="bigrm-6" label="Map of the Big Room, layout 6" />
+<p class="src">dat/bigrm-6.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 7">
+<h4>Layout 7</h4>
+<LevelMap level="bigrm-7" label="Map of the Big Room, layout 7" />
+<p class="src">dat/bigrm-7.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 8">
+<h4>Layout 8</h4>
+<LevelMap level="bigrm-8" label="Map of the Big Room, layout 8" />
+<p class="src">dat/bigrm-8.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 9">
+<h4>Layout 9</h4>
+<LevelMap level="bigrm-9" label="Map of the Big Room, layout 9" />
+<p class="src">dat/bigrm-9.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 10">
+<h4>Layout 10</h4>
+<LevelMap level="bigrm-10" label="Map of the Big Room, layout 10" />
+<p class="src">dat/bigrm-10.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 12">
+<h4>Layout 12</h4>
+<LevelMap level="bigrm-12" label="Map of the Big Room, layout 12" />
+<p class="src">dat/bigrm-12.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 13">
+<h4>Layout 13</h4>
+<LevelMap level="bigrm-13" label="Map of the Big Room, layout 13" />
+<p class="src">dat/bigrm-13.lua des.map</p>
+</TabPanel>
+</Tabs>
 
 <h2>Fort Ludios</h2>
 <ul>

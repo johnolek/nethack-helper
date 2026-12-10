@@ -17,7 +17,7 @@
 <li><strong>Gnomish Mines</strong> (entrance on level 2, 3 or 4): a side branch of open caves. See <a href="#/guide/special-levels/the-gnomish-mines">The Gnomish Mines</a>.</li>
 <li><strong>The Oracle</strong> (levels 5 to 9): a central room with fountains and centaur statues.</li>
 <li><strong>Sokoban:</strong> entered from the level after the Oracle. See <a href="#/guide/special-levels/sokoban">Sokoban</a>.</li>
-<li><strong>The Big Room</strong> (levels 10 to 12):
+<li><strong><a href="#/guide/special-levels/the-big-room">The Big Room</a></strong> (levels 10 to 12):
 <ul>
 <li>Present in 40% of games.</li>
 <li>One huge open level with 28 random monsters.</li>
