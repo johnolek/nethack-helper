@@ -1,0 +1,23 @@
+#!/bin/sh
+# Readies a linked git worktree to run the site and the data tools.
+# The NetHack source and the wiki dump are not in git, so the worktree links to the main checkout's copies.
+
+# stop at the first command that fails
+set -e
+
+# the links and the packages belong in the worktree's top folder, wherever the script is run from
+cd "$(dirname "$0")/.."
+
+# a worktree's shared git directory is the main checkout's .git, so its parent is the main checkout
+main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+
+# the main checkout holds the real copies, and a link to itself would loop
+if [ "$main_checkout" = "$(pwd -P)" ]; then
+  echo "This is the main checkout; nothing to set up."
+  exit 0
+fi
+
+# -s makes a link, -f replaces one left by an earlier run, -n stops it landing inside the folder it replaces
+ln -sfn "$main_checkout/nethack-git" nethack-git
+ln -sfn "$main_checkout/nethackwiki_current.xml" nethackwiki_current.xml
+npm ci
