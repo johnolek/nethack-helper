@@ -57,6 +57,9 @@ body {
 }
 a { color: var(--link); text-underline-offset: 2px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
+/* A name linked in passing reads as text until it is pointed at */
+a.namelink { color: inherit; text-decoration-style: dotted; text-decoration-color: var(--mute); }
+a.namelink:hover, a.namelink:focus-visible { color: var(--link); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--cursor); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

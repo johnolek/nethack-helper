@@ -1,11 +1,11 @@
 import { itemMessages, messageLabel } from "./item-tells";
 import { messageScore } from "./message-score";
-import { itemNoteText, fullName, itemHref, isListedItem, OBJECTS } from "./objects";
-import { MONSTERS, monsterHref } from "./monsters";
+import { fullName, itemHref, isListedItem, itemSummary, OBJECTS } from "./objects";
+import { MONSTERS, monsterHref, monsterSummary } from "./monsters";
 import { uniqueId } from "./page-dom";
 import { PAGES, type Page } from "./pages";
-import { roleHref, ROLES } from "./roles";
-import { oneLine, slug } from "./text";
+import { roleHref, ROLE_SUMMARY, ROLES } from "./roles";
+import { oneLine, shortened, slug } from "./text";
 
 /** A page, one of its sections, or a row of a commands table */
 interface Section {
@@ -50,6 +50,8 @@ function pageSections(page: Page): Section[] {
   return sections;
 }
 
+const SECTION_TEXT_LENGTH = 150;
+
 let sections: Section[] | null = null;
 
 export interface SearchResult {
@@ -72,10 +74,6 @@ function score(query: string, words: string[], title: string, extra: string): nu
   return points;
 }
 
-function shortened(text: string): string {
-  return text.length > 150 ? `${text.slice(0, 150).replace(/\s+\S*$/, "")}…` : text;
-}
-
 export function search(rawQuery: string, limit = 40): SearchResult[] {
   const query = rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
   if (query.length < 2) return [];
@@ -87,13 +85,11 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
   };
   for (const object of OBJECTS) {
     if (!isListedItem(object) || object.class === "venom") continue;
-    const note = itemNoteText(object);
-    const look = object.look && !object.nameKnown ? `Looks like: ${object.look}. ` : "";
     add(score(query, words, fullName(object), object.look ?? ""), 3, {
       kind: object.class,
       title: fullName(object),
       href: itemHref(object),
-      detail: `${look}Base price ${object.cost}${note ? `. ${note}` : ""}`,
+      detail: itemSummary(object),
     });
     for (const message of itemMessages(object)) {
       if (!message.msg) continue;
@@ -112,7 +108,7 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
       kind: "monster",
       title: monster.name,
       href: monsterHref(monster),
-      detail: `${monster.symbol}  ${monster.kind}, level ${monster.level}, speed ${monster.speed}`,
+      detail: monsterSummary(monster),
     });
   }
   for (const role of ROLES) {
@@ -120,7 +116,7 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
       kind: "role",
       title: role.name,
       href: roleHref(role),
-      detail: "Starting kit, intrinsics, skills, quest",
+      detail: ROLE_SUMMARY,
     });
   }
   for (const section of sections) {
@@ -128,7 +124,7 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
       kind: section.kind,
       title: section.title,
       href: section.href,
-      detail: (section.page ? `${section.page}: ` : "") + shortened(section.text),
+      detail: (section.page ? `${section.page}: ` : "") + shortened(section.text, SECTION_TEXT_LENGTH),
     });
   }
   scored.sort((a, b) => b.points - a.points || a.title.length - b.title.length);

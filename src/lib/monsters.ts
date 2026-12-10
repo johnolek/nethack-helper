@@ -1,7 +1,7 @@
-import encyclopediaJson from "../data/generated/encyclopedia.json";
-import type { Attack, Monster } from "../data/game-data";
-import monstersJson from "../data/generated/monsters.json";
-import { capitalize, slug } from "./text";
+import encyclopediaJson from "../data/generated/encyclopedia.json" with { type: "json" };
+import type { Attack, Monster } from "../data/game-data.ts";
+import monstersJson from "../data/generated/monsters.json" with { type: "json" };
+import { capitalize, slug } from "./text.ts";
 
 export type { Attack, Monster };
 
@@ -42,6 +42,11 @@ export function monsterBySlug(monsterSlug: string): Monster | null {
 
 export function monsterHref(monster: Monster): string {
   return `#/monster/${monsterSlug(monster)}`;
+}
+
+/** One line about a monster: its symbol, kind, level and speed */
+export function monsterSummary(monster: Monster): string {
+  return `${monster.symbol}  ${monster.kind}, level ${monster.level}, speed ${monster.speed}`;
 }
 
 export function monsterByName(name: string): Monster | null {

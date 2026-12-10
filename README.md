@@ -48,6 +48,7 @@ npm run build    # the published site, in dist/
         item-notes.ts       hand-written item notes and the lines items print
         monster-notes.ts    hand-written monster notes (what it does, its corpse)
         level-notes.ts      the marks and legends of the special level maps
+        unlinked-names.ts   names that are also everyday words, which never become links
         starting-kit-extras.ts
                             the chance of each thing a role may start with beyond its kit
         generated/          GENERATED JSON: objects, monsters, roles, encyclopedia text,
@@ -66,6 +67,11 @@ npm run build    # the published site, in dist/
   link to `#some-heading` points at a heading on the same page, and search picks up
   headings by itself. A table goes inside `<div class="table-wrap">`. A literal `{` is
   written `&#123;`.
+- **Links on names**: the build links the first mention of an item, monster or role in
+  each section of a page or role note, and hovering one shows a line about it. A potion,
+  scroll, ring, wand or spellbook links by its full name ("potion of healing", "spell of
+  identify"). A role links when written with a capital. To keep a word plain, add it to
+  `src/data/unlinked-names.ts`. To link a word somewhere else, write the `<a>` yourself.
 - **A monster note**: add an entry to `src/data/monster-notes.ts`. It shows on the
   monster's page.
 - **A role note**: edit the role's file in `src/role-notes/`.

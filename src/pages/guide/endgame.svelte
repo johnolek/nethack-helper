@@ -74,7 +74,7 @@
 <ul>
 <li>You cannot walk, dig or teleport into it.</li>
 <li>The way in is a magic portal on a level 3 to 6 levels above the bottom of Gehennom, inside a small moated building. A second level in that range has the same building with no portal.</li>
-<li>The portal comes out on the tower&rsquo;s bottom floor. Two ladders lead up to the Wizard, who starts asleep.</li>
+<li>The portal comes out on the tower&rsquo;s bottom floor. Two ladders lead up to the <a href="#/monster/wizard-of-yendor">Wizard</a>, who starts asleep.</li>
 </ul></li>
 <li><strong>The vibrating square</strong> is on the level above the Sanctum. That level has no stairs down. Stepping on the square gives <span class="msg">You feel a strange vibration under your feet.</span></li>
 </ul>
@@ -196,7 +196,7 @@
 <h2>The Planes</h2>
 <ul>
 <li>Going up the stairs on level 1 with the Amulet takes you to the Plane of Earth. Without it the game ends there.</li>
-<li>The Wizard appears when you arrive on the Plane of Earth.</li>
+<li>The <a href="#/monster/wizard-of-yendor">Wizard</a> appears when you arrive on the Plane of Earth.</li>
 <li>Each Plane is left through a magic portal. There is no way back, no teleporting within a Plane and no level teleporting.</li>
 </ul>
 <div class="table-wrap">
@@ -215,7 +215,7 @@
 <h3>The Astral Plane</h3>
 <ul>
 <li>Three temples, each with a high altar and a high priest. Which temple has which alignment is shuffled each game.</li>
-<li>Death, Pestilence and Famine are on the level, along with 3 to 6 hostile adventurers.</li>
+<li><a href="#/monster/death">Death</a>, Pestilence and Famine are on the level, along with 3 to 6 hostile adventurers.</li>
 <li>On arrival, an alignment record above 8 brings a tame guardian angel. With conflict active, hostile angels come in its place.</li>
 <li><code>#offer</code> the Amulet on your own alignment&rsquo;s altar to win.</li>
 <li>Offering it on another alignment&rsquo;s altar ends the game without an ascension.</li>

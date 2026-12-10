@@ -76,5 +76,5 @@
   }
   #tip.on { visibility: visible; }
   :global([data-tip]) { cursor: help; }
-  :global(a [data-tip]) { cursor: pointer; }
+  :global(a[data-tip], a [data-tip]) { cursor: pointer; }
 </style>

@@ -326,7 +326,7 @@
 <li>Your quest leader.</li>
 <li>Monsters that seek the Amulet or artifacts, such as the Wizard of Yendor and quest nemeses.</li>
 <li>Taming magic calms an angry shopkeeper.</li>
-<li>The Wizard, Medusa and quest nemeses do not become peaceful either.</li>
+<li>The <a href="#/monster/wizard-of-yendor">Wizard</a>, Medusa and quest nemeses do not become peaceful either.</li>
 </ul></li>
 <li>Each time a pet eats, its tameness rises by 1, to a maximum of 20.</li>
 <li>Kills made by pets give you no experience.</li>
@@ -478,7 +478,7 @@
 <li>A cockatrice, chickatrice or Medusa corpse turns you to stone at once.</li>
 <li>A were-creature corpse gives lycanthropy.</li>
 <li>Green slime starts turning you into slime.</li>
-<li>Death, Pestilence and Famine kill you.</li>
+<li><a href="#/monster/death">Death</a>, Pestilence and Famine kill you.</li>
 </ul></li>
 <li><strong>Harmful for most characters:</strong>
 <ul>

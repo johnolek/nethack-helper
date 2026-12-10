@@ -38,3 +38,8 @@ export function bucParts(text: string): BucPart[] {
     return word === "blessed" || word === "cursed" ? { text: piece, buc: word } : { text: piece };
   });
 }
+
+/** The text cut at a word near the limit, ending in an ellipsis when cut */
+export function shortened(text: string, limit: number): string {
+  return text.length > limit ? `${text.slice(0, limit).replace(/\s+\S*$/, "")}…` : text;
+}

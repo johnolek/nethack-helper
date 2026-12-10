@@ -1,7 +1,7 @@
-import objectsJson from "../data/generated/objects.json";
-import type { GameObject, ItemClass, ObjectClass } from "../data/game-data";
-import { ITEM_NOTES, type ItemNote } from "../data/item-notes";
-import { slug } from "./text";
+import objectsJson from "../data/generated/objects.json" with { type: "json" };
+import type { GameObject, ItemClass, ObjectClass } from "../data/game-data.ts";
+import { ITEM_NOTES, type ItemNote } from "../data/item-notes.ts";
+import { slug } from "./text.ts";
 
 export type { GameObject, ItemClass, ObjectClass };
 
@@ -106,6 +106,14 @@ const GENERIC_TILES: Partial<Record<ObjectClass, number>> = {
 const OBJECT_TILES_START = 789;
 
 /** A shuffled look changes every game, so those items show their class's plain tile */
+/** One line about an item: its fixed look, its price and its note */
+export function itemSummary(item: Item): string {
+  const look = item.look && !item.nameKnown && !item.shuffleGroup ? `Looks like: ${item.look}. ` : "";
+  const spell = item.school ? `Level ${item.level} ${item.school} spell. ` : "";
+  const note = itemNoteText(item);
+  return `${look}${spell}Base price ${item.cost}${note ? `. ${note}` : ""}`;
+}
+
 export function itemTile(item: Item): number {
   const randomAmulet = item.class === "amulet" && !item.unique && !item.name.includes("Amulet of Yendor");
   if (item.shuffleGroup || randomAmulet) return OBJECT_TILES_START + GENERIC_TILES[item.class]!;
