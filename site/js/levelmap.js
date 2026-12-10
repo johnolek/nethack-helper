@@ -41,7 +41,8 @@
         { tile: TILE.fountain, glyph: '{', text: 'Fountain.' },
         { tile: TILE.stairsUp, glyph: '<', text: 'Up stairs, where you arrive.' },
         { mark: 'vary', label: 'v w x', text: 'Each letter, in half of games: its squares swap, floor to wall and wall to floor. The v that sits in a wall becomes a locked secret door.' },
-        { mark: 'vary', label: 'y z', text: 'In a quarter of games the y square is wall. In another quarter the z squares are.' }
+        { mark: 'vary', label: 'y z', text: 'In a quarter of games the y square is wall. In another quarter the z squares are.' },
+        { rock: true, text: 'Solid rock. A and B are dug out of it.' }
       ]
     },
     'minend-3': {
@@ -195,6 +196,7 @@
   // ----------------------------------------------------------------- legend --
   function legendKey(entry, view) {
     if (entry.mark) return h('span', { class: 'lm-key lm-' + entry.mark }, entry.label);
+    if (entry.rock) return h('span', { class: 'lm-key lm-rock-key' + (view === 'tiles' ? ' lm-rock-black' : ''), 'aria-label': view === 'tiles' ? 'Black' : 'Blank' });
     if (entry.maze) return h('span', { class: 'lm-key lm-maze-key', 'aria-label': 'Shaded' }, view === 'tiles' ? '' : '-.-');
     if (entry.tile && view === 'tiles') return h('span', { class: 'lm-key' }, [NH.tile(entry.tile, 20)]);
     if (entry.glyph) return h('span', { class: 'lm-key g' }, entry.glyph);

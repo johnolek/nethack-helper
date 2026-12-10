@@ -142,12 +142,12 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <p class="src">dat/minend-2.lua Gnome King's wine cellar</p>
 <h4>Catacombs</h4>
 <ul>
-<li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors in the middle of its left and right walls.</li>
+<li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors 1 and 2 on the map.</li>
 <li>Everything outside that room is a dark maze of narrow passages, with a few small rooms and two fountains.</li>
 <li>Magic mapping does not work here.</li>
 <li>Placed monsters: 5 mummies, an ettin mummy, 5 zombies, 2 vampires and 4 floating eyes, plus the level's ordinary random monsters.</li>
 <li>Loot: 2 diamonds, 3 emeralds, 2 rubies, 2 amethysts and 7 random gems or glass; 5 scrolls, 4 spellbooks and 3 random objects.</li>
-<li>The luckstone and a flint stone sit at two of three spots: two niches at the far left end, or a small room at the far right. Each of those two spots also has a level teleporter. All three spots are behind secret doors.</li>
+<li>The luckstone and a flint stone sit at two of three spots: the niches at A and C at one end of the level, or the small room at B at the other end. Each of those two spots also has a level teleporter. All three spots are behind secret doors: A behind 5, C behind 4, B behind 3.</li>
 <li>5 secret doors in all; every other wall in the fixed rooms is solid.</li>
 <li>Stepping onto a stone's spot fires its level teleporter before you can pick anything up. The trap is then gone, so the stone is there to collect when you come back.
 <ul>
