@@ -258,7 +258,6 @@
           <TabPanel name={stage.title}>
             <h4>{stage.title}</h4>
             <LevelMap level={stage.level} label="Map of the {role.name} quest's {stage.title.toLowerCase()}" />
-            <Sources refs="dat/{stage.level}.lua" />
           </TabPanel>
         {/each}
       </Tabs>
