@@ -103,7 +103,7 @@
 <li>Level teleporting does nothing: <span class="msg">You feel very disoriented for a moment.</span></li>
 <li>Teleporting within a level fails 1 time in 3.</li>
 <li>Casting a spell first drains 1 to twice its cost in extra energy.</li>
-<li>You use 1 more nutrition every 20 turns.</li>
+<li>You use 1 more nutrition about every 20 turns.</li>
 <li>Luck moves back toward zero every 300 turns in place of every 600.</li>
 <li>Chaotic monsters are generated hostile, even to a chaotic hero.</li>
 <li>Worn or wielded, it sometimes feels warm, very warm or hot as you get closer to a magic portal on the level.</li>

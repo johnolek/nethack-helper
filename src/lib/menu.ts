@@ -50,6 +50,7 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
       { path: "guide/monsters", glyph: "d", color: "red", title: "Monsters and pets" },
       { path: "guide/items", glyph: "(", color: "brown", title: "Items and shops" },
       { path: "guide/artifacts", glyph: ")", color: "yellow", title: "Artifacts" },
+      { path: "guide/conducts", glyph: "#", color: "yellow", title: "Conducts" },
     ],
   },
   { title: "Roles", items: ROLES.map((role) => ({ path: `role/${roleSlug(role)}`, glyph: "@", color: "white", title: role.name })) },
