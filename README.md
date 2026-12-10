@@ -1,4 +1,4 @@
-# NetHack helper
+# Pocket NetHack
 
 This is my own almost entirely vibe coded reference and helper for NetHack. If you find it useful that's great, but
 it's mainly meant for me.

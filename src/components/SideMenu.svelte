@@ -29,7 +29,7 @@
 
 <aside id="side" class={{ open }}>
   <div class="side-top">
-    <a class="brand" href="#/"><span class="at">@</span> NetHack helper</a>
+    <a class="brand" href="#/"><span class="at">@</span> Pocket NetHack</a>
     <button class="menu-btn" type="button" aria-expanded={open} aria-controls="site-menu" onclick={() => (open = !open)}>Menu</button>
   </div>
   <nav id="site-menu" aria-label="Site">

@@ -4,5 +4,5 @@
 </script>
 
 <svelte:head>
-  <title>{title ? `${title} – ` : ""}NetHack helper</title>
+  <title>{title ? `${title} – ` : ""}Pocket NetHack</title>
 </svelte:head>

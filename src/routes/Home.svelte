@@ -4,7 +4,7 @@
 </script>
 
 <PageTitle title="" />
-<h1 class="visually-hidden">NetHack helper</h1>
+<h1 class="visually-hidden">Pocket NetHack</h1>
 <nav class="home-menu" aria-label="Site">
   <MenuSections />
 </nav>

@@ -1,4 +1,4 @@
-# NetHack helper
+# Pocket NetHack
 
 A local NetHack 5.0 reference site; see README.md for the layout.
 
