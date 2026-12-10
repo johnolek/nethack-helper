@@ -11,8 +11,8 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 ## Commands
 - `npm run dev -- --port 3520` dev server
 - `npm test` specs (vitest); `npm run check` svelte-check and tsc
-- `python3 tools/build_data.py` rebuilds `src/data/generated/`; do not edit it
-- `python3 tools/build_sources.py` checks every Sources line; run it after editing one
+- `node scripts/build-data.ts` rebuilds `src/data/generated/`; do not edit it
+- `node scripts/build-sources.ts` checks every Sources line; run it after editing one
 
 ## The site
 - Vite, Svelte 5, TypeScript. One page with `#/` routes. Nothing from the network.
