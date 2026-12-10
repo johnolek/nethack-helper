@@ -1,0 +1,85 @@
+<script lang="ts">
+  // Holds copies of the current section's h2 and h3 at the top of the window.
+  // position: sticky on the page's own headings would leave an h3 stuck under the next h2, because the headings are siblings.
+  import { headingLevel, sectionHeadings } from "../lib/page-dom";
+  import { openSections, pinnedHeading, type HeadingPlace, type PinnedLine } from "../lib/pinned-headings";
+
+  interface SectionPlace extends HeadingPlace {
+    heading: HTMLElement;
+  }
+
+  let bar: HTMLElement;
+  let h2Line: HTMLElement;
+  let h3Line: HTMLElement;
+  let pinnedH2: HTMLElement | undefined = $state.raw();
+  let pinnedH3: HTMLElement | undefined = $state.raw();
+
+  /** Reads from the page which headings have been scrolled past */
+  export function update(): void {
+    const barTop = bar.getBoundingClientRect().top;
+    const headings = sectionHeadings(bar.parentElement!);
+    const places = headings.map((heading) => ({
+      heading,
+      level: headingLevel(heading),
+      top: heading.getBoundingClientRect().top - barTop,
+    }));
+    pinnedH2 = headingHeldBy(h2Line, places);
+    pinnedH3 = headingHeldBy(h3Line, places);
+  }
+
+  /** The height of the bar's lines for the sections the target is inside */
+  export function heightAbove(target: HTMLElement): number {
+    const headings = sectionHeadings(bar.parentElement!);
+    const above = headings.filter((heading) => heading !== target && heading.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const levelsAbove = above.map(headingLevel);
+    // a heading is inside the sections shallower than itself
+    const ownLevel = headings.includes(target) ? headingLevel(target) : Infinity;
+    const levels = openSections(levelsAbove).filter((level) => level < ownLevel);
+    const lines = [h2Line, h3Line].map(lineOf);
+    const linesAbove = lines.filter((line) => levels.includes(line.level));
+    const bottoms = linesAbove.map((line) => line.bottom);
+    return Math.max(0, ...bottoms);
+  }
+
+  function headingHeldBy(lineElement: HTMLElement, places: SectionPlace[]): HTMLElement | undefined {
+    const line = lineOf(lineElement);
+    const place = pinnedHeading(places, line);
+    return place?.heading;
+  }
+
+  function lineOf(lineElement: HTMLElement): PinnedLine {
+    const barTop = bar.getBoundingClientRect().top;
+    const edges = lineElement.getBoundingClientRect();
+    const paddingTop = parseFloat(getComputedStyle(lineElement).paddingTop);
+    return {
+      level: headingLevel(lineElement),
+      top: edges.top - barTop + paddingTop,
+      bottom: edges.bottom - barTop,
+    };
+  }
+</script>
+
+<svelte:window onscroll={update} onresize={update} />
+
+<div class="pinned" aria-hidden="true" bind:this={bar}>
+  <h2 class={["no-id", { shown: pinnedH2 }]} bind:this={h2Line}>{@html pinnedH2?.innerHTML ?? ""}</h2>
+  <h3 class={["no-id", { shown: pinnedH3 }]} bind:this={h3Line}>{@html pinnedH3?.innerHTML ?? ""}</h3>
+</div>
+
+<style>
+  /* height 0 keeps the page's text in place when a line shows */
+  .pinned { position: sticky; top: 0; z-index: 6; height: 0; max-width: none; margin: 0 calc(-1 * var(--gutter)); }
+  h2, h3 {
+    visibility: hidden; margin: 0; background: var(--bg); border-bottom: 1px solid var(--rule-hi);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  h2 { height: var(--pinned-h2-height); padding: 0.3rem var(--gutter) 0; }
+  h3 { height: var(--pinned-h3-height); padding: 0.1rem var(--gutter) 0; }
+  .shown { visibility: visible; }
+  /* only the lowest line showing has a rule under it */
+  h2:has(+ .shown) { border-bottom-color: var(--bg); }
+
+  @media print {
+    .pinned { display: none; }
+  }
+</style>

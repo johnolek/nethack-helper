@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick, untrack } from "svelte";
+  import PinnedHeadings from "./components/PinnedHeadings.svelte";
   import SearchBox from "./components/SearchBox.svelte";
   import SideMenu from "./components/SideMenu.svelte";
   import Tooltip from "./components/Tooltip.svelte";
@@ -40,6 +41,7 @@
   const HIGHLIGHT_MS = 1600;
 
   let view: HTMLElement;
+  let pinnedHeadings: PinnedHeadings;
   let searchBox: SearchBox;
   let menuOpen = $state(false);
   // Where each address was scrolled to, so the back button returns there
@@ -66,11 +68,14 @@
     // the list of the page's sections is drawn above its text, which moves everything below it
     await tick();
     const target = shown?.section ? document.getElementById(shown.section) : null;
+    const pinnedHeight = target ? pinnedHeadings.heightAbove(target) : 0;
     const followedLink = router.followedLink;
     router.followedLink = false;
     const remembered = scrollPositions.get(location.hash);
     if (!followedLink && remembered !== undefined) window.scrollTo(0, remembered);
-    else window.scrollTo(0, target ? scrollTopFor(target) : 0);
+    else window.scrollTo(0, target ? scrollTopFor(target, pinnedHeight) : 0);
+    // no scroll event follows when the new page is at the old page's scroll position
+    pinnedHeadings.update();
     if (target) {
       target.classList.add("hit");
       setTimeout(() => target.classList.remove("hit"), HIGHLIGHT_MS);
@@ -129,6 +134,7 @@
 
 <SideMenu bind:open={menuOpen} />
 <main id="view" tabindex="-1" bind:this={view}>
+  <PinnedHeadings bind:this={pinnedHeadings} />
   {#key route?.base}
     {#if !route}
       <NotFound />

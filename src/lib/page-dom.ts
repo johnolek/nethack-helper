@@ -59,19 +59,30 @@ export interface ContentsEntry {
   sub: boolean;
 }
 
+export function sectionHeadings(view: HTMLElement): HTMLElement[] {
+  return [...view.querySelectorAll<HTMLElement>(".prose > h2, .prose > h3")];
+}
+
+export function headingLevel(heading: HTMLElement): number {
+  return Number(heading.tagName.charAt(1));
+}
+
 /** The page's sections, or none when it has fewer than four h2 headings */
 export function contentsEntries(view: HTMLElement): ContentsEntry[] {
   if (view.querySelectorAll(".prose > h2").length < 4) return [];
-  return [...view.querySelectorAll(".prose > h2, .prose > h3")].map((heading) => ({
+  return sectionHeadings(view).map((heading) => ({
     id: heading.id,
     text: heading.textContent,
-    sub: heading.tagName === "H3",
+    sub: headingLevel(heading) === 3,
   }));
 }
 
-/** The scroll position that puts the target at the top, below its table's sticky heading */
-export function scrollTopFor(target: HTMLElement): number {
+/**
+ * The scroll position that shows the target under the pinned section headings and its table's sticky heading
+ * @param pinnedHeight pixels of the window the pinned section headings cover above the target
+ */
+export function scrollTopFor(target: HTMLElement, pinnedHeight: number): number {
   const tableHead = target.closest("table")?.tHead;
   const headingHeight = tableHead ? tableHead.offsetHeight : 0;
-  return target.getBoundingClientRect().top + window.scrollY - 12 - headingHeight;
+  return target.getBoundingClientRect().top + window.scrollY - 12 - headingHeight - pinnedHeight;
 }
