@@ -7,7 +7,7 @@ const LEVEL_MAPS: Record<string, string[]> = levelMapsJson;
 /** Where each kind of square sits in the tile sheet */
 export const TILES = {
   floor: 1291, darkFloor: 1292, corridor: 1294, door: 1288, bars: 1289, tree: 1290,
-  stairsUp: 1297, stairsDown: 1298, ladderUp: 1299, ladderDown: 1300, altar: 1305, throne: 1311, fountain: 1313,
+  stairsUp: 1297, stairsDown: 1298, ladderUp: 1299, ladderDown: 1300, altar: 1305, throne: 1311, sink: 1312, fountain: 1313,
   water: 1314, ice: 1315, lava: 1316, drawbridge: 1321, air: 1322, cloud: 1323, trapDoor: 1338, portal: 1341,
 };
 const VERTICAL_DOOR = 1287;

@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import ItemByName from "../../components/ItemByName.svelte";
 </script>
 
 <GuidePage {title} glyph=")" color="yellow">
@@ -23,26 +24,26 @@
 <table>
 <thead><tr><th>Artifact</th><th>Item</th><th>Alignment</th><th class="num">Gift value</th><th class="num">To hit</th><th>Damage</th><th>Against</th><th>Also</th></tr></thead>
 <tbody>
-<tr><td>Excalibur</td><td>long sword</td><td>Lawful</td><td class="num"></td><td class="num">+d5</td><td>+d10</td><td>All</td><td>Drain resistance. Searches around you each turn. Never a gift.</td></tr>
-<tr><td>Stormbringer</td><td>runesword</td><td>Chaotic</td><td class="num">9</td><td class="num">+d5</td><td>+d2</td><td>Monsters without drain resistance</td><td>Drains a level. Drain resistance.</td></tr>
-<tr><td>Mjollnir</td><td>war hammer</td><td>Neutral</td><td class="num">8</td><td class="num">+d5</td><td>+d24</td><td>Monsters without shock resistance</td><td>Can be thrown at Strength 25. Thrown by a Valkyrie it usually returns.</td></tr>
-<tr><td>Cleaver</td><td>battle-axe</td><td>Neutral</td><td class="num">8</td><td class="num">+d3</td><td>+d6</td><td>All</td><td>Each swing also attacks the squares either side of the target.</td></tr>
-<tr><td>Grimtooth</td><td>orcish dagger</td><td>Chaotic</td><td class="num">5</td><td class="num">+d2</td><td>+d6</td><td>All</td><td>Warns of elves. Poison resistance. Invoke: flings blinding or acid venom.</td></tr>
-<tr><td>Orcrist</td><td>elven broadsword</td><td>Chaotic</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Orcs</td><td>Warns of orcs.</td></tr>
-<tr><td>Sting</td><td>elven dagger</td><td>Chaotic</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Orcs</td><td>Warns of orcs. Cuts you free of webs.</td></tr>
-<tr><td>Magicbane</td><td>athame</td><td>Neutral</td><td class="num">7</td><td class="num">+d3</td><td>+d4</td><td>Monsters that fail a magic resistance roll</td><td>Magic resistance.</td></tr>
-<tr><td>Frost Brand</td><td>long sword</td><td>None</td><td class="num">9</td><td class="num">+d5</td><td>Double</td><td>Monsters without cold resistance</td><td>Cold resistance. Invoke: cone of cold.</td></tr>
-<tr><td>Fire Brand</td><td>long sword</td><td>None</td><td class="num">5</td><td class="num">+d5</td><td>Double</td><td>Monsters without fire resistance</td><td>Fire resistance. Invoke: fireball.</td></tr>
-<tr><td>Dragonbane</td><td>broadsword</td><td>None</td><td class="num">5</td><td class="num">+d5</td><td>Double</td><td>Dragons</td><td>Reflection.</td></tr>
-<tr><td>Demonbane</td><td>silver mace</td><td>Lawful</td><td class="num">3</td><td class="num">+d5</td><td>Double</td><td>Demons</td><td>Invoke: sends nearby demons away.</td></tr>
-<tr><td>Werebane</td><td>silver saber</td><td>None</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Were-creatures</td><td>Protects against lycanthropy.</td></tr>
-<tr><td>Grayswandir</td><td>silver saber</td><td>Lawful</td><td class="num">10</td><td class="num">+d5</td><td>Double</td><td>All</td><td>Hallucination resistance.</td></tr>
-<tr><td>Giantslayer</td><td>long sword</td><td>Neutral</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Giants</td><td></td></tr>
-<tr><td>Ogresmasher</td><td>war hammer</td><td>None</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Ogres</td><td></td></tr>
-<tr><td>Trollsbane</td><td>morning star</td><td>None</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Trolls</td><td>Regeneration.</td></tr>
-<tr><td>Vorpal Blade</td><td>long sword</td><td>Neutral</td><td class="num">5</td><td class="num">+d5</td><td>+1</td><td>All</td><td>Beheads.</td></tr>
-<tr><td>Snickersnee</td><td>katana</td><td>Lawful</td><td class="num">8</td><td class="num"></td><td>+d8</td><td>All</td><td></td></tr>
-<tr><td>Sunsword</td><td>long sword</td><td>Lawful</td><td class="num">6</td><td class="num">+d5</td><td>Double</td><td>Undead</td><td>Blindness resistance. Gives light. Invoke: a blinding flash.</td></tr>
+<tr><td>Excalibur</td><td><ItemByName name="long sword" /></td><td>Lawful</td><td class="num"></td><td class="num">+d5</td><td>+d10</td><td>All</td><td>Drain resistance. Searches around you each turn. Never a gift.</td></tr>
+<tr><td>Stormbringer</td><td><ItemByName name="runesword" /></td><td>Chaotic</td><td class="num">9</td><td class="num">+d5</td><td>+d2</td><td>Monsters without drain resistance</td><td>Drains a level. Drain resistance.</td></tr>
+<tr><td>Mjollnir</td><td><ItemByName name="war hammer" /></td><td>Neutral</td><td class="num">8</td><td class="num">+d5</td><td>+d24</td><td>Monsters without shock resistance</td><td>Can be thrown at Strength 25. Thrown by a Valkyrie it usually returns.</td></tr>
+<tr><td>Cleaver</td><td><ItemByName name="battle-axe" /></td><td>Neutral</td><td class="num">8</td><td class="num">+d3</td><td>+d6</td><td>All</td><td>Each swing also attacks the squares either side of the target.</td></tr>
+<tr><td>Grimtooth</td><td><ItemByName name="orcish dagger" /></td><td>Chaotic</td><td class="num">5</td><td class="num">+d2</td><td>+d6</td><td>All</td><td>Warns of elves. Poison resistance. Invoke: flings blinding or acid venom.</td></tr>
+<tr><td>Orcrist</td><td><ItemByName name="elven broadsword" /></td><td>Chaotic</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Orcs</td><td>Warns of orcs.</td></tr>
+<tr><td>Sting</td><td><ItemByName name="elven dagger" /></td><td>Chaotic</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Orcs</td><td>Warns of orcs. Cuts you free of webs.</td></tr>
+<tr><td>Magicbane</td><td><ItemByName name="athame" /></td><td>Neutral</td><td class="num">7</td><td class="num">+d3</td><td>+d4</td><td>Monsters that fail a magic resistance roll</td><td>Magic resistance.</td></tr>
+<tr><td>Frost Brand</td><td><ItemByName name="long sword" /></td><td>None</td><td class="num">9</td><td class="num">+d5</td><td>Double</td><td>Monsters without cold resistance</td><td>Cold resistance. Invoke: cone of cold.</td></tr>
+<tr><td>Fire Brand</td><td><ItemByName name="long sword" /></td><td>None</td><td class="num">5</td><td class="num">+d5</td><td>Double</td><td>Monsters without fire resistance</td><td>Fire resistance. Invoke: fireball.</td></tr>
+<tr><td>Dragonbane</td><td><ItemByName name="broadsword" /></td><td>None</td><td class="num">5</td><td class="num">+d5</td><td>Double</td><td>Dragons</td><td>Reflection.</td></tr>
+<tr><td>Demonbane</td><td><ItemByName name="silver mace" /></td><td>Lawful</td><td class="num">3</td><td class="num">+d5</td><td>Double</td><td>Demons</td><td>Invoke: sends nearby demons away.</td></tr>
+<tr><td>Werebane</td><td><ItemByName name="silver saber" /></td><td>None</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Were-creatures</td><td>Protects against lycanthropy.</td></tr>
+<tr><td>Grayswandir</td><td><ItemByName name="silver saber" /></td><td>Lawful</td><td class="num">10</td><td class="num">+d5</td><td>Double</td><td>All</td><td>Hallucination resistance.</td></tr>
+<tr><td>Giantslayer</td><td><ItemByName name="long sword" /></td><td>Neutral</td><td class="num">4</td><td class="num">+d5</td><td>Double</td><td>Giants</td><td></td></tr>
+<tr><td>Ogresmasher</td><td><ItemByName name="war hammer" /></td><td>None</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Ogres</td><td></td></tr>
+<tr><td>Trollsbane</td><td><ItemByName name="morning star" /></td><td>None</td><td class="num">1</td><td class="num">+d5</td><td>Double</td><td>Trolls</td><td>Regeneration.</td></tr>
+<tr><td>Vorpal Blade</td><td><ItemByName name="long sword" /></td><td>Neutral</td><td class="num">5</td><td class="num">+d5</td><td>+1</td><td>All</td><td>Beheads.</td></tr>
+<tr><td>Snickersnee</td><td><ItemByName name="katana" /></td><td>Lawful</td><td class="num">8</td><td class="num"></td><td>+d8</td><td>All</td><td></td></tr>
+<tr><td>Sunsword</td><td><ItemByName name="long sword" /></td><td>Lawful</td><td class="num">6</td><td class="num">+d5</td><td>Double</td><td>Undead</td><td>Blindness resistance. Gives light. Invoke: a blinding flash.</td></tr>
 </tbody>
 </table>
 </div>
@@ -58,19 +59,19 @@
 <table>
 <thead><tr><th>Artifact</th><th>Role</th><th>Item</th><th>Alignment</th><th>Carried</th><th>Wielded or worn</th><th>Invoke</th></tr></thead>
 <tbody>
-<tr><td>The Orb of Detection</td><td>Archeologist</td><td>crystal ball</td><td>Lawful</td><td>Telepathy, half spell damage, magic resistance</td><td></td><td>Invisibility on or off</td></tr>
-<tr><td>The Heart of Ahriman</td><td>Barbarian</td><td>luckstone</td><td>Neutral</td><td>Stealth</td><td></td><td>Levitation on or off</td></tr>
-<tr><td>The Sceptre of Might</td><td>Caveman</td><td>mace</td><td>Lawful</td><td></td><td>Magic resistance. +d5 to hit and double damage against cross-aligned monsters.</td><td>Conflict on or off</td></tr>
-<tr><td>The Staff of Aesculapius</td><td>Healer</td><td>quarterstaff</td><td>Neutral</td><td></td><td>Drains a level, with double damage, from monsters without drain resistance. Drain resistance. Regeneration.</td><td>Heals you. Cures sickness, sliming and blindness.</td></tr>
-<tr><td>The Magic Mirror of Merlin</td><td>Knight</td><td>mirror</td><td>Lawful</td><td>Telepathy, magic resistance</td><td></td><td></td></tr>
-<tr><td>The Eyes of the Overworld</td><td>Monk</td><td>lenses</td><td>Neutral</td><td></td><td>Magic resistance. You see through walls.</td><td>Enlightenment</td></tr>
-<tr><td>The Mitre of Holiness</td><td>Priest</td><td>helm of brilliance</td><td>Lawful</td><td>Fire resistance</td><td>Protection</td><td>Restores half your missing energy</td></tr>
-<tr><td>The Longbow of Diana</td><td>Ranger</td><td>bow</td><td>Chaotic</td><td>Telepathy</td><td>Reflection</td><td>Makes arrows</td></tr>
-<tr><td>The Master Key of Thievery</td><td>Rogue</td><td>skeleton key</td><td>Chaotic</td><td>Warning, teleport control, half physical damage</td><td></td><td>Untraps</td></tr>
-<tr><td>The Tsurugi of Muramasa</td><td>Samurai</td><td>tsurugi</td><td>Lawful</td><td>Works as a luckstone</td><td>+d8 damage. Bisects. Protection.</td><td></td></tr>
-<tr><td>The Platinum Yendorian Express Card</td><td>Tourist</td><td>credit card</td><td>Neutral</td><td>Telepathy, half spell damage, magic resistance</td><td></td><td>Recharges an item</td></tr>
-<tr><td>The Orb of Fate</td><td>Valkyrie</td><td>crystal ball</td><td>Neutral</td><td>Warning, half spell damage, half physical damage. Works as a luckstone.</td><td></td><td>Level teleport</td></tr>
-<tr><td>The Eye of the Aethiopica</td><td>Wizard</td><td>amulet of ESP</td><td>Neutral</td><td>Energy regeneration, half spell damage</td><td>Magic resistance</td><td>Takes you to another branch of the dungeon you have visited. Does nothing while you carry the Amulet of Yendor.</td></tr>
+<tr><td>The Orb of Detection</td><td>Archeologist</td><td><ItemByName name="crystal ball" /></td><td>Lawful</td><td>Telepathy, half spell damage, magic resistance</td><td></td><td>Invisibility on or off</td></tr>
+<tr><td>The Heart of Ahriman</td><td>Barbarian</td><td><ItemByName name="luckstone" /></td><td>Neutral</td><td>Stealth</td><td></td><td>Levitation on or off</td></tr>
+<tr><td>The Sceptre of Might</td><td>Caveman</td><td><ItemByName name="mace" /></td><td>Lawful</td><td></td><td>Magic resistance. +d5 to hit and double damage against cross-aligned monsters.</td><td>Conflict on or off</td></tr>
+<tr><td>The Staff of Aesculapius</td><td>Healer</td><td><ItemByName name="quarterstaff" /></td><td>Neutral</td><td></td><td>Drains a level, with double damage, from monsters without drain resistance. Drain resistance. Regeneration.</td><td>Heals you. Cures sickness, sliming and blindness.</td></tr>
+<tr><td>The Magic Mirror of Merlin</td><td>Knight</td><td><ItemByName name="mirror" /></td><td>Lawful</td><td>Telepathy, magic resistance</td><td></td><td></td></tr>
+<tr><td>The Eyes of the Overworld</td><td>Monk</td><td><ItemByName name="lenses" /></td><td>Neutral</td><td></td><td>Magic resistance. You see through walls.</td><td>Enlightenment</td></tr>
+<tr><td>The Mitre of Holiness</td><td>Priest</td><td><ItemByName name="helm of brilliance" /></td><td>Lawful</td><td>Fire resistance</td><td>Protection</td><td>Restores half your missing energy</td></tr>
+<tr><td>The Longbow of Diana</td><td>Ranger</td><td><ItemByName name="bow" /></td><td>Chaotic</td><td>Telepathy</td><td>Reflection</td><td>Makes arrows</td></tr>
+<tr><td>The Master Key of Thievery</td><td>Rogue</td><td><ItemByName name="skeleton key" /></td><td>Chaotic</td><td>Warning, teleport control, half physical damage</td><td></td><td>Untraps</td></tr>
+<tr><td>The Tsurugi of Muramasa</td><td>Samurai</td><td><ItemByName name="tsurugi" /></td><td>Lawful</td><td>Works as a luckstone</td><td>+d8 damage. Bisects. Protection.</td><td></td></tr>
+<tr><td>The Platinum Yendorian Express Card</td><td>Tourist</td><td><ItemByName name="credit card" /></td><td>Neutral</td><td>Telepathy, half spell damage, magic resistance</td><td></td><td>Recharges an item</td></tr>
+<tr><td>The Orb of Fate</td><td>Valkyrie</td><td><ItemByName name="crystal ball" /></td><td>Neutral</td><td>Warning, half spell damage, half physical damage. Works as a luckstone.</td><td></td><td>Level teleport</td></tr>
+<tr><td>The Eye of the Aethiopica</td><td>Wizard</td><td><ItemByName name="amulet of ESP" /></td><td>Neutral</td><td>Energy regeneration, half spell damage</td><td>Magic resistance</td><td>Takes you to another branch of the dungeon you have visited. Does nothing while you carry the Amulet of Yendor.</td></tr>
 </tbody>
 </table>
 </div>

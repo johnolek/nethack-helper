@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import ItemByName from "../../components/ItemByName.svelte";
   import LevelMap from "../../components/LevelMap.svelte";
   import TabPanel from "../../components/TabPanel.svelte";
   import Tabs from "../../components/Tabs.svelte";
@@ -16,11 +17,11 @@
 <table>
 <thead><tr><th>Item</th><th>Where it is</th></tr></thead>
 <tbody>
-<tr><td>Bell of Opening</td><td>Carried by your quest nemesis</td></tr>
-<tr><td>Candelabrum of Invocation</td><td>Carried by Vlad the Impaler, at the top of Vlad&rsquo;s Tower</td></tr>
-<tr><td>Seven candles</td><td>Wax or tallow, to fit in the Candelabrum</td></tr>
-<tr><td>Book of the Dead</td><td>On the floor under the Wizard of Yendor, at the top of his tower</td></tr>
-<tr><td>Amulet of Yendor</td><td>Carried by the high priest of Moloch in the Sanctum, the last level of Gehennom</td></tr>
+<tr><td><ItemByName name="Bell of Opening" /></td><td>Carried by your quest nemesis</td></tr>
+<tr><td><ItemByName name="Candelabrum of Invocation" /></td><td>Carried by Vlad the Impaler, at the top of Vlad&rsquo;s Tower</td></tr>
+<tr><td><ItemByName name="wax candle" /> &times; 7</td><td>Wax or tallow, to fit in the Candelabrum</td></tr>
+<tr><td><ItemByName name="Book of the Dead" /></td><td>On the floor under the Wizard of Yendor, at the top of his tower</td></tr>
+<tr><td><ItemByName name="Amulet of Yendor" /></td><td>Carried by the high priest of Moloch in the Sanctum, the last level of Gehennom</td></tr>
 </tbody>
 </table>
 </div>

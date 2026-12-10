@@ -6,6 +6,8 @@
 <script lang="ts">
   import FilterTable from "../../components/FilterTable.svelte";
   import GuidePage from "../../components/GuidePage.svelte";
+  import Tile from "../../components/Tile.svelte";
+  import { TILES } from "../../lib/levelmap";
 </script>
 
 <GuidePage {title} glyph="&gt;" color="white">
@@ -366,7 +368,7 @@
 <p class="src">Themed room · dat/themerms.lua themeroom_fills · dat/themerms.lua frequency = 1000 · dat/themerms.lua Water-surrounded vault</p>
 
 <h2>Fixtures</h2>
-<h3>Fountains <span class="g c-blue">&#123;</span></h3>
+<h3><Tile tile={TILES.fountain} size={32} /> Fountains <span class="g c-blue">&#123;</span></h3>
 <ul>
 <li>One drink in 30 summons a water demon.
 <ul>
@@ -384,7 +386,7 @@
 <li>Drying up a fountain in Minetown: a warning the first time, an angry Watch after that.</li>
 </ul>
 <p class="src">Fountain · src/fountain.c drinkfountain() · src/fountain.c dowaterdemon() · src/fountain.c dryup()</p>
-<h3>Sinks <span class="g c-gray">#</span></h3>
+<h3><Tile tile={TILES.sink} size={32} /> Sinks <span class="g c-gray">#</span></h3>
 <ul>
 <li>A ring dropped into a sink gives a message that depends on its type; see <a href="#/identify/ring/the-sink-test">the sink test</a>.</li>
 <li>Kicking a sink can bring up, once each:
@@ -395,7 +397,7 @@
 </ul></li>
 </ul>
 <p class="src">Sink · src/do.c dosinkring() · src/dokick.c The dish washer</p>
-<h3>Trees <span class="g c-green">#</span></h3>
+<h3><Tile tile={TILES.tree} size={32} /> Trees <span class="g c-green">#</span></h3>
 <ul>
 <li><strong>Kicking one</strong> (<kbd>Ctrl</kbd>+<kbd>D</kbd>):
 <ul>
@@ -428,7 +430,7 @@
 </ul></li>
 </ul>
 <p class="src">Tree · src/dokick.c low buzzing · src/attrib.c poisoned() · src/dig.c You cut down the tree</p>
-<h3>Thrones <span class="g c-yellow">\</span></h3>
+<h3><Tile tile={TILES.throne} size={32} /> Thrones <span class="g c-yellow">\</span></h3>
 <ul>
 <li><code>#sit</code> on one.</li>
 <li>Two times in three nothing happens (<span class="msg">You feel somehow out of place...</span>).</li>
