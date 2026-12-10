@@ -1355,6 +1355,109 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       src: 'src/spell.c deadbook() · dat/wizard1.lua Book of the Dead',
     }
+  },
+  food: {
+    'tripe ration': {
+      note: [
+        'Eating it gives 1 experience point and makes you vomit half the time.',
+        'A Caveman never vomits from it.',
+        'An orc gets neither effect.',
+        'Neither does a carnivorous form that is not humanoid.',
+        'A tripe ration that is cursed or tastes rotten has neither effect.',
+      ],
+      src: 'src/eat.c fprefx() · src/eat.c doeat()',
+    },
+    'egg': {
+      note: [
+        'A cockatrice egg turns you to stone in 5 turns unless cured.',
+        'Stoning resistance prevents it.',
+        'An egg more than 400 turns old makes you vomit.',
+        'A pyrolisk egg explodes for 3d6 fire damage.',
+        'An egg that is cursed or tastes rotten skips the vomiting and the explosion.',
+      ],
+      src: 'src/eat.c fprefx() · src/eat.c fpostfx() · src/eat.c doeat() · include/obj.h stale_egg',
+    },
+    'eucalyptus leaf': {
+      note: [
+        'Eaten uncursed or blessed: cures sickness and vomiting.',
+        'Applied: whistles like a tin whistle.',
+        'Applied blessed: works as a magic whistle.',
+        'Each blessed use removes the blessing 1 time in 49.',
+      ],
+      src: 'src/eat.c fpostfx() · src/apply.c doapply()',
+    },
+    'apple': {
+      note: [
+        'A cursed apple puts you to sleep for 20 to 30 turns.',
+        'Sleep resistance prevents it.',
+      ],
+      src: 'src/eat.c fpostfx()',
+    },
+    'carrot': {
+      note: [
+        'Eating it cures blindness.',
+        'It does not cure blindness from cream on your face.',
+        'It cures nothing while a dust vortex has you engulfed.',
+      ],
+      src: 'src/eat.c fpostfx()',
+    },
+    'sprig of wolfsbane': {
+      note: [
+        'Eating it cures lycanthropy.',
+        'The game prints "You feel purified."',
+        'In animal form you also turn back to human.',
+        'A hostile monster next to you keeps you in animal form.',
+        'Polymorph control lets you stay in animal form.',
+      ],
+      src: 'src/eat.c fpostfx() · src/were.c you_unwere()',
+    },
+    'clove of garlic': {
+      note: [
+        'Eating it makes monsters within 2 squares flee.',
+        'Golems, jellies, puddings, blobs, vortices, elementals, fungi, lights, floating eyes and spheres cannot smell it.',
+        'Eaten in an undead form: you vomit instead.',
+        'A clove that is cursed or tastes rotten does neither.',
+        'Undead and shapeshifted vampires will not step onto a square that holds one.',
+        'Ghosts and shades ignore it.',
+      ],
+      src: 'src/eat.c fprefx() · src/eat.c garlic_breath() · src/eat.c doeat() · src/mondata.c olfaction() · src/mon.c mon_allowflags() · src/mon.c mfndpos()',
+    },
+    'lump of royal jelly': {
+      note: [
+        'Eating it raises Strength by 1 and heals 1 to 20 HP.',
+        '1 time in 17, healing past full HP raises maximum HP by 1.',
+        'Uncursed or blessed: also heals wounded legs.',
+        'Cursed: lowers Strength by 1 and takes 1 to 20 HP instead.',
+        'The HP loss can kill you.',
+        'Eaten as a killer bee: you become a queen bee instead.',
+      ],
+      src: 'src/eat.c fpostfx() · src/attrib.c gainstr()',
+    },
+    'fortune cookie': {
+      note: [
+        'Eating it shows a rumor.',
+        'Blessed: a true rumor. Cursed: a false one. Uncursed: either.',
+        'Reading it also shows a rumor and destroys the cookie.',
+        'Blind, you cannot read the rumor.',
+        'Cursed or old, it never tastes rotten.',
+      ],
+      src: 'src/eat.c fpostfx() · src/rumors.c outrumor() · src/read.c doread() · src/eat.c doeat()',
+    },
+    'lembas wafer': {
+      note: [
+        'An elf gets 1000 nutrition from it.',
+        'An orc gets 600.',
+        'Does not go rotten with age.',
+      ],
+      src: 'src/eat.c adj_victual_nutrition() · src/eat.c nonrotting_food',
+    },
+    'cram ration': {
+      note: [
+        'A dwarf gets 700 nutrition from it.',
+        'Does not go rotten with age.',
+      ],
+      src: 'src/eat.c adj_victual_nutrition() · src/eat.c nonrotting_food',
+    }
   }
 };
 
