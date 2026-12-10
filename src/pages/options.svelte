@@ -12,10 +12,10 @@
 <GuidePage {title} glyph="O" color="gray">
   {#snippet lead()}Every option of NetHack 5.0. Set the ones you want, then copy the lines into your config file.{/snippet}
 
-<OptionLines />
 <ul>
 <li>Hover or focus an option's name, or one of its values, to read what it does.</li>
-<li>Press a value again to leave the option out of the file. The game then uses the value it starts with.</li>
+<li>A green border marks the value the game starts with.</li>
+<li>Reset leaves the option out of the file, and the game uses the value it starts with.</li>
 <li>On Unix, Linux and macOS the config file is <code>.nethackrc</code> in your home directory. On Windows it is <code>.nethackrc</code> in <code>%USERPROFILE%\NetHack</code>.</li>
 <li>The game has no ranking of its options. The order here is this site's judgment of how often config files set each one.</li>
 </ul>
@@ -23,11 +23,11 @@
 
 <h2>Set in most config files</h2>
 <OptionRows tier="most" />
-<p class="src">include/optlist.h NHOPTB(autopickup · src/options.c optfn_pickup_types() · src/options.c optfn_number_pad() · src/options.c paranoia[] · src/options.c optfn_msg_window() · dat/symbols start: DECgraphics · src/role.c races[]</p>
+<p class="src">include/optlist.h NHOPTB(autopickup · src/options.c optfn_pickup_types() · src/options.c optfn_number_pad() · src/options.c paranoia[] · src/options.c optfn_msg_window() · src/cfgfiles.c config_line_stmt[] · doc/Guidebook.mn Configuring Autopickup Exceptions · doc/Guidebook.mn Configuring Menu Colors · dat/symbols start: DECgraphics · src/role.c races[]</p>
 
 <h2>Often set</h2>
 <OptionRows tier="often" />
-<p class="src">include/optlist.h NHOPTB(hitpointbar · src/options.c optfn_autounlock() · src/options.c optfn_menustyle() · src/options.c optfn_pickup_burden() · src/options.c optfn_runmode() · src/options.c optfn_disclose() · src/do.c cmd_safety_prevention()</p>
+<p class="src">include/optlist.h NHOPTB(hitpointbar · src/options.c optfn_autounlock() · src/options.c optfn_menustyle() · src/options.c optfn_pickup_burden() · src/options.c optfn_runmode() · src/options.c optfn_disclose() · src/do.c cmd_safety_prevention() · doc/Guidebook.mn MSGTYPE=type "pattern"</p>
 
 <h2>Set now and then</h2>
 <OptionRows tier="sometimes" />
@@ -41,8 +41,9 @@
 <OptionRows tier="interface" />
 <p class="src">include/optlist.h NHOPTC(align_message · doc/Guidebook.mn Window Port Customization options · doc/Guidebook.mn Platform-specific Customization options</p>
 
-<h2>Not set with an OPTIONS line</h2>
-<p>These have config file lines of their own, stand for a family of option names, or work only in debug mode.</p>
+<h2>Nothing to set</h2>
+<p>These are entries of the game's options menu for lines set above, stand for a family of option names, or work only in debug mode.</p>
 <OptionRows tier="elsewhere" />
-<p class="src">include/optlist.h NHOPTO("autopickup exceptions" · src/cfgfiles.c config_line_stmt[] · include/global.h enum optset_restrictions · doc/Guidebook.mn Configuring Autopickup Exceptions</p>
+<p class="src">include/optlist.h NHOPTO("status highlight rules" · include/global.h enum optset_restrictions</p>
+<OptionLines />
 </GuidePage>

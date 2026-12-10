@@ -40,9 +40,18 @@ export interface SwitchControl {
   kind: "switch";
 }
 
+/** Any number of config lines, each typed, with an optional choice in front */
+export interface LinesControl {
+  kind: "lines";
+  choices?: OptionValue[];
+  placeholder: string;
+  /** The config line for what was typed and the choice made. Without choices the choice is "". */
+  line: (typed: string, choice: string) => string;
+}
+
 export interface OptionNote {
   tip?: string;
-  control?: ChoiceControl | SetControl | TextControl | SwitchControl;
+  control?: ChoiceControl | SetControl | TextControl | SwitchControl | LinesControl;
   /** The game asks when nothing sets the option, so the page shows no starting value for it */
   asked?: true;
 }
@@ -52,8 +61,8 @@ export type OptionTier = "most" | "often" | "sometimes" | "rarely" | "interface"
 /** Each tier's options in the order they are listed. The order is a judgment of how often config files set them. */
 export const OPTION_TIERS: Record<OptionTier, string[]> = {
   most: [
-    "autopickup", "pickup_types", "number_pad", "color", "time", "showexp", "hilite_pet", "menucolors",
-    "statushilites", "msg_window", "paranoid_confirmation", "name", "role", "race", "gender", "alignment", "pettype",
+    "autopickup", "pickup_types", "autopickup exceptions", "number_pad", "color", "time", "showexp", "hilite_pet", "menucolors",
+    "menu colors", "statushilites", "hilite_status", "msg_window", "paranoid_confirmation", "name", "role", "race", "gender", "alignment", "pettype",
     "dogname", "catname", "fruit", "windowtype", "symset",
   ],
   often: [
@@ -61,7 +70,7 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "menustyle", "force_invmenu", "sortloot", "sortpack", "implicit_uncursed", "price_quotes", "autoopen", "autounlock",
     "autodig", "autoquiver", "fireassist", "pushweapon", "pickup_thrown", "pickup_stolen", "dropped_nopick",
     "pickup_burden", "safe_pet", "safe_wait", "confirm", "rest_on_space", "runmode", "travel", "mouse_support",
-    "msghistory", "disclose", "legacy", "tutorial", "tips", "splash_screen", "horsename", "cmdassist", "verbose",
+    "msghistory", "disclose", "legacy", "tutorial", "tips", "splash_screen", "horsename", "cmdassist", "verbose", "message types",
   ],
   sometimes: [
     "showscore", "showvers", "versinfo", "showdamage", "weaponstatus", "armorstatus", "terrainstatus", "mention_walls",
@@ -70,7 +79,7 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "extmenu", "query_menu", "herecmd_menu", "menu_headings", "menu_objsyms", "menu_overlay", "menuinvertmode",
     "sortdiscoveries", "sortvanquished", "scores", "tombstone", "toptenwin", "bones", "checkpoint", "idlecheckpoint",
     "mail", "news", "sparkle", "timed_delay", "standout", "use_inverse", "use_darkgray", "bgcolors", "customcolors",
-    "customsymbols", "roguesymset", "petattr", "hilite_status", "glyph", "playmode", "blind", "deaf", "nudist", "pauper",
+    "customsymbols", "roguesymset", "petattr", "glyph", "playmode", "bind keys", "autocompletions", "blind", "deaf", "nudist", "pauper",
     "reroll", "acoustics", "sounds", "voices", "silent", "selectsaved", "accessiblemsg", "suppress_alert",
   ],
   rarely: [
@@ -90,8 +99,7 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "BIOS", "video", "videocolors", "videoshades", "video_width", "video_height",
   ],
   elsewhere: [
-    "autopickup exceptions", "menu colors", "message types", "bind keys", "autocompletions", "status highlight rules",
-    "status condition fields", "cond_", "font", "IBM_", "windowchain", "wizweight", "sanity_check", "monpolycontrol",
+    "status highlight rules", "status condition fields", "cond_", "font", "IBM_", "windowchain", "wizweight", "sanity_check", "monpolycontrol",
     "montelecontrol", "debug_hunger", "debug_mongen", "debug_overwrite_stairs", "menu_tab_sep", "travel_debug",
     "wizmgender",
   ],
@@ -539,8 +547,8 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
     },
   },
   hilite_status: {
-    tip: "One status highlighting rule: a field, a threshold and a color or attribute. A config file holds one line for each rule.",
-    control: { kind: "text", placeholder: "hitpoints/<50%/red&bold" },
+    tip: "Status highlighting rules, one to a line: a field, a threshold and a color or attribute. statushilites turns them on.",
+    control: { kind: "lines", placeholder: "hitpoints/<50%/red&bold", line: (typed) => `OPTIONS=hilite_status:${typed}` },
   },
   voices: { tip: "Lets the sound library speak lines that monsters say, where the game was built with one that can." },
   news: { tip: "The game shows its news file when it starts, if there is one. The Guidebook says this starts on. The 5.0 source starts it off." },
@@ -608,12 +616,45 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   },
   windowsterminal: { tip: "Windows only. Whether the console interface treats its window as Windows Terminal." },
 
-  "autopickup exceptions": { tip: 'Set with lines of their own: AUTOPICKUP_EXCEPTION="<*arrow" always picks up what matches, and ">*corpse" never does.' },
-  "menu colors": { tip: 'Set with lines of their own, used when menucolors is on: MENUCOLOR="* cursed *"=red' },
-  "message types": { tip: 'Set with lines of their own: MSGTYPE=hide "You displaced *." Types are show, hide, stop and norep.' },
-  "bind keys": { tip: "Set with lines of their own: BIND=v:loot" },
-  autocompletions: { tip: "Set with lines of their own: AUTOCOMPLETE=zap,!annotate. They choose which extended commands complete as you type after #." },
-  "status highlight rules": { tip: "Each rule is an OPTIONS=hilite_status: line. statushilites turns them on." },
+  "autopickup exceptions": {
+    tip: "Rules for autopickup that go by an item's name, whatever pickup_types says. Each is a pattern matched against the name of one such item. A later rule beats an earlier one.",
+    control: {
+      kind: "lines",
+      placeholder: "*arrow",
+      line: (typed, choice) => `AUTOPICKUP_EXCEPTION="${choice}${typed}"`,
+      choices: [
+        { value: "<", label: "always", tip: "Autopickup takes an item that matches" },
+        { value: ">", label: "never", tip: "Autopickup leaves an item that matches" },
+      ],
+    },
+  },
+  "menu colors": {
+    tip: "Colors for menu lines that match a pattern, used when menucolors is on. Each is a quoted pattern, =, then a color, with & and an attribute if wanted.",
+    control: { kind: "lines", placeholder: '"* cursed *"=red&underline', line: (typed) => `MENUCOLOR=${typed}` },
+  },
+  "message types": {
+    tip: "How the game shows a message that matches a pattern.",
+    control: {
+      kind: "lines",
+      placeholder: "You displaced *.",
+      line: (typed, choice) => `MSGTYPE=${choice} "${typed}"`,
+      choices: [
+        { value: "hide", tip: "Never shown" },
+        { value: "stop", tip: "Shown, then waits at --More--" },
+        { value: "norep", tip: "Shown once, and not again until another message comes between" },
+        { value: "show", tip: "Shown as usual" },
+      ],
+    },
+  },
+  "bind keys": {
+    tip: "A key and the command it runs, with a colon between.",
+    control: { kind: "lines", placeholder: "v:loot", line: (typed) => `BIND=${typed}` },
+  },
+  autocompletions: {
+    tip: "Which extended commands complete as you type after #. Name a command to turn completion on for it, or put ! before the name to turn it off.",
+    control: { kind: "lines", placeholder: "zap,!annotate", line: (typed) => `AUTOCOMPLETE=${typed}` },
+  },
+  "status highlight rules": { tip: "The hilite_status lines above, as the game's options menu lists them." },
   "status condition fields": { tip: "Each status condition has an option of its own that starts with cond_, such as cond_blind." },
   cond_: { tip: "The start of every status condition's option. OPTIONS=!cond_blind keeps Blind off the status line." },
   font: { tip: "The start of the font_ and font_size_ options listed above." },

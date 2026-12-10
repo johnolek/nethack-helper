@@ -2,12 +2,12 @@
 import generatedOptions from "../data/generated/options.json";
 import type { GameOption } from "../data/game-data";
 import { OPTION_NOTES, OPTION_TIERS } from "../data/option-notes";
-import type { ChoiceControl, OptionTier, SetControl, SwitchControl, TextControl } from "../data/option-notes";
+import type { ChoiceControl, LinesControl, OptionTier, SetControl, SwitchControl, TextControl } from "../data/option-notes";
 
 export const GAME_OPTIONS = generatedOptions as GameOption[];
 
 /** How the page sets an option. "none" is an option an OPTIONS line cannot set. */
-export type OptionControl = { kind: "none" } | { kind: "boolean" } | ChoiceControl | SetControl | TextControl | SwitchControl;
+export type OptionControl = { kind: "none" } | { kind: "boolean" } | ChoiceControl | SetControl | TextControl | SwitchControl | LinesControl;
 
 export interface OptionRow {
   option: GameOption;
@@ -17,19 +17,26 @@ export interface OptionRow {
   startsOn?: boolean;
 }
 
-/** What the reader chose for one option: on or off, one value, or the values picked from a set */
-export type OptionSetting = boolean | string | string[];
+/** One typed config line and the choice made in front of it */
+export interface TypedLine {
+  choice: string;
+  text: string;
+}
+
+/** What the reader chose for one option: on or off, one value, the values picked from a set, or typed lines */
+export type OptionSetting = boolean | string | string[] | TypedLine[];
 /** The reader's choices by option name. An option that is not in it is left out of the config file. */
 export type OptionSettings = Record<string, OptionSetting>;
 
 const UNTYPED: TextControl = { kind: "text", placeholder: "value" };
 
 function controlFor(option: GameOption): OptionControl {
-  const hasOwnLine = option.kind === "statement" || option.kind === "prefix";
   const playersCannotSet = ["sysconf", "wizard", "hidden"].includes(option.setIn);
-  if (hasOwnLine || playersCannotSet) return { kind: "none" };
-  if (option.kind === "boolean") return { kind: "boolean" };
-  return OPTION_NOTES[option.name]?.control ?? UNTYPED;
+  if (playersCannotSet) return { kind: "none" };
+  const control = OPTION_NOTES[option.name]?.control;
+  if (control) return control;
+  if (option.kind === "statement") return { kind: "none" };
+  return option.kind === "boolean" ? { kind: "boolean" } : UNTYPED;
 }
 
 function rowFor(name: string): OptionRow {
@@ -53,7 +60,12 @@ export const OPTION_ROWS: Record<OptionTier, OptionRow[]> = {
 
 /** The values of a set that are in effect: the reader's, or the game's own when the reader chose none */
 export function chosenValues(control: SetControl, setting: OptionSetting | undefined): string[] {
-  return Array.isArray(setting) ? setting : control.defaults;
+  return Array.isArray(setting) ? (setting as string[]) : control.defaults;
+}
+
+/** The lines the reader typed for an option that takes any number of them */
+export function typedLines(setting: OptionSetting | undefined): TypedLine[] {
+  return Array.isArray(setting) ? (setting as TypedLine[]) : [];
 }
 
 function sameValues(first: string[], second: string[]): boolean {
@@ -68,18 +80,30 @@ function setValue(control: SetControl, chosen: string[]): string | null {
 }
 
 /** What follows "OPTIONS=" for one option, or null when the setting leaves the option as the game has it */
-export function optionText(row: OptionRow, setting: OptionSetting | undefined): string | null {
+function optionText(row: OptionRow, setting: OptionSetting): string | null {
   const name = row.option.name;
-  if (setting === undefined || row.control.kind === "none") return null;
   if (typeof setting === "boolean") return setting ? name : `!${name}`;
-  if (Array.isArray(setting)) {
-    if (row.control.kind !== "set") return null;
-    const value = setValue(row.control, setting);
-    return value === null ? null : `${name}:${value}`;
+  if (typeof setting === "string") {
+    // the game ends an option at a comma and has no way to write one inside a value
+    const typed = setting.replaceAll(",", "").trim();
+    return typed ? `${name}:${typed}` : null;
   }
-  // the game ends an option at a comma and has no way to write one inside a value
-  const typed = setting.replaceAll(",", "").trim();
-  return typed ? `${name}:${typed}` : null;
+  if (row.control.kind !== "set") return null;
+  const value = setValue(row.control, setting as string[]);
+  return value === null ? null : `${name}:${value}`;
+}
+
+function linesFrom(control: LinesControl, typed: TypedLine[]): string[] {
+  const filled = typed.filter((typedLine) => typedLine.text.trim());
+  return filled.map((typedLine) => control.line(typedLine.text.trim(), typedLine.choice));
+}
+
+/** The config file lines one option's setting makes */
+export function configLines(row: OptionRow, setting: OptionSetting | undefined): string[] {
+  if (setting === undefined || row.control.kind === "none") return [];
+  if (row.control.kind === "lines") return linesFrom(row.control, typedLines(setting));
+  const text = optionText(row, setting);
+  return text === null ? [] : [`OPTIONS=${text}`];
 }
 
 /** windowtype decides which other options exist, so its line has to come first */
@@ -95,7 +119,5 @@ function windowTypeFirst(rows: OptionRow[]): OptionRow[] {
  */
 export function optionLines(settings: OptionSettings): string[] {
   const rows = windowTypeFirst(TIER_ORDER.flatMap((tier) => OPTION_ROWS[tier]));
-  const texts = rows.map((row) => optionText(row, settings[row.option.name]));
-  const set = texts.filter((text) => text !== null);
-  return set.map((text) => `OPTIONS=${text}`);
+  return rows.flatMap((row) => configLines(row, settings[row.option.name]));
 }

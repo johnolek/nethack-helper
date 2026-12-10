@@ -69,6 +69,17 @@ describe("optionLines", () => {
     expect(optionLines({ paranoid_confirmation: [] })).toEqual(["OPTIONS=paranoid_confirmation:none"]);
   });
 
+  it("writes a line of its own kind for each typed entry, in the order typed", () => {
+    const exceptions = [
+      { choice: "<", text: "*arrow" },
+      { choice: ">", text: " " },
+      { choice: ">", text: "*corpse" },
+    ];
+    expect(optionLines({ "autopickup exceptions": exceptions })).toEqual(['AUTOPICKUP_EXCEPTION="<*arrow"', 'AUTOPICKUP_EXCEPTION=">*corpse"']);
+    expect(optionLines({ "message types": [{ choice: "hide", text: "You displaced *." }] })).toEqual(['MSGTYPE=hide "You displaced *."']);
+    expect(optionLines({ hilite_status: [{ choice: "", text: "hitpoints/<50%/red" }] })).toEqual(["OPTIONS=hilite_status:hitpoints/<50%/red"]);
+  });
+
   it("puts windowtype first", () => {
     expect(optionLines({ autopickup: true, windowtype: "curses" })).toEqual(["OPTIONS=windowtype:curses", "OPTIONS=autopickup"]);
   });

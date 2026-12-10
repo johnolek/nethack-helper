@@ -5,7 +5,6 @@
 
   const GAP_PX = 6;
   const EDGE_PX = 8;
-  const HOVER_DELAY_MS = 250;
 
   let tip: HTMLElement;
   let text = $state("");
@@ -13,14 +12,12 @@
   let left = $state(0);
   let top = $state(0);
   let target: Element | null = null;
-  let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 
   function tipTarget(event: Event): Element | null {
     return event.target instanceof Element ? event.target.closest("[data-tip]") : null;
   }
 
   async function show(element: Element): Promise<void> {
-    clearTimeout(hoverTimer);
     target = element;
     text = element.getAttribute("data-tip") ?? "";
     shown = true;
@@ -37,7 +34,6 @@
   }
 
   function hide(): void {
-    clearTimeout(hoverTimer);
     shown = false;
     target?.removeAttribute("aria-describedby");
     target = null;
@@ -50,9 +46,7 @@
       hide();
       return;
     }
-    clearTimeout(hoverTimer);
-    // moving from one tip to the next shows it at once
-    hoverTimer = setTimeout(() => show(element), target ? 0 : HOVER_DELAY_MS);
+    show(element);
   }
 
   function onfocusin(event: FocusEvent): void {
