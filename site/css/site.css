@@ -234,7 +234,7 @@ button.x:hover { color: var(--hi); }
 .calc .match { margin: 0.5rem 0; }
 .calc .match b { font-family: var(--mono); }
 .calc h3 { margin-top: 0; }
-.calc td.game { font: 0.84rem var(--mono); white-space: nowrap; }
+.calc td.game { font: 0.84rem var(--mono); }
 
 /* tabs on Identify and Items: one class at a time */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1.6rem; font: 0.86rem/1.5 var(--mono); }

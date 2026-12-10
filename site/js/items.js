@@ -42,7 +42,7 @@
     return h('span', { class: 'chips' }, items.map(function (o) {
       var fixed = fixedLook(o);
       var c = h('a', { class: opts.sure ? 'chip sure' : 'chip', href: NH.itemHref(o),
-        title: NH.noteText(o), style: opts.sure ? 'text-decoration:none' : 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' ? 'holy or unholy water' : o.name);
+        title: NH.noteText(o), style: opts.sure ? 'text-decoration:none' : 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' && !opts.anyWater ? 'holy or unholy water' : o.name);
       if (fixed)
         c.appendChild(h('small', { class: 'mute' }, 'always "' + o.desc + '"'));
       else if (opts.pct !== false && total > 0 && live.length > 1)

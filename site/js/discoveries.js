@@ -92,7 +92,7 @@
   function basePrices(o) {
     if (o.sn === 'POT_WATER') return [o.cost, 0];
     // getprice() adds 10 for each point of enchantment
-    if (o.cls === 'armor') return [o.cost, o.cost + 10, o.cost + 20, o.cost + 30];
+    if (o.cls === 'armor' || o.cls === 'weapon') return [o.cost, o.cost + 10, o.cost + 20, o.cost + 30];
     return [o.cost];
   }
   function buyPrices(o, s) {
@@ -124,6 +124,10 @@
       out.push(NH.sellPrice(base, { sucker: s.sucker, lowball: true }), Math.floor(base * 3 / (divisor * 4)));
     });
     return out;
+  }
+  // Hunger, enchantment and burnt candles move the buy price of the other classes
+  function charismaAlonePrices(o) {
+    return ['scroll', 'potion', 'ring', 'wand', 'spellbook', 'amulet'].indexOf(o.cls) >= 0 && o.sn !== 'POT_WATER';
   }
   function inAll(prices, values) {
     return values.every(function (v) { return prices.indexOf(v) >= 0; });
@@ -173,12 +177,12 @@
       var types = typesBehind(l.looks).filter(function (o) { return knownTypes.indexOf(o) < 0; });
       return { line: l, types: types, note: null };
     });
-    rows.forEach(function (row) { if (row.line.buy || row.line.sell) narrowByPrice(row, s); });
+    rows.forEach(function (row) { if (row.types.length > 1) narrowByPrice(row, s); });
     narrowByEachOther(rows);
     return {
       rows: rows,
       known: known,
-      misfits: known.filter(function (l) { return (l.buy || l.sell) && !fits(l.known, l, s, ATTEMPTS[0].use); }),
+      misfits: known.filter(function (l) { return charismaAlonePrices(l.known) && !fits(l.known, l, s, { buy: true }); }),
       unread: lines.filter(function (l) { return !l.known && !l.looks; })
     };
   }
@@ -199,7 +203,7 @@
       h('td', { class: 'game' }, row.line.text),
       h('td', { class: 'game' }, quoteText(row.line)),
       h('td', null, [
-        NH.itemChips(row.types, { sure: row.types.length === 1 }),
+        NH.itemChips(row.types, { sure: row.types.length === 1, anyWater: true }),
         priced && row.note ? h('div', { class: 'mute' }, NOTES[row.note]) : null
       ])
     ]);
