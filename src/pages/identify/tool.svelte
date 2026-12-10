@@ -1,0 +1,85 @@
+<script module lang="ts">
+  export const title = "Identify: Tools";
+</script>
+
+<script lang="ts">
+  import Lookalikes from "../../components/Lookalikes.svelte";
+  import PriceCalculator from "../../components/PriceCalculator.svelte";
+</script>
+
+<p class="lead">Tool looks are not shuffled. Several tools share one name until identified: every bag is a "bag" and every lamp a "lamp".</p>
+
+<h2>Same look, different tool</h2>
+<Lookalikes cls="tool" />
+<p class="src">include/objects.h CONTAINER("sack"</p>
+
+<h2>Tests without a shop</h2>
+<h3>Bags</h3>
+<ul>
+<li><code>#loot</code> a bag lying on the floor:
+<ul>
+<li>Bag of tricks: <span class="msg">It develops a huge set of teeth and bites you!</span> It deals 1 to 10 damage and is identified.</li>
+<li>A bag that opens normally is a sack (base 2), an oilskin sack or a bag of holding (both base 100).</li>
+<li>Bags of holding are generated four times as often as oilskin sacks.</li>
+</ul></li>
+<li>A bag of tricks starts with 3 to 20 charges.
+<ul>
+<li>Applying a carried one uses a charge and makes a monster appear next to you; 1 time in 23 it makes 2 to 8.</li>
+<li><code>#tip</code>ping it uses up every charge at once, one monster per charge.</li>
+<li>With no charges left: <span class="msg">Nothing happens.</span></li>
+</ul></li>
+<li>A bag of holding blows up when one of these is put into it: a bag of holding, a charged bag of tricks, a charged wand of cancellation.
+<ul>
+<li>The bag and the item put in are destroyed.</li>
+<li>Each item that was inside is lost 1 time in 13 and otherwise scattered around you.</li>
+</ul></li>
+<li><code>#dip</code>ping a bag into a fountain:
+<ul>
+<li>Oilskin sack: <span class="msg">The water cannot get into your bag.</span> It is identified.</li>
+<li>A cursed oilskin sack lets the water in 1 time in 3.</li>
+<li>Water that gets into a bag: <span class="msg">Some water gets into your bag!</span> It can blank the scrolls and spellbooks inside and dilute the potions.</li>
+<li>Half the time the dip then rolls a fountain effect.</li>
+<li>That roll curses the bag 1 time in 30 and dries up the fountain 1 time in 3.</li>
+</ul></li>
+</ul>
+<p class="src">src/pickup.c do_loot_cont() · src/makemon.c bagotricks() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion() · src/fountain.c dipfountain() · src/trap.c water_damage()</p>
+
+<h3>Lamps and candles</h3>
+<ul>
+<li>Oil lamp: base 10. Burns down and flickers as it runs low.</li>
+<li>Magic lamp: base 50. Never burns down.</li>
+<li>Tallow candle: base 10.</li>
+<li>Wax candle: base 20.</li>
+</ul>
+<p class="src">include/objects.h TOOL("oil lamp" · src/timeout.c begin_burn() · src/timeout.c see_lamp_flicker()</p>
+
+<h3>Whistles</h3>
+<ul>
+<li>Both whistles are base 10.</li>
+<li>Applying one:
+<ul>
+<li><span class="msg">You produce a high whistling sound.</span> Tin whistle.</li>
+<li><span class="msg">shrill</span> in place of high: cursed tin whistle.</li>
+<li><span class="msg">You produce a strange whistling sound.</span> Magic whistle.</li>
+</ul></li>
+<li>A magic whistle brings your pets next to you.</li>
+</ul>
+<p class="src">src/apply.c use_whistle() · src/apply.c use_magic_whistle()</p>
+
+<h3>Horns, flutes, harps and drums</h3>
+<ul>
+<li>Applying a horn, flute or harp asks <span class="msg">Improvise?</span></li>
+<li>Answering <kbd>y</kbd> with a charged frost horn or fire horn asks for a direction and fires a ray.</li>
+<li>A tooled horn makes a frightful sound that scares nearby monsters.</li>
+<li>A horn of plenty asks nothing. With charges left, it produces food or a potion.</li>
+<li>A magic flute puts nearby monsters to sleep.</li>
+<li>A magic harp tames nearby monsters.</li>
+<li>A drum of earthquake opens pits around you and wakes every monster on the level.</li>
+<li>Magic flute, magic harp and drum of earthquake: each use takes a charge.</li>
+<li>With no charges left, each one plays like the plain instrument.</li>
+</ul>
+<p class="src">src/music.c do_play_instrument() · src/music.c do_improvisation() · src/mkobj.c hornoplenty()</p>
+
+<h2>Narrow it down by price</h2>
+<PriceCalculator cls="tool" />
+<p class="src">include/objects.h TOOL("tallow candle"</p>

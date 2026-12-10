@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.png" sizes="64x64" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NetHack helper</title>
+    <!-- Sets the saved theme before the first paint -->
+    <script>
+      try {
+        var theme = localStorage.getItem("nethack-helper.theme");
+        if (theme) document.documentElement.setAttribute("data-theme", JSON.parse(theme));
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

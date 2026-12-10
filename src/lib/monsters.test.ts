@@ -1,0 +1,72 @@
+import { expect, test } from "vitest";
+import { attackEffects, attackText, damagePerTurn, damageText } from "./monster-attacks";
+import { corpseText, giftChance, corpseGifts } from "./monster-corpse";
+import { hpText, levelRange, startingHp } from "./monster-hp";
+import { foodTamingFacts, isTameable } from "./monster-taming";
+import { barRuns, ignoresElbereth } from "./monster-traits";
+import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
+
+function monster(slug: string) {
+  return monsterBySlug(slug)!;
+}
+
+test("the second monster with a name is addressed by its id", () => {
+  const werejackals = MONSTERS.filter((candidate) => candidate.name === "werejackal");
+  expect(werejackals.map(monsterSlug)).toEqual(["werejackal", "human-werejackal"]);
+});
+
+test("damage per turn adds up the attacks that take HP next to you", () => {
+  // soldier ant: bite 2d4, sting 3d4
+  expect(damagePerTurn(monster("soldier-ant"))).toEqual({ min: 5, max: 20, average: 12.5 });
+  expect(damageText(monster("soldier-ant"))).toBe("5–20");
+});
+
+test("a passive attack takes no HP on its turn", () => {
+  expect(damagePerTurn(monster("floating-eye")).max).toBe(0);
+  expect(attackEffects(monster("floating-eye")).map((found) => [found.effect.label, found.passive])).toEqual([["paralysis", true]]);
+});
+
+test("a weapon attack is marked as adding the weapon", () => {
+  expect(damageText(monster("hill-orc"))).toBe("1–6+");
+  expect(attackText(monster("hill-orc").atk[0])).toBe("Weapon 1d6 plus its weapon");
+});
+
+test("hit points run from level + 1 to 8 a level", () => {
+  expect(hpText(startingHp(monster("soldier-ant")))).toBe("4–24");
+});
+
+test("a golem always has the same hit points", () => {
+  expect(startingHp(monster("iron-golem"))).toEqual({ fixed: 120 });
+});
+
+test("a monster is created from one level below its own to 1.5 times it", () => {
+  expect(levelRange(monster("soldier-ant"))).toEqual([2, 4]);
+});
+
+test("a floating eye's corpse can give telepathy, and always does", () => {
+  const eye = monster("floating-eye");
+  expect(corpseText(eye)).toBe("Can give telepathy.");
+  expect(giftChance(eye, corpseGifts(eye)[0])).toBe(100);
+});
+
+test("a cockatrice corpse is named for what it does", () => {
+  expect(corpseText(monster("cockatrice"))).toBe("Eating it, or touching it bare-handed, turns you to stone.");
+});
+
+test("a dog is tamed with food, a shopkeeper with nothing", () => {
+  expect(foodTamingFacts(monster("little-dog"))).not.toBeNull();
+  expect(isTameable(monster("shopkeeper"))).toBe(false);
+});
+
+test("a minotaur ignores Elbereth", () => {
+  expect(ignoresElbereth(monster("minotaur"))).toBe(true);
+  expect(ignoresElbereth(monster("soldier-ant"))).toBe(false);
+});
+
+test("a stat bar is filled up to its value, with the value after the fill", () => {
+  const bar = { icon: "run" as const, label: "Speed", value: "12", fill: 0.5, tip: "" };
+  expect(barRuns(bar, 10)).toEqual([
+    { text: "Speed", filled: true, marked: false },
+    { text: " 12  ", filled: false, marked: false },
+  ]);
+});

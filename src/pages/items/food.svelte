@@ -1,0 +1,13 @@
+<script module lang="ts">
+  export const title = "Food";
+</script>
+
+<script lang="ts">
+  import ItemTable from "../../components/ItemTable.svelte";
+</script>
+
+<p class="lead">Corpses are on each monster's page.</p>
+
+<h2>Every one</h2>
+<ItemTable cls="food" sort="nutr" descending />
+<p class="src">Food · include/objects.h #define FOOD(</p>

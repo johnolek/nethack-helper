@@ -1,0 +1,105 @@
+import { generatedAs, hasFlag, resistanceName, RIDER_IDS, type Monster } from "./monsters";
+import { capitalize } from "./text";
+
+export function leavesCorpse(monster: Monster): boolean {
+  return !generatedAs(monster, "nocorpse");
+}
+
+const PETRIFYING_IDS = ["COCKATRICE", "CHICKATRICE", "MEDUSA"];
+
+export function hasDeadlyCorpse(monster: Monster): boolean {
+  return PETRIFYING_IDS.includes(monster.id) || monster.id === "GREEN_SLIME" || RIDER_IDS.includes(monster.id);
+}
+
+const TELEPATHIC_IDS = ["FLOATING_EYE", "MIND_FLAYER", "MASTER_MIND_FLAYER"];
+
+/** Something eating the corpse can give you */
+export interface CorpseGift {
+  key: string;
+  name: string;
+  shortName: string;
+  /** Lasts a few turns */
+  temporary: boolean;
+}
+
+/** The candidates corpse_intrinsic() in src/eat.c picks one from */
+export function corpseGifts(monster: Monster): CorpseGift[] {
+  const gifts: CorpseGift[] = monster.conveys.map((resistance) => ({
+    key: resistance,
+    name: `${resistanceName(resistance)} resistance`,
+    shortName: `${resistanceName(resistance)} res`,
+    temporary: resistance === "acid" || resistance === "stone",
+  }));
+  if (hasFlag(monster, "tport")) gifts.push({ key: "tport", name: "teleportitis", shortName: "teleportitis", temporary: false });
+  if (hasFlag(monster, "tport_cntrl")) gifts.push({ key: "tport_cntrl", name: "teleport control", shortName: "teleport control", temporary: false });
+  if (TELEPATHIC_IDS.includes(monster.id)) gifts.push({ key: "telepathy", name: "telepathy", shortName: "telepathy", temporary: false });
+  if (hasFlag(monster, "giant", "m2")) gifts.push({ key: "str", name: "Strength", shortName: "Strength", temporary: false });
+  return gifts;
+}
+
+// should_givit() in src/eat.c gives the picked one when the monster's level beats rn2(this)
+const GIFT_ROLL: Record<string, number> = { tport: 10, tport_cntrl: 12, telepathy: 1 };
+const DEFAULT_GIFT_ROLL = 15;
+
+/** The percent chance that eating one corpse gives you the gift */
+export function giftChance(monster: Monster, gift: CorpseGift): number {
+  const giftCount = corpseGifts(monster).length;
+  if (gift.key === "str") return giftCount === 1 ? 50 : Math.round(100 / giftCount);
+  let chance = Math.min(1, monster.level / (GIFT_ROLL[gift.key] ?? DEFAULT_GIFT_ROLL));
+  // a killer bee or scorpion gives poison resistance outright one time in four
+  if (gift.key === "poison" && (monster.id === "KILLER_BEE" || monster.id === "SCORPION")) chance = 0.25 + 0.75 * chance;
+  return Math.round((100 * chance) / giftCount);
+}
+
+/** The gifts that last and can happen, with their chances */
+export function lastingGifts(monster: Monster): { gift: CorpseGift; chance: number }[] {
+  return corpseGifts(monster)
+    .filter((gift) => !gift.temporary)
+    .map((gift) => ({ gift, chance: giftChance(monster, gift) }))
+    .filter(({ chance }) => chance > 0);
+}
+
+const PET_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG", "KITTEN", "HOUSECAT", "LARGE_CAT"];
+const PLAYABLE_RACE_FLAGS = ["human", "elf", "dwarf", "gnome", "orc"];
+
+const SPECIAL_CORPSES: Record<string, string> = {
+  LIZARD: "never rots; cures stoning, shortens stun and confusion",
+  LICHEN: "never rots",
+  WRAITH: "gain an experience level",
+  NURSE: "heals you fully",
+  STALKER: "makes you invisible, then stunned",
+  NEWT: "sometimes restores spell power",
+  BAT: "stuns you",
+  GIANT_BAT: "stuns you",
+  QUANTUM_MECHANIC: "toggles intrinsic speed",
+  CHAMELEON: "polymorphs you",
+  DOPPELGANGER: "polymorphs you",
+  DISENCHANTER: "removes one of your intrinsics",
+  DISPLACER_BEAST: "displacement for a while",
+  MIND_FLAYER: "may raise Intelligence",
+  MASTER_MIND_FLAYER: "may raise Intelligence",
+  SMALL_MIMIC: "you mimic an object for a while",
+  LARGE_MIMIC: "you mimic an object for a while",
+  GIANT_MIMIC: "you mimic an object for a while",
+};
+
+/** What eating the corpse does, as one sentence */
+export function corpseText(monster: Monster): string {
+  if (!leavesCorpse(monster)) return "Leaves no corpse.";
+  if (PETRIFYING_IDS.includes(monster.id)) return "Eating it, or touching it bare-handed, turns you to stone.";
+  if (monster.id === "GREEN_SLIME") return "Eating it turns you into green slime.";
+  if (RIDER_IDS.includes(monster.id)) return "Eating it kills you.";
+  const effects: string[] = [];
+  if (hasFlag(monster, "were", "m2")) effects.push("gives you lycanthropy");
+  if (PET_IDS.includes(monster.id)) effects.push("permanent aggravate monster unless you are an orc or Caveman");
+  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race, "m2"))) effects.push("cannibalism if it is your own race");
+  if (hasFlag(monster, "pois")) effects.push("poisonous unless you resist poison");
+  if (hasFlag(monster, "acid")) effects.push("acidic: small damage, never dangerous when old, cures stoning");
+  const gifts = corpseGifts(monster).map((gift) => gift.name + (gift.temporary ? " (for a few turns)" : ""));
+  if (gifts.length) effects.push(`can give ${gifts.join(", ")}`);
+  if (SPECIAL_CORPSES[monster.id]) effects.push(SPECIAL_CORPSES[monster.id]);
+  const hallucinogenic = monster.atk.some((attack) => attack[1] === "stun" || attack[1] === "halu") || monster.id === "VIOLET_FUNGUS";
+  if (hallucinogenic) effects.push("causes hallucination");
+  if (!effects.length) effects.push("nothing special; safe when fresh");
+  return `${capitalize(effects.join("; "))}.`;
+}

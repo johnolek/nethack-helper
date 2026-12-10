@@ -1,0 +1,309 @@
+// Reads the game's discoveries list (the \ command) and works out what each unidentified line can still be
+import { itemsOf, OBJECTS, type GameObject, type Item } from "./objects";
+import { buyPrice, sellPrice } from "./shop-prices";
+
+const HEADINGS = [
+  "Weapons",
+  "Armor",
+  "Rings",
+  "Amulets",
+  "Tools",
+  "Comestibles",
+  "Potions",
+  "Scrolls",
+  "Spellbooks",
+  "Wands",
+  "Coins",
+  "Gems/Stones",
+  "Boulders/Statues",
+  "Iron balls",
+  "Chains",
+  "Venoms",
+  "Unique items or Relics",
+  "Artifacts",
+  "Discovered items",
+];
+
+// An unidentified piece of glass is priced as one of two gems, from get_cost() in src/shk.c
+const GLASS_PRICED_AS: Record<string, string[]> = {
+  white: ["diamond", "opal"],
+  blue: ["sapphire", "aquamarine"],
+  red: ["ruby", "jasper"],
+  "yellowish brown": ["amber", "topaz"],
+  orange: ["jacinth", "agate"],
+  yellow: ["citrine", "chrysoberyl"],
+  black: ["black opal", "jet"],
+  green: ["emerald", "jade"],
+  violet: ["amethyst", "fluorite"],
+};
+
+/** What using an uncursed item does to you while you don't know what it is */
+export type Lean = "good" | "neutral" | "bad";
+
+const BAD: Record<string, string[]> = {
+  scroll: ["destroy armor", "create monster", "amnesia", "fire", "punishment"],
+  potion: ["confusion", "blindness", "paralysis", "hallucination", "sleeping", "sickness", "acid", "booze"],
+  ring: ["hunger", "aggravate monster", "teleportation", "polymorph"],
+  wand: ["create monster"],
+  amulet: ["amulet of strangulation", "amulet of restful sleep"],
+  armor: ["gauntlets of fumbling", "fumble boots", "levitation boots", "helm of opposite alignment", "dunce cap"],
+  gem: ["loadstone"],
+};
+const NEUTRAL: Record<string, string[]> = {
+  scroll: ["light", "gold detection", "food detection", "teleportation"],
+  potion: ["levitation", "polymorph", "invisibility", "monster detection", "object detection"],
+  ring: ["adornment", "levitation", "invisibility", "protection from shape changers"],
+  wand: ["light", "opening", "locking", "probing", "undead turning", "secret door detection", "make invisible", "stasis"],
+  amulet: ["amulet of change", "amulet of unchanging"],
+  gem: ["touchstone"],
+};
+
+/** An unlisted type is good when it is magical or a real gem */
+export function leanOf(item: Item): Lean {
+  if (BAD[item.cls]?.includes(item.name)) return "bad";
+  if (NEUTRAL[item.cls]?.includes(item.name)) return "neutral";
+  return item.magic || (item.cls === "gem" && item.mat === "gemstone") ? "good" : "neutral";
+}
+
+// The names below mirror obj_typename() in src/objnam.c
+
+function namePrefix(object: GameObject): string {
+  if (object.cls === "armor" && (object.slot === "gloves" || object.slot === "boots")) return "pair of ";
+  if (object.name?.endsWith("dragon scales")) return "set of ";
+  return "";
+}
+
+function lookInBrackets(object: GameObject): string {
+  return object.desc ? ` (${object.desc})` : "";
+}
+
+const NAMED_BY_CLASS = ["potion", "scroll", "wand", "ring", "amulet"];
+
+function unidentifiedName(object: GameObject): string {
+  if (object.cls === "spellbook") return (object.name === "novel" ? "book" : "spellbook") + lookInBrackets(object);
+  if (NAMED_BY_CLASS.includes(object.cls)) return object.cls + lookInBrackets(object);
+  const gemWord = object.cls === "gem" ? (object.mat === "mineral" ? " stone" : " gem") : "";
+  return namePrefix(object) + (object.desc || object.name) + gemWord;
+}
+
+// The look in brackets is left off because a shuffled look differs from game to game
+function identifiedNames(object: GameObject): string[] {
+  if (object.cls === "spellbook") return [(object.unique || object.name === "novel" ? "" : "spellbook of ") + object.name];
+  if (["potion", "scroll", "wand", "ring"].includes(object.cls)) return [`${object.cls} of ${object.name}`];
+  if (object.cls === "gem") return [`${object.name}`, `${object.name} stone`];
+  return [namePrefix(object) + object.name];
+}
+
+const identifiedByName = new Map<string, GameObject>();
+const objectsByLook = new Map<string, GameObject[]>();
+for (const object of OBJECTS) {
+  if (object.cls === "coin" || object.sn === "SCR_MAIL") continue;
+  if (object.name) for (const name of identifiedNames(object)) identifiedByName.set(name, object);
+  if (!object.desc) continue;
+  const look = unidentifiedName(object);
+  objectsByLook.set(look, [...(objectsByLook.get(look) ?? []), object]);
+}
+
+export interface PriceRange {
+  min: number;
+  max: number;
+}
+
+export interface DiscoveryLine {
+  text: string;
+  buy: PriceRange | null;
+  sell: PriceRange | null;
+  /** The type, when the line is an identified item */
+  known: GameObject | null;
+  /** The objects with this look, when the line is an unidentified item */
+  looks: GameObject[] | null;
+}
+
+function quotedRange(quote: string, word: string): PriceRange | null {
+  const found = new RegExp(`${word} (\\d+)(?:-(\\d+))?`).exec(quote);
+  return found ? { min: Number(found[1]), max: Number(found[2] ?? found[1]) } : null;
+}
+
+/**
+ * "* " marks a type you know without having seen one, " called x" is your own name for it,
+ * " [x]" is the plain name a Samurai is shown beside the Japanese one, and "{buy 100 sell 50}"
+ * holds the prices shopkeepers have quoted.
+ */
+function readLine(raw: string): DiscoveryLine | null {
+  let text = raw.replace(/^\s*\*?\s*/, "").replace(/\s+$/, "");
+  if (!text || text.startsWith("Discoveries,") || HEADINGS.includes(text)) return null;
+  const line: DiscoveryLine = { text, buy: null, sell: null, known: null, looks: null };
+  const quote = /\s*\{([^}]*)\}$/.exec(text);
+  if (quote) {
+    text = text.slice(0, quote.index);
+    line.text = text;
+    line.buy = quotedRange(quote[1], "buy");
+    line.sell = quotedRange(quote[1], "sell");
+  }
+  const name = text.replace(/\S+ \[([^\]]+)\]/, "$1").replace(/ called .*?(?=( \([^()]*\))?$)/, "");
+  const nameWithoutLook = name.replace(/ \([^()]*\)$/, "");
+  if (objectsByLook.has(name)) line.looks = objectsByLook.get(name)!;
+  else if (identifiedByName.has(nameWithoutLook)) line.known = identifiedByName.get(nameWithoutLook)!;
+  return line;
+}
+
+/**
+ * Every type the look can belong to. A shuffled look can be anything in its shuffle group.
+ * A fixed look belongs to the types that list it.
+ */
+function typesBehind(looks: GameObject[]): Item[] {
+  const shuffled = looks.find((object) => object.shuf);
+  if (!shuffled) return looks.filter((object): object is Item => !!object.name);
+  return itemsOf(shuffled.cls).filter((item) => item.shuf === shuffled.shuf);
+}
+
+export interface PriceTerms {
+  cha: number;
+  sucker: boolean;
+}
+
+function basePrices(object: GameObject): number[] {
+  if (object.sn === "POT_WATER") return [object.cost, 0];
+  // getprice() adds 10 for each point of enchantment
+  if (object.cls === "armor" || object.cls === "weapon") return [object.cost, object.cost + 10, object.cost + 20, object.cost + 30];
+  return [object.cost];
+}
+
+function buyPrices(object: GameObject, terms: PriceTerms): number[] {
+  if (object.cls === "gem" && object.mat === "glass") {
+    const pricedAs = GLASS_PRICED_AS[object.desc ?? ""] ?? [];
+    return itemsOf("gem")
+      .filter((gem) => pricedAs.includes(gem.name))
+      .map((gem) => buyPrice(gem.cost, terms));
+  }
+  return basePrices(object).flatMap((base) => [buyPrice(base, terms), buyPrice(base, { ...terms, surcharge: true })]);
+}
+
+// set_cost() offers a few zorkmids for any gem it thinks you can't tell from glass
+function sellPriceSaysNothing(object: GameObject): boolean {
+  return object.cls === "gem" && object.mat !== "mineral";
+}
+
+/**
+ * The list holds the offer for a whole stack divided by its size, rounded down, so each price
+ * is given both rounded as for one item and rounded down.
+ */
+function sellPrices(object: GameObject, terms: PriceTerms): number[] {
+  const divisor = terms.sucker ? 3 : 2;
+  return basePrices(object)
+    .filter((base) => base >= 1)
+    .flatMap((base) => {
+      const plain = [sellPrice(base, { sucker: terms.sucker }), Math.floor(base / divisor)];
+      if (object.cls === "gem") return plain;
+      return [...plain, sellPrice(base, { sucker: terms.sucker, lowball: true }), Math.floor((base * 3) / (divisor * 4))];
+    });
+}
+
+// Hunger, enchantment and burnt candles move the buy price of the other classes
+function chaAloneSetsBuyPrice(object: GameObject): boolean {
+  return ["scroll", "potion", "ring", "wand", "spellbook", "amulet"].includes(object.cls) && object.sn !== "POT_WATER";
+}
+
+/** Which of a line's prices a type has to fit */
+interface PricesUsed {
+  buy?: boolean;
+  sellMax?: boolean;
+  sellMin?: boolean;
+}
+
+function fits(object: GameObject, line: DiscoveryLine, terms: PriceTerms, used: PricesUsed): boolean {
+  if (used.buy && line.buy) {
+    const possible = buyPrices(object, terms);
+    if (!possible.includes(line.buy.min) || !possible.includes(line.buy.max)) return false;
+  }
+  if (!line.sell || sellPriceSaysNothing(object)) return true;
+  const possible = sellPrices(object, terms);
+  if (used.sellMax && !possible.includes(line.sell.max)) return false;
+  return !used.sellMin || possible.includes(line.sell.min);
+}
+
+/** The prices that were left out to make something fit */
+export type LeftOut = "lowSell" | "noSell" | "nothing";
+
+// A shopkeeper short of gold or paying in credit offers less than set_cost() works out,
+// so the prices least likely to be the plain formula are dropped first
+const ATTEMPTS: { used: PricesUsed; leftOut: LeftOut | null }[] = [
+  { used: { buy: true, sellMax: true, sellMin: true }, leftOut: null },
+  { used: { buy: true, sellMax: true }, leftOut: "lowSell" },
+  { used: { buy: true }, leftOut: "noSell" },
+  { used: {}, leftOut: "nothing" },
+];
+
+/** An unidentified line and the types it can still be */
+export interface Candidates {
+  line: DiscoveryLine;
+  types: Item[];
+  leftOut: LeftOut | null;
+}
+
+function narrowByPrice(candidates: Candidates, terms: PriceTerms): void {
+  for (const attempt of ATTEMPTS) {
+    const fitting = candidates.types.filter((item) => fits(item, candidates.line, terms, attempt.used));
+    if (!fitting.length) continue;
+    candidates.types = fitting;
+    candidates.leftOut = attempt.leftOut;
+    return;
+  }
+}
+
+/** Each line is a different type, so a line with one answer left takes that answer away from every other line */
+function narrowByEachOther(all: Candidates[]): void {
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const sure of all) {
+      if (sure.types.length !== 1) continue;
+      const answer = sure.types[0];
+      for (const other of all) {
+        if (other === sure || other.types.length < 2 || !other.types.includes(answer)) continue;
+        other.types = other.types.filter((item) => item !== answer);
+        changed = true;
+      }
+    }
+  }
+}
+
+export interface Reading {
+  /** The unidentified lines that have a price and more than one type behind their look */
+  candidates: Candidates[];
+  known: DiscoveryLine[];
+  /** Identified lines whose prices do not fit the Charisma given */
+  misfits: DiscoveryLine[];
+  unread: DiscoveryLine[];
+}
+
+export function readDiscoveries(text: string, terms: PriceTerms): Reading {
+  const lines = text
+    .split("\n")
+    .map(readLine)
+    .filter((line): line is DiscoveryLine => line !== null);
+  const known = lines.filter((line) => line.known);
+  const knownTypes = known.map((line) => line.known);
+  const all: Candidates[] = lines
+    .filter((line) => line.looks)
+    .map((line) => ({ line, types: typesBehind(line.looks!).filter((item) => !knownTypes.includes(item)), leftOut: null }));
+  for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, terms);
+  narrowByEachOther(all);
+  return {
+    candidates: all.filter(({ line }) => (line.buy || line.sell) && typesBehind(line.looks!).length > 1),
+    known,
+    misfits: known.filter((line) => chaAloneSetsBuyPrice(line.known!) && !fits(line.known!, line, terms, { buy: true })),
+    unread: lines.filter((line) => !line.known && !line.looks),
+  };
+}
+
+/** "buy 100-133 sell 50" */
+export function quoteText(line: DiscoveryLine): string {
+  const rangeText = (word: string, range: PriceRange | null) => (range ? `${word} ${range.min}${range.max > range.min ? `-${range.max}` : ""}` : null);
+  return [rangeText("buy", line.buy), rangeText("sell", line.sell)].filter(Boolean).join(" ");
+}
+
+export function totalProbability(items: Item[]): number {
+  return items.reduce((sum, item) => sum + (item.prob ?? 0), 0);
+}
+

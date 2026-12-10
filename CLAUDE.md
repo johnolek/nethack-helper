@@ -4,15 +4,20 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 
 ## Workflow
 - Commit straight to `main`. No branches, no PRs.
-- A push to `main` deploys `site/` to GitHub Pages (`.github/workflows/pages.yml`).
+- A push to `main` runs the check, the specs and the build, then deploys `dist/` to GitHub Pages.
 - Commit messages are a single title line saying what it adds or fixes. No body, no
   attribution trailer.
 
+## Commands
+- `npm run dev -- --port 3520` dev server
+- `npm test` specs (vitest); `npm run check` svelte-check and tsc
+- `python3 tools/build_data.py` rebuilds `src/data/generated/`; do not edit it
+- `python3 tools/build_sources.py` checks every Sources line; run it after editing one
+
 ## The site
-- One page (`site/index.html`) with `#/` routes, opened from `file://`. No build step,
-  no ES modules, no `fetch`, no web fonts or anything else from the network.
-- Hand-written pages live in `site/pages/*.js` as HTML in `String.raw` template strings.
-- Data marked GENERATED is rebuilt with `python3 tools/build_data.py`; do not edit it.
+- Vite, Svelte 5, TypeScript. One page with `#/` routes. Nothing from the network.
+- Hand-written pages are `src/pages/**/*.svelte`; a file's path is its address. Role notes are in `src/role-notes/`.
+- In a page: a table goes inside `<div class="table-wrap">`, a literal `{` is `&#123;`, a section ends with `<p class="src">…</p>`.
 - Check facts against `nethack-git/` (the 5.0 source) before writing them. The wiki dump
   mostly describes 3.6.
 - The look: everything you operate is the game screen (monospace, the game's colours,
