@@ -148,3 +148,25 @@ export interface Role {
   skills: { skill: string; highest: string }[];
   intrinsics: Intrinsic[];
 }
+
+export type OptionSection = "General" | "Behavior" | "Map" | "Status" | "Advanced";
+/** Where the game lets an option be set: the system's file, a config file, there or the options menu, debug mode, or nowhere by this name */
+export type OptionSetIn = "sysconf" | "config" | "game" | "wizard" | "hidden";
+
+/** One entry of include/optlist.h */
+export interface GameOption {
+  name: string;
+  /** A prefix stands for a family of option names. A statement is set by its own kind of config file line. */
+  kind: "boolean" | "compound" | "prefix" | "statement";
+  /** The part of the game's options menu it is listed in. Advanced ones are only in the full menu. */
+  section: OptionSection;
+  setIn: OptionSetIn;
+  /** A boolean's value when nothing sets it. Left out when it differs from one interface to the next. */
+  on?: boolean;
+  negatable?: boolean;
+  alias?: string;
+  /** The line the game's options menu shows */
+  description?: string;
+  /** The first paragraph of the Guidebook's entry */
+  guidebook?: string;
+}

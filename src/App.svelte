@@ -28,6 +28,7 @@
     items: "items/:tab?",
     guide: "guide/:id",
     commands: "commands",
+    options: "options",
     role: "role/:slug",
     runs: "runs",
   };
@@ -148,6 +149,8 @@
       <Guide route="guide/{route.params.id}" />
     {:else if route.name === "commands"}
       <Guide route="commands" />
+    {:else if route.name === "options"}
+      <Guide route="options" />
     {:else if route.name === "role"}
       <Role slug={route.params.slug} />
     {:else if route.name === "runs"}

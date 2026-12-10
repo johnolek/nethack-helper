@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Attack, GameObject, Intrinsic, KitItem, Monster, ObjectClass, QuestLevel, Role } from "../src/data/game-data.ts";
+import type { Attack, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
 
@@ -1179,6 +1179,121 @@ function questLevelsJson(nethackDirectory: string, roles: Role[]): string {
   return linePerEntry(entries);
 }
 
+// ---------------------------------------------------------------- options --
+
+const OPTION_SET_IN: Record<string, OptionSetIn> = {
+  set_in_sysconf: "sysconf",
+  set_in_config: "config",
+  set_viaprog: "config",
+  set_gameview: "config",
+  set_in_game: "game",
+  set_wizonly: "wizard",
+  set_wiznofuz: "wizard",
+  set_hidden: "hidden",
+};
+
+const OPTION_KIND: Record<string, GameOption["kind"]> = { NHOPTB: "boolean", NHOPTC: "compound", NHOPTP: "prefix", NHOPTO: "statement" };
+
+/** One entry of include/optlist.h. A boolean whose starting value is a per-interface macro gets no "on". */
+function readOption(call: MacroCall): GameOption {
+  const kind = OPTION_KIND[call.macro];
+  // NHOPTO leads with the name as a string, then an identifier the others do not have
+  const args = kind === "statement" ? [requiredString(call.args[0], "option name"), call.args[1], ...call.args.slice(3)] : call.args;
+  const setWhere = args[4];
+  const startsOn = args[5];
+  const negatable = kind === "boolean" ? args[6] : args[5];
+  // the alias is the argument before the description, which only a boolean follows with two more
+  const alias = kind === "boolean" ? args[args.length - 4] : args[args.length - 2];
+  const description = cString(args[args.length - 1]);
+  const option: GameOption = { name: args[0], kind, section: args[1] as OptionSection, setIn: required(OPTION_SET_IN[setWhere], `place to set ${args[0]}`) };
+  if (kind === "boolean" && ["On", "Off"].includes(startsOn)) option.on = startsOn === "On";
+  if (negatable === "Yes") option.negatable = true;
+  const aliasText = cString(alias);
+  if (aliasText && aliasText !== option.name) option.alias = aliasText;
+  if (description && description !== "(not applicable)") option.description = description.replaceAll('\\"', '"');
+  return option;
+}
+
+/** Roff text as plain text */
+function plainRoff(text: string): string {
+  return text
+    .replace(/\s*\\".*$/gm, "")
+    .replace(/\\f\(CR|\\f[PIBR]/g, "")
+    .replace(/\\\((oq|cq)/g, "'")
+    .replace(/\\\((dq|lq|rq)/g, '"')
+    .replaceAll("\\(em", ", ")
+    .replaceAll("\\(ha", "^")
+    .replaceAll("\\(ti", "~")
+    .replaceAll("\\&", "")
+    .replaceAll("\\e", "\\")
+    .replace(/\\([- `])/g, "$1")
+    .replace(/``|''/g, '"');
+}
+
+/** The option an ".lp" line of the Guidebook starts an entry for, or null when the line continues the entry before it */
+function guidebookEntryName(line: string): string | null {
+  const match = /^\.lp "?(?:OPTION=)?([A-Za-z]\w*)/.exec(line);
+  return match ? match[1] : null;
+}
+
+// "The possible values are:" at the end of a paragraph, which introduces a table that is not read
+const LEAD_IN_TO_VALUES = /(?<=[.)]) [^.]*:$/;
+
+/** The first paragraph of each option's Guidebook entry. Entries that share one text each get it. */
+function guidebookOptionText(nethackDirectory: string): Map<string, string> {
+  const guidebook = readSourceFile(nethackDirectory, "doc/Guidebook.mn");
+  const start = guidebook.indexOf("\nCustomization options\n");
+  const end = guidebook.indexOf("\nRegular Expressions\n");
+  if (start < 0 || end < start) throw new Error("the Guidebook's options sections were not found");
+  const texts = new Map<string, string>();
+  // The entries the text being read belongs to
+  let names: string[] = [];
+  let words: string[] = [];
+  let paragraphDone = false;
+  const finishEntry = (): void => {
+    const text = plainRoff(words.join(" ")).replace(/\s+/g, " ").replace(/ ([.,;)])/g, "$1").trim().replace(LEAD_IN_TO_VALUES, "");
+    if (text) for (const name of names) if (!texts.has(name)) texts.set(name, text);
+  };
+  for (const line of guidebook.slice(start, end).split("\n")) {
+    const name = guidebookEntryName(line);
+    if (name) {
+      if (words.length > 0) {
+        finishEntry();
+        names = [];
+        words = [];
+      }
+      names.push(name);
+      paragraphDone = false;
+    } else if (/^\.(lp|PS|sd|hn|pg)\b/.test(line)) {
+      // a second paragraph or a table of values ends the first paragraph
+      if (words.length > 0) paragraphDone = true;
+    } else if (paragraphDone) {
+      continue;
+    } else if (line.startsWith(".op ")) {
+      words.push(line.slice(4).replaceAll('"', ""));
+    } else if (!line.startsWith(".")) {
+      words.push(line);
+    }
+  }
+  finishEntry();
+  return texts;
+}
+
+/** Every option once. An option written once per platform keeps its first entry. */
+function buildOptions(nethackDirectory: string): GameOption[] {
+  const code = codeOf(readSourceFile(nethackDirectory, "include/optlist.h"));
+  const texts = guidebookOptionText(nethackDirectory);
+  const options = new Map<string, GameOption>();
+  for (const call of findCalls(code, Object.keys(OPTION_KIND))) {
+    const option = readOption(call);
+    if (options.has(option.name)) continue;
+    const text = texts.get(option.name);
+    if (text) option.guidebook = text;
+    options.set(option.name, option);
+  }
+  return [...options.values()];
+}
+
 // ------------------------------------------------------------------ files --
 
 function version(nethackDirectory: string): string {
@@ -1232,15 +1347,18 @@ const monsters = buildMonsters(nethackDirectory);
 const roles = buildRoles(nethackDirectory, gameObjects, monsters);
 const raceIntrinsics = buildRaceIntrinsics(nethackDirectory);
 const encyclopedia = buildEncyclopedia(nethackDirectory, monsters);
+const options = buildOptions(nethackDirectory);
 writeGeneratedFile("nethack-source.json", JSON.stringify(source));
 writeGeneratedFile("objects.json", recordPerLine(gameObjects));
 writeGeneratedFile("monsters.json", recordPerLine(monsters));
 writeGeneratedFile("roles.json", recordPerLine(roles));
 writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
+writeGeneratedFile("options.json", recordPerLine(options));
 writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory, roles));
 writeGeneratedFile("quest-levels.json", questLevelsJson(nethackDirectory, roles));
 console.log("source", source);
 console.log("objects", gameObjects.length, JSON.stringify(objectCountByClass(gameObjects)));
 console.log("monsters", monsters.length, "with encyclopedia text", encyclopedia.size);
+console.log("options", options.length, "with Guidebook text", options.filter((option) => option.guidebook).length);
 console.log("roles", roles.length);

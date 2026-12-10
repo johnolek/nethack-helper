@@ -16,6 +16,7 @@ the back button work.
     #/identify/wand             telling unknown items apart, one class at a time
     #/identify/discoveries      paste the discoveries list to see what each unknown item can be
     #/guide/survival/eating     a guide page, scrolled to a section
+    #/options                   every option, and the config file lines for the ones you set
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes
     #/runs                      your own notes for each character (saved in the browser)
 
@@ -48,11 +49,12 @@ npm run build    # the published site, in dist/
         item-notes.ts       hand-written item notes and the lines items print
         monster-notes.ts    hand-written monster notes (what it does, its corpse)
         level-notes.ts      the marks and legends of the special level maps
+        option-notes.ts     the order of the Options page, and the values each option takes
         unlinked-names.ts   names that are also everyday words, which never become links
         starting-kit-extras.ts
                             the chance of each thing a role may start with beyond its kit
-        generated/          GENERATED JSON: objects, monsters, roles, encyclopedia text,
-                            level maps, and the line behind each Sources link
+        generated/          GENERATED JSON: objects, monsters, roles, options, encyclopedia
+                            text, level maps, and the line behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
     scripts/                the data tools, run with node
       build-data.ts         regenerates the item, monster, role, encyclopedia and level map data
@@ -82,6 +84,10 @@ npm run build    # the published site, in dist/
   finds it. Text in parentheses stands for what the game fills in.
 - **A level's notes**: edit `src/data/level-notes.ts`. Keys are the level files' names in
   `nethack-git/dat`.
+- **An option**: edit `src/data/option-notes.ts`. `OPTION_TIERS` is the order of the
+  Options page. `OPTION_NOTES` holds an option's tooltip and the values its buttons offer,
+  each with its own tooltip. An option with no tooltip there shows the Guidebook's text.
+  A spec fails when the game has an option the page does not list.
 - **A role's kit extras**: edit `src/data/starting-kit-extras.ts`. Keys are the role names
   used in `roles.json`.
 - **Sources**: every section of a page ends with `<p class="src">…</p>`, every note has

@@ -31,6 +31,7 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
       { path: "monsters", glyph: "d", color: "red", title: "Monsters" },
       { path: "items", glyph: ")", color: "cyan", title: "Items" },
       { path: "commands", glyph: "#", color: "gray", title: "Commands" },
+      { path: "options", glyph: "O", color: "gray", title: "Options" },
     ],
   },
   { title: "Identify", items: [{ path: "identify", glyph: "?", color: "white", title: "Identify" }] },
