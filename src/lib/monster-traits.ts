@@ -212,3 +212,10 @@ export function statBars(monster: Monster): StatBar[] {
     },
   ];
 }
+
+/** Green for the low third of a bar, yellow for the middle, red for the top */
+export function barColor(bar: StatBar): string {
+  if (bar.fill < 1 / 3) return "green";
+  if (bar.fill < 2 / 3) return "yellow";
+  return "red";
+}

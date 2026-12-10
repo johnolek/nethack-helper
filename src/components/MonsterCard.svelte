@@ -4,7 +4,7 @@
   import { attackEffects, damageText } from "../lib/monster-attacks";
   import { damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
-  import { cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { barColor, cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { colorClass, displayName, encyclopediaText, monsterHref, symbolText, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
@@ -60,7 +60,7 @@
     <svelte:element this={tipTag} type={tipType} class="mc-bar" data-tip={bar.tip}
       ><Icon name={bar.icon} /><span class="mc-bar-label">{bar.label}</span><span class="mc-bar-value">{bar.value}</span
       ><span class="mc-bar-track"
-        ><span class="mc-bar-fill" style:width="{bar.fill * 100}%"></span
+        ><span class="mc-bar-fill b-{barColor(bar)}" style:width="{bar.fill * 100}%"></span
         >{#if bar.mark !== undefined}<span class="mc-bar-mark" style:left="{bar.mark * 100}%"></span>{/if}</span
       ></svelte:element
     >
@@ -165,7 +165,7 @@
   .mc-bar-label { flex: none; width: 5ch; }
   .mc-bar-value { flex: none; width: 4ch; text-align: right; color: var(--hi); }
   .mc-bar-track { flex: 1; position: relative; height: 1em; padding: 1px; border: 1px solid var(--rule-hi); }
-  .mc-bar-fill { display: block; height: 100%; background: var(--ink); }
+  .mc-bar-fill { display: block; height: 100%; background: var(--b); }
   /* a mark the height of the track would not show on a filled bar */
   .mc-bar-mark { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--hi); }
   .mc-elbereth { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-top: 0.25rem; color: var(--mute); }
