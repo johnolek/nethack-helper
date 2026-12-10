@@ -28,6 +28,8 @@ export interface LevelNotes {
   /** Which flips the game may apply. Both unless given. */
   flips?: "none" | "leftRight";
   features?: Feature[];
+  /** Doors the level file adds to the map's walls */
+  cutDoors?: [x: number, y: number][];
   doors?: Mark[];
   spots?: Mark[];
   /** Squares that differ from game to game */
@@ -166,6 +168,50 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
       { terrain: "fountain", glyph: "{", text: "Fountains." },
       { text: "The up stairs are somewhere along the east edge." },
       { text: "Her building in the west cannot be dug." },
+    ],
+  },
+  "minetn-1": {
+    walls: "mines",
+    features: [["fountain", 16, 9], ["fountain", 25, 9], ["altar", 20, 13]],
+    cutDoors: [[5, 8], [9, 8], [13, 7], [22, 5], [27, 7], [31, 7], [5, 10], [9, 10], [15, 13], [25, 13], [31, 11]],
+    legend: [
+      { terrain: "altar", glyph: "_", text: "The temple's altar, now unaligned. No priest." },
+      { terrain: "fountain", glyph: "{", text: "Fountains." },
+      { terrain: "door", glyph: "+", text: "Doors, each in a random state: gone, broken, open, closed or locked." },
+      { terrain: "bars", glyph: "#", text: "Iron bars, the orcs' barricades." },
+      { text: "The up stairs are in the cave west of the town and the down stairs in the cave east of it." },
+    ],
+  },
+  "minetn-5": {
+    walls: "mines",
+    features: [["stairsUp", 1, 1], ["stairsDown", 46, 3], ["fountain", 50, 9], ["fountain", 10, 15], ["fountain", 66, 18], ["altar", 31, 3]],
+    spots: [["C", 26, 18], ["G", 63, 10], ["T", 58, 14], ["F", 6, 10]],
+    legend: [
+      { terrain: "stairsUp", glyph: "<", text: "Up stairs." },
+      { terrain: "stairsDown", glyph: ">", text: "Down stairs." },
+      { terrain: "altar", glyph: "_", text: "The temple, with its priest." },
+      { mark: "spot", label: "C", text: "Candle shop." },
+      { mark: "spot", label: "G", text: "General store." },
+      { mark: "spot", label: "T", text: "Tool shop." },
+      { mark: "spot", label: "F", text: "Food shop." },
+      { terrain: "fountain", glyph: "{", text: "Fountains. The squares around each are lit." },
+      { text: "The level is dark apart from the shops, the temple, the fountains and the houses in the north-east." },
+    ],
+  },
+  "minetn-6": {
+    walls: "mines",
+    features: [["altar", 35, 15]],
+    spots: [["C", 10, 10], ["T", 17, 7], ["G", 24, 4], ["F", 23, 14]],
+    legend: [
+      { terrain: "altar", glyph: "_", text: "The temple, with its priest." },
+      { mark: "spot", label: "C", text: "Candle shop." },
+      { mark: "spot", label: "T", text: "Tool shop." },
+      { mark: "spot", label: "G", text: "General store." },
+      { mark: "spot", label: "F", text: "Food shop." },
+      { terrain: "fountain", glyph: "{", text: "Fountains." },
+      { terrain: "tree", glyph: "#", text: "Trees." },
+      { maze: true, text: "Ordinary Mines cave, different each game." },
+      { text: "The town sits in the middle of the level. The up stairs are in the cave west of it and the down stairs in the cave east of it." },
     ],
   },
 };

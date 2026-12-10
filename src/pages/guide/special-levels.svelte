@@ -66,6 +66,24 @@
 </ul></li>
 </ul>
 <p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua · dat/minetn-4.lua · src/mklev.c dodoor()</p>
+<p>Three of the layouts are drawn from a fixed map. Town Square, Alley Town, College Town and Bazaar Town are built from rooms and have no map here.</p>
+<Tabs label="Minetown layouts">
+<TabPanel name="Orcish Town">
+<h4>Orcish Town</h4>
+<LevelMap level="minetn-1" label="Map of Orcish Town with its altar, fountains, doors and iron bars marked" />
+<p class="src">dat/minetn-1.lua des.map</p>
+</TabPanel>
+<TabPanel name="Grotto Town">
+<h4>Grotto Town</h4>
+<LevelMap level="minetn-5" label="Map of Grotto Town with its shops, temple and fountains marked" />
+<p class="src">dat/minetn-5.lua des.map</p>
+</TabPanel>
+<TabPanel name="Bustling Town">
+<h4>Bustling Town</h4>
+<LevelMap level="minetn-6" label="Map of Bustling Town with its shops, temple and fountains marked" />
+<p class="src">dat/minetn-6.lua des.map</p>
+</TabPanel>
+</Tabs>
 <h3>The Watch</h3>
 <ul>
 <li>Picking a door's lock (lock pick, credit card or key) while a peaceful watchman can see you:

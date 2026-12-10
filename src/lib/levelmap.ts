@@ -75,6 +75,8 @@ export function levelCells(name: string): Cell[][] {
     }),
   );
   for (const [kind, x, y] of level.features ?? []) rows[y][x].feature = kind;
+  // a door the level file cuts into a wall is drawn like a door that is part of the map
+  for (const [x, y] of level.cutDoors ?? []) rows[y][x].symbol = "+";
   const marksByKind: Record<MarkKind, Mark[]> = { door: level.doors ?? [], spot: level.spots ?? [], vary: level.varies ?? [] };
   for (const kind of Object.keys(marksByKind) as MarkKind[]) {
     for (const [label, x, y] of marksByKind[kind]) {
