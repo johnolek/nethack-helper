@@ -172,13 +172,17 @@ NH.roles = [
 </ul></li>
 <li>Bare-handed base damage: 1d4 for a martial artist, 1d2 for anyone else.</li>
 <li>Martial arts skill adds damage: Basic 3, Skilled 4, Expert 6, Master 7, Grand Master 9.</li>
+<li>With no weapon and no shield, a bare-handed attack can be followed by a second punch in the same action.
+<ul>
+<li>Chance: 20% at Skilled, 40% at Expert, 60% at Master, 80% at Grand Master.</li>
+</ul></li>
 <li>An unarmed hit for more than 1 damage can knock the monster back a square (<span class="msg">… staggers from your powerful strike!</span>).
 <ul>
 <li>Chance: 1% at Basic, rising 1% per skill level to 5% at Grand Master.</li>
 <li>Large and thick-skinned monsters are never knocked back.</li>
 </ul></li>
 </ul>
-<p class="src">src/uhitm.c find_roll_to_hit() · src/uhitm.c hmon_hitmon_barehands() · src/weapon.c weapon_dam_bonus() · src/uhitm.c hmon_hitmon_stagger()</p>
+<p class="src">src/uhitm.c find_roll_to_hit() · src/uhitm.c hmon_hitmon_barehands() · src/weapon.c weapon_dam_bonus() · src/uhitm.c hmon_hitmon_stagger() · src/uhitm.c double_punch()</p>
 
 <h2>Kicks and thrown weapons</h2>
 <ul>
