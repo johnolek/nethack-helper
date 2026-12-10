@@ -4,7 +4,7 @@
   import { damageText } from "../lib/monster-attacks";
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
-  import { barColor, cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { colorClass, displayName, encyclopediaText, monsterHref, symbolText, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
@@ -60,7 +60,7 @@
     <svelte:element this={tipTag} type={tipType} class="mc-bar" data-tip={bar.tip}
       ><Icon name={bar.icon} /><span class="mc-bar-label">{bar.label}</span><span class="mc-bar-value">{bar.value}</span
       ><span class="mc-bar-track"
-        ><span class="mc-bar-fill b-{barColor(bar)}" style:width="{bar.fill * 100}%"></span
+        ><span class="mc-bar-fill b-{bar.color}" style:width="{bar.fill * 100}%"></span
         >{#if bar.mark !== undefined}<span class="mc-bar-mark" style:left="{bar.mark * 100}%"></span>{/if}</span
       ></svelte:element
     >

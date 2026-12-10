@@ -184,52 +184,71 @@ export interface StatBar {
   fill: number;
   /** Where a reference mark sits, 0 to 1 */
   mark?: number;
+  color: BarColor;
   tip: string;
 }
 
-// A monster at speed 12, your own speed without intrinsic speed, fills half the bar
-const FULL_SPEED = 24;
+type BarColor = "green" | "yellow" | "red";
+
+/** Green for the low third of a bar, yellow for the middle, red for the top */
+export function fillColor(fill: number): BarColor {
+  if (fill < 1 / 3) return "green";
+  if (fill < 2 / 3) return "yellow";
+  return "red";
+}
+
+// Your own speed without intrinsic speed
+const PLAYER_SPEED = 12;
+
+/** Green for a monster slower than you, yellow for one as fast, red for a faster one */
+export function speedColor(speed: number): BarColor {
+  if (speed < PLAYER_SPEED) return "green";
+  if (speed === PLAYER_SPEED) return "yellow";
+  return "red";
+}
+
+const FULL_SPEED = 2 * PLAYER_SPEED;
 // 14 of the 385 monsters are above difficulty 30
 const FULL_DIFFICULTY = 30;
 
 export function statBars(monster: Monster): StatBar[] {
+  // monster AC runs from 10 down to -10
+  const acFill = Math.max(0, Math.min(1, (10 - monster.ac) / 20));
+  const magicResistanceFill = Math.min(1, monster.magicResistance / 100);
+  const difficultyFill = Math.min(1, monster.difficulty / FULL_DIFFICULTY);
   return [
     {
       icon: "run",
       label: "Speed",
       value: String(monster.speed),
       fill: Math.min(1, monster.speed / FULL_SPEED),
-      mark: 12 / FULL_SPEED,
+      mark: PLAYER_SPEED / FULL_SPEED,
+      color: speedColor(monster.speed),
       tip: `Speed ${monster.speed}. The mark is 12, your speed without intrinsic speed.`,
     },
     {
       icon: "shield",
       label: "AC",
       value: String(monster.ac),
-      // monster AC runs from 10 down to -10
-      fill: Math.max(0, Math.min(1, (10 - monster.ac) / 20)),
+      fill: acFill,
+      color: fillColor(acFill),
       tip: `Armor class ${monster.ac}. Lower is harder to hit. The bar fills as AC drops.`,
     },
     {
       icon: "sparkles",
       label: "MR",
       value: `${monster.magicResistance}%`,
-      fill: Math.min(1, monster.magicResistance / 100),
+      fill: magicResistanceFill,
+      color: fillColor(magicResistanceFill),
       tip: `Magic resistance ${monster.magicResistance}%: how often it resists wands and spells.`,
     },
     {
       icon: "stairs-down",
       label: "Diff",
       value: String(monster.difficulty),
-      fill: Math.min(1, monster.difficulty / FULL_DIFFICULTY),
+      fill: difficultyFill,
+      color: fillColor(difficultyFill),
       tip: `Difficulty ${monster.difficulty}. It can appear at random once (dungeon level + your level) ÷ 2 reaches ${monster.difficulty}. The bar is full at ${FULL_DIFFICULTY}.`,
     },
   ];
-}
-
-/** Green for the low third of a bar, yellow for the middle, red for the top */
-export function barColor(bar: StatBar): string {
-  if (bar.fill < 1 / 3) return "green";
-  if (bar.fill < 2 / 3) return "yellow";
-  return "red";
 }

@@ -23,6 +23,7 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 - The look: everything you operate is the game screen (monospace, the game's colours,
   inverse-video menu headings, square corners, 1px rules, no gradients or shadows);
   prose is set in a book serif. Keep it that way.
+- Every change to the monster card makes a monster easier to understand at a glance.
 
 ## Writing
 - Describe what the game does and what each choice costs. Avoid prescriptive tips

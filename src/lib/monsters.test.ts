@@ -4,7 +4,7 @@ import { corpseText, giftChance, corpseGifts } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
 import { cardEffects } from "./monster-card";
-import { barColor, ignoresElbereth } from "./monster-traits";
+import { fillColor, ignoresElbereth, speedColor } from "./monster-traits";
 import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
 
 function monster(slug: string) {
@@ -78,8 +78,13 @@ test("a minotaur ignores Elbereth", () => {
 });
 
 test("a bar is green when nearly empty and red when nearly full", () => {
-  const bar = { icon: "run" as const, label: "Speed", value: "3", fill: 0.125, tip: "" };
-  expect(barColor(bar)).toBe("green");
-  expect(barColor({ ...bar, fill: 0.5 })).toBe("yellow");
-  expect(barColor({ ...bar, fill: 0.75 })).toBe("red");
+  expect(fillColor(0.125)).toBe("green");
+  expect(fillColor(0.5)).toBe("yellow");
+  expect(fillColor(0.75)).toBe("red");
+});
+
+test("a speed bar is green below 12, yellow at 12 and red above", () => {
+  expect(speedColor(9)).toBe("green");
+  expect(speedColor(12)).toBe("yellow");
+  expect(speedColor(13)).toBe("red");
 });

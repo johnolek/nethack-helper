@@ -24,7 +24,7 @@
 <li><strong>Glyph:</strong> how it looks on the map, in its map color.</li>
 <li><strong>Sword:</strong> the HP it takes in one turn next to you if every attack hits, with the average. A <code>+</code> means its weapon adds more.</li>
 <li><strong>Heart:</strong> its hit points when created at its own level, with the average.</li>
-<li><strong>Bars:</strong> the box is the full range. The number sits before it. Green is the low third, yellow the middle, red the top.</li>
+<li><strong>Bars:</strong> the full possible range.</li>
 <li><strong>Speed:</strong> full at 24. The mark is 12, a character's speed without intrinsic speed.</li>
 <li><strong>AC:</strong> lower is harder to hit. Empty at 10, full at −10.</li>
 <li><strong>MR:</strong> magic resistance, how often it resists wands and spells. Full at 100.</li>
