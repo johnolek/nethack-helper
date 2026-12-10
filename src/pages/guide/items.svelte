@@ -13,27 +13,28 @@
 <li>Every item is blessed, uncursed or cursed.</li>
 <li>Worn cursed armor, rings, amulets and blindfolds <strong>cannot be taken off</strong>.</li>
 <li>A wielded cursed weapon is welded to your hand.</li>
-<li><strong>Altar:</strong> drop items on any altar while you can see.
+<li><strong>Pet:</strong> stepping onto a square with a cursed item gives a message such as <span class="msg">The kitten steps reluctantly onto a dagger.</span></li>
+<li>The <kbd>D</kbd> (drop several) menu and the take-out menu of a container have <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> entries: items known blessed, uncursed or cursed, and items of unknown status.</li>
+</ul>
+<h3>Dropping items on an altar</h3>
 <ul>
+<li>Drop items on any altar while you can see.</li>
 <li>Black flash: cursed.</li>
 <li>Amber flash: blessed.</li>
 <li>No flash: uncursed.</li>
-</ul></li>
-<li><strong>Pet:</strong> stepping onto a square with a cursed item gives a message such as <span class="msg">The kitten steps reluctantly onto a dagger.</span></li>
-<li><strong>Removing a curse:</strong>
+</ul>
+<h3>Removing a curse</h3>
 <ul>
 <li>Uncursed scroll of remove curse: uncurses what you wear and wield.</li>
 <li>Blessed scroll: uncurses everything you carry.</li>
 <li>Dipping a cursed item into holy water uncurses it.</li>
-</ul></li>
-<li><strong>Prayer:</strong>
+</ul>
+<h3>Praying with cursed items</h3>
 <ul>
 <li>A successful prayer fixes your worst major trouble.</li>
 <li>With more Luck and a better alignment record it also fixes minor troubles.</li>
 <li>Major trouble: cursed levitation, a cursed blindfold, a welded weapon that leaves you no free hand.</li>
 <li>Minor trouble: other cursed worn items.</li>
-</ul></li>
-<li>The <kbd>D</kbd> (drop several) menu and the take-out menu of a container have <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> entries: items known blessed, uncursed or cursed, and items of unknown status.</li>
 </ul>
 <p class="src">src/do_wear.c cursed() · src/do.c doaltarobj() · src/dogmove.c reluctantly · src/pray.c in_trouble() · src/read.c seffect_remove_curse() · src/potion.c H2Opotion_dip()</p>
 
@@ -69,16 +70,16 @@
 <li>Each wounded leg: 100 less.</li>
 <li>Over capacity: Burdened.</li>
 <li>Each further half of your capacity is one step: Stressed, Strained, Overtaxed, Overloaded.</li>
-<li>Speed lost:
+<li>A loadstone weighs 500.</li>
+<li>Every randomly generated loadstone is cursed.</li>
+<li>A cursed loadstone cannot be dropped.</li>
+</ul>
+<h3>Speed lost</h3>
 <ul>
 <li>Burdened: a quarter.</li>
 <li>Stressed: half.</li>
 <li>Strained: three quarters.</li>
 <li>Overtaxed: seven eighths.</li>
-</ul></li>
-<li>A loadstone weighs 500.</li>
-<li>Every randomly generated loadstone is cursed.</li>
-<li>A cursed loadstone cannot be dropped.</li>
 </ul>
 <p class="src">src/hack.c weight_cap() · src/hack.c calc_capacity() · src/allmain.c u_calc_moveamt() · src/do.c canletgo()</p>
 
@@ -110,54 +111,61 @@
 
 <h2>Things you meet early</h2>
 <ul>
-<li><strong>Lamps.</strong>
+<li><strong>Pick-axe.</strong> Apply it and pick a direction to dig. <kbd>&gt;</kbd> digs down.</li>
+<li><strong>Food.</strong> See <a href="#/guide/survival/eating">Eating</a>.</li>
+</ul>
+<h3>Lamps</h3>
 <ul>
 <li>A randomly generated "lamp": magic lamp 1 in 4, otherwise oil lamp.</li>
 <li>Base price: oil lamp 10, magic lamp 50.</li>
 <li>Rubbing a magic lamp wields it.</li>
 <li>Each rub releases a djinni 1 in 3. The lamp then becomes an oil lamp.</li>
 <li>The djinni grants a wish: blessed lamp 80%, uncursed 20%, cursed 5%.</li>
-</ul></li>
-<li><strong>Gray stones</strong> are luckstones, touchstones, flint and loadstones.
+</ul>
+<h3>Telling gray stones apart</h3>
 <ul>
+<li>Gray stones are luckstones, touchstones, flint and loadstones.</li>
 <li>A kicked loadstone gives <span class="msg">Thump!</span> and does not move.</li>
 <li>The others weigh 10 and slide when kicked.</li>
-</ul></li>
-<li><strong>Hawaiian shirt.</strong>
+</ul>
+<h3>Hawaiian shirt</h3>
 <ul>
 <li>A shirt, worn under body armor and a cloak.</li>
 <li>It is not body armor.</li>
-</ul></li>
-<li><strong>Stethoscope.</strong>
+</ul>
+<h3>Stethoscope</h3>
 <ul>
 <li>Applied at a monster: shows its level, hit points and Armor Class.</li>
 <li>Applied at a wall: finds a secret door or corridor there.</li>
 <li>The first use each turn takes no time.</li>
 <li>It does not show what a monster carries.</li>
-</ul></li>
-<li><strong>Unicorn horn.</strong>
+</ul>
+<h3>Unicorn horn</h3>
 <ul>
 <li>Applying an uncursed or blessed one fixes a random number of: sickness, blindness, hallucination, vomiting, confusion, stunning, deafness.</li>
 <li>Uncursed: none 35% of the time, at most three.</li>
 <li>Blessed: up to seven.</li>
 <li>Cursed: inflicts one of them.</li>
-</ul></li>
-<li><strong>Pick-axe.</strong> Apply it and pick a direction to dig. <kbd>&gt;</kbd> digs down.</li>
-<li><strong>Food.</strong> See <a href="#/guide/survival/eating">Eating</a>.</li>
 </ul>
 <p class="src">src/apply.c dorub() · src/potion.c djinni_from_bottle() · src/apply.c use_stethoscope() · src/apply.c use_unicorn_horn()</p>
 
 <h2>Bag of holding</h2>
 <ul>
 <li>The bag weighs 15.</li>
-<li>Weight of its contents:
+<li>Opening a cursed bag of holding: each item inside vanishes 1 in 13, every time.</li>
+<li>A luckstone affects Luck only in your main inventory.</li>
+<li>Taking an item out of a bag takes a turn.</li>
+<li>Fire and cold destroy potions and scrolls in your main inventory. They do not reach inside a bag.</li>
+<li>A leprechaun takes only gold in your main inventory.</li>
+<li>A temple priest asks for a larger donation the more gold you carry. Gold in a bag does not count.</li>
+</ul>
+<h3>Weight of its contents</h3>
 <ul>
 <li>Uncursed bag: half.</li>
 <li>Blessed: a quarter.</li>
 <li>Cursed: double.</li>
-</ul></li>
-<li>Opening a cursed bag of holding: each item inside vanishes 1 in 13, every time.</li>
-<li>Explosion:
+</ul>
+<h3>Explosion</h3>
 <ul>
 <li>Caused by putting in a wand of cancellation, a bag of tricks or another bag of holding.</li>
 <li>A container holding one of these sets it off too.</li>
@@ -165,13 +173,8 @@
 <li>Destroys the bag and the item you put in.</li>
 <li>Deals 6d6 damage to you.</li>
 <li>Each item that was inside vanishes 1 in 13. The rest scatter around you.</li>
-</ul></li>
-<li>A luckstone affects Luck only in your main inventory.</li>
-<li>Taking an item out of a bag takes a turn.</li>
-<li>Fire and cold destroy potions and scrolls in your main inventory. They do not reach inside a bag.</li>
-<li>A leprechaun takes only gold in your main inventory.</li>
-<li>A temple priest asks for a larger donation the more gold you carry. Gold in a bag does not count.</li>
-<li>Theft by a nymph or monkey:
+</ul>
+<h3>Theft by a nymph or monkey</h3>
 <ul>
 <li>Steals one inventory entry at random.</li>
 <li>Each worn piece of armor, ring or amulet counts five times.</li>
@@ -179,7 +182,6 @@
 <li>The bag is one entry however much it holds.</li>
 <li>A thief that takes the bag takes everything inside it.</li>
 <li>A killed thief drops what it stole.</li>
-</ul></li>
 <li>A mirror applied at a nymph who can see it: she takes the mirror and teleports away.</li>
 </ul>
 <p class="src">src/mkobj.c weight() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion() · src/steal.c steal()</p>
@@ -189,73 +191,74 @@
 <li>Monsters do not open containers lying on the floor.</li>
 <li>A monster that is neither mindless nor an animal can pick up an unlocked container and later take items out of it.</li>
 <li>Monsters leave locked containers and cursed bags of holding alone.</li>
-<li>A monster's carrying limit:
+<li>Monsters that collect objects (gnomes, dwarves, soldiers, nymphs and others) pick up weapons, armor, gems and food.</li>
+<li>Dwarves and leprechauns pick up gold.</li>
+<li>A key or lock pick applied while standing on a box or chest locks or unlocks it.</li>
+<li>A credit card only unlocks.</li>
+</ul>
+<h3>A monster's carrying limit</h3>
 <ul>
 <li>1,000 &times; its body weight &divide; 1,450 (a human's).</li>
 <li>Strong monster no heavier than a human: 1,000.</li>
 <li>Monster that is not strong: half that.</li>
 <li>Nymphs: no limit.</li>
-</ul></li>
 <li>Empty large box: weighs 350. Empty chest: 600.</li>
-<li>Monsters that collect objects (gnomes, dwarves, soldiers, nymphs and others) pick up weapons, armor, gems and food.</li>
-<li>Dwarves and leprechauns pick up gold.</li>
-<li>A key or lock pick applied while standing on a box or chest locks or unlocks it.</li>
-<li>A credit card only unlocks.</li>
-<li>Minetown:
+</ul>
+<h3>Picking locks in Minetown</h3>
 <ul>
 <li>A watchman who sees you picking the lock of a locked door yells a warning.</li>
 <li>Doing it again at the same door angers the Watch.</li>
 <li>Locking a door draws no warning.</li>
-</ul></li>
 </ul>
 <p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/mon.c max_mon_load() · src/monmove.c watch_on_duty() · src/lock.c pick_lock()</p>
 
 <h2>Drinking unknown potions</h2>
 <ul>
-<li><strong>Paralysis</strong>
-<ul>
-<li>Freezes you for 25&ndash;34 turns (blessed 13&ndash;22, cursed 37&ndash;46).</li>
-<li>Free action prevents it.</li>
-</ul></li>
-<li><strong>Sleeping</strong>
-<ul>
-<li>Sleep for the same number of turns as paralysis.</li>
-<li>Sleep resistance or free action prevents it.</li>
-</ul></li>
-<li><strong>Polymorph</strong>
-<ul>
-<li>Turns you into a random monster for a while.</li>
-<li>A form too big for your armor destroys your body armor and shirt. Your cloak falls off.</li>
-<li>Other forms can make body armor, gloves, boots or a helmet fall off.</li>
-</ul></li>
 <li><strong>Blindness</strong>: 250&ndash;449 turns from an uncursed potion.</li>
 <li><strong>Hallucination</strong>: 600&ndash;799 turns from an uncursed potion.</li>
 <li>A unicorn horn can cure blindness and hallucination.</li>
 <li><strong>Levitation:</strong> while levitating you cannot go down stairs.</li>
-<li><strong>Sickness</strong>
+<li><strong>Confusion</strong>: 16&ndash;22 turns from an uncursed potion.</li>
+</ul>
+<h3>Paralysis</h3>
+<ul>
+<li>Freezes you for 25&ndash;34 turns (blessed 13&ndash;22, cursed 37&ndash;46).</li>
+<li>Free action prevents it.</li>
+</ul>
+<h3>Sleeping</h3>
+<ul>
+<li>Sleep for the same number of turns as paralysis.</li>
+<li>Sleep resistance or free action prevents it.</li>
+</ul>
+<h3>Polymorph</h3>
+<ul>
+<li>Turns you into a random monster for a while.</li>
+<li>A form too big for your armor destroys your body armor and shirt. Your cloak falls off.</li>
+<li>Other forms can make body armor, gloves, boots or a helmet fall off.</li>
+</ul>
+<h3>Sickness</h3>
 <ul>
 <li>Lowers a random attribute by 3&ndash;6 and deals 1&ndash;10 damage (cursed 6&ndash;15).</li>
 <li>With poison resistance: attribute lowered by 1, 1&ndash;2 damage.</li>
 <li>Blessed: 1 damage.</li>
-</ul></li>
-<li><strong>Acid</strong>
+</ul>
+<h3>Acid</h3>
 <ul>
 <li>Deals 1d8 damage (blessed 1d4, cursed 2d8).</li>
 <li>Acid resistance prevents the damage.</li>
 <li>Cures stoning.</li>
-</ul></li>
-<li><strong>Booze</strong>
+</ul>
+<h3>Booze</h3>
 <ul>
 <li>Confuses you unless it is blessed.</li>
 <li>Cursed: also knocks you out for 1&ndash;15 turns.</li>
-</ul></li>
-<li><strong>Confusion</strong>: 16&ndash;22 turns from an uncursed potion.</li>
-<li><strong>Smoky potions</strong> (any potion whose appearance is &ldquo;smoky&rdquo;)
+</ul>
+<h3>Smoky and milky potions</h3>
 <ul>
+<li>A smoky potion is any potion whose appearance is &ldquo;smoky&rdquo;.</li>
 <li>Release a djinni instead of their effect 1 in 13.</li>
 <li>The odds become 1 in 15, then 1 in 17, and so on, for each djinni already created this game.</li>
 <li>The djinni grants a wish: blessed potion 80%, uncursed 20%, cursed 5%.</li>
-</ul></li>
 <li><strong>Milky potions</strong> release a ghost on the same odds, counted by ghosts created.</li>
 </ul>
 <p class="src">src/potion.c peffect_paralysis() · src/polyself.c break_armor() · src/potion.c peffect_sickness() · src/potion.c dodrink()</p>
@@ -323,13 +326,13 @@
 <ul>
 <li>Luck &minus;2 or lower: under 1%.</li>
 <li>Writing an unidentified type by name does not identify it.</li>
-<li>Blind:
+<li>A novel and the Book of the Dead cannot be written.</li>
+</ul>
+<h4>Blind</h4>
 <ul>
 <li>You cannot write a spellbook.</li>
 <li>A scroll succeeds 1 in 3 at Luck 0, even for a known type.</li>
 <li>A scroll that fails this way vanishes.</li>
-</ul></li>
-<li>A novel and the Book of the Dead cannot be written.</li>
 </ul>
 <p class="src">src/write.c dowrite() · src/rnd.c rnl() · src/trap.c water_damage() · src/spell.c known_spell()</p>
 <h3>Blessed or cursed results</h3>
@@ -345,12 +348,12 @@
 <li>Spellbooks cost 10 × level.</li>
 <li>Charges used: random, from half the cost up to cost − 1.</li>
 <li>A marker holding less than half the cost refuses: <span class="msg">Your marker is too dry to write that!</span></li>
-<li>A marker that runs dry part-way:
+</ul>
+<h4>A marker that runs dry part-way</h4>
 <ul>
 <li>The marker is left empty.</li>
 <li>A scroll is lost.</li>
 <li>A spellbook stays blank.</li>
-</ul></li>
 </ul>
 <p class="src">src/write.c cost() · src/write.c dowrite()</p>
 <h3>Other uses and limits</h3>
@@ -370,30 +373,30 @@
 <ul>
 <li>Reading, drinking or eating an unpaid item puts its price on your bill.</li>
 <li>Using an unpaid tool or zapping an unpaid wand adds a usage fee.</li>
-<li>Leaving the shop with unpaid goods:
+<li>A shopkeeper is a level 12 monster with speed 16 and two 4d4 weapon attacks.</li>
+<li>A shop with a locked door has <span class="msg">Closed for inventory</span> written in the dust outside.</li>
+<li>A shopkeeper blocks the door while you are invisible, riding, or carrying a pick-axe or dwarvish mattock.</li>
+<li>Fire that burns goods in a shop, such as from a scroll of fire, puts them on your bill.</li>
+<li>Items your pet carries out of the shop are free.</li>
+</ul>
+<h3>Leaving the shop with unpaid goods</h3>
 <ul>
 <li>An alarm sounds.</li>
 <li>The shopkeeper gets angry.</li>
 <li>The Keystone Kops arrive.</li>
 <li>Teleporting out with unpaid goods counts as leaving without paying.</li>
-</ul></li>
-<li>A shopkeeper is a level 12 monster with speed 16 and two 4d4 weapon attacks.</li>
-<li>A shop with a locked door has <span class="msg">Closed for inventory</span> written in the dust outside.</li>
-<li>Breaking a shop door:
+</ul>
+<h3>Breaking a shop door</h3>
 <ul>
 <li>The shopkeeper demands payment for the damage.</li>
 <li>Refusing or being unable to pay angers the shopkeeper.</li>
 <li>1 in 50 the shopkeeper gets angry whether or not you pay.</li>
-</ul></li>
-<li>A shopkeeper blocks the door while you are invisible, riding, or carrying a pick-axe or dwarvish mattock.</li>
-<li>Fire that burns goods in a shop, such as from a scroll of fire, puts them on your bill.</li>
-<li>Scroll of scare monster, when picked up:
+</ul>
+<h3>Scroll of scare monster, when picked up</h3>
 <ul>
 <li>Cursed, or uncursed and picked up before: turns to dust.</li>
 <li>Blessed: becomes uncursed.</li>
 <li>In a shop the dust goes on your bill.</li>
-</ul></li>
-<li>Items your pet carries out of the shop are free.</li>
 </ul>
 <p class="src">src/shk.c u_left_shop() · src/shk.c shk_move() · src/shk.c pay_for_damage() · Stealing from shops#Using your pet</p>
 

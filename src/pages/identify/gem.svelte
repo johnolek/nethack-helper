@@ -21,26 +21,26 @@
 <p class="src">src/o_init.c setgemprobs() · include/objects.h GEM("worthless piece of white glass"</p>
 
 <h2>Ways to tell</h2>
+<h3>Touchstone</h3>
 <ul>
-<li><strong>Touchstone:</strong> <code>#rub</code> the touchstone and choose the gem.
-<ul>
+<li><code>#rub</code> the touchstone and choose the gem.</li>
 <li>Glass: <span class="msg">You make scratch marks on the stone.</span></li>
 <li>Real gem: streaks in its own color, as in <span class="msg">You see red streaks on the stone.</span></li>
 <li>A blessed touchstone names the gem.</li>
 <li>A cursed touchstone shatters the gem 1 time in 5.</li>
 <li>Any other gray stone only gives scratch marks.</li>
-</ul></li>
-<li><strong>Engrave test:</strong> <kbd>E</kbd> and choose the gem.
+</ul>
+<h3>Engrave test</h3>
 <ul>
+<li><kbd>E</kbd> and choose the gem.</li>
 <li>A hard gem (marked "hard" in the table) engraves the floor.</li>
 <li>Glass is never hard.</li>
 <li>Glass and soft gems only write in the dust.</li>
-</ul></li>
-<li><strong>Shops:</strong>
+</ul>
+<h3>Shop prices</h3>
 <ul>
 <li>A shopkeeper prices unidentified glass as a valuable gem of that color.</li>
 <li>Shopkeepers offer 3 to 8 zorkmids for any unidentified gem.</li>
-</ul></li>
 </ul>
 <p class="src">src/apply.c use_stone() · src/engrave.c doengrave_sfx_item() · src/shk.c get_cost() · src/shk.c set_cost()</p>
 

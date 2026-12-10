@@ -3,12 +3,10 @@
 </script>
 
 <h2>Shops</h2>
-<ul>
-<li>Tourist below experience level 15:
+<h3>Tourist below experience level 15</h3>
 <ul>
 <li>Shopkeepers charge a third more.</li>
 <li>Shopkeepers buying offer a third of an item's base price instead of half.</li>
-</ul></li>
 <li>Same prices for anyone whose shirt shows with no body armor or cloak over it.</li>
 <li>Same prices for anyone wearing a dunce cap.</li>
 <li>See <a href="#/identify/price">Identify by price</a>.</li>

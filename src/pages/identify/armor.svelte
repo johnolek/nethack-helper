@@ -20,13 +20,13 @@
 <li>These four are generated cursed with a negative enchantment 9 times in 10.</li>
 <li>Other armor is generated cursed about 1 time in 8.</li>
 </ul></li>
-<li>Base prices within each group:
+</ul>
+<h3>Base prices within each group</h3>
 <ul>
 <li>Helmets: 10 for the plain helmet, 50 for the other three.</li>
 <li>Gloves: 8 for leather gloves, 50 for the other three.</li>
 <li>Cloaks: 50 for protection and displacement, 60 for invisibility and magic resistance.</li>
 <li>Boots: 8 for elven and kicking boots, 30 for fumble and levitation boots, 50 for the other three.</li>
-</ul></li>
 <li>Armor costs 10 more per point of positive enchantment.</li>
 </ul>
 <PriceCalculator itemClass="armor" />

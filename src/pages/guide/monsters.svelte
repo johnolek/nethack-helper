@@ -119,38 +119,39 @@
 
 <h2>Taming a pet</h2>
 <p>Each monster's page says whether it can be tamed and what it likes to eat.</p>
+<h3>Taming with food</h3>
 <ul>
-<li><strong>Food only tames 11 monsters:</strong> dogs, cats and horses, plus monkeys and apes.
-<ul>
+<li>Food only tames 11 monsters: dogs, cats and horses, plus monkeys and apes.</li>
 <li>The food has to be thrown at it with <kbd>t</kbd>.</li>
 <li>On the <a href="#/monsters">Monsters</a> page, <em>Tameable with food</em> lists them.</li>
-</ul></li>
-<li><strong>Dogs and cats</strong>:
+<li><strong>Monkeys and apes</strong>: bananas only.</li>
+</ul>
+<h3>Dogs and cats</h3>
 <ul>
 <li>Favorites: tripe rations, meatballs and meat sticks.</li>
 <li>Also tames them: a fresh meat corpse, or prepared food such as a food ration.</li>
 <li>Fruit and vegetables only make them peaceful.</li>
 <li>On a full-moon night, a dog refuses food 5 times in 6 and only turns peaceful.</li>
-</ul></li>
-<li><strong>Horses</strong> (pony, horse, warhorse):
+</ul>
+<h3>Horses (pony, horse, warhorse)</h3>
 <ul>
 <li>Favorites: apples and carrots.</li>
 <li>Also tames them: other fruit and vegetables, lichen corpses.</li>
 <li>Prepared food such as a food ration only makes them peaceful.</li>
 <li>Meat does neither.</li>
-</ul></li>
-<li><strong>Monkeys and apes</strong>: bananas only.</li>
-<li><strong>Most other monsters</strong> can be tamed with a scroll of taming, the charm monster spell or a magic harp.
+</ul>
+<h3>Most other monsters</h3>
 <ul>
+<li>Most other monsters can be tamed with a scroll of taming, the charm monster spell or a magic harp.</li>
 <li>Humans, demons, shopkeepers, guards and priests only become peaceful.</li>
 <li>Monsters with high magic resistance often resist.</li>
 <li>Each monster's page gives the chance.</li>
-</ul></li>
-<li><strong>Tameness:</strong> each time a pet eats, its tameness rises by 1, up to 20.
+</ul>
+<h3>Tameness</h3>
 <ul>
+<li>Each time a pet eats, its tameness rises by 1, up to 20.</li>
 <li>Pets that eat neither meat nor vegetables (most golems and undead, lights, vortices) never get hungry and never eat.</li>
 <li>Food cannot raise their tameness.</li>
-</ul></li>
 </ul>
 <p>More on pets, leashes and re-taming: <a href="#/guide/survival/taming">Taming</a> in the survival guide.</p>
 <p class="src">include/mondata.h define befriend_with_obj · src/dog.c dogfood() · src/dog.c tamedog() · src/dogmove.c dog_eat()</p>

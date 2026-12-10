@@ -208,17 +208,17 @@
 <p>Where speed comes from:</p>
 <ul>
 <li>Some roles start Fast or become Fast at an experience level. The intrinsics list on each role page says which.</li>
-<li><strong>Potion of speed:</strong>
+<li><strong>Wand of speed monster</strong> zapped at yourself: very fast for 50&ndash;74 turns. No intrinsic speed.</li>
+<li><strong>Speed boots:</strong> very fast while worn.</li>
+<li><strong>Haste self</strong> (the spell): very fast for 100&ndash;109 turns, or 160&ndash;169 with escape spell skill at Skilled or better. No intrinsic speed.</li>
+<li><strong>A quantum mechanic corpse</strong> flips intrinsic speed: gained if you lacked it, lost if you had it.</li>
+</ul>
+<h4>Potion of speed</h4>
 <ul>
 <li>Uncursed or blessed: permanent intrinsic speed (<span class="msg">Your quickness feels very natural.</span>).</li>
 <li>Also very fast for 100&ndash;109 turns, or 160&ndash;169 blessed.</li>
 <li>Cursed: very fast for 40&ndash;49 turns, nothing permanent.</li>
 <li>With wounded legs, an uncursed or blessed one only heals them, unless you are riding.</li>
-</ul></li>
-<li><strong>Wand of speed monster</strong> zapped at yourself: very fast for 50&ndash;74 turns. No intrinsic speed.</li>
-<li><strong>Speed boots:</strong> very fast while worn.</li>
-<li><strong>Haste self</strong> (the spell): very fast for 100&ndash;109 turns, or 160&ndash;169 with escape spell skill at Skilled or better. No intrinsic speed.</li>
-<li><strong>A quantum mechanic corpse</strong> flips intrinsic speed: gained if you lacked it, lost if you had it.</li>
 </ul>
 <p class="src">src/potion.c peffect_speed() · src/zap.c zapyourself() · src/spell.c spelleffects() · src/eat.c cpostfx()</p>
 
@@ -245,36 +245,37 @@
 <p class="src">include/optlist.h NHOPTC(runmode · src/hack.c runmode_delay_output() · src/options.c flags.paranoia_bits = PARANOID_PRAY · src/cmd.c dotravel()</p>
 
 <h2>How skills work</h2>
+<h3>Practice</h3>
 <ul>
-<li><strong>Practice comes from successful use.</strong>
-<ul>
+<li>Practice comes from successful use.</li>
 <li>A hit with a weapon, bare hands or martial arts: 1 practice in that skill.</li>
 <li>A hit whose base damage is only 1 does not count.</li>
 <li>A successful cast: the spell's level, added to its school.</li>
 <li>Riding: 1 for every 100 turns you move on a steed.</li>
 <li>Misses add nothing.</li>
-</ul></li>
-<li><strong>Advancing needs two things:</strong> enough practice, and enough free skill slots.
+</ul>
+<h3>Advancing</h3>
 <ul>
+<li>Advancing needs two things: enough practice, and enough free skill slots.</li>
 <li>Each experience level gained gives one slot.</li>
 <li>Each level lost takes one away.</li>
-</ul></li>
 <li>When both are met you see <span class="msg">You feel more confident in your weapon skills.</span> (or "spell casting skills", or "fighting skills").</li>
 <li>Skills do not advance until you type <code>#enhance</code> and pick the skill.</li>
 <li>Levels: Unskilled, Basic, Skilled, Expert, then Master and Grand Master for bare-handed combat and martial arts.</li>
 <li>Total practice to leave Unskilled, Basic, Skilled, Expert and Master: 20, 80, 180, 320 and 500.</li>
-<li>Slots to advance:
+<li><strong>Restricted</strong> skills cannot be trained and do not appear in <code>#enhance</code>.</li>
+<li>Each role has a maximum level for every skill.</li>
+</ul>
+<h3>Slots to advance</h3>
 <ul>
 <li>Weapon skills and two-weapon combat: 1 to reach Basic, 2 for Skilled, 3 for Expert.</li>
 <li>Every other skill (spell schools, bare-handed combat, martial arts, riding): 1 to reach Basic, 1 for Skilled, 2 for Expert, 2 for Master, 3 for Grand Master.</li>
-</ul></li>
-<li><strong>Restricted</strong> skills cannot be trained and do not appear in <code>#enhance</code>.</li>
-<li>Each role has a maximum level for every skill.</li>
-<li>A scroll of amnesia lowers 1 to 5 of your advanced skills by one level each, or 1 to 3 if blessed.
+</ul>
+<h3>Scroll of amnesia</h3>
 <ul>
+<li>A scroll of amnesia lowers 1 to 5 of your advanced skills by one level each, or 1 to 3 if blessed.</li>
 <li>Their slots come back.</li>
 <li>Each one's practice drops to fit its new level.</li>
-</ul></li>
 </ul>
 <p class="src">src/weapon.c use_skill() · src/weapon.c can_advance() · src/weapon.c slots_required() · src/weapon.c drain_weapon_skill()</p>
 </GuidePage>

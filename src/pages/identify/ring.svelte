@@ -15,25 +15,26 @@
 
 <h2>Before you put one on</h2>
 <ul>
-<li><strong>Curses:</strong>
+<li>Six rings have a +/− number: adornment, gain constitution, gain strength, increase accuracy, increase damage and protection.</li>
+<li>A negative number works against you.</li>
+</ul>
+<h3>Cursed rings</h3>
 <ul>
 <li>Dropped on an altar, a cursed ring gives a black flash.</li>
 <li>Hunger, aggravate monster, teleportation and polymorph: generated cursed 9 times in 10.</li>
 <li>Other rings without a +/− number: cursed 1 time in 10.</li>
 <li>Ring with a negative number: cursed at least 4 times in 5.</li>
 <li>A pet moving onto a square that holds a cursed object: <span class="msg">Your kitten steps reluctantly onto</span> followed by the top item there.</li>
-</ul></li>
-<li>Six rings have a +/− number: adornment, gain constitution, gain strength, increase accuracy, increase damage and protection.</li>
-<li>A negative number works against you.</li>
-<li><strong>Fountain:</strong> <code>#dip</code>ping a ring into a fountain rolls these.
+</ul>
+<h3>Dipping into a fountain</h3>
 <ul>
+<li><code>#dip</code>ping a ring into a fountain rolls these.</li>
 <li>4 times in 30: a cursed ring is uncursed. While you can see: <span class="msg">The water glows for a moment.</span></li>
 <li>On the same rolls, a ring that is not cursed: <span class="msg">A feeling of loss comes over you.</span></li>
 <li>1 time in 30: a ring that is not cursed becomes cursed, with no message.</li>
 <li>1 time in 30 each: a water demon, a water nymph, water moccasins.</li>
 <li>A dip that rusts an iron ring skips these rolls half the time.</li>
 <li>After the rolls the fountain dries up 1 time in 3.</li>
-</ul></li>
 </ul>
 <p class="src">src/do.c doaltarobj() · src/mkobj.c mksobj_init() · src/dogmove.c dog_move() · src/do_wear.c select_off() · src/fountain.c dipfountain()</p>
 
@@ -42,28 +43,28 @@
 <p class="src">include/objects.h RING("adornment"</p>
 
 <h2>Clues without a shop</h2>
+<h3>Ring messages</h3>
 <ul>
-<li>Ring messages when its number changes. Only the six numbered rings give them.
-<ul>
+<li>A ring gives a message when its number changes. Only the six numbered rings give them.</li>
 <li><span class="msg">Your ring spins clockwise for a moment.</span> The number went up.</li>
 <li><span class="msg">counterclockwise</span> The number went down.</li>
 <li>Scroll of charging: adds 1 (uncursed), 1 to 3 (blessed) or −1 to −2 (cursed).</li>
 <li>The ring explodes instead when its number is above a random roll of 0 to 6, or is −5 or lower.</li>
-</ul></li>
-<li><strong>Shock damage</strong>, such as a lightning bolt or an electric attack, can reach the rings you carry.
+</ul>
+<h3>Shock damage</h3>
 <ul>
+<li>Shock damage, such as a lightning bolt or an electric attack, can reach the rings you carry.</li>
 <li>Numbered ring: charged as if by an uncursed scroll 2 times in 3.</li>
 <li>Otherwise the ring turns to dust 1 time in 3.</li>
 <li>A ring of shock resistance is never affected.</li>
 <li>A worn ring under gloves that are not metal is never affected.</li>
 <li>Wearing or wielding an item that gives shock resistance protects your inventory 99 times in 100.</li>
-</ul></li>
-<li>Nutrition:
+</ul>
+<h3>Nutrition</h3>
 <ul>
 <li>Each worn ring uses 1 every 20 turns on average.</li>
 <li>A +0 numbered ring uses none, except a +0 ring of protection that is your only protection.</li>
 <li>Hunger, regeneration and conflict use 1 more every 2 turns on average.</li>
-</ul></li>
 </ul>
 <p class="src">src/read.c recharge() · src/zap.c maybe_destroy_item() · src/zap.c u_adtyp_resistance_obj() · src/eat.c gethungry()</p>
 

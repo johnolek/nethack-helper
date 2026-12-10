@@ -19,30 +19,31 @@
 <li>Restoring a saved game deletes the save file.</li>
 <li>A character that dies cannot be reloaded.</li>
 </ul></li>
-<li>To win:
+</ul>
+<h3>To win</h3>
 <ul>
 <li>Go down through the Dungeons of Doom (25 to 29 levels) and Gehennom below them (20 to 24 levels).</li>
 <li>Take the Amulet of Yendor.</li>
 <li>Carry it back up past level 1 and through the Elemental Planes.</li>
 <li>Offer it to your god on the Astral Plane.</li>
-</ul></li>
 <li>The <a href="#/guide/dungeon/top-to-bottom">Dungeon</a> page lists what is on the way.</li>
 </ul>
 <p class="src">NetHack · doc/Guidebook.txt once a saved game is restored · dat/dungeon.lua The Dungeons of Doom · doc/Guidebook.txt Offering the Amulet of Yendor to your god</p>
 
 <h2>Versions</h2>
 <ul>
-<li><strong>NetHack 5.0.0</strong>: released May 2, 2026.
-<ul>
-<li>Development began in 2015 and was shared publicly as it happened, under the label NetHack 3.7.</li>
-<li>The DevTeam skipped 4.0 and numbered it 5.0 so it could not be confused with existing variants.</li>
-<li>Over 3,100 fixes, changes and updated features.</li>
-<li>Among them: themed rooms, reworked Gehennom levels, accessibility improvements, an optional tutorial.</li>
-</ul></li>
 <li><strong>NetHack 3.6.7</strong>: the previous release, February 16, 2023.</li>
 <li>Many NetHack wiki pages still describe 3.6.</li>
 <li>5.0 changes often appear there as notes about NetHack 3.7.0.</li>
 <li>The item and monster tables on this site are generated from the 5.0 source code.</li>
+</ul>
+<h3>NetHack 5.0.0</h3>
+<ul>
+<li>Released May 2, 2026.</li>
+<li>Development began in 2015 and was shared publicly as it happened, under the label NetHack 3.7.</li>
+<li>The DevTeam skipped 4.0 and numbered it 5.0 so it could not be confused with existing variants.</li>
+<li>Over 3,100 fixes, changes and updated features.</li>
+<li>Among them: themed rooms, reworked Gehennom levels, accessibility improvements, an optional tutorial.</li>
 <li>Added in 5.0: the wand of stasis, amulets of guarding and flying, the helm of caution, shields of shock resistance and drain resistance, the silver mace, the chain lightning spell, gold dragons, displacer beasts and genetic engineers.</li>
 </ul>
 <p class="src">dat/history NetHack 5.0.0 was released · doc/fixes5-0-0.txt · NetHack 5.0.0 · Forum:Updating the wiki to 5.0.0</p>
@@ -62,13 +63,13 @@
 <li><a href="#options">Options</a> shows how to turn it on for chosen kinds of item.</li>
 <li><code>time</code>: shows the turn count on the status line. Off by default.</li>
 <li><code>showexp</code>: shows your experience points. Off by default.</li>
-<li>Picking up from a pile:
+</ul>
+<h3>Picking up from a pile</h3>
 <ul>
 <li><code>menustyle:full</code> (the default), <code>partial</code> or <code>combination</code>: <kbd>,</kbd> opens a menu of every item there.</li>
 <li><code>menustyle:traditional</code>: <kbd>,</kbd> first asks which kinds of item to consider.</li>
 <li>The answer can include <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> for blessed, uncursed, cursed and unknown status.</li>
 <li>It then asks about each matching item in turn.</li>
-</ul></li>
 </ul>
 <p class="src">doc/fixes5-0-0.txt change default value of autopickup · include/optlist.h NHOPTB(time · src/pickup.c pickup() · src/pickup.c query_classes()</p>
 
@@ -212,19 +213,19 @@
 <li>It drops by 1 each turn, moving or waiting.</li>
 <li>Each melee attack costs 1 more.</li>
 <li>Worn rings and amulets, regeneration, Hunger, Conflict and being Stressed or worse cost extra.</li>
-<li>What the status line shows:
-<ul>
-<li>Hungry: 150 or less.</li>
-<li>Weak: 50 or less.</li>
-<li>Fainting: 0 or less.</li>
-<li>Satiated: above 1000.</li>
-</ul></li>
 <li>Fainting lasts 10 turns plus 1 per 10 nutrition below 0.</li>
 <li>Below &minus;(100 + 10 &times; Con) you starve.</li>
 <li>Starting a meal while Satiated and passing 2000 nutrition chokes you to death.</li>
 <li>If you do not need to breathe, or 1 time in 20, you vomit instead.</li>
 <li>A food ration is 800 nutrition.</li>
 <li>A prayer that fixes your hunger sets nutrition back to 900.</li>
+</ul>
+<h3>What the status line shows</h3>
+<ul>
+<li>Hungry: 150 or less.</li>
+<li>Weak: 50 or less.</li>
+<li>Fainting: 0 or less.</li>
+<li>Satiated: above 1000.</li>
 </ul>
 <p class="src">src/eat.c gethungry() · src/eat.c newuhs() · src/eat.c choke() · src/pray.c fix_worst_trouble()</p>
 </GuidePage>

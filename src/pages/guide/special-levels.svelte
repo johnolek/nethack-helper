@@ -16,56 +16,58 @@
 <li>Entrance: a second down staircase on level 2, 3 or 4.</li>
 <li>8 or 9 levels deep.</li>
 <li>Open caves with no corridors.</li>
-<li>Each ordinary Mines level:
+</ul>
+<h3>Each ordinary Mines level</h3>
 <ul>
 <li>Lit or dark with equal chance.</li>
 <li>6 to 8 gnomes, a gnome lord, 2 dwarves.</li>
 <li>3 more random monsters from the gnome (<span class="g c-brown">G</span>) or dwarf (<span class="g c-red">h</span>) classes.</li>
-</ul></li>
-<li>Peacefulness of gnomes, dwarves and hobbits:
+</ul>
+<h3>Peacefulness of gnomes, dwarves and hobbits</h3>
 <ul>
 <li>Gnome or dwarf hero: all gnomes and dwarves peaceful.</li>
 <li>Other heroes: hostile unless it shares your alignment.</li>
 <li>Gnomes are neutral. Dwarves and hobbits are lawful.</li>
 <li>Same alignment, still hostile: gnome half the time, dwarf 1 time in 6.</li>
-</ul></li>
-<li>What dwarves carry:
+</ul>
+<h3>What dwarves carry</h3>
 <ul>
 <li>One dwarf in 4: a dwarvish iron helm ("hard hat"), a short sword, and either a mattock or an axe or spear with a shield.</li>
 <li>Of the others, 1 in 3: a pick-axe.</li>
 <li>Overall: pick-axe 1 dwarf in 4, mattock 1 in 8.</li>
-</ul></li>
 </ul>
 <p class="src">dat/minefill.lua · src/sp_lev.c case LVLINIT_MINES: · src/makemon.c peace_minded() · src/makemon.c m_initweap()</p>
 <h2>Minetown</h2>
 <ul>
 <li>The third or fourth level of the Mines: dungeon level 5 to 8.</li>
 <li>One of 7 layouts. Six have shops and a temple with a priest. The seventh is Orcish Town.</li>
-<li>Bustling Town:
+<li>The temple priest sells protection; see <a href="#/guide/basics/buying-protection">Buying protection</a>.</li>
+<li>Items dropped on the temple altar show whether they are cursed; see <a href="#/guide/dungeon/altars">Altars</a>.</li>
+</ul>
+<h3>Bustling Town</h3>
 <ul>
 <li>The only layout with trees: two, beside one of its fountains. Ordinary Mines levels have none.</li>
 <li>A candle shop, a tool shop, a general store, a food shop and a temple.</li>
 <li>Placed peaceful: 2 gnomes, 2 dwarves, a hobbit, a goblin, a kobold and a dog.</li>
 <li>Its other 8 gnomes, 3 gnome lords and 3 dwarves follow the usual peacefulness rule.</li>
-</ul></li>
-<li>Other layouts:
+</ul>
+<h3>Other layouts</h3>
 <ul>
 <li>Only the Watch, the shopkeepers and the priest start peaceful.</li>
 <li>Gnomes and dwarves follow the usual peacefulness rule.</li>
 <li>Town Square, Alley Town, College Town and Bazaar Town are one big walled town with ordinary rooms placed around it. The up and down stairs are each in one of those outer rooms, joined to the rest by corridors. Arriving by stairs puts you in a small closed room, not in the town.</li>
 <li>Each door of those rooms is secret 1 time in 8. A room whose walls show no doorway has secret doors; searching beside the wall finds them.</li>
-</ul></li>
-<li>The temple priest sells protection; see <a href="#/guide/basics/buying-protection">Buying protection</a>.</li>
-<li>Items dropped on the temple altar show whether they are cursed; see <a href="#/guide/dungeon/altars">Altars</a>.</li>
-<li>Orcish Town, the town after orcs sacked it:
+</ul>
+<h3>Orcish Town</h3>
 <ul>
+<li>The town after orcs sacked it.</li>
 <li>The shopkeepers are dead.</li>
 <li>No priest.</li>
 <li>The altar is unaligned.</li>
 <li>Hostile orcs fill the level.</li>
-</ul></li>
 </ul>
 <p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua · dat/minetn-4.lua · src/mklev.c dodoor()</p>
+<h3>Maps of Minetown</h3>
 <p>Three of the layouts are drawn from a fixed map. Town Square, Alley Town, College Town and Bazaar Town are built from rooms and have no map here.</p>
 <Tabs label="Minetown layouts">
 <TabPanel name="Orcish Town">
@@ -86,22 +88,23 @@
 </Tabs>
 <h3>The Watch</h3>
 <ul>
-<li>Picking a door's lock (lock pick, credit card or key) while a peaceful watchman can see you:
-<ul>
-<li>Each turn he notices 1 time in 3.</li>
-<li>First time for that door: <span class="msg">Hey, stop picking that lock!</span></li>
-<li>Next time: he arrests you and the whole Watch turns hostile.</li>
-</ul></li>
-<li>Kicking a door with a watchman in view:
-<ul>
-<li>Door breaks open: arrest at once.</li>
-<li>Door stays shut: <span class="msg">Hey, stop damaging that door!</span> the first time, an arrest the next.</li>
-</ul></li>
 <li>Digging into a town door, wall, fountain or tree: a warning, then an arrest.</li>
 <li>Zapping digging at one: arrest at once.</li>
 <li>Attacking a peaceful monster where a watchman can see you: <span class="msg">Halt!  You're under arrest!</span></li>
 <li>Killing hostile gnomes and dwarves gets no reaction.</li>
 <li>The knock spell and a wand of opening unlock doors with no reaction.</li>
+</ul>
+<h4>Picking a door's lock while a peaceful watchman can see you</h4>
+<ul>
+<li>A lock pick, a credit card and a key all count.</li>
+<li>Each turn he notices 1 time in 3.</li>
+<li>First time for that door: <span class="msg">Hey, stop picking that lock!</span></li>
+<li>Next time: he arrests you and the whole Watch turns hostile.</li>
+</ul>
+<h4>Kicking a door with a watchman in view</h4>
+<ul>
+<li>Door breaks open: arrest at once.</li>
+<li>Door stays shut: <span class="msg">Hey, stop damaging that door!</span> the first time, an arrest the next.</li>
 </ul>
 <p class="src">src/monmove.c watch_on_duty() · src/dokick.c watchman_door_damage() · src/dig.c watch_dig() · src/mon.c peacefuls_respond()</p>
 <h2>Mines' End</h2>
@@ -183,25 +186,25 @@
 
 <h2>Sokoban</h2>
 <p>A side branch named after the Japanese box-pushing puzzle game.</p>
-<ul>
-<li><strong>Getting there:</strong>
+<h3>Getting there</h3>
 <ul>
 <li>The level right after the Oracle has two up staircases. The extra one leads to Sokoban.</li>
 <li>The branch climbs through four levels.</li>
 <li>Each level has one of two fixed layouts.</li>
-</ul></li>
-<li><strong>The puzzle:</strong>
+</ul>
+<h3>The puzzle</h3>
 <ul>
 <li>Boulders pushed into the holes and pits clear the way. A filled hole becomes floor.</li>
 <li>A boulder cannot be pushed diagonally.</li>
 <li>You cannot squeeze diagonally between boulders.</li>
-</ul></li>
-<li><strong>Spare boulders:</strong>
+<li><strong>No flying over:</strong> levitating, flying, jumping or being thrown across a hole or pit drops you into it.</li>
+</ul>
+<h3>Spare boulders</h3>
 <ul>
 <li>Each level has 1 to 5 more boulders than holes and pits.</li>
 <li>A boulder pushed into a corner cannot be pushed out again.</li>
-</ul></li>
-<li><strong>Luck penalties, &minus;1 each:</strong>
+</ul>
+<h3>Luck penalties, &minus;1 each</h3>
 <ul>
 <li>Breaking a boulder (force bolt, wand of striking).</li>
 <li>Polymorphing a boulder.</li>
@@ -209,34 +212,32 @@
 <li>Squeezing onto a boulder's square.</li>
 <li>Stepping over a boulder as a giant.</li>
 <li>Dismounting onto a boulder.</li>
-</ul></li>
-<li><strong>No flying over:</strong> levitating, flying, jumping or being thrown across a hole or pit drops you into it.</li>
-<li><strong>Other rules:</strong>
+</ul>
+<h3>Other rules</h3>
 <ul>
 <li>No teleporting.</li>
 <li>The walls cannot be dug.</li>
 <li>Digging down works on every level except the entrance level, whose floor is hard. It costs no Luck and drops you to the level below.</li>
-</ul></li>
 <li><strong>Followers:</strong> a monster next to you when you change level comes along if it is a stalker: soldiers and the Watch, trolls, zombies, vampires, wraiths and most demons.</li>
-<li><strong>Rolling boulder traps (new in 5.0):</strong>
+</ul>
+<h3>Rolling boulder traps (new in 5.0)</h3>
 <ul>
 <li>They are in the goal corridors.</li>
 <li>Triggering one rolls a boulder along the corridor.</li>
 <li>They start with no boulder of their own.</li>
-</ul></li>
-<li><strong>Pets and those traps:</strong>
+</ul>
+<h3>Pets and those traps</h3>
 <ul>
 <li>5.0.0: pets treat the traps as dangerous.</li>
 <li>An unleashed pet steps onto a trap it has seen 1 time in 40. It can get stuck between two of them.</li>
 <li>A leashed pet steps onto it.</li>
 <li>5.0.1: monsters ignore these traps.</li>
-</ul></li>
-<li><strong>Loot:</strong>
+</ul>
+<h3>Loot</h3>
 <ul>
 <li>Every level: 4 food items, a ring and a wand.</li>
 <li>Entrance level: also 2 scrolls of earth.</li>
 <li>Top level: a treasure zoo (a room full of sleeping monsters and gold) and the prize.</li>
-</ul></li>
 <li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 3 times in 4 and the other 1 time in 4.</li>
 </ul>
 <p class="src">Sokoban · dat/soko1-1.lua bag of holding · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
@@ -336,29 +337,30 @@
 
 <h2>Medusa</h2>
 <ul>
-<li>Her level:
+<li>Eating her corpse turns you to stone.</li>
+</ul>
+<h3>Her level</h3>
 <ul>
 <li>Four layouts. On all of them her island lies across water from the up stairs.</li>
 <li>No teleporting on the level.</li>
 <li>She starts asleep on the down stairs.</li>
-</ul></li>
-<li>Her gaze:
+</ul>
+<h3>Her gaze</h3>
 <ul>
 <li>Stones you only if you can see her.</li>
 <li>Being blind protects you completely.</li>
 <li>Being invisible does not protect you.</li>
 <li>Reflection sends it back at her. The reflected gaze stones her if she can see you.</li>
-</ul></li>
 <li>Telepathy (from eating a floating eye corpse) shows you every monster with a mind while you are blind.</li>
-<li>A mirror applied toward her:
+</ul>
+<h3>A mirror applied toward her</h3>
 <ul>
 <li>Stones her if she is awake.</li>
 <li>Fails while you are invisible. She cannot see invisible: she <span class="msg">fails to notice your mirror</span>.</li>
 <li>Works while you are blindfolded.</li>
-</ul></li>
-<li>Eating her corpse turns you to stone.</li>
 </ul>
 <p class="src">Medusa · src/mhitu.c gazemu() · src/apply.c use_mirror() · include/mondata.h flesh_petrifies</p>
+<h3>Maps of Medusa's level</h3>
 <Tabs label="Medusa layouts">
 <TabPanel name="Layout 1">
 <h4>Layout 1</h4>
@@ -400,79 +402,81 @@
 </table>
 </div>
 <ul>
-<li><strong>Eels drown you even while you float.</strong>
+<li>Medusa's gaze works once she wakes; see <a href="#medusa">Medusa</a>.</li>
+</ul>
+<h4>Eels</h4>
 <ul>
+<li>Eels drown you even while you float.</li>
 <li>Giant eels, electric eels and the kraken attack from a water square next to you.</li>
 <li>One hit in 10 wraps around you.</li>
 <li>Once you are wrapped, its next hit drowns you.</li>
 <li>Levitation, flying, water walking and ice do not stop this.</li>
 <li>Magical breathing stops the drowning.</li>
 <li>An oilskin cloak, or a greased cloak or body armor if it is your outermost layer, makes them slip off. A cursed one works 2 times in 3.</li>
-</ul></li>
-<li>Medusa's gaze works once she wakes; see <a href="#medusa">Medusa</a>.</li>
 </ul>
 <p class="src">src/potion.c peffect_levitation() · src/zap.c start_melt_ice_timeout() · src/trap.c water_damage() · src/mhitu.c u_slip_free()</p>
 
 <h3>Digging down past the water</h3>
 <p>Medusa's level has no hard floor.</p>
 <ul>
-<li>Digging down on the up-stairs island:
+<li>Medusa stays alive. Climbing back up from the Castle puts you on her down stairs, where she starts asleep.</li>
+</ul>
+<h4>Digging down on the up-stairs island</h4>
 <ul>
 <li>A pick-axe or dwarvish mattock applied with <kbd>&gt;</kbd> as the direction, or a wand of digging zapped down.</li>
 <li>You fall to the Castle level and land on its west side, near its up stairs.</li>
-</ul></li>
-<li>A hole dug beside water can fill up and drop you in:
+</ul>
+<h4>A hole dug beside water</h4>
 <ul>
+<li>It can fill up and drop you in.</li>
 <li>One water square next to you: 1 in 2.</li>
 <li>Two: 2 in 3, and so on.</li>
 <li>No water on any of the eight sides: safe.</li>
-</ul></li>
-<li>Safe squares by layout:
+</ul>
+<h4>Safe squares by layout</h4>
 <ul>
 <li>Layouts 1 and 2: dozens near the up stairs.</li>
 <li>Layout 3: none on the up-stairs island.</li>
 <li>Layout 4: the up stairs are at a random spot in the east. Only the walled room there has any.</li>
-</ul></li>
-<li>Telling the layouts apart:
+</ul>
+<h4>Telling the layouts apart</h4>
 <ul>
 <li><strong>1:</strong> you arrive on an island in the west. Her walled building is in the middle of the map.</li>
 <li><strong>2:</strong> you arrive inside a dark walled hall in the west that also holds a titan and a gremlin.</li>
 <li><strong>3:</strong> you arrive on a small island at the top center. Trees everywhere.</li>
 <li><strong>4:</strong> you arrive in the east. Her palace with fountains is in the west. A kraken and a yellow dragon live there.</li>
-</ul></li>
-<li>Medusa stays alive. Climbing back up from the Castle puts you on her down stairs, where she starts asleep.</li>
 </ul>
 <p class="src">src/dungeon.c Can_dig_down() · src/dig.c fillholetyp() · dat/castle.lua dir="down" · dat/medusa-4.lua stair-up</p>
 
 <h3>Getting the crossing items</h3>
 <ul>
-<li><strong>Digging tools:</strong>
+<li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 1 time in 4 (3 in 4 on layout 2).</li>
+</ul>
+<h4>Digging tools</h4>
 <ul>
 <li>A dwarf carries a pick-axe 1 time in 4, a mattock 1 time in 8.</li>
 <li>Shopkeepers will not let you in while you carry a pick-axe or mattock.</li>
-</ul></li>
-<li><strong>The engrave test:</strong>
+</ul>
+<h4>The engrave test</h4>
 <ul>
 <li>Engraving with a wand of digging identifies it.</li>
 <li>Wand of cold: <span class="msg">A few ice cubes drop from the wand.</span></li>
 <li>A monster that zaps a cold ray at you drops the wand when you kill it.</li>
-</ul></li>
-<li><strong>Shop prices:</strong>
+</ul>
+<h4>Shop prices</h4>
 <ul>
 <li>Boots at base 30: levitation or fumble.</li>
 <li>Boots at base 50: water walking, speed or jumping.</li>
 <li>Potions and rings at base 200 include levitation.</li>
 <li>See the <a href="#/identify/price">price calculator</a>.</li>
-</ul></li>
-<li><strong>Curses:</strong>
+</ul>
+<h4>Curses</h4>
 <ul>
 <li>An altar shows whether boots or a ring are cursed.</li>
 <li>While levitating you cannot go downstairs or pick anything up.</li>
 <li>Cursed levitation boots or a cursed ring of levitation will not come off.</li>
 <li>Prayer counts them as major trouble.</li>
 <li>Remove curse frees them.</li>
-</ul></li>
-<li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 1 time in 4 (3 in 4 on layout 2).</li>
 </ul>
 <p class="src">src/makemon.c m_initweap() · src/engrave.c ice cubes · src/pray.c TROUBLE_CURSED_LEVITATION · dat/medusa-2.lua levitation boots</p>
 </GuidePage>

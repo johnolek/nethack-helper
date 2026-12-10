@@ -10,12 +10,12 @@
 <ul>
 <li>Pick-axe applied sideways: digs through rock and most walls.</li>
 <li>Applied downward (<kbd>&gt;</kbd>): digs a hole through the floor to the level below.</li>
-<li>Cannot be dug through:
+<li>A shopkeeper blocks the door while you carry a pick-axe (<span class="msg">Will you please leave your pick-axe outside?</span>).</li>
+</ul>
+<h3>Cannot be dug through</h3>
 <ul>
 <li>The bottom level of each dungeon branch.</li>
 <li>Levels with a hard floor, including the Sokoban entry level and every quest home level.</li>
-</ul></li>
-<li>A shopkeeper blocks the door while you carry a pick-axe (<span class="msg">Will you please leave your pick-axe outside?</span>).</li>
 </ul>
 <p class="src">src/dungeon.c Can_dig_down() · dat/soko4-1.lua hardfloor · dat/Arc-strt.lua hardfloor · src/shk.c u_entered_shop()</p>
 

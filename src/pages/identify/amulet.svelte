@@ -9,31 +9,32 @@
 
 <h2>Before you put one on</h2>
 <ul>
-<li><strong>Curses</strong> show on an altar.
+<li>Change switches your sex and then disintegrates.</li>
+</ul>
+<h3>Cursed amulets</h3>
 <ul>
+<li>Curses show on an altar.</li>
 <li>Strangulation, change and restful sleep: generated cursed 9 times in 10.</li>
 <li>Other amulets: cursed 1 time in 20.</li>
-</ul></li>
-<li>Strangulation:
+</ul>
+<h3>Amulet of strangulation</h3>
 <ul>
 <li><span class="msg">It constricts your throat!</span></li>
 <li>Kills you 6 turns later.</li>
 <li><kbd>R</kbd> removes it if it is not cursed.</li>
 <li>Counts as major trouble when you pray. A successful prayer removes the amulet.</li>
-</ul></li>
-<li>Restful sleep:
+</ul>
+<h3>Amulet of restful sleep</h3>
 <ul>
 <li>Puts you to sleep for 1 to 20 turns at a time, up to 100 turns apart.</li>
 <li>Sleep resistance prevents it.</li>
-</ul></li>
-<li>Change switches your sex and then disintegrates.</li>
-<li>Amulet of Yendor:
+</ul>
+<h3>Amulet of Yendor</h3>
 <ul>
 <li>The real one is carried by the high priest in the Sanctum.</li>
 <li>Some player monsters carry the cheap plastic imitation.</li>
 <li>A real Amulet left in a bones file becomes an imitation.</li>
 <li>The imitation has base price 0. Shopkeepers will not buy it.</li>
-</ul></li>
 </ul>
 <p class="src">src/mkobj.c mksobj_init() · src/do_wear.c Amulet_on() · src/pray.c fix_worst_trouble() · src/priest.c priestini()</p>
 

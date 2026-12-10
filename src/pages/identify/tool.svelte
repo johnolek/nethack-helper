@@ -15,32 +15,32 @@
 
 <h2>Tests without a shop</h2>
 <h3>Bags</h3>
-<ul>
-<li><code>#loot</code> a bag lying on the floor:
+<h4><code>#loot</code> a bag lying on the floor</h4>
 <ul>
 <li>Bag of tricks: <span class="msg">It develops a huge set of teeth and bites you!</span> It deals 1 to 10 damage and is identified.</li>
 <li>A bag that opens normally is a sack (base 2), an oilskin sack or a bag of holding (both base 100).</li>
 <li>Bags of holding are generated four times as often as oilskin sacks.</li>
-</ul></li>
-<li>A bag of tricks starts with 3 to 20 charges.
+</ul>
+<h4>Bag of tricks</h4>
 <ul>
+<li>A bag of tricks starts with 3 to 20 charges.</li>
 <li>Applying a carried one uses a charge and makes a monster appear next to you; 1 time in 23 it makes 2 to 8.</li>
 <li><code>#tip</code>ping it uses up every charge at once, one monster per charge.</li>
 <li>With no charges left: <span class="msg">Nothing happens.</span></li>
-</ul></li>
-<li>A bag of holding blows up when one of these is put into it: a bag of holding, a charged bag of tricks, a charged wand of cancellation.
+</ul>
+<h4>Bag of holding</h4>
 <ul>
+<li>A bag of holding blows up when one of these is put into it: a bag of holding, a charged bag of tricks, a charged wand of cancellation.</li>
 <li>The bag and the item put in are destroyed.</li>
 <li>Each item that was inside is lost 1 time in 13 and otherwise scattered around you.</li>
-</ul></li>
-<li><code>#dip</code>ping a bag into a fountain:
+</ul>
+<h4><code>#dip</code>ping a bag into a fountain</h4>
 <ul>
 <li>Oilskin sack: <span class="msg">The water cannot get into your bag.</span> It is identified.</li>
 <li>A cursed oilskin sack lets the water in 1 time in 3.</li>
 <li>Water that gets into a bag: <span class="msg">Some water gets into your bag!</span> It can blank the scrolls and spellbooks inside and dilute the potions.</li>
 <li>Half the time the dip then rolls a fountain effect.</li>
 <li>That roll curses the bag 1 time in 30 and dries up the fountain 1 time in 3.</li>
-</ul></li>
 </ul>
 <p class="src">src/pickup.c do_loot_cont() · src/makemon.c bagotricks() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion() · src/fountain.c dipfountain() · src/trap.c water_damage()</p>
 
@@ -56,13 +56,13 @@
 <h3>Whistles</h3>
 <ul>
 <li>Both whistles are base 10.</li>
-<li>Applying one:
+<li>A magic whistle brings your pets next to you.</li>
+</ul>
+<h4>Applying one</h4>
 <ul>
 <li><span class="msg">You produce a high whistling sound.</span> Tin whistle.</li>
 <li><span class="msg">shrill</span> in place of high: cursed tin whistle.</li>
 <li><span class="msg">You produce a strange whistling sound.</span> Magic whistle.</li>
-</ul></li>
-<li>A magic whistle brings your pets next to you.</li>
 </ul>
 <p class="src">src/apply.c use_whistle() · src/apply.c use_magic_whistle()</p>
 

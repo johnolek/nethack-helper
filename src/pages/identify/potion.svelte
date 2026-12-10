@@ -36,33 +36,35 @@
 <h2>Other ways to tell</h2>
 <ul>
 <li><strong>Altar:</strong> amber flash for a blessed potion, black flash for a cursed one.</li>
-<li><strong>Clear potions</strong> are water.
+</ul>
+<h3>Clear potions</h3>
 <ul>
+<li>Clear potions are water.</li>
 <li>Blessed: holy water.</li>
 <li>Cursed: unholy water.</li>
-</ul></li>
-<li><strong>Dipping into uncursed water</strong> dilutes a potion.
+</ul>
+<h3>Dipping into uncursed water</h3>
 <ul>
+<li>Dipping into uncursed water dilutes a potion.</li>
 <li>Dipping a diluted potion turns it into uncursed water.</li>
 <li>A potion of acid is destroyed.</li>
-</ul></li>
-<li><strong>Holy water:</strong>
+</ul>
+<h3>Holy water</h3>
 <ul>
 <li>A successful prayer on an altar of your own alignment turns the potions of water on that altar into holy water.</li>
 <li>Dipping a cursed item into holy water uncurses it.</li>
 <li>Dipping an uncursed item blesses it.</li>
-</ul></li>
-<li><strong>Oil:</strong>
+</ul>
+<h3>Oil</h3>
 <ul>
 <li>Applying an unknown potion lights it if it is oil.</li>
 <li>Any other potion: <span class="msg">Sorry, I don't know how to use that.</span></li>
-</ul></li>
-<li><strong>Monsters:</strong>
+</ul>
+<h3>Monsters</h3>
 <ul>
 <li>Healing, extra healing, full healing, polymorph and gain level are identified when you see a monster drink one.</li>
 <li>Cursed gain level: the game only asks you to name the potion.</li>
 <li>Invisibility is identified when you see the monster turn invisible.</li>
 <li>Speed is identified when you see the monster speed up.</li>
-</ul></li>
 </ul>
 <p class="src">src/do.c doaltarobj() · src/potion.c H2Opotion_dip() · src/pray.c water_prayer() · src/apply.c apply_ok() · src/muse.c use_defensive() · src/muse.c use_misc()</p>
