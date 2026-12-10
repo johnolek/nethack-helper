@@ -105,5 +105,5 @@
 <li><strong>Artifacts:</strong> see <a href="#/guide/artifacts/wishing-and-naming">Wishing and naming</a>.</li>
 <li>The Amulet of Yendor comes out as a cheap plastic imitation. The Candelabrum comes out as a candle, the Bell of Opening as a plain bell, the Book of the Dead as a blank spellbook and a magic lamp as an oil lamp.</li>
 </ul>
-<p class="src">src/objnam.c readobjnam() · src/objnam.c d.cnt < rnd(6) · src/objnam.c d.spe > rnd(5) · src/objnam.c d.typ = FAKE_AMULET_OF_YENDOR · src/zap.c MAXWISHTRY</p>
+<p class="src">src/objnam.c readobjnam() · src/objnam.c explicitly asking for 1 might · src/objnam.c d.spe > rnd(5) · src/objnam.c d.typ = FAKE_AMULET_OF_YENDOR · src/zap.c MAXWISHTRY</p>
 </GuidePage>
