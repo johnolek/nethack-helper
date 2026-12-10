@@ -22,7 +22,8 @@
 
 <script lang="ts">
   // A special level's map, drawn as tiles or as text, with buttons to flip it
-  import { cellTile, flipped, LEVELS, levelCells, textRuns, type Cell, type LegendEntry, type MarkKind } from "../lib/levelmap";
+  import { LEVEL_NOTES, type LegendEntry, type MarkKind } from "../data/level-notes";
+  import { cellTile, flipped, levelCells, textRuns, TILES, type Cell } from "../lib/levelmap";
   import Tile from "./Tile.svelte";
 
   interface Props {
@@ -39,7 +40,7 @@
   let flippedTopBottom = $state(false);
   let canvas: HTMLCanvasElement;
 
-  const details = $derived(LEVELS[level]);
+  const details = $derived(LEVEL_NOTES[level]);
   const rows = $derived(flipped(levelCells(level), flippedLeftRight, flippedTopBottom));
 
   function drawTile(context: CanvasRenderingContext2D, image: HTMLImageElement, tile: number, x: number, y: number): void {
@@ -101,8 +102,8 @@
     <span class={["lm-key", "lm-rock-key", { "lm-rock-black": drawnAs === "tiles" }]} aria-label={drawnAs === "tiles" ? "Black" : "Blank"}></span>
   {:else if entry.maze}
     <span class="lm-key lm-maze-key" aria-label="Shaded">{drawnAs === "tiles" ? "" : "-.-"}</span>
-  {:else if entry.tile && drawnAs === "tiles"}
-    <span class="lm-key"><Tile tile={entry.tile} size={20} /></span>
+  {:else if entry.terrain && drawnAs === "tiles"}
+    <span class="lm-key"><Tile tile={TILES[entry.terrain]} size={20} /></span>
   {:else if entry.glyph}
     <span class="lm-key g">{entry.glyph}</span>
   {:else}
