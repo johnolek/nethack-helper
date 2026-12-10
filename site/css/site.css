@@ -536,9 +536,9 @@ h3.branch { margin: 1.8rem 0 0.2rem; padding: 0 0.5rem; background: var(--sel-bg
   dl.facts dd { margin-bottom: 0.5rem; }
 }
 @media (max-width: 600px) {
-  /* a wrapper that scrolls sideways is its headings' scroll container, so they cannot stick to the window */
-  .table-wrap { overflow-x: auto; }
-  thead th { position: static; }
+  /* a wrapper that scrolls sideways is its headings' scroll container, so a long table
+     scrolls inside the wrapper and its headings stick to the wrapper's top */
+  .table-wrap { overflow: auto; max-height: 85vh; }
 }
 @media print {
   #side, .filterbar, .calc, .tabs, .search-bar { display: none; }
