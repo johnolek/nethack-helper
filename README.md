@@ -43,9 +43,14 @@ npm run build    # the published site, in dist/
       pages/                hand-written pages, one Svelte file each. A file's path is its
                             address: pages/guide/basics.svelte is #/guide/basics
       role-notes/           hand-written notes for each role, shown on the role's page
-      data/item-notes.ts    hand-written item notes, engrave and sink messages
-      data/monster-notes.ts hand-written monster notes (what it does, its corpse)
-      data/generated/       GENERATED JSON: objects, monsters, roles, encyclopedia text,
+      data/                 the game's data and the hand-written notes beside it
+        game-data.ts        the shapes the generator and the site share
+        item-notes.ts       hand-written item notes, engrave and sink messages
+        monster-notes.ts    hand-written monster notes (what it does, its corpse)
+        level-notes.ts      the marks and legends of the special level maps
+        starting-kit-extras.ts
+                            the chance of each thing a role may start with beyond its kit
+        generated/          GENERATED JSON: objects, monsters, roles, encyclopedia text,
                             level maps, and the line behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
     scripts/                the data tools, run with node
@@ -66,6 +71,10 @@ npm run build    # the published site, in dist/
 - **A role note**: edit the role's file in `src/role-notes/`.
 - **An item note**: edit `src/data/item-notes.ts`. Keys are the item names used in
   `objects.json`.
+- **A level's notes**: edit `src/data/level-notes.ts`. Keys are the level files' names in
+  `nethack-git/dat`.
+- **A role's kit extras**: edit `src/data/starting-kit-extras.ts`. Keys are the role names
+  used in `roles.json`.
 - **Sources**: every section of a page ends with `<p class="src">…</p>`, every note has
   a `src: '…'` field, and a component lists its own with `<Sources refs="…" />`. Each
   lists references joined by ` · `. A reference is a NetHack wiki page title (optionally
