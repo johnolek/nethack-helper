@@ -66,7 +66,7 @@ NH.addContent("guide/monsters", { title: "Monsters and pets", route: "guide/mons
 <li>After breathing at you it needs a rest only 1 time in 3: 8 to 25 turns. The other 2 times in 3 it can breathe again next turn.</li>
 <li>The ray can bounce off walls. Negative AC does not reduce its damage.</li>
 </ul>
-<p class="src">src/mhitu.c mattacku() AT_BREA · src/mthrowu.c breamm() · src/mthrowu.c linedup()</p>
+<p class="src">src/mhitu.c mattacku() · src/mthrowu.c breamm() · src/mthrowu.c linedup()</p>
 
 <h3>Monsters that hold you</h3>
 <ul>
