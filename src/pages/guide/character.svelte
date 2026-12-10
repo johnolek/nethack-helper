@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Your character";
-  export const summary = "Attributes, exercise, intrinsics and resistances";
+  export const summary = "Attributes, exercise, intrinsics, alignment record and crowning";
 </script>
 
 <script lang="ts">
@@ -153,4 +153,80 @@
 <li>A gremlin that hits you at night can take one intrinsic away.</li>
 </ul>
 <p class="src">src/eat.c should_givit() · src/eat.c temp_givit() · src/eat.c intrinsic_possible() · src/eat.c corpse_intrinsic() · src/pray.c gcrownu() · src/sit.c attrcurse()</p>
+
+<h2>Alignment record</h2>
+<ul>
+<li>Your alignment (lawful, neutral or chaotic) is fixed when the game starts. It decides your god.</li>
+<li>The alignment record is a hidden number for how well you have kept to it. It starts at 10 or at 0, depending on your role.</li>
+<li>It can rise no higher than 10 + turns played &divide; 200. Nothing stops it falling.</li>
+<li>Enlightenment, from a wand or potion, describes it:</li>
+</ul>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Record</th><th>You are</th></tr></thead>
+<tbody>
+<tr><td>20 or more</td><td>piously aligned</td></tr>
+<tr><td>14 to 19</td><td>devoutly aligned</td></tr>
+<tr><td>9 to 13</td><td>fervently aligned</td></tr>
+<tr><td>4 to 8</td><td>stridently aligned</td></tr>
+<tr><td>3</td><td>aligned</td></tr>
+<tr><td>1 or 2</td><td>haltingly aligned</td></tr>
+<tr><td>0</td><td>nominally aligned</td></tr>
+<tr><td>&minus;1 to &minus;3</td><td>strayed</td></tr>
+<tr><td>&minus;4 to &minus;8</td><td>sinned</td></tr>
+<tr><td>&minus;9 or less</td><td>transgressed</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Alignment record · include/align.h ALIGNLIM · src/attrib.c adjalign() · src/insight.c piousness()</p>
+
+<h3>What changes it</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Act</th><th class="num">Change</th></tr></thead>
+<tbody>
+<tr><td>Killing a hostile monster whose alignment is on the other side from yours</td><td class="num">+ the size of its alignment</td></tr>
+<tr><td>Killing a hostile monster on your side</td><td class="num">+ the size of its alignment, at least 3</td></tr>
+<tr><td>Killing an always-hostile monster on the other side</td><td class="num">+ the size of its alignment, at least 5</td></tr>
+<tr><td>Killing an always-hostile monster on your side</td><td class="num">0</td></tr>
+<tr><td>Attacking a peaceful monster</td><td class="num">&minus;1</td></tr>
+<tr><td>Killing a peaceful monster</td><td class="num">&minus;5, then &minus;3 &times; the size of its alignment (at least &minus;9) if it is on your side</td></tr>
+<tr><td>Killing a monster that is always peaceful, while it is peaceful</td><td class="num">&minus;5, then &minus;3 &times; the size of its alignment (at least &minus;15)</td></tr>
+<tr><td>Killing your pet</td><td class="num">&minus;15</td></tr>
+<tr><td>Attacking a monster while standing on Elbereth</td><td class="num">&minus;5</td></tr>
+<tr><td>Praying with a record below 2 and no major trouble</td><td class="num">+1</td></tr>
+<tr><td>Praying on another god&rsquo;s altar</td><td class="num">&minus;1</td></tr>
+<tr><td>Killing your quest nemesis</td><td class="num">+ a quarter of the current limit</td></tr>
+<tr><td>Killing a quest guardian</td><td class="num">&minus; an eighth of the current limit</td></tr>
+<tr><td>Killing a priest of your own god</td><td class="num">&minus;2, and you lose bought protection</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>A monster&rsquo;s alignment is on its card: the number after L, N or C.</li>
+<li>Several roles have rules of their own. They are on the role&rsquo;s page.</li>
+</ul>
+<p class="src">src/makemon.c set_malign() · src/mon.c xkilled() · src/mon.c setmangry() · src/pray.c pleased()</p>
+
+<h3>What it decides</h3>
+<ul>
+<li>Below 0: prayer fails, and artifacts of your own alignment resist you.</li>
+<li>Below 4: a successful prayer does less. See <a href="#/guide/survival/what-your-god-fixes">What your god fixes</a>.</li>
+<li>Above 8: a guardian angel joins you on the Astral Plane.</li>
+<li>20 or more: your quest leader lets you in, and a prayer can crown you.</li>
+<li>The higher it is, the more often monsters of your alignment are generated peaceful.</li>
+</ul>
+<p class="src">src/pray.c can_pray() · src/artifact.c touch_artifact() · src/minion.c gain_guardian_angel() · include/quest.h MIN_QUEST_ALIGN · src/makemon.c peace_minded()</p>
+
+<h3>Crowning</h3>
+<ul>
+<li>A prayer made when you are in no trouble, or one that fixed every trouble, can bring a further favor.</li>
+<li>With Luck 10 or more and a record of 20 or more, that favor can be a crowning. It happens once.</li>
+<li>You gain see invisible and resistance to fire, cold, shock, sleep and poison.</li>
+<li>Lawful: <span class="msg">I crown thee... The Hand of Elbereth!</span> A long sword you are wielding becomes Excalibur.</li>
+<li>Neutral: <span class="msg">Thou shalt be my Envoy of Balance!</span> Vorpal Blade appears if it does not exist yet.</li>
+<li>Chaotic: <span class="msg">Thou art chosen to steal souls for My Glory!</span> Stormbringer appears if it does not exist yet.</li>
+<li>From then on each successful prayer adds a further large random amount to your prayer timeout.</li>
+</ul>
+<p class="src">src/pray.c gcrownu() · src/pray.c pleased() · src/pray.c kick_on_butt</p>
 </GuidePage>
