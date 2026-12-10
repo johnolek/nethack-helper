@@ -112,34 +112,32 @@
 <p class="src">src/role.c const struct Race races · src/makemon.c peace_minded() · include/mondata.h race_peaceful · src/sp_lev.c create_monster()</p>
 
 <h2>Other differences</h2>
-<ul>
-<li><strong>Elf:</strong>
+<h3>Elf</h3>
 <ul>
 <li>+1 to hit orcs, in melee and with missiles.</li>
 <li>+1 to hit with any bow, and +1 more with an elven bow.</li>
 <li>An elven arrow from an elven bow does 1 more damage and may fire one more arrow per volley.</li>
 <li>A lembas wafer gives 1000 nutrition in place of 800.</li>
 <li>Cutting down a tree costs 1 alignment.</li>
-</ul></li>
-<li><strong>Dwarf:</strong>
+</ul>
+<h3>Dwarf</h3>
 <ul>
 <li>Digs twice as fast.</li>
 <li>Standing on a floor or corridor square with something buried under it gives <span class="msg">You sense something below your feet.</span> It does not work while riding, flying, levitating or polymorphed.</li>
 <li>A cram ration gives 700 nutrition in place of 600.</li>
-</ul></li>
-<li><strong>Gnome:</strong>
+</ul>
+<h3>Gnome</h3>
 <ul>
 <li>May fire one more crossbow bolt per volley.</li>
 <li>A crossbow volley is cut down below Strength 16. For other races the line is 18.</li>
 <li>An uncursed touchstone identifies gems, as it does for an Archeologist. Others need a blessed one.</li>
-</ul></li>
-<li><strong>Orc:</strong>
+</ul>
+<h3>Orc</h3>
 <ul>
 <li>Eating an orc corpse is not cannibalism.</li>
 <li>Tripe rations cause no vomiting.</li>
 <li>A lembas wafer gives 600 nutrition in place of 800.</li>
 <li>An orcish arrow from an orcish bow may fire one more arrow per volley.</li>
-</ul></li>
 </ul>
 <p class="src">src/uhitm.c find_roll_to_hit() · src/dothrow.c thitmonst() · src/dothrow.c multishot_class_bonus() · src/dothrow.c throw_obj() · src/uhitm.c hmon_hitmon_weapon_ranged() · src/eat.c adj_victual_nutrition() · src/eat.c CANNIBAL_ALLOWED · src/eat.c fprefx() · src/dig.c dig() · src/dungeon.c earth_sense() · src/apply.c use_stone()</p>
 

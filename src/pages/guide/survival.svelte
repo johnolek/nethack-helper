@@ -24,8 +24,7 @@
 
 <h2 id="prayer">Prayer</h2>
 <h3>Trouble</h3>
-<ul>
-<li><strong>Major trouble:</strong>
+<h4>Major trouble</h4>
 <ul>
 <li>Turning to stone.</li>
 <li>Turning to slime.</li>
@@ -41,16 +40,16 @@
 <li>Cursed levitation.</li>
 <li>Hands you cannot use: a welded two-handed weapon, or a welded weapon with a cursed shield.</li>
 <li>A cursed blindfold.</li>
-</ul></li>
-<li><strong>Low HP</strong> counts when:
+</ul>
+<h4>Low HP</h4>
 <ul>
 <li>HP is 5 or less, or</li>
 <li>HP &times; N is at most your maximum HP.</li>
 <li>N by experience level: 5 at 1&ndash;5, 6 at 6&ndash;13, 7 at 14&ndash;21, 8 at 22&ndash;29, 9 at 30.</li>
 <li>A maximum above 15 &times; your level counts as 15 &times; your level.</li>
 <li>Polymorphed: low HP does not count unless you have unchanging.</li>
-</ul></li>
-<li><strong>Minor trouble:</strong>
+</ul>
+<h4>Minor trouble</h4>
 <ul>
 <li>Punished with a ball and chain.</li>
 <li>Cursed gauntlets of fumbling or fumble boots.</li>
@@ -62,7 +61,6 @@
 <li>Wounded legs.</li>
 <li>Hungry.</li>
 <li>Stunned, confused or hallucinating.</li>
-</ul></li>
 </ul>
 <p class="src">src/pray.c in_trouble() · src/pray.c critically_low_hp() · src/pray.c worst_cursed_item()</p>
 <h3>Prayer timeout</h3>
@@ -655,22 +653,20 @@
 <p class="src">src/do_wear.c Amulet_on() · src/timeout.c choke_dialogue() · src/pray.c fix_worst_trouble()</p>
 
 <h2>Drowning</h2>
-<ul>
-<li><strong>Falling into water:</strong>
+<h3>Falling into water</h3>
 <ul>
 <li>Everything you carry gets wet. Scrolls can blank, potions can dilute and iron can rust.</li>
 <li>With teleportitis you may teleport out. It works with teleport control, and otherwise depends on Luck.</li>
 <li>Otherwise you crawl to a dry square next to you. If you carry too much you drop gear to make it: <span class="msg">You dump some of your gear to lose weight...</span></li>
 <li>With no dry square to reach, or if you cannot move, you drown.</li>
 <li>Swimming, or not needing to breathe, keeps you alive in the water.</li>
-</ul></li>
-<li><strong>Held by a monster in water</strong> (eels, krakens):
+</ul>
+<h3>Held by a monster in water (eels, krakens)</h3>
 <ul>
 <li>Each hit has a 1 in 10 chance to wrap around you.</li>
 <li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
 <li>Swimming or not needing to breathe prevents the drowning.</li>
 <li>A greased or oilskin cloak makes it slip off. A cursed one fails 1 time in 3.</li>
-</ul></li>
 </ul>
 <p class="src">src/trap.c drown() · src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free()</p>
 
