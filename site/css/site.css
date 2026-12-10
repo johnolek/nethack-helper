@@ -207,6 +207,7 @@ input, select, textarea {
 input:hover, select:hover, textarea:hover { border-color: var(--ink); }
 input[type="number"] { width: 6.5rem; }
 input[type="checkbox"] { width: 1rem; height: 1rem; vertical-align: -2px; accent-color: var(--ink); }
+textarea.paste { font-family: var(--mono); font-size: 0.82rem; line-height: 1.4; white-space: pre; }
 textarea { width: 100%; min-height: 8rem; font-family: var(--serif); font-size: 1rem; line-height: 1.5; }
 button.btn, .seg button {
   background: none; border: 1px solid var(--rule-hi); border-radius: 0; padding: 0.3rem 0.8rem; cursor: pointer;
@@ -233,6 +234,7 @@ button.x:hover { color: var(--hi); }
 .calc .match { margin: 0.5rem 0; }
 .calc .match b { font-family: var(--mono); }
 .calc h3 { margin-top: 0; }
+.calc td.game { font: 0.84rem var(--mono); white-space: nowrap; }
 
 /* tabs on Identify and Items: one class at a time */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1.6rem; font: 0.86rem/1.5 var(--mono); }

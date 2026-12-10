@@ -14,6 +14,7 @@ the back button work.
     #/monster/floating-eye      one monster: its card, HP by level, attacks, corpse, taming
     #/items/potion              the reference for one item class (#/items for all)
     #/identify/wand             telling unknown items apart, one class at a time
+    #/identify/discoveries      paste the discoveries list to see what each unknown item can be
     #/guide/survival/eating     a guide page, scrolled to a section
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes
     #/runs                      your own notes for each character (saved in the browser)
@@ -27,6 +28,7 @@ the back button work.
       js/core.js            helpers, saved state, price maths, tables, tooltips,
                             the multi-select, search, the menu and the router
       js/items.js           price calculator and item tables; the Identify and Items pages
+      js/discoveries.js     reads a pasted discoveries list; the Discoveries tab of Identify
       js/monsters.js        monster cards, the card grid and one monster's page
       js/roles.js           role pages
       js/levelmap.js        a special level's map as tiles or text, with flip buttons

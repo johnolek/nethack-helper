@@ -14,7 +14,7 @@ WIKI = os.path.join(ROOT, "nethackwiki_current.xml")
 SITE = os.path.join(ROOT, "site")
 HAND_WRITTEN = ["pages/guide-basics.js", "pages/guide-survival.js", "pages/guide-dungeon.js", "pages/guide-monsters.js", "pages/guide-items.js", "pages/commands.js", "pages/identify.js", "pages/items.js",
                 "pages/roles.js", "data/notes.js", "data/monster-notes.js",
-                "js/core.js", "js/items.js", "js/monsters.js", "js/roles.js", "js/runs.js", "js/home.js", "js/app.js"]
+                "js/core.js", "js/items.js", "js/discoveries.js", "js/monsters.js", "js/roles.js", "js/runs.js", "js/home.js", "js/app.js"]
 CODE_DIRS = ("src/", "include/", "dat/", "doc/", "win/", "util/", "sys/")
 SEPARATOR = " · "
 

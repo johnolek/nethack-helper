@@ -116,6 +116,31 @@ NH.addContent("identify/price", { title: "Identify by price", route: "identify/p
 <p class="src">src/shk.c getprice() · src/shk.c get_cost() · src/shk.c set_cost()</p>
 ` });
 
+NH.addContent("identify/discoveries", { title: "Identify: Discoveries", route: "identify/discoveries", summary: "",
+  html: String.raw`
+<p class="lead">The discoveries list (<kbd>\</kbd>) names every item type you have seen, with the prices shopkeepers have quoted for it.</p>
+
+<div data-ui="discoveries"></div>
+
+<h2>What the list holds</h2>
+<ul>
+<li>A line with no item name is a type you have seen and not identified: "potion (brown)", "opera cloak", "black gem".</li>
+<li><code>{buy 100-133 sell 50}</code> is the lowest and highest price seen for one item of that type.</li>
+<li>The game adds a price when you look at an item for sale, pick one up, or are made an offer for one.</li>
+<li>A shopkeeper with too little gold offers less than the usual sell price. One with no gold offers nine tenths of it as credit.</li>
+<li>The price for a bag or box you are selling includes what is inside it.</li>
+</ul>
+
+<h2>How a line is narrowed</h2>
+<ul>
+<li>A type the list shows as identified is ruled out for every other line.</li>
+<li>Each price has to fit the type at the Charisma chosen above. Armor is also tried at +1 to +3.</li>
+<li>A line with one answer left rules that answer out for the others.</li>
+<li>Sell prices say nothing about a gem. See <a href="#/identify/gem">Gems</a>.</li>
+</ul>
+<p class="src">src/o_init.c dodiscovered() · src/shk.c record_price_quote() · src/shk.c append_price_quote() · src/shk.c sellobj() · src/objnam.c doname_base()</p>
+` });
+
 NH.addContent("identify/scroll", { title: "Identify: Scrolls", route: "identify/scroll", summary: "",
   html: String.raw`
 <p class="lead">Scroll labels such as ZELGO MER are shuffled every game.</p>
