@@ -1,0 +1,83 @@
+<script module lang="ts">
+  export const title = "Magic";
+  export const summary = "Spell failure rate in numbers, energy, hunger and spell memory";
+</script>
+
+<script lang="ts">
+  import GuidePage from "../../components/GuidePage.svelte";
+</script>
+
+<GuidePage {title} glyph="+" color="magenta">
+<h2>Spellcasting</h2>
+<ul>
+<li>Learning a spell from its book is covered under <a href="#/items/spellbook/learning-and-casting">Learning and casting</a>.</li>
+<li><kbd>Z</kbd> lists the spells you know with each one&rsquo;s failure rate and how much of its memory is left.</li>
+<li>Each role&rsquo;s page lists its casting numbers: base, shield, armor, casting attribute and special spell.</li>
+</ul>
+<p class="src">src/spell.c percent_success() · src/spell.c spellretention()</p>
+
+<h3>Failure rate</h3>
+<p>The game works out a penalty, then a chance, then combines them.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Penalty from</th><th class="num">Amount</th></tr></thead>
+<tbody>
+<tr><td>Your role</td><td class="num">+ the role&rsquo;s base</td></tr>
+<tr><td>Metal body armor</td><td class="num">+ the role&rsquo;s armor number, or half of it under a robe</td></tr>
+<tr><td>A robe with no metal body armor</td><td class="num">&minus; the role&rsquo;s armor number</td></tr>
+<tr><td>Any shield</td><td class="num">+ the role&rsquo;s shield number</td></tr>
+<tr><td>Metal helmet</td><td class="num">+4</td></tr>
+<tr><td>Metal gloves</td><td class="num">+6</td></tr>
+<tr><td>Metal boots</td><td class="num">+2</td></tr>
+<tr><td>Wielded quarterstaff</td><td class="num">&minus;3</td></tr>
+<tr><td>The role&rsquo;s special spell</td><td class="num">+ the role&rsquo;s special number, which is negative</td></tr>
+<tr><td>Healing, extra healing, cure blindness, cure sickness, restore ability, remove curse</td><td class="num">+ the role&rsquo;s healing number</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The penalty is capped at 20.</li>
+<li>The chance starts at 5.5 &times; your casting attribute.</li>
+<li>Difficulty = 4 &times; (spell level &minus; 1) &minus; 6 &times; skill &minus; experience level &divide; 3 &minus; 1. Skill counts 0 for unskilled, 1 for basic, 2 for skilled, 3 for expert.</li>
+<li>Difficulty above zero: the chance drops by the square root of (900 &times; difficulty + 2000). That is 53 at difficulty 1 and 74 at difficulty 4.</li>
+<li>Difficulty at or below zero: the chance rises by up to 20.</li>
+<li>The chance is held between 0 and 120.</li>
+<li>A shield heavier than a small shield then cuts the chance to a quarter, or to half for the role&rsquo;s special spell.</li>
+<li>Success % = chance &times; (20 &minus; penalty) &divide; 15 &minus; penalty, held between 0 and 100. The failure rate is 100 minus that.</li>
+</ul>
+<p class="src">src/spell.c percent_success() · src/spell.c uarmhbon</p>
+
+<h3>What a cast costs</h3>
+<ul>
+<li>Energy: 5 per spell level.</li>
+<li>Nutrition: twice the energy. Detect food costs none.</li>
+<li>A failed cast still costs half the energy.</li>
+<li>You cannot cast with nutrition at 10 or less, with Strength below 4, or while Overtaxed or worse.</li>
+<li>Without enough energy: <span class="msg">You don&rsquo;t have enough energy to cast that spell.</span> No turn passes.</li>
+</ul>
+<p class="src">src/spell.c spelleffects_check() · include/spell.h SPELL_LEV_PW</p>
+
+<h3>Getting energy back</h3>
+<ul>
+<li>You regain energy once every (38 &minus; experience level) &times; 2 &divide; 3 turns: every 24 turns at level 1, every 12 at level 20, every 5 at level 30.</li>
+<li>Each time you gain 1 up to (Wisdom + Intelligence) &divide; 15 + 1.</li>
+<li>Nothing comes back while you are Stressed or worse.</li>
+<li>Energy regeneration gives that amount every turn.</li>
+<li>Maximum energy grows at each new experience level. See <a href="#/guide/races/hit-points-and-energy">Hit points and energy</a>.</li>
+</ul>
+<p class="src">src/allmain.c regen_pw() · src/exper.c newpw()</p>
+
+<h3>Spell memory</h3>
+<ul>
+<li>A spell is remembered for 20,000 turns from when you last read its book.</li>
+<li>Casting gives a warning as it fades:
+<ul>
+<li>2,000 turns or less: <span class="msg">Your recall of this spell is gradually fading.</span></li>
+<li>1,000 or less: <span class="msg">Your knowledge of this spell is growing faint.</span></li>
+<li>500 or less: <span class="msg">You have difficulty remembering the spell.</span></li>
+<li>100 or less: <span class="msg">You strain to recall the spell.</span></li>
+</ul></li>
+<li>Casting a forgotten spell gives <span class="msg">Your knowledge of this spell is twisted.</span> It backfires and drains 1 up to the spell&rsquo;s cost in energy.</li>
+</ul>
+<p class="src">src/spell.c spelleffects_check() · src/spell.c KEEN · src/spell.c spell_backfire()</p>
+</GuidePage>
