@@ -19,6 +19,7 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 - Hand-written pages are `src/pages/**/*.svelte`; a file's path is its address. Role notes are in `src/role-notes/`.
 - `src/lib/objects.ts`, `monsters.ts`, `roles.ts`, `name-links.ts` and what they import are also loaded by `vite.config.ts`: write their imports with the `.ts` extension, and JSON imports with `with { type: "json" }`.
 - In a page: a table goes inside `<div class="table-wrap">`, a literal `{` is `&#123;`, a section ends with `<p class="src">…</p>`.
+- A bullet that only titles a sub-list is a heading: `h3` under an `h2`, `h4` under an `h3`. One-line bullets go above the first heading or under the heading they describe.
 - Check facts against `nethack-git/` (the 5.0 source) before writing them. The wiki dump
   mostly describes 3.6.
 - The look: everything you operate is the game screen (monospace, the game's colours,
