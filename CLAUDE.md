@@ -3,7 +3,7 @@
 A local NetHack 5.0 reference site; see README.md for the layout.
 
 ## Workflow
-- Commit straight to `main`. No branches, no PRs.
+- Work in `.claude/worktrees/<topic>` on a branch named for the topic, then fast-forward `main` locally. No PRs. John pushes.
 - A push to `main` runs the check, the specs and the build, then deploys `dist/` to GitHub Pages.
 - Commit messages are a single title line saying what it adds or fixes. No body, no
   attribution trailer.
