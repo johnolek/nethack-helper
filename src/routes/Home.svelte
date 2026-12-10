@@ -5,7 +5,7 @@
 
 <PageTitle title="" />
 <h1 class="visually-hidden">NetHack helper</h1>
-<nav class="home-menu" aria-label="Pages">
+<nav class="home-menu" aria-label="Site">
   <MenuSections />
 </nav>
 

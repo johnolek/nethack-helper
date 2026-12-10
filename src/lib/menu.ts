@@ -55,7 +55,7 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
   },
   { title: "Roles", items: ROLES.map((role) => ({ path: `role/${roleSlug(role)}`, glyph: "@", color: "white", title: role.name })) },
   { title: "Practice", items: [{ href: SOKOBAN_URL, glyph: "0", color: "white", title: "Sokoban trainer" }] },
-  { title: "Your games", items: [{ path: "runs", glyph: "<", color: "yellow", title: "Runs" }] },
+  { title: "Run tracker", items: [{ path: "runs", glyph: "<", color: "yellow", title: "Runs" }] },
 ];
 
 let keyIndex = 0;

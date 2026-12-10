@@ -39,7 +39,7 @@
   const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
-  const SEARCH_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? "cmd+K" : "ctrl+K";
+  const SEARCH_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "ctrl+K";
 
   let view: HTMLElement;
   let pinnedHeadings: PinnedHeadings;
