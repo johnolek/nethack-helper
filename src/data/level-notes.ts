@@ -214,4 +214,23 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
       { text: "The town sits in the middle of the level. The up stairs are in the cave west of it and the down stairs in the cave east of it." },
     ],
   },
+  castle: {
+    flips: "leftRight",
+    features: [["fountain", 10, 8], ["drawbridge", 5, 8], ["trapDoor", 40, 8], ["trapDoor", 44, 8], ["trapDoor", 48, 8], ["trapDoor", 52, 8], ["trapDoor", 55, 8]],
+    doors: [["1", 38, 8], ["1", 47, 7], ["1", 47, 9], ["1", 46, 5], ["1", 48, 5], ["1", 46, 11], ["1", 48, 11]],
+    varies: [["W", 4, 2], ["W", 58, 2], ["W", 4, 14], ["W", 58, 14]],
+    spots: [["a", 42, 5], ["a", 52, 5], ["a", 42, 10], ["a", 52, 10], ["D", 47, 5], ["D", 47, 6], ["D", 47, 10], ["D", 47, 11]],
+    legend: [
+      { terrain: "drawbridge", glyph: "+", text: "The drawbridge, raised when you arrive." },
+      { mark: "vary", label: "W", text: "The locked chest with the wand of wishing is in one of the four towers." },
+      { mark: "door", label: "1", text: "Secret doors." },
+      { mark: "spot", label: "a", text: "The four storerooms: armor, weapons, gems and food, in a different order each game." },
+      { mark: "spot", label: "D", text: "Four dragons." },
+      { terrain: "trapDoor", glyph: "^", text: "Trap doors to the Valley of the Dead." },
+      { terrain: "throne", glyph: "\\", text: "The throne, in a throne room full of court monsters." },
+      { terrain: "water", glyph: "}", text: "The moat, with giant eels and sharks." },
+      { text: "The two long rooms west of the throne room are barracks. A maze surrounds the castle, and the up stairs are in its west part." },
+      { text: "The level can be mirrored left to right. It is never turned upside down." },
+    ],
+  },
 };

@@ -1105,7 +1105,7 @@ function buildEncyclopedia(nethackDirectory: string, monsters: Monster[]): Map<s
 
 // ------------------------------------------------------------- level maps --
 
-const LEVEL_MAPS = ["minend-1", "minend-2", "minend-3", "knox", "medusa-1", "medusa-2", "medusa-3", "medusa-4", "minetn-1", "minetn-5", "minetn-6"];
+const LEVEL_MAPS = ["minend-1", "minend-2", "minend-3", "knox", "medusa-1", "medusa-2", "medusa-3", "medusa-4", "minetn-1", "minetn-5", "minetn-6", "castle"];
 
 /** The rows of the first des.map() in a level's Lua file, padded to one width */
 function levelMap(nethackDirectory: string, level: string): string[] {

@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import LevelMap from "../../components/LevelMap.svelte";
 </script>
 
 <GuidePage {title} glyph="&quot;" color="magenta">
@@ -57,6 +58,7 @@
 <li>One of the four corner towers holds a locked chest with a wand of wishing and a potion of gain level.</li>
 <li>Five trap doors at the east end drop you into the Valley of the Dead.</li>
 </ul>
+<LevelMap level="castle" label="Map of the Castle with the drawbridge, the towers, the storerooms, the secret doors and the trap doors marked" />
 <p class="src">dat/castle.lua This is the stronghold level · dat/castle.lua THE WAND OF WISHING · dat/castle.lua des.trap("trap door",40,08) · src/music.c do_play_instrument() · src/zap.c destroy_drawbridge(xx, yy) · src/pray.c uheard_tune</p>
 
 <h2>Gehennom</h2>
