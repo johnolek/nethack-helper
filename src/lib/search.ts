@@ -4,6 +4,7 @@ import { fullName, itemHref, isListedItem, itemSummary, OBJECTS } from "./object
 import { MONSTERS, monsterHref, monsterSummary } from "./monsters";
 import { uniqueId } from "./page-dom";
 import { PAGES, type Page } from "./pages";
+import { kindLists } from "./search-kinds";
 import { roleHref, ROLE_SUMMARY, ROLES } from "./roles";
 import { oneLine, shortened, slug } from "./text";
 
@@ -74,14 +75,14 @@ function score(query: string, words: string[], title: string, extra: string): nu
   return points;
 }
 
-export function search(rawQuery: string, limit = 40): SearchResult[] {
+export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult[] {
   const query = rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
   if (query.length < 2) return [];
   sections ??= PAGES.flatMap(pageSections);
   const words = query.split(" ");
   const scored: (SearchResult & { points: number })[] = [];
   const add = (points: number, bonus: number, result: SearchResult) => {
-    if (points) scored.push({ ...result, points: points + bonus });
+    if (points && kindLists(kindKey, result.kind)) scored.push({ ...result, points: points + bonus });
   };
   for (const object of OBJECTS) {
     if (!isListedItem(object) || object.class === "venom") continue;

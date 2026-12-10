@@ -2,11 +2,11 @@
   import SearchPrompt from "./SearchPrompt.svelte";
 
   let dialog: HTMLDialogElement;
-  let query = $state("");
+  let prompt: SearchPrompt;
 
   export function open(): void {
-    query = "";
     dialog.showModal();
+    prompt.start();
   }
 
   export function close(): void {
@@ -26,7 +26,7 @@
 <svelte:document onclick={closeOnBackdrop} />
 
 <dialog class="search-box" aria-labelledby="q-box-label" bind:this={dialog}>
-  <div><SearchPrompt id="q-box" bind:query onopened={close} /></div>
+  <div><SearchPrompt id="q-box" bind:this={prompt} onopened={close} /></div>
 </dialog>
 
 <style>
