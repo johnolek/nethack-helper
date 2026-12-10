@@ -86,6 +86,8 @@ kbd { border: 1px solid var(--rule-hi); padding: 0 0.3em; color: var(--hi); whit
 .msg { color: var(--hi); }
 .msg::before { content: "\201C"; color: var(--mute); }
 .msg::after { content: "\201D"; color: var(--mute); }
+.blessed { color: var(--c-green); }
+.cursed { color: var(--c-red); }
 
 .callout { border: 1px solid var(--rule-hi); padding: 0.6rem 0.9rem; margin: 1.2rem 0; }
 .callout > :first-child { margin-top: 0; }

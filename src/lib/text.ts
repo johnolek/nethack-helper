@@ -23,3 +23,18 @@ export function listWithAnd(words: string[]): string {
 export function oneLine(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
+
+export interface BucPart {
+  text: string;
+  /** Set when the part is the word "blessed" or "cursed" */
+  buc?: "blessed" | "cursed";
+}
+
+/** The text cut at each "blessed" and "cursed". "Uncursed", "non-cursed" and "non-blessed" stay part of the plain text. */
+export function bucParts(text: string): BucPart[] {
+  const pieces = text.split(/\b(non-cursed|non-blessed|blessed|cursed)\b/i).filter((piece) => piece !== "");
+  return pieces.map((piece) => {
+    const word = piece.toLowerCase();
+    return word === "blessed" || word === "cursed" ? { text: piece, buc: word } : { text: piece };
+  });
+}
