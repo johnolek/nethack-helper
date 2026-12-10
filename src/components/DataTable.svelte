@@ -27,12 +27,6 @@
     else order = { key: column.key, direction: column.numeric ? -1 : 1 };
   }
 
-  function sortOnKey(event: KeyboardEvent, column: Column<Row>): void {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    sortBy(column);
-  }
-
   function ariaSort(column: Column<Row>): "ascending" | "descending" | undefined {
     if (order?.key !== column.key) return undefined;
     return order.direction > 0 ? "ascending" : "descending";
@@ -44,19 +38,9 @@
     <thead>
       <tr>
         {#each columns as column (column.key)}
-          {#if column.sortable === false}
-            <th class={{ num: column.numeric }} scope="col">{column.label}</th>
-          {:else}
-            <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-            <th
-              class={["sortable", { num: column.numeric }]}
-              scope="col"
-              aria-sort={ariaSort(column)}
-              tabindex="0"
-              onclick={() => sortBy(column)}
-              onkeydown={(event) => sortOnKey(event, column)}>{column.label}</th
-            >
-          {/if}
+          <th class={{ num: column.numeric }} scope="col" aria-sort={ariaSort(column)}>
+            {#if column.sortable === false}{column.label}{:else}<button type="button" onclick={() => sortBy(column)}>{column.label}</button>{/if}
+          </th>
         {/each}
       </tr>
     </thead>
@@ -79,3 +63,11 @@
     </tbody>
   </table>
 </div>
+
+<style>
+  /* the heading's own text, as a button */
+  button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; text-align: inherit; cursor: pointer; }
+  button:hover { color: var(--hi); }
+  th[aria-sort="ascending"]::after { content: " ^"; color: var(--cursor); }
+  th[aria-sort="descending"]::after { content: " v"; color: var(--cursor); }
+</style>
