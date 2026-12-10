@@ -13,6 +13,8 @@ export interface SearchKind {
   shortWord: string;
   /** An item class's symbol, which picks the class when typed first */
   symbol?: string;
+  /** The names the empty search box shows */
+  examples: string;
 }
 
 const CLASS_WORDS: Record<string, [word: string, shortWord: string]> = {
@@ -29,14 +31,36 @@ const CLASS_WORDS: Record<string, [word: string, shortWord: string]> = {
   gem: ["gems", "g"],
 };
 
-export const ALL_KINDS: SearchKind = { key: "", glyph: "*", color: "gray", title: "All", word: "", shortWord: "" };
+const CLASS_EXAMPLES: Record<string, string> = {
+  weapon: "long sword, elven dagger, silver saber",
+  armor: "speed boots, cloak of magic resistance, gray dragon scale mail",
+  ring: "free action, conflict, slow digestion",
+  amulet: "life saving, reflection, strangulation",
+  tool: "magic lamp, bag of holding, unicorn horn",
+  food: "lembas wafer, tripe ration, fortune cookie",
+  potion: "healing, gain level, sleeping",
+  scroll: "enchant armor, genocide, remove curse",
+  spellbook: "force bolt, identify, magic missile",
+  wand: "digging, sleep, wishing",
+  gem: "emerald, luckstone, worthless glass",
+};
+
+export const ALL_KINDS: SearchKind = {
+  key: "",
+  glyph: "*",
+  color: "gray",
+  title: "All",
+  word: "",
+  shortWord: "",
+  examples: "floating eye, teleportation, #enhance, Sokoban",
+};
 
 export const SEARCH_KINDS: SearchKind[] = [
   ALL_KINDS,
-  ...ITEM_CLASSES.map((info) => ({ ...info, word: CLASS_WORDS[info.key][0], shortWord: CLASS_WORDS[info.key][1], symbol: info.glyph })),
-  { key: "monster", glyph: "d", color: "red", title: "Monsters", word: "monsters", shortWord: "m" },
-  { key: "role", glyph: "@", color: "white", title: "Roles", word: "roles", shortWord: "ro" },
-  { key: "command", glyph: "#", color: "gray", title: "Commands", word: "commands", shortWord: "c" },
+  ...ITEM_CLASSES.map((info) => ({ ...info, word: CLASS_WORDS[info.key][0], shortWord: CLASS_WORDS[info.key][1], symbol: info.glyph, examples: CLASS_EXAMPLES[info.key] })),
+  { key: "monster", glyph: "d", color: "red", title: "Monsters", word: "monsters", shortWord: "m", examples: "floating eye, soldier ant, cockatrice" },
+  { key: "role", glyph: "@", color: "white", title: "Roles", word: "roles", shortWord: "ro", examples: "Valkyrie, Wizard, Samurai" },
+  { key: "command", glyph: "#", color: "gray", title: "Commands", word: "commands", shortWord: "c", examples: "#enhance, #pray, #kick" },
 ];
 
 export function searchKind(key: string): SearchKind {

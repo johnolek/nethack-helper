@@ -119,7 +119,7 @@
       type="search"
       autocomplete="off"
       autocapitalize="off"
-      placeholder="floating eye, teleportation, #enhance, Sokoban"
+      placeholder={kind.examples}
       bind:value={query}
       bind:this={input}
       {oninput}
