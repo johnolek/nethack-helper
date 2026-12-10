@@ -441,7 +441,7 @@ table.hp tr.base td { color: var(--hi); font-weight: 700; }
 .kin li { margin: 0; }
 .kin a { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0; text-decoration: none; color: var(--ink); font: 0.86rem var(--mono); border-bottom: 1px solid var(--rule); }
 .kin a .tile { background-color: #000; }
-.kin a span { flex: 1; }
+.kin a span:not(.tile) { flex: 1; }
 .kin a:hover span { text-decoration: underline; }
 .kin a[aria-current="page"] span { color: var(--hi); font-weight: 700; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; font: 0.86rem var(--mono); }
