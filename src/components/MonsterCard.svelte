@@ -208,11 +208,11 @@
   .mini .mc-damage-hp b { font-size: 0.82rem; }
   .mini .mc-damage-hp small { font-size: 0.62rem; }
   @container (max-width: 12rem) {
-    .mini .mc-damage-hp > * { grid-template-columns: auto; padding: 0.2rem; }
+    .mini .mc-damage-hp > * { grid-template-columns: auto; justify-content: center; padding: 0.2rem; text-align: center; }
     .mini .mc-sym { min-width: 1.5rem; }
     .mini .mc-damage-hp :global(.ic) { display: none; }
   }
-  .mini .mc-sym { display: grid; place-items: center; width: auto; min-width: 1.9rem; height: auto; border: 0; background: none; font-size: 1rem; }
+  .mini .mc-sym { display: grid; grid-template-columns: auto; place-items: center; justify-content: center; width: auto; min-width: 1.9rem; height: auto; border: 0; background: none; font-size: 1rem; }
   .mini .mc-stats { padding: 0.25rem 0.3rem; border-bottom: 0; font-size: 0.66rem; line-height: 1.45; }
   .mini .mc-bar { gap: 0.3rem; }
   .mini .mc-bar :global(.ic) { width: 0.8rem; height: 0.8rem; }
