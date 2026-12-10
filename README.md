@@ -9,7 +9,7 @@ copy is at https://nethack.inimical.dev/. A push to `main` builds and publishes 
 It is one page, and every view has its own address after `#/`, so links, bookmarks and
 the back button work.
 
-    #/                          start page and search
+    #/                          start page: the menu
     #/monsters                  a card for every monster
     #/monster/floating-eye      one monster: its card, attacks, corpse, taming
     #/items/potion              the reference for one item class (#/items for all)
