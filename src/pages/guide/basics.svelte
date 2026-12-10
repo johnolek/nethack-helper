@@ -110,6 +110,7 @@
 <ul>
 <li>At the start you choose a role, a race, a gender and an alignment.</li>
 <li>Each role allows only some races and alignments.</li>
+<li><a href="#/guide/races">Races</a> says what each race changes.</li>
 <li>The thirteen roles:<a href="#/role/archeologist">Archeologist</a>, <a href="#/role/barbarian">Barbarian</a>, <a href="#/role/caveman">Caveman</a>, <a href="#/role/healer">Healer</a>, <a href="#/role/knight">Knight</a>, <a href="#/role/monk">Monk</a>, <a href="#/role/priest">Priest</a>, <a href="#/role/rogue">Rogue</a>, <a href="#/role/ranger">Ranger</a>, <a href="#/role/samurai">Samurai</a>, <a href="#/role/tourist">Tourist</a>, <a href="#/role/valkyrie">Valkyrie</a> and <a href="#/role/wizard">Wizard</a>.</li>
 <li>Each role&rsquo;s page lists its races, alignments, starting kit, skills and the intrinsics it gains by level.</li>
 </ul>

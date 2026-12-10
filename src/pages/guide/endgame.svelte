@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "The endgame";
-  export const summary = "The Castle, Gehennom, the invocation, carrying the Amulet up, the Planes";
+  export const summary = "The Quest, the Castle, Gehennom, the invocation, carrying the Amulet up, the Planes";
 </script>
 
 <script lang="ts">
@@ -22,6 +22,23 @@
 </table>
 </div>
 <p class="src">src/makemon.c mitem = BELL_OF_OPENING · src/makemon.c mitem = CANDELABRUM_OF_INVOCATION · dat/wizard1.lua Book of the Dead · src/priest.c AMULET_OF_YENDOR</p>
+
+<h2>The Quest</h2>
+<ul>
+<li>A magic portal on a level 6 or 7 below the Oracle leads to your role&rsquo;s quest. Arriving on that level brings a message from your quest leader.</li>
+<li>The quest has 5 to 6 levels: the home level with your leader, then filler levels, a marked level partway down, and the nemesis&rsquo;s lair at the bottom.</li>
+<li><code>#chat</code> with the leader to be let further in. The leader checks three things:
+<ul>
+<li>Experience level 14 or more. Below that you are sent back out and may return.</li>
+<li>Alignment record 20 or more. Below that you are sent back out and may return.</li>
+<li>Your alignment is the one you started with. If you have converted, you are banished and the quest stays closed.</li>
+</ul></li>
+<li>The nemesis carries the Bell of Opening and guards your role&rsquo;s quest artifact.</li>
+<li>Bringing the artifact back to the leader completes the quest. You keep the artifact.</li>
+<li>Killing your quest leader costs 20 Luck and most of your alignment record.</li>
+<li>Each <a href="#/guide/basics/picking-a-role">role&rsquo;s page</a> names its leader, nemesis and artifact.</li>
+</ul>
+<p class="src">Quest · dat/dungeon.lua name = "The Quest" · src/quest.c chat_with_leader() · src/quest.c is_pure() · src/quest.c finish_quest() · include/quest.h MIN_QUEST_LEVEL · src/mon.c xkilled() · src/do.c quest_portal</p>
 
 <h2>The Castle</h2>
 <ul>
