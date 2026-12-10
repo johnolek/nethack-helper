@@ -29,6 +29,7 @@
   --pinned-h2-height: 1.9rem;
   --pinned-h3-height: 1.6rem;
   --search-bar-height: 2.4rem;
+  --pinned-h4-height: 1.45rem;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -68,6 +69,7 @@ a.namelink:hover, a.namelink:focus-visible { color: var(--link); text-decoration
 main { padding: calc(1.6rem + var(--search-bar-height)) var(--gutter) 5rem; min-width: 0; }
 main:has(> .pinned > h2.shown) { --pinned-height: var(--pinned-h2-height); }
 main:has(> .pinned > h3.shown) { --pinned-height: calc(var(--pinned-h2-height) + var(--pinned-h3-height)); }
+main:has(> .pinned > h4.shown) { --pinned-height: calc(var(--pinned-h2-height) + var(--pinned-h3-height) + var(--pinned-h4-height)); }
 main > *, .prose > * { max-width: 42rem; }
 main > .wide, .prose > .wide, .prose > .table-wrap, main > .table-wrap, main > .filterbar, main > .tabs { max-width: none; }
 
@@ -198,6 +200,10 @@ dl.facts dd { margin: 0; }
   table.rows { font-size: 0.88rem; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd { margin-bottom: 0.5rem; }
+}
+/* max-height catches a phone held sideways */
+@media (max-width: 600px), (max-height: 500px) {
+  :root { --pinned-h2-height: 1.6rem; --pinned-h3-height: 1.4rem; --pinned-h4-height: 1.3rem; }
 }
 @media (max-width: 600px) {
   /* a wrapper that scrolls sideways is its headings' scroll container, so a long table

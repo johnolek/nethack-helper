@@ -60,7 +60,7 @@ export interface ContentsEntry {
 }
 
 export function sectionHeadings(view: HTMLElement): HTMLElement[] {
-  return [...view.querySelectorAll<HTMLElement>(".prose > h2, .prose > h3")];
+  return [...view.querySelectorAll<HTMLElement>(".prose > h2, .prose > h3, .prose > h4")];
 }
 
 export function headingLevel(heading: HTMLElement): number {
@@ -70,7 +70,8 @@ export function headingLevel(heading: HTMLElement): number {
 /** The page's sections, or none when it has fewer than four h2 headings */
 export function contentsEntries(view: HTMLElement): ContentsEntry[] {
   if (view.querySelectorAll(".prose > h2").length < 4) return [];
-  return sectionHeadings(view).map((heading) => ({
+  const listed = sectionHeadings(view).filter((heading) => headingLevel(heading) < 4);
+  return listed.map((heading) => ({
     id: heading.id,
     text: heading.textContent,
     sub: headingLevel(heading) === 3,

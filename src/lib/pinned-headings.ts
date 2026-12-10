@@ -2,7 +2,7 @@
 
 /** Where a section heading is on screen */
 export interface HeadingPlace {
-  /** 2 for an h2, 3 for an h3 */
+  /** 2 for an h2, 3 for an h3, 4 for an h4 */
   level: number;
   /** Pixels from the bar's top edge down to the heading's top edge */
   top: number;
