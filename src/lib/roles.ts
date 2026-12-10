@@ -19,7 +19,7 @@ export interface KitItem {
   blessed: boolean;
 }
 
-/** One entry of roles[] in src/role.c, with the field names tools/build_data.py gives it */
+/** One entry of roles[] in src/role.c, with the field names scripts/build-data.ts gives it */
 export interface Role {
   name: string;
   female: string | null;

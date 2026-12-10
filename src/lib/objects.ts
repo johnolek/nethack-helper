@@ -5,7 +5,7 @@ import { slug } from "./text";
 export type ItemClass = "weapon" | "armor" | "ring" | "amulet" | "tool" | "food" | "potion" | "scroll" | "spellbook" | "wand" | "gem";
 export type ObjectClass = ItemClass | "coin" | "rock" | "ball" | "chain" | "venom";
 
-/** One entry of include/objects.h, with the field names tools/build_data.py gives it */
+/** One entry of include/objects.h, with the field names scripts/build-data.ts gives it */
 export interface GameObject {
   cls: ObjectClass;
   /** The C name, such as SCR_MAIL */

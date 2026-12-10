@@ -5,7 +5,7 @@ import { capitalize, slug } from "./text";
 /** [kind, effect, number of dice, sides], with the AT_ and AD_ prefixes dropped */
 export type Attack = [kind: string, effect: string, dice: number, sides: number];
 
-/** One entry of include/monsters.h, with the field names tools/build_data.py gives it */
+/** One entry of include/monsters.h, with the field names scripts/build-data.ts gives it */
 export interface Monster {
   id: string;
   name: string;

@@ -48,8 +48,10 @@ npm run build    # the published site, in dist/
       data/generated/       GENERATED JSON: objects, monsters, roles, encyclopedia text,
                             level maps, and the line behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
-    tools/build_data.py     regenerates the item, monster, role, encyclopedia and level map data
-    tools/build_sources.py  checks every Sources line and writes data/generated/source-links.json
+    scripts/                the data tools, run with node
+      build-data.ts         regenerates the item, monster, role, encyclopedia and level map data
+      build-sources.ts      checks every Sources line and writes data/generated/source-links.json
+      source-files.ts       what the two share
     nethack-git/            NetHack source (NetHack-5.0 branch), used as the reference
     nethackwiki_current.xml wiki dump (mostly describes 3.6; check 5.0 details in the source)
 
@@ -70,10 +72,10 @@ npm run build    # the published site, in dist/
   `#Section`), or a source path such as `src/uhitm.c`, optionally followed by a function
   (`src/uhitm.c passive()`) or a piece of the file's text
   (`include/objects.h SCROLL("enchant weapon"`). After editing any of them, run
-  `python3 tools/build_sources.py`. It fails and lists every reference that is not in the
+  `node scripts/build-sources.ts`. It fails and lists every reference that is not in the
   source or the wiki dump.
-- **After pulling a newer NetHack source**: `python3 tools/build_data.py`, then
-  `python3 tools/build_sources.py`. Prices, probabilities, weights, monster stats, tiles,
+- **After pulling a newer NetHack source**: `node scripts/build-data.ts`, then
+  `node scripts/build-sources.ts`. Prices, probabilities, weights, monster stats, tiles,
   role tables, encyclopedia text and source links then update everywhere.
 - **Run notes** are not in these files. They live in the browser's local storage;
   "Back up or move your runs" on the Runs page exports them.
