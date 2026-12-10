@@ -28,6 +28,7 @@
   --gutter: 2.6rem;
   --pinned-h2-height: 1.9rem;
   --pinned-h3-height: 1.6rem;
+  --search-bar-height: 2.4rem;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -64,7 +65,7 @@ a.namelink:hover, a.namelink:focus-visible { color: var(--link); text-decoration
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- page */
-main { padding: 1.6rem var(--gutter) 5rem; min-width: 0; }
+main { padding: calc(1.6rem + var(--search-bar-height)) var(--gutter) 5rem; min-width: 0; }
 main:has(> .pinned > h2.shown) { --pinned-height: var(--pinned-h2-height); }
 main:has(> .pinned > h3.shown) { --pinned-height: calc(var(--pinned-h2-height) + var(--pinned-h3-height)); }
 main > *, .prose > * { max-width: 42rem; }
@@ -118,7 +119,7 @@ main > .prose:has(.levelmap) { max-width: none; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--rule); }
 th { font: 700 0.78rem/1.4 var(--mono); color: var(--mute); white-space: nowrap; border-bottom-color: var(--rule-hi); }
-thead th { position: sticky; top: var(--pinned-height, 0px); z-index: 5; background: var(--bg); }
+thead th { position: sticky; top: calc(var(--search-bar-height) + var(--pinned-height, 0px)); z-index: 5; background: var(--bg); }
 td.num, th.num { text-align: right; white-space: nowrap; }
 td.num, td.name, td.app { font-family: var(--mono); font-size: 0.86rem; }
 td.name { color: var(--hi); }
@@ -189,7 +190,7 @@ dl.facts dd { margin: 0; }
 
 /* ----------------------------------------------------------------- mobile */
 @media (max-width: 820px) {
-  :root { --gutter: 1rem; }
+  :root { --gutter: 1rem; --search-bar-height: 0px; }
   body { display: block; font-size: 1rem; }
   main { padding: 1.1rem var(--gutter) 6rem; }
   th { white-space: normal; }
@@ -204,6 +205,7 @@ dl.facts dd { margin: 0; }
   .table-wrap { overflow: auto; max-height: 85vh; --pinned-height: 0px; }
 }
 @media print {
+  :root { --search-bar-height: 0px; }
   .filterbar, .calc, .tabs { display: none; }
   .tabbed > section[hidden], .tabbed > section > h4:first-child { display: block; }
   body { display: block; }

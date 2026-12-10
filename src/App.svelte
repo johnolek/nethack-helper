@@ -39,6 +39,7 @@
   const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
+  const SEARCH_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? "cmd+K" : "ctrl+K";
 
   let view: HTMLElement;
   let pinnedHeadings: PinnedHeadings;
@@ -98,17 +99,11 @@
     else router.followedLink = true;
   }
 
-  function openSearch(): void {
-    const homeSearch = router.path === "" ? document.getElementById("q") : null;
-    if (homeSearch) homeSearch.focus();
-    else searchBox.open();
-  }
-
   function onkeydown(event: KeyboardEvent): void {
     if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
       if (searchBox.isOpen()) searchBox.close();
-      else openSearch();
+      else searchBox.open();
       return;
     }
     if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented || searchBox.isOpen()) return;
@@ -116,7 +111,7 @@
     if (typedInto.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(typedInto.tagName)) return;
     if (event.key === "/") {
       event.preventDefault();
-      openSearch();
+      searchBox.open();
       return;
     }
     const item = menuItemForKey(event.key);
@@ -159,20 +154,30 @@
     {/if}
   {/key}
 </main>
-<button class="search-bar" type="button" onclick={openSearch}><span class="caret" aria-hidden="true">&gt;</span>Search</button>
+<button class="search-bar" type="button" onclick={() => searchBox.open()}
+  ><span class="caret" aria-hidden="true">&gt;</span>Search<span class="keys">Press {SEARCH_KEY} or / to bring up the search at any time</span></button
+>
 <SearchBox bind:this={searchBox} />
 <Tooltip />
 
 <style>
-  .search-bar { display: none; }
+  .search-bar {
+    display: flex; gap: 0.7rem; align-items: center; position: fixed; z-index: 40; top: 0; left: var(--side); right: 0;
+    height: var(--search-bar-height); padding: 0 var(--gutter); border: 0; border-bottom: 1px solid var(--rule-hi); background: var(--bg);
+    font: 0.9rem var(--mono); color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .search-bar:hover { color: var(--hi); }
+  .search-bar .caret { color: var(--cursor); font-weight: 700; }
+  .search-bar .keys { margin-left: 1.5rem; color: var(--mute); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* a touch screen has no keys to press */
+  @media (hover: none), (pointer: coarse) {
+    .search-bar .keys { display: none; }
+  }
 
   @media (max-width: 820px) {
-    .search-bar {
-      display: flex; gap: 0.7rem; align-items: center; position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
-      padding: 0.8rem 1rem; border: 0; border-top: 1px solid var(--rule-hi); background: var(--bg);
-      font: 1rem var(--mono); color: var(--ink); text-align: left; cursor: pointer;
-    }
-    .search-bar .caret { color: var(--cursor); font-weight: 700; }
+    .search-bar { top: auto; bottom: 0; left: 0; height: auto; padding: 0.8rem 1rem; border-bottom: 0; border-top: 1px solid var(--rule-hi); font-size: 1rem; }
+    .search-bar .keys { display: none; }
   }
 
   @media print {

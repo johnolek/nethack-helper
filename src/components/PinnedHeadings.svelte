@@ -27,7 +27,7 @@
     pinnedH3 = headingHeldBy(h3Line, places);
   }
 
-  /** The height of the bar's lines for the sections the target is inside */
+  /** The height of the search bar plus the bar's lines for the sections the target is inside */
   export function heightAbove(target: HTMLElement): number {
     const headings = sectionHeadings(bar.parentElement!);
     const above = headings.filter((heading) => heading !== target && heading.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -38,7 +38,8 @@
     const lines = [h2Line, h3Line].map(lineOf);
     const linesAbove = lines.filter((line) => levels.includes(line.level));
     const bottoms = linesAbove.map((line) => line.bottom);
-    return Math.max(0, ...bottoms);
+    const searchBarHeight = parseFloat(getComputedStyle(bar).top);
+    return searchBarHeight + Math.max(0, ...bottoms);
   }
 
   function headingHeldBy(lineElement: HTMLElement, places: SectionPlace[]): HTMLElement | undefined {
@@ -68,7 +69,7 @@
 
 <style>
   /* height 0 keeps the page's text in place when a line shows */
-  .pinned { position: sticky; top: 0; z-index: 6; height: 0; max-width: none; margin: 0 calc(-1 * var(--gutter)); }
+  .pinned { position: sticky; top: var(--search-bar-height); z-index: 6; height: 0; max-width: none; margin: 0 calc(-1 * var(--gutter)); }
   h2, h3 {
     visibility: hidden; margin: 0; background: var(--bg); border-bottom: 1px solid var(--rule-hi);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

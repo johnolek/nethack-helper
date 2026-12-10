@@ -184,7 +184,7 @@
 <style>
   .crumbs { font: 0.84rem var(--mono); color: var(--mute); margin: 0 0 0.3rem; }
   .mdetail { max-width: none; display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 2.4rem; align-items: start; }
-  .mdetail-card { position: sticky; top: 1rem; }
+  .mdetail-card { position: sticky; top: calc(1rem + var(--search-bar-height)); }
   .mdetail-card .alt { display: flex; align-items: center; gap: 0.7rem; color: var(--mute); font: 0.84rem var(--mono); margin: 0.6rem 0 0; }
   .mdetail-card .alt :global(.tile) { background-color: #000; }
   .mdetail-body { max-width: 42rem; }

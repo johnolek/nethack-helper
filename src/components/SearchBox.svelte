@@ -1,5 +1,4 @@
 <script lang="ts">
-  // Search in a dialog, for every page but the start page
   import SearchPrompt from "./SearchPrompt.svelte";
 
   let dialog: HTMLDialogElement;
