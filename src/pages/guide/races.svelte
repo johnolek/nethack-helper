@@ -5,7 +5,15 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import Tile from "../../components/Tile.svelte";
+  import { monsterByName } from "../../lib/monsters";
+  import { capitalize } from "../../lib/text";
 </script>
+
+{#snippet race(name: string)}
+  {@const monster = monsterByName(name)}
+  <span class="race">{#if monster}<Tile tile={monster.tile} size={32} /><Tile tile={monster.tile + 1} size={32} />{/if}{capitalize(name)}</span>
+{/snippet}
 
 <GuidePage {title} glyph="h" color="red">
 <h2>The five races</h2>
@@ -13,11 +21,11 @@
 <table>
 <thead><tr><th>Race</th><th>Alignment</th><th>Roles</th><th>Starts with</th></tr></thead>
 <tbody>
-<tr><td>Human</td><td>Any the role allows</td><td>All thirteen</td><td>Nothing extra</td></tr>
-<tr><td>Elf</td><td>Chaotic</td><td>Priest, Ranger, Wizard</td><td>Infravision. Sleep resistance at experience level 4.</td></tr>
-<tr><td>Dwarf</td><td>Lawful</td><td>Archeologist, Caveman, Valkyrie</td><td>Infravision</td></tr>
-<tr><td>Gnome</td><td>Neutral</td><td>Archeologist, Caveman, Healer, Ranger, Wizard</td><td>Infravision</td></tr>
-<tr><td>Orc</td><td>Chaotic</td><td>Barbarian, Ranger, Rogue, Wizard</td><td>Infravision, poison resistance</td></tr>
+<tr><td>{@render race("human")}</td><td>Any the role allows</td><td>All thirteen</td><td>Nothing extra</td></tr>
+<tr><td>{@render race("elf")}</td><td>Chaotic</td><td>Priest, Ranger, Wizard</td><td>Infravision. Sleep resistance at experience level 4.</td></tr>
+<tr><td>{@render race("dwarf")}</td><td>Lawful</td><td>Archeologist, Caveman, Valkyrie</td><td>Infravision</td></tr>
+<tr><td>{@render race("gnome")}</td><td>Neutral</td><td>Archeologist, Caveman, Healer, Ranger, Wizard</td><td>Infravision</td></tr>
+<tr><td>{@render race("orc")}</td><td>Chaotic</td><td>Barbarian, Ranger, Rogue, Wizard</td><td>Infravision, poison resistance</td></tr>
 </tbody>
 </table>
 </div>
@@ -143,3 +151,8 @@
 </ul>
 <p class="src">src/eat.c maybe_cannibal() · src/pray.c sacrifice_your_race() · src/read.c do_genocide()</p>
 </GuidePage>
+
+<style>
+  .race { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .race :global(.tile) { background-color: #000; }
+</style>
