@@ -13,7 +13,7 @@ interface Section {
   kind: "page" | "guide" | "command";
   title: string;
   href: string;
-  /** The title of the page a section is on */
+  /** The title of the page a section is on, then the h2 above it when the section is an h3 */
   page: string;
   /** Text searched along with the title, and shown under it */
   text: string;
@@ -28,6 +28,7 @@ function pageSections(page: Page): Section[] {
   const template = document.createElement("template");
   template.innerHTML = pageMarkup(page.source);
   const taken = new Set<string>();
+  let h2Title = "";
   let sectionHref = `#/${page.route}`;
   const sections: Section[] = [{ kind: "page", title: page.title, href: sectionHref, page: "", text: page.summary }];
   for (const element of template.content.querySelectorAll<HTMLElement>('h2, h3, table[data-index="cmd"]')) {
@@ -46,7 +47,11 @@ function pageSections(page: Page): Section[] {
       next = next.nextElementSibling;
     }
     sectionHref = `#/${page.route}/${id}`;
-    sections.push({ kind: "guide", title: element.textContent.trim(), href: sectionHref, page: page.title, text: oneLine(texts.join(" ")) });
+    const title = element.textContent.trim();
+    const isH2 = element.tagName === "H2";
+    if (isH2) h2Title = title;
+    const where = isH2 || !h2Title ? page.title : `${page.title} › ${h2Title}`;
+    sections.push({ kind: "guide", title, href: sectionHref, page: where, text: oneLine(texts.join(" ")) });
   }
   return sections;
 }
