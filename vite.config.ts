@@ -26,7 +26,7 @@ export default defineConfig({
   },
   build: {
     // The game's data and every page ship in the one bundle
-    chunkSizeWarningLimit: 1700,
+    chunkSizeWarningLimit: 2000,
   },
   optimizeDeps: {
     // Without this Vite scans every index.html under the folders above

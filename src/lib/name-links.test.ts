@@ -63,6 +63,10 @@ test("an everyday word that is also a name does not link", () => {
   expect(linked("Each monster's page says so. Solid rock. Death is permanent.")).toEqual([]);
 });
 
+test("a race's name does not link, and a longer monster name holding it does", () => {
+  expect(linked("Human, Elf, Dwarf, Gnome and Orc. Gnomes follow a gnome ruler.")).toEqual(["gnome ruler #/monster/gnome-ruler"]);
+});
+
 test("an unlinked phrase keeps the name inside it plain", () => {
   expect(linked("The Magic Mirror of Merlin, then a mirror.")).toEqual(["mirror #/items/tool/mirror"]);
 });
