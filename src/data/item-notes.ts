@@ -1546,8 +1546,8 @@ export const POTION_DRINK: { src: string; byName: Record<string, Tell> } = {
   'blindness': { msg: 'A cloud of darkness falls upon you.' },
   'gain energy': { msg: 'Magical energies course through your body.' },
   'invisibility': { msg: 'Gee! All of a sudden, you can\'t see yourself.' },
-  'monster detection': { msg: '', what: 'The map shows the monsters on the level.', none: 'You feel threatened.', noneWhen: 'With no monsters on the level' },
-  'object detection': { msg: '', what: 'The map shows the objects on the level.', none: 'You feel a lack of something.', noneWhen: 'With no objects on the level' },
+  'monster detection': { msg: 'You sense the presence of monsters.', what: 'The map shows the monsters on the level.', none: 'You feel threatened.', noneWhen: 'with no monsters on the level' },
+  'object detection': { msg: 'You detect the presence of objects.', what: 'The map shows the objects on the level.', none: 'You feel a lack of something.', noneWhen: 'with no objects on the level' },
   'enlightenment': { msg: 'You feel self-knowledgeable...' },
   'full healing': { msg: 'You feel completely healed.' },
   'levitation': { msg: 'You start to float in the air!' },
@@ -1555,7 +1555,7 @@ export const POTION_DRINK: { src: string; byName: Record<string, Tell> } = {
   'speed': { msg: 'You are suddenly moving much faster.' },
   'acid': { msg: 'This burns like acid!' },
   'oil': { msg: 'That was smooth!' },
-  'gain ability': { msg: 'You feel strong!', what: 'Or smart, wise, agile, tough or charismatic.' },
+  'gain ability': { msg: 'You feel strong!' },
   'gain level': { msg: 'You feel more experienced.' },
   'paralysis': { msg: 'Your feet are frozen to the floor!' }
   }
@@ -1567,25 +1567,418 @@ export const SCROLL_READ: { src: string; byName: Record<string, Tell> } = {
   byName: {
   'identify': { msg: 'This is an identify scroll.' },
   'light': { msg: 'A lit field surrounds you!' },
-  'enchant weapon': { msg: 'Your (weapon) glows blue for a moment.', none: 'Your hands twitch.', noneWhen: 'With no weapon wielded' },
+  'enchant weapon': { msg: 'Your (weapon) glows blue for a moment.', none: 'Your hands twitch.', noneWhen: 'with no weapon wielded' },
   'blank paper': { msg: 'This scroll seems to be blank.' },
-  'enchant armor': { msg: 'Your (armor) glows silver for a moment.', none: 'Your skin glows then fades.', noneWhen: 'With no armor worn' },
+  'enchant armor': { msg: 'Your (armor) glows silver for a moment.', none: 'Your skin glows then fades.', noneWhen: 'with no armor worn' },
   'remove curse': { msg: 'You feel like someone is helping you.' },
   'confuse monster': { msg: 'Your hands begin to glow red.' },
-  'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'With no armor worn' },
+  'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'with no armor worn' },
   'scare monster': { msg: 'You hear maniacal laughter in the distance.', what: 'With a monster in view it is "close by".' },
   'create monster': { msg: '', what: 'No message. A monster appears next to you.' },
-  'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'With no monster next to you' },
+  'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'with no monster next to you' },
   'genocide': { msg: 'You have found a scroll of genocide!' },
   'charging': { msg: 'This is a charging scroll.' },
-  'amnesia': { msg: 'Thinking of Maud you forget everything else.', what: 'Or "Who was that Maud person anyway?"' },
+  'amnesia': { msg: 'Thinking of Maud you forget everything else.' },
   'fire': { msg: 'The scroll erupts in a tower of flame!' },
   'earth': { msg: 'The ceiling rumbles above you!' },
   'punishment': { msg: 'You are being punished for your misbehavior!' },
   'stinking cloud': { msg: 'You have found a scroll of stinking cloud!' },
   'teleportation': { msg: '', what: 'No message. You are somewhere else on the level.' },
-  'gold detection': { msg: 'You feel very greedy, and sense gold!', none: 'You feel materially poor.', noneWhen: 'With no gold on the level' },
-  'food detection': { msg: '', what: 'The map shows the food on the level.', none: 'Your nose twitches.', noneWhen: 'With no food on the level' },
+  'gold detection': { msg: 'You feel very greedy, and sense gold!', none: 'You feel materially poor.', noneWhen: 'with no gold on the level' },
+  'food detection': { msg: 'Your nose tingles and you smell food.', what: 'The map shows the food on the level.', none: 'Your nose twitches.', noneWhen: 'with no food on the level' },
   'magic mapping': { msg: 'A map coalesces in your mind!' }
   }
+};
+
+/** A line an item prints in a state or a use that its class's table above leaves out */
+export interface ItemMessage {
+  /** How the item is used, such as Drink, Read or Put on */
+  use: string;
+  /** What else is true, such as "cursed" or "confused" */
+  when?: string;
+  msg: string;
+  what?: string;
+}
+
+const PECULIAR_FEELING = 'You have a peculiar feeling for a moment, then it passes.';
+const STRANGE_FEELING = 'You have a strange feeling for a moment, then it passes.';
+const AS_A_BEGINNER = 'early in the game, with nothing to act on';
+const BEGINNER_LINE = 'Printed in place of the usual line while the game counts you as a beginner.';
+
+// Keyed by class, then by the item's name. Text in parentheses stands for what the game fills in.
+export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string, ItemMessage[]> }> = {
+  potion: {
+    src: 'src/potion.c dopotion() · src/potion.c potionbreathe() · src/potion.c peffect_water() · src/potion.c strange_feeling()',
+    byName: {
+      'water': [
+        { use: 'Drink', when: 'blessed', msg: 'You feel full of awe.', what: 'Cures sickness and lycanthropy.' },
+        { use: 'Drink', when: 'blessed, while chaotic, undead or a demon', msg: 'This burns like acid!', what: '2d6 damage. Cures lycanthropy.' },
+        { use: 'Drink', when: 'cursed', msg: 'You feel full of dread.', what: 'A lycanthrope turns into the animal.' },
+        { use: 'Drink', when: 'cursed, while lawful', msg: 'This burns like acid!', what: '2d6 damage.' },
+        { use: 'Drink', when: 'cursed, while chaotic, undead or a demon', msg: 'You feel quite proud of yourself.', what: 'Heals 2d6 HP.' },
+      ],
+      'booze': [
+        { use: 'Drink', when: 'cursed', msg: 'You pass out.', what: 'For 1 to 15 turns.' },
+        { use: 'Drink', when: 'cursed, on waking', msg: 'You awake with a headache.' },
+        { use: 'Drink', when: 'diluted', msg: 'Ooph! This tastes like watered down liquid fire!' },
+        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'Confused for 1 to 5 turns. Confusion prints the same.' },
+      ],
+      'fruit juice': [
+        { use: 'Drink', when: 'cursed', msg: 'Yecch! This tastes rotten.', what: 'See invisible prints the same.' },
+        { use: 'Drink', when: 'diluted', msg: 'This tastes like reconstituted (your fruit).' },
+      ],
+      'see invisible': [
+        { use: 'Drink', when: 'cursed', msg: 'Yecch! This tastes rotten.', what: 'Fruit juice prints the same.' },
+        { use: 'Drink', when: 'diluted', msg: 'This tastes like reconstituted (your fruit).' },
+        { use: 'Drink', when: 'while invisible', msg: 'You can see through yourself, but you are visible!', what: 'Identifies the potion.' },
+      ],
+      'sickness': [
+        { use: 'Drink', when: 'blessed', msg: '(But in fact it was mildly stale (your fruit).)', what: 'Follows the first line. 1 HP.' },
+        { use: 'Drink', when: 'with poison resistance', msg: '(But in fact it was biologically contaminated (your fruit).)', what: 'Follows the first line. 1 stat point and 1 or 2 HP.' },
+        { use: 'Drink', when: 'as a Healer', msg: 'Fortunately, you have been immunized.', what: 'No harm.' },
+      ],
+      'confusion': [
+        { use: 'Drink', when: 'while already confused', msg: PECULIAR_FEELING, what: 'You stay confused longer.' },
+        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'Confused for 1 to 5 turns. Booze prints the same.' },
+      ],
+      'hallucination': [
+        { use: 'Drink', when: 'non-cursed', msg: 'You perceive yourself...', what: 'The enlightenment screen follows. 1 in 6 uncursed, 4 in 9 blessed.' },
+        { use: 'Drink', when: 'while already hallucinating', msg: 'You have a normal feeling for a moment, then it passes.', what: 'You hallucinate longer.' },
+        { use: 'Vapors', msg: 'You have a momentary vision.' },
+      ],
+      'restore ability': [
+        { use: 'Drink', when: 'blessed', msg: 'Wow! This makes you feel great!' },
+        { use: 'Drink', when: 'blessed, with a trouble it cannot fix', msg: 'Wow! This makes you feel better!' },
+        { use: 'Drink', when: 'cursed', msg: 'Ulch! This makes you feel mediocre!', what: 'No effect.' },
+        { use: 'Vapors', when: 'cursed', msg: 'Ulch! That potion smells terrible!', what: 'Gain ability prints the same.' },
+      ],
+      'sleeping': [
+        { use: 'Drink or vapors', when: 'with sleep resistance or free action', msg: 'You yawn.' },
+        { use: 'Vapors', msg: 'You feel rather tired.', what: 'Helpless for 1 to 5 turns. Identifies the potion.' },
+      ],
+      'blindness': [
+        { use: 'Drink', when: 'while already blind', msg: PECULIAR_FEELING, what: 'You stay blind longer.' },
+        { use: 'Vapors', msg: 'It suddenly gets dark.', what: 'Blind for 1 to 5 turns. Identifies the potion.' },
+      ],
+      'gain energy': [
+        { use: 'Drink', when: 'cursed', msg: 'You feel lackluster.', what: 'Lowers your spell power.' },
+      ],
+      'invisibility': [
+        { use: 'Drink', when: 'with see invisible', msg: 'Gee! All of a sudden, you can see right through yourself.' },
+        { use: 'Drink', when: 'cursed', msg: 'For some reason, you feel your presence is known.', what: 'Follows the first line. Aggravates monsters.' },
+        { use: 'Drink', when: 'while already invisible, or blind', msg: PECULIAR_FEELING },
+        { use: 'Vapors', msg: 'For an instant you couldn\'t see yourself!', what: 'Identifies the potion.' },
+      ],
+      'monster detection': [
+        { use: 'Drink', when: 'blessed, with no monsters on the level', msg: 'You feel lonely.' },
+        { use: 'Drink', when: 'cursed', msg: 'Monsters sense the presence of you.', what: 'Follows the first line. Sleeping and paralyzed monsters wake.' },
+        { use: 'Drink', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'object detection': [
+        { use: 'Drink', when: 'with objects only on your own square', msg: 'You sense objects nearby.' },
+        { use: 'Drink', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'enlightenment': [
+        { use: 'Drink', when: 'cursed', msg: 'You have an uneasy feeling...', what: 'No effect.' },
+      ],
+      'levitation': [
+        { use: 'Drink', when: 'cursed', msg: 'You hit your head on the ceiling.', what: 'Follows the first line. 1 to 10 damage (1 to 6 in a soft helmet, 1 to 3 in a hard one).' },
+        { use: 'Drink', when: 'while already levitating', msg: PECULIAR_FEELING, what: 'You levitate longer.' },
+      ],
+      'speed': [
+        { use: 'Drink', when: 'non-cursed', msg: 'Your quickness feels very natural.', what: 'Follows the first line. You are now fast for good.' },
+        { use: 'Drink', when: 'while already fast', msg: 'You are suddenly moving faster.' },
+        { use: 'Drink', when: 'while already very fast', msg: 'Your legs get new energy.' },
+        { use: 'Drink', when: 'non-cursed, with wounded legs', msg: 'Your legs feel better.', what: 'It only heals them.' },
+        { use: 'Vapors', msg: 'Your knees seem more flexible now.', what: 'Fast for 1 to 5 turns.' },
+      ],
+      'acid': [
+        { use: 'Drink', when: 'blessed', msg: 'This burns a little!' },
+        { use: 'Drink', when: 'cursed', msg: 'This burns a lot!' },
+        { use: 'Drink', when: 'with acid resistance', msg: 'This tastes sour.', what: 'No damage.' },
+      ],
+      'oil': [
+        { use: 'Drink', when: 'cursed', msg: 'This tastes like castor oil.', what: 'No effect.' },
+        { use: 'Drink', when: 'lit', msg: 'You burn your face.' },
+      ],
+      'gain ability': [
+        { use: 'Drink', msg: 'You feel (smart, wise, agile, tough or charismatic)!' },
+        { use: 'Drink', when: 'cursed', msg: 'Ulch! That potion tasted foul!', what: 'No effect.' },
+        { use: 'Drink', when: 'with that stat at its highest', msg: 'You\'re already as (strong, smart, wise, agile, tough or charismatic) as you can get.' },
+        { use: 'Drink', when: 'with sustain ability', msg: PECULIAR_FEELING, what: 'No effect.' },
+        { use: 'Vapors', when: 'cursed', msg: 'Ulch! That potion smells terrible!', what: 'Restore ability prints the same.' },
+      ],
+      'gain level': [
+        { use: 'Drink', when: 'cursed', msg: 'You rise up, through the ceiling!' },
+        { use: 'Drink', when: 'cursed, where you cannot rise', msg: 'You have an uneasy feeling.', what: 'No effect.' },
+      ],
+      'paralysis': [
+        { use: 'Drink or vapors', when: 'with free action', msg: 'You stiffen momentarily.' },
+        { use: 'Drink', when: 'while levitating', msg: 'You are motionlessly suspended.' },
+        { use: 'Drink', when: 'while riding', msg: 'You are frozen in place!' },
+        { use: 'Vapors', msg: 'Something seems to be holding you.', what: 'Helpless for 1 to 5 turns. Identifies the potion.' },
+      ],
+    },
+  },
+
+  scroll: {
+    src: 'src/read.c seffects() · src/potion.c strange_feeling() · src/wield.c chwepon() · src/do_wear.c disintegrate_arm() · src/detect.c trap_detect() · src/detect.c food_detect() · src/teleport.c scrolltele() · src/teleport.c level_tele() · src/read.c drop_boulder_on_player() · src/read.c do_stinking_cloud()',
+    byName: {
+      'identify': [
+        { use: 'Read', when: 'confused, or cursed with the scroll not yet known', msg: 'You identify this as an identify scroll.', what: 'It identifies nothing else.' },
+      ],
+      'light': [
+        { use: 'Read', when: 'cursed', msg: 'You are surrounded by darkness!' },
+        { use: 'Read', when: 'confused', msg: 'Lights appear all around you!', what: 'Tame yellow lights. Black lights if cursed.' },
+      ],
+      'enchant weapon': [
+        { use: 'Read', when: 'blessed', msg: 'Your (weapon) glows blue for a while.', what: '+2 or +3.' },
+        { use: 'Read', when: 'cursed', msg: 'Your (weapon) glows black for a moment.', what: '-1.' },
+        { use: 'Read', when: 'cursed, with no weapon wielded', msg: 'Your hands itch.' },
+        { use: 'Read', when: 'with a weapon above +5', msg: 'Your (weapon) violently glows blue for a while and then evaporates.', what: '2 in 3. The weapon is gone.' },
+        { use: 'Read', when: 'cursed, with a weapon below -5', msg: 'Your (weapon) violently glows black for a while and then evaporates.', what: '2 in 3. The weapon is gone.' },
+        { use: 'Read', when: 'with a weapon at +9 or more', msg: 'Your (weapon) violently glows blue for a while.', what: 'No change.' },
+        { use: 'Read', when: 'when the weapon ends above +5', msg: 'Your (weapon) suddenly vibrates unexpectedly.', what: '1 in 7. Always for elven weapons and artifacts.' },
+        { use: 'Read', when: 'confused', msg: 'Your (weapon) is covered by a shimmering golden shield!', what: 'It is now erodeproof.' },
+        { use: 'Read', when: 'confused, with a damaged weapon', msg: 'Your (weapon) looks as good as new!' },
+        { use: 'Read', when: 'cursed and confused', msg: 'Your (weapon) is covered by a mottled purple glow!', what: 'It is no longer erodeproof.' },
+        { use: 'Read', when: 'wielding a worm tooth', msg: 'Your worm tooth is much sharper now.', what: 'It becomes a crysknife.' },
+        { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'enchant armor': [
+        { use: 'Read', when: 'gaining 2 or more', msg: 'Your (armor) glows silver for a while.' },
+        { use: 'Read', when: 'cursed', msg: 'Your (armor) glows black for a moment.', what: 'It loses enchantment and becomes cursed.' },
+        { use: 'Read', when: 'cursed, losing 2 or more', msg: 'Your (armor) glows black for a while.' },
+        { use: 'Read', when: 'with a piece too high to gain', msg: 'Your (armor) violently glows silver for a moment.', what: 'No change.' },
+        { use: 'Read', when: 'with a piece above +3 (+5 elven)', msg: 'Your (armor) violently glows silver for a while, then evaporates.', what: 'The piece is gone.' },
+        { use: 'Read', when: 'cursed, with a piece below -3 (-5 elven)', msg: 'Your (armor) violently glows black for a while, then evaporates.', what: 'The piece is gone.' },
+        { use: 'Read', when: 'when the piece ends above +3 (+5 elven)', msg: 'Your (armor) suddenly vibrates unexpectedly.' },
+        { use: 'Read', when: 'wearing dragon scales', msg: 'Your (dragon scales) merges and hardens!', what: 'They become dragon scale mail.' },
+        { use: 'Read', when: 'confused', msg: 'Your (armor) is covered by a shimmering golden shield!', what: 'It is now erodeproof.' },
+        { use: 'Read', when: 'confused, when the piece is a shield', msg: 'Your (shield) is covered by a shimmering golden layer!', what: 'It is now erodeproof.' },
+        { use: 'Read', when: 'cursed and confused', msg: 'Your (armor) is covered by a mottled black glow!', what: 'It is no longer erodeproof.' },
+        { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'remove curse': [
+        { use: 'Read', when: 'confused', msg: 'You feel like you need some help.' },
+        { use: 'Read', when: 'cursed', msg: 'The scroll disintegrates.', what: 'Follows the first line. No effect.' },
+      ],
+      'confuse monster': [
+        { use: 'Read', when: 'blessed', msg: 'Your hands glow a brilliant red.' },
+        { use: 'Read', when: 'with hands already glowing', msg: 'The red glow of your hands intensifies.' },
+        { use: 'Read', when: 'cursed', msg: 'You feel confused.' },
+        { use: 'Read', when: 'confused', msg: 'Your hands begin to glow purple.', what: 'You stay confused longer.' },
+        { use: 'Read', when: 'blessed and confused', msg: 'A red glow surrounds your head.', what: 'Cures your confusion.' },
+      ],
+      'destroy armor': [
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (cloak) crumbles and turns to dust!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (armor) turns to dust and falls to the (floor)!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your shirt crumbles into tiny threads and falls apart!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (helmet) turns to dust and is blown away!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (gloves) vanish!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (boots) disintegrate!' },
+        { use: 'Read', when: 'blessed or cursed', msg: 'Your (shield) crumbles away!' },
+        { use: 'Read', when: 'blessed, with two or more pieces worn', msg: 'This is a scroll of destroy armor!', what: 'It then asks which piece.' },
+        { use: 'Read', when: 'cursed, on a cursed piece', msg: 'Your (armor) vibrates.', what: '-1 to the piece, and you are stunned.' },
+        { use: 'Read', when: 'confused', msg: 'Your (armor) glows purple for a moment.', what: 'It loses its erodeproofing. Cursed: it gains it.' },
+        { use: 'Read', when: 'confused, with no armor worn', msg: 'Your bones itch.' },
+        { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'scare monster': [
+        { use: 'Read', when: 'with a monster in view', msg: 'You hear maniacal laughter close by.' },
+        { use: 'Read', when: 'cursed or confused', msg: 'You hear sad wailing in the distance.' },
+        { use: 'Read', when: 'cursed or confused, with a monster in view', msg: 'You hear sad wailing close by.', what: 'Monsters in view wake and stop fleeing.' },
+      ],
+      'taming': [
+        { use: 'Read', when: 'cursed', msg: 'The neighborhood is unfriendlier.' },
+        { use: 'Read', when: 'when only unseen monsters change', msg: 'The neighborhood seems friendlier.' },
+        { use: 'Read', when: 'when every monster resists', msg: 'Nothing interesting seems to happen.' },
+      ],
+      'genocide': [
+        { use: 'Read', msg: 'Wiped out all (monsters).' },
+        { use: 'Read', when: 'blessed', msg: 'What class of monsters do you want to genocide?' },
+        { use: 'Read', when: 'cursed', msg: 'Sent in some (monsters).', what: '4 to 6 of them appear around you.' },
+      ],
+      'charging': [
+        { use: 'Read', when: 'confused', msg: 'You feel charged up!', what: 'Refills your spell power.' },
+        { use: 'Read', when: 'cursed and confused', msg: 'You feel discharged.', what: 'Your spell power drops to 0.' },
+      ],
+      'amnesia': [
+        { use: 'Read', msg: 'Who was that Maud person anyway?', what: '1 in 2, in place of the first line.' },
+      ],
+      'fire': [
+        { use: 'Read', when: 'blessed', msg: 'This is a scroll of fire!', what: 'It then asks where to center the explosion.' },
+        { use: 'Read', when: 'confused', msg: 'The scroll catches fire and you burn your hands.', what: '1 damage.' },
+        { use: 'Read', when: 'confused, with fire resistance', msg: 'Oh, look, what a pretty fire in your hands.' },
+      ],
+      'earth': [
+        { use: 'Read', when: 'blessed', msg: 'The ceiling rumbles around you!' },
+        { use: 'Read', when: 'blessed, with no room for a boulder', msg: 'But nothing else happens.' },
+        { use: 'Read', when: 'non-blessed', msg: 'You are hit by (a boulder)!' },
+        { use: 'Read', when: 'non-blessed, in a hard helmet', msg: 'Fortunately, you are wearing a hard helmet.', what: 'The boulder does 2 damage at most.' },
+      ],
+      'punishment': [
+        { use: 'Read', when: 'blessed or confused', msg: 'You feel guilty.', what: 'No ball and chain.' },
+        { use: 'Read', when: 'while already chained', msg: 'Your iron ball gets heavier.' },
+      ],
+      'stinking cloud': [
+        { use: 'Read', msg: 'Where do you want to center the cloud?' },
+        { use: 'Read', when: 'with the spot out of reach', msg: 'The scroll crumbles with a whiff of rotten eggs.', what: 'No cloud.' },
+      ],
+      'teleportation': [
+        { use: 'Read', when: 'blessed, or with teleport control', msg: 'Where do you want to be teleported?' },
+        { use: 'Read', when: 'cursed or confused, with teleport control', msg: 'To what level do you want to teleport?' },
+        { use: 'Read', when: 'on a level that blocks teleporting', msg: 'A mysterious force prevents you from teleporting!' },
+        { use: 'Read', when: 'carrying the Amulet, or in the Wizard\'s Tower', msg: 'You feel disoriented for a moment.', what: '1 in 3. You stay where you are.' },
+      ],
+      'gold detection': [
+        { use: 'Read', when: 'with gold only in your pack', msg: 'You feel worried about your future financial situation.' },
+        { use: 'Read', when: 'with gold only on your own square', msg: 'You notice some gold between your feet.' },
+        { use: 'Read', when: 'cursed', msg: 'You feel very greedy.', what: 'The map shows traps, drawn as gold.' },
+        { use: 'Read', when: 'confused', msg: 'You feel entrapped.', what: 'The map shows traps.' },
+        { use: 'Read', when: 'cursed or confused, with a trap only on your own square', msg: 'Your toes itch.' },
+        { use: 'Read', when: 'cursed or confused, with no traps on the level', msg: 'Your toes stop itching.' },
+        { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'food detection': [
+        { use: 'Read', when: 'blessed', msg: 'Your nose starts to tingle and you smell food.' },
+        { use: 'Read', when: 'blessed, with no food on the level', msg: 'Your nose twitches then starts to tingle.' },
+        { use: 'Read', when: 'with food only on your own square', msg: 'You smell food nearby.' },
+        { use: 'Read', when: 'cursed or confused', msg: 'Your nose tingles and you smell something.', what: 'The map shows potions.' },
+        { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
+      ],
+      'magic mapping': [
+        { use: 'Read', when: 'cursed', msg: 'Unfortunately, you can\'t grasp the details.', what: 'Follows the first line. The map is garbled.' },
+        { use: 'Read', when: 'on a level that cannot be mapped', msg: 'Your mind is filled with crazy lines!', what: 'You are confused.' },
+      ],
+    },
+  },
+
+  wand: {
+    src: 'src/zap.c zapyourself() · src/zap.c bhitm() · src/zap.c dobuzz() · src/worn.c mon_adjust_speed() · src/detect.c findit() · src/dig.c zap_dig()',
+    byName: {
+      'secret door detection': [
+        { use: 'Zap', msg: 'You reveal (a secret door)!' },
+        { use: 'Zap', when: 'with nothing hidden nearby', msg: 'You don\'t find anything.' },
+      ],
+      'wishing': [
+        { use: 'Zap', when: 'with bad Luck', msg: 'Unfortunately, nothing happens.' },
+      ],
+      'striking': [
+        { use: 'Zap yourself', msg: 'You bash yourself!', what: '2d12 damage.' },
+        { use: 'Zap a monster', msg: 'The wand hits (the monster)!' },
+        { use: 'Zap a monster', msg: 'The wand misses (the monster).' },
+        { use: 'Zap', when: 'at a target with magic resistance', msg: 'Boing!' },
+      ],
+      'slow monster': [
+        { use: 'Zap yourself', when: 'while fast', msg: 'You slow down.' },
+        { use: 'Zap a monster', msg: '(The monster) seems to be moving slower.' },
+      ],
+      'speed monster': [
+        { use: 'Zap yourself', msg: 'You are suddenly moving much faster.' },
+        { use: 'Zap a monster', msg: '(The monster) is suddenly moving faster.' },
+      ],
+      'undead turning': [
+        { use: 'Zap yourself', msg: 'You shudder in dread.' },
+      ],
+      'make invisible': [
+        { use: 'Zap yourself', msg: 'Gee! All of a sudden, you can\'t see yourself.' },
+        { use: 'Zap a monster', msg: '(The monster) vanishes!', what: 'Teleportation prints the same when the monster lands out of sight.' },
+        { use: 'Zap a monster', when: 'with see invisible', msg: '(The monster) turns transparent!' },
+      ],
+      'digging': [
+        { use: 'Zap upward', msg: 'You loosen a rock from the ceiling.' },
+      ],
+      'magic missile': [
+        { use: 'Zap yourself', msg: 'Idiot! You\'ve shot yourself!', what: '4d6 damage.' },
+        { use: 'Zap yourself', when: 'with magic resistance', msg: 'The missiles bounce!' },
+        { use: 'Zap', when: 'at a wall', msg: 'The magic missile bounces!' },
+      ],
+      'fire': [
+        { use: 'Zap yourself', msg: 'You\'ve set yourself afire!', what: '12d6 damage.' },
+        { use: 'Zap yourself', when: 'with fire resistance', msg: 'You feel rather warm.' },
+        { use: 'Zap', when: 'at a wall', msg: 'The bolt of fire bounces!' },
+      ],
+      'cold': [
+        { use: 'Zap yourself', msg: 'You imitate a popsicle!', what: '12d6 damage.' },
+        { use: 'Zap yourself', when: 'with cold resistance', msg: 'You feel a little chill.' },
+        { use: 'Zap', when: 'at a wall', msg: 'The bolt of cold bounces!' },
+      ],
+      'sleep': [
+        { use: 'Zap yourself', msg: 'The sleep ray hits you!', what: 'Asleep for 1 to 50 turns.' },
+        { use: 'Zap yourself', when: 'with sleep resistance', msg: 'You don\'t feel sleepy!' },
+        { use: 'Zap', when: 'at a wall', msg: 'The sleep ray bounces!' },
+      ],
+      'death': [
+        { use: 'Zap yourself', msg: 'You irradiate yourself with pure energy!', what: 'You die.' },
+        { use: 'Zap yourself', when: 'in a nonliving or demon form', msg: 'The wand shoots an apparently harmless beam at you.' },
+        { use: 'Zap', when: 'at a wall', msg: 'The death ray bounces!' },
+      ],
+      'lightning': [
+        { use: 'Zap yourself', msg: 'You shock yourself!', what: '12d6 damage. The flash blinds you.' },
+        { use: 'Zap yourself', when: 'with shock resistance', msg: 'You zap yourself, but seem unharmed.' },
+        { use: 'Zap', when: 'at a wall', msg: 'The bolt of lightning bounces!' },
+      ],
+    },
+  },
+
+  ring: {
+    src: 'src/do_wear.c Ring_on() · src/do_wear.c toggle_stealth() · src/potion.c self_invis_message() · src/trap.c float_up() · src/do.c dosinkring()',
+    byName: {
+      'protection': [{ use: 'Drop in a sink', when: 'with a negative ring', msg: 'The sink glows black for a moment.' }],
+      'gain strength': [{ use: 'Drop in a sink', when: 'with a negative ring', msg: 'The water flow seems weaker now.' }],
+      'gain constitution': [{ use: 'Drop in a sink', when: 'with a negative ring', msg: 'The water flow seems lesser now.' }],
+      'increase accuracy': [{ use: 'Drop in a sink', when: 'with a negative ring', msg: 'The water flow misses the drain.' }],
+      'increase damage': [{ use: 'Drop in a sink', when: 'with a negative ring', msg: 'The water\'s force seems smaller now.' }],
+      'poison resistance': [{ use: 'Drop in a sink', when: 'with a fruit name set', msg: 'You smell rotten (your fruit).' }],
+      'polymorph': [{ use: 'Drop in a sink', msg: 'The sink transforms into (an opulent throne, an altar or a grave)!' }],
+      'stealth': [{ use: 'Put on', msg: 'You move very quietly.' }],
+      'levitation': [{ use: 'Put on', msg: 'You start to float in the air!' }],
+      'invisibility': [{ use: 'Put on', msg: 'Gee! All of a sudden, you can\'t see yourself.' }],
+      'see invisible': [{ use: 'Put on', when: 'while invisible', msg: 'Suddenly you are transparent, but there!' }],
+    },
+  },
+
+  amulet: {
+    src: 'src/do_wear.c Amulet_on()',
+    byName: {
+      'amulet of strangulation': [{ use: 'Put on', msg: 'It constricts your throat!' }],
+      'amulet of change': [
+        { use: 'Put on', msg: 'You are suddenly very feminine!' },
+        { use: 'Put on', msg: 'You are suddenly very masculine!' },
+        { use: 'Put on', msg: 'The amulet disintegrates!', what: 'Follows either line.' },
+      ],
+      'amulet of flying': [{ use: 'Put on', msg: 'You are now in flight.' }],
+      'amulet of magical breathing': [{ use: 'Put on', when: 'in a poison cloud', msg: 'You are no longer bothered by the poison gas.' }],
+    },
+  },
+
+  armor: {
+    src: 'src/do_wear.c Boots_on() · src/do_wear.c Cloak_on() · src/do_wear.c Helmet_on() · src/do_wear.c toggle_stealth() · src/do_wear.c toggle_displacement() · src/attrib.c uchangealign() · src/trap.c float_up()',
+    byName: {
+      'speed boots': [
+        { use: 'Put on', msg: 'You feel yourself speed up.' },
+        { use: 'Put on', when: 'while already fast', msg: 'You feel yourself speed up a bit more.' },
+      ],
+      'elven boots': [{ use: 'Put on', msg: 'You walk very quietly.' }],
+      'levitation boots': [{ use: 'Put on', msg: 'You start to float in the air!' }],
+      'elven cloak': [{ use: 'Put on', msg: 'You move very quietly.' }],
+      'cloak of displacement': [{ use: 'Put on', msg: 'You feel that monsters have difficulty pinpointing your location.' }],
+      'cloak of invisibility': [
+        { use: 'Put on', msg: 'Suddenly you cannot see yourself.' },
+        { use: 'Put on', when: 'with see invisible', msg: 'Suddenly you can see through yourself.' },
+      ],
+      'oilskin cloak': [{ use: 'Put on', msg: 'The (cloak) fits very tightly.' }],
+      'mummy wrapping': [{ use: 'Put on', when: 'while invisible', msg: 'You can see yourself!' }],
+      'helm of opposite alignment': [
+        { use: 'Put on', msg: 'Your mind oscillates briefly.', what: 'Your alignment changes.' },
+        { use: 'Put on', when: 'non-cursed', msg: 'The (helmet) glows black for a moment.', what: 'It curses itself. The dunce cap prints the same.' },
+      ],
+      'dunce cap': [
+        { use: 'Put on', msg: 'You feel like sitting in a corner.' },
+        { use: 'Put on', when: 'with Int below 6', msg: 'You feel giddy.' },
+        { use: 'Put on', when: 'non-cursed', msg: 'The (cap) glows black for a moment.', what: 'It curses itself. The helm of opposite alignment prints the same.' },
+      ],
+    },
+  },
 };

@@ -1,4 +1,4 @@
-import { POTION_DRINK, RING_SINK, SCROLL_READ, WAND_ENGRAVE, type Tell } from "../data/item-notes";
+import { ITEM_MESSAGES, POTION_DRINK, RING_SINK, SCROLL_READ, WAND_ENGRAVE, type ItemMessage, type Tell } from "../data/item-notes";
 import type { Item, ObjectClass } from "./objects";
 
 // Magic marker ink, from cost() in src/write.c
@@ -52,18 +52,30 @@ function ringTell(name: string): Tell | null {
   return message ? { msg: message } : null;
 }
 
-export interface ItemTell extends Tell {
-  /** The test that prints it, such as Drink */
-  label: string;
+function tellMessages(use: string, tell: Tell): ItemMessage[] {
+  const messages: ItemMessage[] = [{ use, msg: tell.msg, what: tell.what }];
+  if (tell.none) messages.push({ use, when: tell.noneWhen, msg: tell.none });
+  return messages;
 }
 
-export function itemTell(item: Item): ItemTell | null {
+/** Every line the item prints: its class's test first, then its other states and uses */
+export function itemMessages(item: Item): ItemMessage[] {
   const test = TESTS[item.class];
   const tell = test?.tell(item.name);
-  return test && tell ? { ...tell, label: test.label } : null;
+  const tested = test && tell ? tellMessages(test.label, tell) : [];
+  const others = ITEM_MESSAGES[item.class]?.byName[item.name] ?? [];
+  return [...tested, ...others];
 }
 
-/** The sources for a class's test, or null when the class has none */
-export function tellSources(itemClass: ObjectClass): string | null {
-  return TESTS[itemClass]?.src ?? null;
+/** How the line comes about, such as "Drink, cursed" */
+export function messageLabel(message: ItemMessage): string {
+  return message.when ? `${message.use}, ${message.when}` : message.use;
+}
+
+/** The sources for a class's messages, or null when the class has none */
+export function messageSources(itemClass: ObjectClass): string | null {
+  const testSources = TESTS[itemClass]?.src;
+  const otherSources = ITEM_MESSAGES[itemClass]?.src;
+  const sources = [testSources, otherSources].filter((source) => source !== undefined);
+  return sources.length ? sources.join(" · ") : null;
 }

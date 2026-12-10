@@ -1,8 +1,9 @@
 <script lang="ts">
   import { itemColumns } from "../lib/item-columns";
-  import { itemTell, tellSources } from "../lib/item-tells";
+  import { itemMessages, messageLabel, messageSources } from "../lib/item-tells";
   import { CLASS_TITLES, itemNote, itemNoteText, itemsOf, type Item, type ItemClass } from "../lib/objects";
   import { slug } from "../lib/text";
+  import BucText from "./BucText.svelte";
   import DataTable from "./DataTable.svelte";
   import FactList from "./FactList.svelte";
   import ItemCell from "./ItemCell.svelte";
@@ -24,17 +25,16 @@
   const columns = $derived(itemColumns(itemClass, items));
   const wanted = $derived(query.trim().toLowerCase());
   const shown = $derived(items.filter((item) => !wanted || searchedText(item).includes(wanted)));
-  const sources = $derived(tellSources(itemClass));
+  const sources = $derived(messageSources(itemClass));
 
   function searchedText(item: Item): string {
-    const tell = itemTell(item);
-    const tellText = tell ? `${tell.msg} ${tell.none ?? ""}` : "";
-    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${tellText}`.toLowerCase();
+    const messageTexts = itemMessages(item).map((message) => `${message.msg} ${message.what ?? ""}`);
+    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${messageTexts.join(" ")}`.toLowerCase();
   }
 
   // Weapons show only their numbers
   function hasNoteBelow(item: Item): boolean {
-    return itemClass !== "weapon" && (!!itemNote(item) || !!itemTell(item));
+    return itemClass !== "weapon" && (!!itemNote(item) || itemMessages(item).length > 0);
   }
 </script>
 
@@ -44,15 +44,15 @@
 
 <!-- What the item does and where that comes from -->
 {#snippet below(item: Item)}
-  {@const tell = itemTell(item)}
   {@const note = itemNote(item)}
   <div>
-    {#if tell}
+    {#each itemMessages(item) as message}
       <p class="tell">
-        <span class="tell-k">{tell.label}:</span>{#if tell.msg}{" "}<span class="msg">{tell.msg}</span>{/if}{#if tell.what}{" "}{tell.what}{/if}{#if tell.none}{" "}{tell.noneWhen}:
-          <span class="msg">{tell.none}</span>{/if}
+        <span class="tell-k"><BucText text="{messageLabel(message)}:" /></span>{#if message.msg}{" "}<span class="msg">{message.msg}</span>{/if}{#if message.what}{" "}<BucText
+            text={message.what}
+          />{/if}
       </p>
-    {/if}
+    {/each}
     {#if note}<FactList facts={note.note} />{/if}
     <ItemSources {item} />
   </div>
