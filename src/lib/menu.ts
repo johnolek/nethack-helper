@@ -40,6 +40,7 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
       { path: "guide/basics", glyph: "@", color: "white", title: "Basics" },
       { path: "guide/survival", glyph: "_", color: "gray", title: "Survival" },
       { path: "guide/dungeon", glyph: ">", color: "white", title: "The dungeon" },
+      { path: "guide/special-levels", glyph: "^", color: "magenta", title: "Special levels" },
       { path: "guide/monsters", glyph: "d", color: "red", title: "Monsters and pets" },
       { path: "guide/items", glyph: "(", color: "brown", title: "Items and shops" },
     ],
