@@ -162,10 +162,33 @@
 
   // -------------------------------------------------------- per-class table --
   /* What the item does and where that comes from, shown under its row. */
+  /* What the game prints when you try an unknown item of each class. */
+  var TELL = {
+    potion: { label: 'Drink', src: NH.potionDrink.src, of: function (o) { return NH.potionDrink[o.name]; } },
+    scroll: { label: 'Read', src: NH.scrollRead.src, of: function (o) { return NH.scrollRead[o.name]; } },
+    wand: { label: 'Engrave', src: NH.wandEngrave.src, of: function (o) {
+      var e = NH.wandEngrave[o.name];
+      return e && { msg: e.msg, what: e.what.replace('Unique message.', '').trim() };
+    } },
+    ring: { label: 'Drop in a sink', src: NH.ringSink.src, of: function (o) { var m = NH.ringSink[o.name]; return m && { msg: m }; } }
+  };
+  function tellLine(o) {
+    var tell = TELL[o.cls], t = tell && tell.of(o);
+    if (!t) return null;
+    var parts = [h('span', { class: 'tell-k' }, tell.label + ':')];
+    if (t.msg) parts.push(' ', h('span', { class: 'msg' }, t.msg));
+    if (t.what) parts.push(' ' + t.what);
+    if (t.none) parts.push(' ' + t.noneWhen + ': ', h('span', { class: 'msg' }, t.none));
+    return h('p', { class: 'tell' }, parts);
+  }
+  function tellText(o) {
+    var tell = TELL[o.cls], t = tell && tell.of(o);
+    return t ? (t.msg || '') + ' ' + (t.none || '') : '';
+  }
   function noteBelow(o) {
-    var n = NH.note(o);
-    if (!n) return null;
-    return h('div', null, [NH.factList(n.note), NH.objectSources(o, n)]);
+    var n = NH.note(o), tell = tellLine(o);
+    if (!n && !tell) return null;
+    return h('div', null, [tell, n && NH.factList(n.note), NH.objectSources(o, n)]);
   }
   /* The item's name with its tile.  Shuffled looks show their class's plain tile. */
   function nameCol(label) {
@@ -219,11 +242,12 @@
     q.addEventListener('input', function () {
       var s = q.value.trim().toLowerCase();
       t.setRows(items.filter(function (o) {
-        return !s || (o.name + ' ' + (o.desc || '') + ' ' + (o.slot || '') + ' ' + (o.school || '') + ' ' + NH.noteText(o)).toLowerCase().indexOf(s) >= 0;
+        return !s || (o.name + ' ' + (o.desc || '') + ' ' + (o.slot || '') + ' ' + (o.school || '') + ' ' + NH.noteText(o) + ' ' + tellText(o)).toLowerCase().indexOf(s) >= 0;
       }));
     });
     el.appendChild(h('div', { class: 'filterbar' }, q));
     el.appendChild(t);
+    if (TELL[cls]) el.appendChild(NH.sources(TELL[cls].src));
   }
 
   // ----------------------------------------------------------- wand engrave --

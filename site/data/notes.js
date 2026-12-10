@@ -280,3 +280,62 @@ NH.ringSink = {
   'polymorph control': 'The sink momentarily looks like a regularly erupting geyser.',
   'teleport control': 'The sink looks like it is being beamed aboard somewhere.'
 };
+
+/* What you see when you drink each potion uncursed, with no resistance to it.
+   msg is the game's text; text in parentheses stands for what the game fills in. */
+NH.potionDrink = {
+  src: 'src/potion.c peffects() · src/potion.c make_hallucinated() · src/potion.c make_blinded() · src/potion.c self_invis_message() · src/potion.c speed_up() · src/trap.c float_up() · src/attrib.c adjattrib() · src/exper.c pluslvl() · src/detect.c monster_detect() · src/detect.c object_detect()',
+  'water': { msg: 'This tastes like water.' },
+  'healing': { msg: 'You feel better.' },
+  'booze': { msg: 'Ooph! This tastes like liquid fire!' },
+  'fruit juice': { msg: 'This tastes like (your fruit).', what: 'See invisible prints the same.' },
+  'see invisible': { msg: 'This tastes like (your fruit).', what: 'Fruit juice prints the same.' },
+  'sickness': { msg: 'Yecch! This stuff tastes like poison.' },
+  'confusion': { msg: 'Huh, What? Where am I?' },
+  'extra healing': { msg: 'You feel much better.' },
+  'hallucination': { msg: 'Oh wow! Everything looks so cosmic!' },
+  'restore ability': { msg: 'Wow! This makes you feel good!' },
+  'sleeping': { msg: 'You suddenly fall asleep!' },
+  'blindness': { msg: 'A cloud of darkness falls upon you.' },
+  'gain energy': { msg: 'Magical energies course through your body.' },
+  'invisibility': { msg: 'Gee! All of a sudden, you can\'t see yourself.' },
+  'monster detection': { msg: '', what: 'The map shows the monsters on the level.', none: 'You feel threatened.', noneWhen: 'With no monsters on the level' },
+  'object detection': { msg: '', what: 'The map shows the objects on the level.', none: 'You feel a lack of something.', noneWhen: 'With no objects on the level' },
+  'enlightenment': { msg: 'You feel self-knowledgeable...' },
+  'full healing': { msg: 'You feel completely healed.' },
+  'levitation': { msg: 'You start to float in the air!' },
+  'polymorph': { msg: 'You feel a little strange.' },
+  'speed': { msg: 'You are suddenly moving much faster.' },
+  'acid': { msg: 'This burns like acid!' },
+  'oil': { msg: 'That was smooth!' },
+  'gain ability': { msg: 'You feel strong!', what: 'Or smart, wise, agile, tough or charismatic.' },
+  'gain level': { msg: 'You feel more experienced.' },
+  'paralysis': { msg: 'Your feet are frozen to the floor!' }
+};
+
+/* What you see when you read each scroll uncursed and not confused. */
+NH.scrollRead = {
+  src: 'src/read.c seffects() · src/read.c litroom() · src/wield.c chwepon() · src/read.c punish() · src/detect.c gold_detect() · src/detect.c food_detect() · src/do_wear.c destroy_arm() · src/read.c do_genocide()',
+  'identify': { msg: 'This is an identify scroll.' },
+  'light': { msg: 'A lit field surrounds you!' },
+  'enchant weapon': { msg: 'Your (weapon) glows blue for a moment.', none: 'Your hands twitch.', noneWhen: 'With no weapon wielded' },
+  'blank paper': { msg: 'This scroll seems to be blank.' },
+  'enchant armor': { msg: 'Your (armor) glows silver for a moment.', none: 'Your skin glows then fades.', noneWhen: 'With no armor worn' },
+  'remove curse': { msg: 'You feel like someone is helping you.' },
+  'confuse monster': { msg: 'Your hands begin to glow red.' },
+  'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'With no armor worn' },
+  'scare monster': { msg: 'You hear maniacal laughter in the distance.', what: 'With a monster in view it is "close by".' },
+  'create monster': { msg: '', what: 'No message. A monster appears next to you.' },
+  'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'With no monster next to you' },
+  'genocide': { msg: 'You have found a scroll of genocide!' },
+  'charging': { msg: 'This is a charging scroll.' },
+  'amnesia': { msg: 'Thinking of Maud you forget everything else.', what: 'Or "Who was that Maud person anyway?"' },
+  'fire': { msg: 'The scroll erupts in a tower of flame!' },
+  'earth': { msg: 'The ceiling rumbles above you!' },
+  'punishment': { msg: 'You are being punished for your misbehavior!' },
+  'stinking cloud': { msg: 'You have found a scroll of stinking cloud!' },
+  'teleportation': { msg: '', what: 'No message. You are somewhere else on the level.' },
+  'gold detection': { msg: 'You feel very greedy, and sense gold!', none: 'You feel materially poor.', noneWhen: 'With no gold on the level' },
+  'food detection': { msg: '', what: 'The map shows the food on the level.', none: 'Your nose twitches.', noneWhen: 'With no food on the level' },
+  'magic mapping': { msg: 'A map coalesces in your mind!' }
+};

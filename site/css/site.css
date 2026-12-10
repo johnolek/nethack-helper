@@ -185,6 +185,8 @@ td.app { color: var(--mute); }
 table.rows td { vertical-align: middle; }
 tr.has-below > td { border-bottom: 0; padding-bottom: 0.1rem; }
 tr.below > td { padding: 0 0 0.5rem 2.5rem; font-size: 0.9rem; }
+p.tell { margin: 0 0 0.2rem; }
+.tell-k { font: 700 0.78rem/1.4 var(--mono); color: var(--mute); }
 ul.facts { margin: 0; padding-left: 1.1rem; }
 ul.facts li { margin: 0.1rem 0; }
 td .itemname { vertical-align: middle; }
