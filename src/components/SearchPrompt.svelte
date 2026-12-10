@@ -61,7 +61,7 @@
   {#if wanted.length >= 2}
     {#each results as result, index}
       <li>
-        <a href={result.href} class:active={index === active}
+        <a href={result.href} class:active={index === active} onclick={onopened}
           ><span class="kind">{result.kind}</span><span class="t">{result.title}</span>{#if result.detail}<span class="s">{result.detail}</span>{/if}</a
         >
       </li>

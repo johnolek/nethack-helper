@@ -120,8 +120,7 @@
     <button class="btn" type="button" aria-pressed={flippedTopBottom} onclick={() => (flippedTopBottom = !flippedTopBottom)}>Flip top-bottom</button>
   </div>
   <div class="lm-scroll">
-    <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
-    <canvas role="img" aria-label={label} hidden={drawnAs !== "tiles"} bind:this={canvas}></canvas>
+    <canvas hidden={drawnAs !== "tiles"} bind:this={canvas}>{label}</canvas>
     <pre class="lm-text" hidden={drawnAs !== "text"}>{#if drawnAs === "text"}{#each rows as row}{#each textRuns(row) as run}{#if run.class}<span class={run.class}>{run.text}</span>{:else}{run.text}{/if}{/each}{"\n"}{/each}{/if}</pre>
   </div>
   <ul class="lm-legend">

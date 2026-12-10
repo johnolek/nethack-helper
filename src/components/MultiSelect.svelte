@@ -67,11 +67,6 @@
     }
   }
 
-  function focusInput(event: MouseEvent): void {
-    const clicked = event.target as HTMLElement;
-    if (clicked === event.currentTarget || clicked.classList.contains("ms-chips")) input.focus();
-  }
-
   $effect(() => {
     if (open) list.children[active]?.scrollIntoView({ block: "nearest" });
   });
@@ -81,8 +76,7 @@
   {#if optionContent}{@render optionContent(option)}{:else}{option.label}{/if}
 {/snippet}
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="ms" onclick={focusInput}>
+<div class="ms">
   <ul class="ms-chips" aria-label="{label}, chosen">
     {#each chosen as option (option.value)}
       <li>
@@ -144,7 +138,7 @@
 <style>
   .ms {
     position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
-    min-width: 19rem; max-width: 34rem; border: 1px solid var(--rule-hi); padding: 0.2rem 0.3rem; cursor: text;
+    min-width: 19rem; max-width: 34rem; border: 1px solid var(--rule-hi); padding: 0.2rem 0.3rem;
   }
   .ms:focus-within { border-color: var(--ink); }
   .ms-chips { display: contents; list-style: none; }

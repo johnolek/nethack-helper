@@ -19,14 +19,14 @@
   }
 
   // A click lands on the dialog element itself only when it hits the backdrop
-  function closeOnBackdropOrLink(event: MouseEvent): void {
-    const clicked = event.target as Element;
-    if (clicked === dialog || clicked.closest("a")) dialog.close();
+  function closeOnBackdrop(event: MouseEvent): void {
+    if (event.target === dialog) dialog.close();
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog class="search-box" aria-labelledby="q-box-label" bind:this={dialog} onclick={closeOnBackdropOrLink}>
+<svelte:document onclick={closeOnBackdrop} />
+
+<dialog class="search-box" aria-labelledby="q-box-label" bind:this={dialog}>
   <div><SearchPrompt id="q-box" bind:query onopened={close} /></div>
 </dialog>
 
