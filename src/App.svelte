@@ -4,6 +4,7 @@
   import SearchBox from "./components/SearchBox.svelte";
   import SideMenu from "./components/SideMenu.svelte";
   import Tooltip from "./components/Tooltip.svelte";
+  import UpdateNotice from "./components/UpdateNotice.svelte";
   import { menuItemForKey } from "./lib/menu";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
@@ -159,6 +160,7 @@
 >
 <SearchBox bind:this={searchBox} />
 <Tooltip />
+<UpdateNotice />
 
 <style>
   .search-bar {

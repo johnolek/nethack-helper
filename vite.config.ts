@@ -1,4 +1,5 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
 import { linkPageNames } from "./src/lib/page-name-links.ts";
 
@@ -15,7 +16,32 @@ function linkNames({ content, filename = "" }: { content: string; filename?: str
 }
 
 export default defineConfig({
-  plugins: [svelte({ preprocess: { markup: linkNames } })],
+  plugins: [
+    svelte({ preprocess: { markup: linkNames } }),
+    VitePWA({
+      // A new version waits until the reader taps the notice or closes every copy of the app
+      registerType: "prompt",
+      manifest: {
+        name: "Pocket NetHack",
+        short_name: "Pocket NetHack",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#000000",
+        theme_color: "#000000",
+        icons: [
+          { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
+          { src: "pwa-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
+      },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,png,svg}"],
+        // The tile sheet is 2.4 MB and Workbox leaves out files over 2 MiB
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+      },
+    }),
+  ],
   // Relative asset paths work under any GitHub Pages repository path
   base: "./",
   server: {
