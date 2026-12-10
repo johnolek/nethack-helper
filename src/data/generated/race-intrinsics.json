@@ -1,1 +1,7 @@
-{"human":[],"elf":[{"level":1,"what":"infravision","msg":null},{"level":4,"what":"sleep resistance","msg":"You feel awake!"}],"dwarf":[{"level":1,"what":"infravision","msg":null}],"gnome":[{"level":1,"what":"infravision","msg":null}],"orc":[{"level":1,"what":"infravision","msg":null},{"level":1,"what":"poison resistance","msg":null}]}
+{
+"human":[],
+"elf":[{"level":1,"what":"infravision","message":null},{"level":4,"what":"sleep resistance","message":"You feel awake!"}],
+"dwarf":[{"level":1,"what":"infravision","message":null}],
+"gnome":[{"level":1,"what":"infravision","message":null}],
+"orc":[{"level":1,"what":"infravision","message":null},{"level":1,"what":"poison resistance","message":null}]
+}

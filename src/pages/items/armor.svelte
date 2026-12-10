@@ -36,5 +36,5 @@
 <p class="src">src/do_wear.c find_ac() · src/mhitu.c magic_negation() · src/uhitm.c mhitm_mgc_atk_negated() · src/do_wear.c canwearobj()</p>
 
 <h2>All armor</h2>
-<ItemTable cls="armor" sort="slot" />
+<ItemTable itemClass="armor" sort="slot" />
 <p class="src">Armor · include/objects.h #define ARMOR(</p>

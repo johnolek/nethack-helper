@@ -5,6 +5,7 @@
   import ItemName from "../components/ItemName.svelte";
   import PageTitle from "../components/PageTitle.svelte";
   import Sources from "../components/Sources.svelte";
+  import { STARTING_KIT_EXTRAS } from "../data/starting-kit-extras";
   import { monsterByName, monsterHref } from "../lib/monsters";
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
   import { roleNotes } from "../lib/role-notes";
@@ -30,20 +31,20 @@
   const notes = $derived(role ? roleNotes(role) : null);
 
   function kitObject(kitItem: KitItem): Item | null {
-    const object = OBJECTS.find((candidate) => candidate.sn === kitItem.sn);
+    const object = OBJECTS.find((candidate) => candidate.id === kitItem.id);
     return object && isListedItem(object) ? object : null;
   }
 
   function kitName(kitItem: KitItem): string {
-    if (!kitItem.spe) return kitItem.name;
-    return `${kitItem.spe > 0 ? "+" : ""}${kitItem.spe} ${kitItem.name}`;
+    if (!kitItem.enchantment) return kitItem.name;
+    return `${kitItem.enchantment > 0 ? "+" : ""}${kitItem.enchantment} ${kitItem.name}`;
   }
 
   /** The skills of a group, the ones that go highest first */
   function skillsIn(shown: Role, holds: (skill: string) => boolean): Role["skills"] {
     return shown.skills
-      .filter(([skill]) => holds(skill))
-      .sort((a, b) => SKILL_LEVELS.indexOf(b[1]) - SKILL_LEVELS.indexOf(a[1]) || (a[0] < b[0] ? -1 : 1));
+      .filter(({ skill }) => holds(skill))
+      .sort((a, b) => SKILL_LEVELS.indexOf(b.highest) - SKILL_LEVELS.indexOf(a.highest) || (a.skill < b.skill ? -1 : 1));
   }
 
   function raceIntrinsicsText(shown: Role): string {
@@ -71,7 +72,7 @@
             <td class="name">
               <ItemName tile={object ? itemTile(object) : RANDOM_ITEM_TILE} size={32} name={kitName(kitItem)} href={object ? itemHref(object) : undefined} />
             </td>
-            <td class="num">{kitItem.qty}</td>
+            <td class="num">{kitItem.quantity}</td>
             <td class="mute">{kitItem.blessed ? "blessed" : ""}</td>
           </tr>
         {/each}
@@ -93,6 +94,7 @@
   {@const gods = role.gods.filter((god) => god.name)}
   {@const raceIntrinsics = raceIntrinsicsText(role)}
   {@const quest = role.quest}
+  {@const extras = STARTING_KIT_EXTRAS[role.name] ?? []}
   <PageTitle title={role.name} />
   <h1><span class="g c-white" aria-hidden="true">@</span>{role.name}{role.female ? ` / ${role.female}` : ""}</h1>
   {#if notes?.summary}<p class="intro">{notes.summary}</p>{/if}
@@ -102,11 +104,11 @@
       <dt>Races</dt>
       <dd>{capitalize(listWithAnd(role.races))}</dd>
       <dt>Alignments</dt>
-      <dd>{capitalize(listWithAnd(role.aligns))}</dd>
+      <dd>{capitalize(listWithAnd(role.alignments))}</dd>
       <dt>Gods</dt>
       <dd>
         {#if gods.length}
-          <span>{#each gods as god, index}{index ? "; " : ""}{capitalize(god.align)}: <b>{god.name}</b>{god.goddess ? " (goddess)" : ""}{/each}</span>
+          <span>{#each gods as god, index}{index ? "; " : ""}{capitalize(god.alignment)}: <b>{god.name}</b>{god.goddess ? " (goddess)" : ""}{/each}</span>
         {:else}
           Taken from another role at random each game
         {/if}
@@ -114,7 +116,7 @@
       <dt>Pet</dt>
       <dd>{role.pet ? capitalize(role.pet) : "A kitten or a little dog, at random"}</dd>
       <dt>Starting HP</dt>
-      <dd>{role.hp[0]} plus your race's bonus</dd>
+      <dd>{role.startingHp} plus your race's bonus</dd>
       <dt>Spells use</dt>
       <dd>{role.spell.stat === "Int" ? "Intelligence" : "Wisdom"}</dd>
       <dt>Special spell</dt>
@@ -124,13 +126,13 @@
     {#if notes}<notes.component />{/if}
 
     <h2>Starting kit</h2>
-    {#if role.inventory.length > 1}
+    {#if role.kits.length > 1}
       <p>One of these two, at random:</p>
     {/if}
-    {#each role.inventory as kit}{@render kitTable(kit)}{/each}
-    {#if role.extras.length}
+    {#each role.kits as kit}{@render kitTable(kit)}{/each}
+    {#if extras.length}
       <ul>
-        {#each role.extras as extra}
+        {#each extras as extra}
           <li>{extra.chance === "always" ? `${capitalize(extra.item)}.` : `${capitalize(extra.item)}: ${extra.chance} games.`}</li>
         {/each}
       </ul>
@@ -150,7 +152,7 @@
               <tr>
                 <td class="num">{intrinsic.level}</td>
                 <td>{capitalize(intrinsic.what)}</td>
-                <td>{#if intrinsic.msg}<span class="msg">{intrinsic.msg}</span>{:else}<span class="mute">from the start</span>{/if}</td>
+                <td>{#if intrinsic.message}<span class="msg">{intrinsic.message}</span>{:else}<span class="mute">from the start</span>{/if}</td>
               </tr>
             {/each}
           </tbody>
@@ -174,7 +176,7 @@
                 <tr><th>{group.title}</th><th>Up to</th></tr>
               </thead>
               <tbody>
-                {#each skills as [skill, highest]}
+                {#each skills as { skill, highest }}
                   <tr>
                     <td>{capitalize(skill.replace(" spell", "").replace("cleric", "clerical"))}</td>
                     <td>{highest}</td>
@@ -202,7 +204,7 @@
       <dt>Healing spells</dt>
       <dd>{role.spell.heal ? `${role.spell.heal > 0 ? "+" : ""}${role.spell.heal}` : "no change"}</dd>
       <dt>{capitalize(role.spell.special)}</dt>
-      <dd>{role.spell.special_bonus}</dd>
+      <dd>{role.spell.specialBonus}</dd>
     </dl>
     <Sources refs="Spellcasting · src/spell.c percent_success()" />
 
@@ -223,9 +225,9 @@
       <dd>{@render monsterLink(quest.nemesis)}</dd>
       <dt>Enemies</dt>
       <dd><span>{#each quest.enemies as enemy, index}{index ? ", " : ""}{@render monsterLink(enemy)}{/each}</span></dd>
-      {#if quest.enemy_classes.length}
+      {#if quest.enemyKinds.length}
         <dt>Also</dt>
-        <dd>Other monsters of the {listWithAnd(quest.enemy_classes)} kinds</dd>
+        <dd>Other monsters of the {listWithAnd(quest.enemyKinds)} kinds</dd>
       {/if}
       {#if quest.artifact}
         <dt>Artifact</dt>
@@ -241,7 +243,7 @@
           <tr><th class="num">Levels</th><th>Title</th></tr>
         </thead>
         <tbody>
-          {#each role.ranks as [title, femaleTitle], index}
+          {#each role.ranks as { title, femaleTitle }, index}
             <tr>
               <td class="num">{RANK_LEVELS[index]}</td>
               <td>{title}{femaleTitle ? ` / ${femaleTitle}` : ""}</td>

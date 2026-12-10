@@ -13,7 +13,7 @@
 
 {#if column.key === "name"}
   <ItemName tile={itemTile(item)} size={24} name={item.name} />
-{:else if column.key === "prob" && !item.prob}
+{:else if column.key === "probability" && !item.probability}
   <span class="mute">never random</span>
 {:else}
   {cellText(column, item)}

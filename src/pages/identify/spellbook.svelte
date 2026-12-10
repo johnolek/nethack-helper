@@ -44,5 +44,5 @@
 <p class="src">src/spell.c study_book() · src/spell.c cursed_book()</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="spellbook" />
+<PriceCalculator itemClass="spellbook" />
 <p class="src">include/objects.h #define SPELL(</p>

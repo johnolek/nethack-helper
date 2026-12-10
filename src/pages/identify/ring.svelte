@@ -38,7 +38,7 @@
 <p class="src">src/do.c doaltarobj() · src/mkobj.c mksobj_init() · src/dogmove.c dog_move() · src/do_wear.c select_off() · src/fountain.c dipfountain()</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="ring" />
+<PriceCalculator itemClass="ring" />
 <p class="src">include/objects.h RING("adornment"</p>
 
 <h2>Clues without a shop</h2>

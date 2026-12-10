@@ -13,5 +13,5 @@
 <li>Marker ink: base cost to write one with a magic marker.</li>
 <li>Charges used: random, from half the base cost up to one less than it.</li>
 </ul>
-<ItemTable cls="scroll" />
+<ItemTable itemClass="scroll" />
 <p class="src">Magic marker · src/write.c cost() · src/write.c dowrite() · include/objects.h #define SCROLL(</p>

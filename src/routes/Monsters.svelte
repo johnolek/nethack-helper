@@ -16,8 +16,8 @@
   // Every sort but the game's own falls back to the game's order
   const SORTS: Record<string, { label: string; compare?: (a: Monster, b: Monster) => number }> = {
     game: { label: "Game order, by symbol" },
-    level: { label: "Level", compare: (a, b) => a.level - b.level || a.diff - b.diff },
-    diff: { label: "Difficulty", compare: (a, b) => a.diff - b.diff || a.level - b.level },
+    level: { label: "Level", compare: (a, b) => a.level - b.level || a.difficulty - b.difficulty },
+    diff: { label: "Difficulty", compare: (a, b) => a.difficulty - b.difficulty || a.level - b.level },
     hit: { label: "Damage per turn", compare: (a, b) => damagePerTurn(b).max - damagePerTurn(a).max },
     hp: { label: "Hit points", compare: (a, b) => averageHp(startingHp(b)) - averageHp(startingHp(a)) },
     speed: { label: "Speed", compare: (a, b) => b.speed - a.speed },
@@ -26,11 +26,11 @@
   const SHOWN: Record<string, string> = { all: "Every monster", random: "Can appear at random", food: "Tameable with food", geno: "Can be genocided" };
 
   /** The first monster of each map symbol, which gives the symbol its color and its kind's name */
-  const symbolLeaders = MONSTERS.filter((monster, index) => MONSTERS.findIndex((other) => other.sym === monster.sym) === index);
+  const symbolLeaders = MONSTERS.filter((monster, index) => MONSTERS.findIndex((other) => other.symbol === monster.symbol) === index);
   const symbolOptions: Option[] = symbolLeaders.map((leader) => ({
-    value: leader.sym,
-    label: `${leader.sym === " " ? "space" : leader.sym} ${leader.cls}`,
-    matches: (typed) => (typed.length === 1 && leader.sym === typed) || leader.cls.toLowerCase().includes(typed.toLowerCase()),
+    value: leader.symbol,
+    label: `${leader.symbol === " " ? "space" : leader.symbol} ${leader.kind}`,
+    matches: (typed) => (typed.length === 1 && leader.symbol === typed) || leader.kind.toLowerCase().includes(typed.toLowerCase()),
   }));
 
   interface View {
@@ -61,12 +61,12 @@
   /** The matching monsters under their map symbols, each symbol where its first match comes in the game's order */
   const bySymbol = $derived.by(() => {
     const groups = new Map<string, Monster[]>();
-    for (const monster of matching) groups.set(monster.sym, [...(groups.get(monster.sym) ?? []), monster]);
+    for (const monster of matching) groups.set(monster.symbol, [...(groups.get(monster.symbol) ?? []), monster]);
     return [...groups.values()];
   });
 
   function isShown(monster: Monster): boolean {
-    if (view.syms.length && !view.syms.includes(monster.sym)) return false;
+    if (view.syms.length && !view.syms.includes(monster.symbol)) return false;
     if (wanted && !`${monster.name} ${monster.male ?? ""} ${monster.female ?? ""}`.toLowerCase().includes(wanted)) return false;
     if (view.show === "food") return isFoodTameable(monster);
     if (view.show === "random") return isRandomlyGenerated(monster);
@@ -87,9 +87,9 @@
 </script>
 
 {#snippet symbolOption(option: Option)}
-  {@const leader = symbolLeaders.find((monster) => monster.sym === option.value)!}
-  <span class="g {colorClass(leader.color)}">{symbolText(leader.sym)}</span>
-  {capitalize(leader.cls)}
+  {@const leader = symbolLeaders.find((monster) => monster.symbol === option.value)!}
+  <span class="g {colorClass(leader.color)}">{symbolText(leader.symbol)}</span>
+  {capitalize(leader.kind)}
 {/snippet}
 
 <PageTitle title="Monsters" />
@@ -113,8 +113,8 @@
   {#if !matching.length}
     <p class="empty">No monster matches.</p>
   {:else if view.sort === "game"}
-    {#each bySymbol as monsters (monsters[0].sym)}
-      <h2 class="mgroup no-id" id={symbolId(monsters[0].sym)}><span class="g {colorClass(monsters[0].color)}">{symbolText(monsters[0].sym)}</span>{capitalize(monsters[0].cls)}</h2>
+    {#each bySymbol as monsters (monsters[0].symbol)}
+      <h2 class="mgroup no-id" id={symbolId(monsters[0].symbol)}><span class="g {colorClass(monsters[0].color)}">{symbolText(monsters[0].symbol)}</span>{capitalize(monsters[0].kind)}</h2>
       <div class="mgrid">
         {#each monsters as monster (monster.id)}
           <MonsterCard {monster} small />

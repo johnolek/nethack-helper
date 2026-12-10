@@ -9,5 +9,5 @@
 <p class="lead">Corpses are on each monster's page.</p>
 
 <h2>Every one</h2>
-<ItemTable cls="food" sort="nutr" descending />
+<ItemTable itemClass="food" sort="nutrition" descending />
 <p class="src">Food · include/objects.h #define FOOD(</p>

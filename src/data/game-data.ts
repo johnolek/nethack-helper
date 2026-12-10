@@ -1,0 +1,137 @@
+// The shapes of the generated JSON in src/data/generated
+
+export type ItemClass = "weapon" | "armor" | "ring" | "amulet" | "tool" | "food" | "potion" | "scroll" | "spellbook" | "wand" | "gem";
+export type ObjectClass = ItemClass | "coin" | "rock" | "ball" | "chain" | "venom";
+
+/** One entry of include/objects.h */
+export interface GameObject {
+  class: ObjectClass;
+  /** The C name, such as SCR_MAIL */
+  id: string;
+  name: string | null;
+  /** How it looks before it is identified */
+  look: string | null;
+  /** The type is known without identifying it */
+  nameKnown?: boolean;
+  magic?: boolean;
+  unique?: boolean;
+  material?: string;
+  probability: number;
+  /** Turns to eat it or to put it on */
+  delay?: number;
+  weight: number;
+  /** The base price */
+  cost: number;
+  smallDamage?: number;
+  largeDamage?: number;
+  nutrition?: number;
+  twoHanded?: boolean;
+  toHit?: number;
+  skill?: string;
+  ac?: number;
+  magicCancellation?: number;
+  slot?: string;
+  /** It holds charges or an enchantment */
+  charged?: boolean;
+  /** On the Mohs scale */
+  hardness?: number;
+  /** A tool that is wielded as a weapon */
+  weaponTool?: boolean;
+  school?: string;
+  level?: number;
+  /** How a wand or spell is aimed: nodir, immediate or ray */
+  direction?: string;
+  /** A spare scroll or wand look with no type behind it */
+  extraLabel?: boolean;
+  /** The group its look is shuffled within */
+  shuffleGroup?: string;
+  tile: number;
+}
+
+/** One attack of a monster. kind and effect are the source's AT_ and AD_ names without the prefix. */
+export interface Attack {
+  kind: string;
+  effect: string;
+  dice: number;
+  sides: number;
+}
+
+/** One entry of include/monsters.h */
+export interface Monster {
+  id: string;
+  name: string;
+  male?: string;
+  female?: string;
+  symbol: string;
+  /** What the game calls the symbol's class, such as "dog or other canine" */
+  kind: string;
+  level: number;
+  speed: number;
+  ac: number;
+  /** Percent */
+  magicResistance: number;
+  alignment: number | "unaligned";
+  /** 0 to 5: how often it is created at random */
+  frequency: number;
+  /** The G_ flags */
+  generationFlags: string[];
+  attacks: Attack[];
+  weight: number;
+  nutrition: number;
+  size: string;
+  resists: string[];
+  conveys: string[];
+  /** The M1_, M2_ and M3_ flags */
+  flags: string[];
+  difficulty: number;
+  color: string;
+  /** The male tile. The female tile is the next one in the sheet. */
+  tile: number;
+}
+
+export interface Intrinsic {
+  level: number;
+  what: string;
+  /** What the game prints when you gain it, or null when you start with it */
+  message: string | null;
+}
+
+export interface KitItem {
+  name: string;
+  /** The object's id, or null for a random item of a class */
+  id: string | null;
+  quantity: number | string;
+  /** The enchantment or charges, when fixed */
+  enchantment: number | null;
+  blessed: boolean;
+}
+
+/** One entry of roles[] in src/role.c */
+export interface Role {
+  name: string;
+  female: string | null;
+  /** The three-letter code, such as Val */
+  code: string;
+  ranks: { title: string; femaleTitle: string | null }[];
+  gods: { alignment: string; name: string | null; goddess: boolean }[];
+  races: string[];
+  alignments: string[];
+  pet: string | null;
+  quest: {
+    home: string;
+    goal: string;
+    leader: string;
+    guardian: string;
+    nemesis: string;
+    enemies: string[];
+    enemyKinds: string[];
+    artifact: string;
+  };
+  /** Before the race's bonus */
+  startingHp: number;
+  spell: { base: number; heal: number; shield: number; armor: number; stat: string; special: string; specialBonus: number };
+  /** One starting kit, or the kits one is picked from */
+  kits: KitItem[][];
+  skills: { skill: string; highest: string }[];
+  intrinsics: Intrinsic[];
+}

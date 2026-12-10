@@ -84,22 +84,22 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
     if (points) scored.push({ ...result, points: points + bonus });
   };
   for (const object of OBJECTS) {
-    if (!isListedItem(object) || object.cls === "venom") continue;
+    if (!isListedItem(object) || object.class === "venom") continue;
     const note = itemNoteText(object);
-    const look = object.desc && object.kn === 0 ? `Looks like: ${object.desc}. ` : "";
-    add(score(query, words, fullName(object), object.desc ?? ""), 3, {
-      kind: object.cls,
+    const look = object.look && !object.nameKnown ? `Looks like: ${object.look}. ` : "";
+    add(score(query, words, fullName(object), object.look ?? ""), 3, {
+      kind: object.class,
       title: fullName(object),
       href: itemHref(object),
       detail: `${look}Base price ${object.cost}${note ? `. ${note}` : ""}`,
     });
   }
   for (const monster of MONSTERS) {
-    add(score(query, words, monster.name, monster.cls), 2, {
+    add(score(query, words, monster.name, monster.kind), 2, {
       kind: "monster",
       title: monster.name,
       href: monsterHref(monster),
-      detail: `${monster.sym}  ${monster.cls}, level ${monster.level}, speed ${monster.speed}`,
+      detail: `${monster.symbol}  ${monster.kind}, level ${monster.level}, speed ${monster.speed}`,
     });
   }
   for (const role of ROLES) {

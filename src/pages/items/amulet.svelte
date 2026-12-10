@@ -8,5 +8,5 @@
 
 <p class="lead">How each amulet shows itself when worn: <a href="#/identify/amulet">Identify</a>.</p>
 <h2>Every amulet</h2>
-<ItemTable cls="amulet" sort="prob" />
+<ItemTable itemClass="amulet" sort="probability" />
 <p class="src">Amulet · include/objects.h #define AMULET(</p>

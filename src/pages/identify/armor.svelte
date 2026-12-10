@@ -29,7 +29,7 @@
 </ul></li>
 <li>Armor costs 10 more per point of positive enchantment.</li>
 </ul>
-<PriceCalculator cls="armor" />
+<PriceCalculator itemClass="armor" />
 <p class="src">src/mkobj.c mksobj_init() · src/do_wear.c select_off() · include/objects.h BOOTS("speed boots"</p>
 
 <h2>The shuffled groups</h2>
@@ -38,7 +38,7 @@
 
 <h2>Same look, different item</h2>
 <p>Looks that are not shuffled and are shared by more than one item.</p>
-<Lookalikes cls="armor" />
+<Lookalikes itemClass="armor" />
 <ul>
 <li>Elven, orcish and dwarvish gear has a fixed unidentified name.</li>
 <li>A "hard hat" is always a dwarvish iron helm.</li>

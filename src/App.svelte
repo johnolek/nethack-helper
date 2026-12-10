@@ -22,8 +22,8 @@
     home: "",
     monsters: "monsters",
     monster: "monster/:slug",
-    identify: "identify/:cls?",
-    items: "items/:cls?",
+    identify: "identify/:tab?",
+    items: "items/:tab?",
     guide: "guide/:id",
     commands: "commands",
     role: "role/:slug",
@@ -33,7 +33,7 @@
   const IDENTIFY_TABS = [
     { key: "price", glyph: "$", color: "yellow", title: "Any item" },
     { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries" },
-    ...IDENTIFY_CLASSES.map((cls) => ITEM_CLASSES.find((info) => info.key === cls)!),
+    ...IDENTIFY_CLASSES.map((itemClass) => ITEM_CLASSES.find((info) => info.key === itemClass)!),
   ];
   const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
   // How long the section an address points at stays outlined
@@ -139,9 +139,9 @@
     {:else if route.name === "monster"}
       <Monster slug={route.params.slug} />
     {:else if route.name === "identify"}
-      <ItemClasses base="identify" title="Identify" glyph="?" color="white" tabs={IDENTIFY_TABS} cls={route.params.cls} />
+      <ItemClasses base="identify" title="Identify" glyph="?" color="white" tabs={IDENTIFY_TABS} tab={route.params.tab} />
     {:else if route.name === "items"}
-      <ItemClasses base="items" title="Items" glyph=")" color="cyan" tabs={ITEM_TABS} cls={route.params.cls} />
+      <ItemClasses base="items" title="Items" glyph=")" color="cyan" tabs={ITEM_TABS} tab={route.params.tab} />
     {:else if route.name === "guide"}
       <Guide route="guide/{route.params.id}" />
     {:else if route.name === "commands"}

@@ -40,5 +40,5 @@
 <p class="src">src/dothrow.c thitmonst() · src/dothrow.c gem_accept() · src/mon.c xkilled() · include/objects.h #define GEM( · src/end.c get_valuables() · src/shk.c set_cost()</p>
 
 <h2>Every one</h2>
-<ItemTable cls="gem" sort="cost" />
+<ItemTable itemClass="gem" sort="cost" />
 <p class="src">Gem · include/objects.h #define GEM(</p>

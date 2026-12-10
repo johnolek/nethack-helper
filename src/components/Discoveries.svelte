@@ -34,7 +34,7 @@
       <span class="chips">
         {#each types as item}
           <a class="chip" href={itemHref(item)} title={itemNoteText(item)}
-            >{item.name}{#if total && candidates.types.length > 1}<small>{percent((100 * (item.prob ?? 0)) / total)}</small>{/if}</a
+            >{item.name}{#if total && candidates.types.length > 1}<small>{percent((100 * item.probability) / total)}</small>{/if}</a
           >
         {/each}
       </span>

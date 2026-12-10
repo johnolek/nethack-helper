@@ -16,7 +16,7 @@ const GOLEM_HP: Record<string, number> = {
 };
 
 function isAdultDragon(monster: Monster): boolean {
-  return monster.sym === "D" && !monster.id.startsWith("BABY_");
+  return monster.symbol === "D" && !monster.id.startsWith("BABY_");
 }
 
 /**

@@ -43,12 +43,12 @@ export function levelTip(monster: Monster): string {
 
 /** "On the map: d in red." */
 export function symbolTip(monster: Monster): string {
-  return `On the map: ${monster.sym === " " ? "a blank space" : monster.sym} in ${colorWords(monster.color)}.`;
+  return `On the map: ${monster.symbol === " " ? "a blank space" : monster.symbol} in ${colorWords(monster.color)}.`;
 }
 
 export function frequencyTip(monster: Monster): string {
   if (!isRandomlyGenerated(monster)) return "Never created as a random monster.";
-  return `Frequency ${monster.freq} of 5. On the same level, a 4 appears twice as often as a 2.`;
+  return `Frequency ${monster.frequency} of 5. On the same level, a 4 appears twice as often as a 2.`;
 }
 
 /** Everything on the small card, for a screen reader */

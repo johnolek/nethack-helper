@@ -7,5 +7,5 @@
 </script>
 
 <h2>Every one</h2>
-<ItemTable cls="weapon" sort="skill" />
+<ItemTable itemClass="weapon" sort="skill" />
 <p class="src">Weapon · include/objects.h #define WEAPON(</p>

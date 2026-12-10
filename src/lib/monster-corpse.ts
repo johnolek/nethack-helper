@@ -33,7 +33,7 @@ export function corpseGifts(monster: Monster): CorpseGift[] {
   if (hasFlag(monster, "tport")) gifts.push({ key: "tport", name: "teleportitis", shortName: "teleportitis", temporary: false });
   if (hasFlag(monster, "tport_cntrl")) gifts.push({ key: "tport_cntrl", name: "teleport control", shortName: "teleport control", temporary: false });
   if (TELEPATHIC_IDS.includes(monster.id)) gifts.push({ key: "telepathy", name: "telepathy", shortName: "telepathy", temporary: false });
-  if (hasFlag(monster, "giant", "m2")) gifts.push({ key: "str", name: "Strength", shortName: "Strength", temporary: false });
+  if (hasFlag(monster, "giant")) gifts.push({ key: "str", name: "Strength", shortName: "Strength", temporary: false });
   return gifts;
 }
 
@@ -90,15 +90,15 @@ export function corpseText(monster: Monster): string {
   if (monster.id === "GREEN_SLIME") return "Eating it turns you into green slime.";
   if (RIDER_IDS.includes(monster.id)) return "Eating it kills you.";
   const effects: string[] = [];
-  if (hasFlag(monster, "were", "m2")) effects.push("gives you lycanthropy");
+  if (hasFlag(monster, "were")) effects.push("gives you lycanthropy");
   if (PET_IDS.includes(monster.id)) effects.push("permanent aggravate monster unless you are an orc or Caveman");
-  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race, "m2"))) effects.push("cannibalism if it is your own race");
+  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race))) effects.push("cannibalism if it is your own race");
   if (hasFlag(monster, "pois")) effects.push("poisonous unless you resist poison");
   if (hasFlag(monster, "acid")) effects.push("acidic: small damage, never dangerous when old, cures stoning");
   const gifts = corpseGifts(monster).map((gift) => gift.name + (gift.temporary ? " (for a few turns)" : ""));
   if (gifts.length) effects.push(`can give ${gifts.join(", ")}`);
   if (SPECIAL_CORPSES[monster.id]) effects.push(SPECIAL_CORPSES[monster.id]);
-  const hallucinogenic = monster.atk.some((attack) => attack[1] === "stun" || attack[1] === "halu") || monster.id === "VIOLET_FUNGUS";
+  const hallucinogenic = monster.attacks.some((attack) => attack.effect === "stun" || attack.effect === "halu") || monster.id === "VIOLET_FUNGUS";
   if (hallucinogenic) effects.push("causes hallucination");
   if (!effects.length) effects.push("nothing special; safe when fresh");
   return `${capitalize(effects.join("; "))}.`;

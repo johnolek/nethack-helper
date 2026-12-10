@@ -60,46 +60,46 @@ const NEUTRAL: Record<string, string[]> = {
 
 /** An unlisted type is good when it is magical or a real gem */
 export function leanOf(item: Item): Lean {
-  if (BAD[item.cls]?.includes(item.name)) return "bad";
-  if (NEUTRAL[item.cls]?.includes(item.name)) return "neutral";
-  return item.magic || (item.cls === "gem" && item.mat === "gemstone") ? "good" : "neutral";
+  if (BAD[item.class]?.includes(item.name)) return "bad";
+  if (NEUTRAL[item.class]?.includes(item.name)) return "neutral";
+  return item.magic || (item.class === "gem" && item.material === "gemstone") ? "good" : "neutral";
 }
 
 // The names below mirror obj_typename() in src/objnam.c
 
 function namePrefix(object: GameObject): string {
-  if (object.cls === "armor" && (object.slot === "gloves" || object.slot === "boots")) return "pair of ";
+  if (object.class === "armor" && (object.slot === "gloves" || object.slot === "boots")) return "pair of ";
   if (object.name?.endsWith("dragon scales")) return "set of ";
   return "";
 }
 
 function lookInBrackets(object: GameObject): string {
-  return object.desc ? ` (${object.desc})` : "";
+  return object.look ? ` (${object.look})` : "";
 }
 
 const NAMED_BY_CLASS = ["potion", "scroll", "wand", "ring", "amulet"];
 
 function unidentifiedName(object: GameObject): string {
-  if (object.cls === "spellbook") return (object.name === "novel" ? "book" : "spellbook") + lookInBrackets(object);
-  if (NAMED_BY_CLASS.includes(object.cls)) return object.cls + lookInBrackets(object);
-  const gemWord = object.cls === "gem" ? (object.mat === "mineral" ? " stone" : " gem") : "";
-  return namePrefix(object) + (object.desc || object.name) + gemWord;
+  if (object.class === "spellbook") return (object.name === "novel" ? "book" : "spellbook") + lookInBrackets(object);
+  if (NAMED_BY_CLASS.includes(object.class)) return object.class + lookInBrackets(object);
+  const gemWord = object.class === "gem" ? (object.material === "mineral" ? " stone" : " gem") : "";
+  return namePrefix(object) + (object.look || object.name) + gemWord;
 }
 
 // The look in brackets is left off because a shuffled look differs from game to game
 function identifiedNames(object: GameObject): string[] {
-  if (object.cls === "spellbook") return [(object.unique || object.name === "novel" ? "" : "spellbook of ") + object.name];
-  if (["potion", "scroll", "wand", "ring"].includes(object.cls)) return [`${object.cls} of ${object.name}`];
-  if (object.cls === "gem") return [`${object.name}`, `${object.name} stone`];
+  if (object.class === "spellbook") return [(object.unique || object.name === "novel" ? "" : "spellbook of ") + object.name];
+  if (["potion", "scroll", "wand", "ring"].includes(object.class)) return [`${object.class} of ${object.name}`];
+  if (object.class === "gem") return [`${object.name}`, `${object.name} stone`];
   return [namePrefix(object) + object.name];
 }
 
 const identifiedByName = new Map<string, GameObject>();
 const objectsByLook = new Map<string, GameObject[]>();
 for (const object of OBJECTS) {
-  if (object.cls === "coin" || object.sn === "SCR_MAIL") continue;
+  if (object.class === "coin" || object.id === "SCR_MAIL") continue;
   if (object.name) for (const name of identifiedNames(object)) identifiedByName.set(name, object);
-  if (!object.desc) continue;
+  if (!object.look) continue;
   const look = unidentifiedName(object);
   objectsByLook.set(look, [...(objectsByLook.get(look) ?? []), object]);
 }
@@ -152,9 +152,9 @@ function readLine(raw: string): DiscoveryLine | null {
  * A fixed look belongs to the types that list it.
  */
 function typesBehind(looks: GameObject[]): Item[] {
-  const shuffled = looks.find((object) => object.shuf);
+  const shuffled = looks.find((object) => object.shuffleGroup);
   if (!shuffled) return looks.filter((object): object is Item => !!object.name);
-  return itemsOf(shuffled.cls).filter((item) => item.shuf === shuffled.shuf);
+  return itemsOf(shuffled.class).filter((item) => item.shuffleGroup === shuffled.shuffleGroup);
 }
 
 export interface PriceTerms {
@@ -163,15 +163,15 @@ export interface PriceTerms {
 }
 
 function basePrices(object: GameObject): number[] {
-  if (object.sn === "POT_WATER") return [object.cost, 0];
+  if (object.id === "POT_WATER") return [object.cost, 0];
   // getprice() adds 10 for each point of enchantment
-  if (object.cls === "armor" || object.cls === "weapon") return [object.cost, object.cost + 10, object.cost + 20, object.cost + 30];
+  if (object.class === "armor" || object.class === "weapon") return [object.cost, object.cost + 10, object.cost + 20, object.cost + 30];
   return [object.cost];
 }
 
 function buyPrices(object: GameObject, terms: PriceTerms): number[] {
-  if (object.cls === "gem" && object.mat === "glass") {
-    const pricedAs = GLASS_PRICED_AS[object.desc ?? ""] ?? [];
+  if (object.class === "gem" && object.material === "glass") {
+    const pricedAs = GLASS_PRICED_AS[object.look ?? ""] ?? [];
     return itemsOf("gem")
       .filter((gem) => pricedAs.includes(gem.name))
       .map((gem) => buyPrice(gem.cost, terms));
@@ -181,7 +181,7 @@ function buyPrices(object: GameObject, terms: PriceTerms): number[] {
 
 // set_cost() offers a few zorkmids for any gem it thinks you can't tell from glass
 function sellPriceSaysNothing(object: GameObject): boolean {
-  return object.cls === "gem" && object.mat !== "mineral";
+  return object.class === "gem" && object.material !== "mineral";
 }
 
 /**
@@ -194,14 +194,14 @@ function sellPrices(object: GameObject, terms: PriceTerms): number[] {
     .filter((base) => base >= 1)
     .flatMap((base) => {
       const plain = [sellPrice(base, { sucker: terms.sucker }), Math.floor(base / divisor)];
-      if (object.cls === "gem") return plain;
+      if (object.class === "gem") return plain;
       return [...plain, sellPrice(base, { sucker: terms.sucker, lowball: true }), Math.floor((base * 3) / (divisor * 4))];
     });
 }
 
 // Hunger, enchantment and burnt candles move the buy price of the other classes
 function chaAloneSetsBuyPrice(object: GameObject): boolean {
-  return ["scroll", "potion", "ring", "wand", "spellbook", "amulet"].includes(object.cls) && object.sn !== "POT_WATER";
+  return ["scroll", "potion", "ring", "wand", "spellbook", "amulet"].includes(object.class) && object.id !== "POT_WATER";
 }
 
 /** Which of a line's prices a type has to fit */
@@ -304,6 +304,6 @@ export function quoteText(line: DiscoveryLine): string {
 }
 
 export function totalProbability(items: Item[]): number {
-  return items.reduce((sum, item) => sum + (item.prob ?? 0), 0);
+  return items.reduce((sum, item) => sum + item.probability, 0);
 }
 

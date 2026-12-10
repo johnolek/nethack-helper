@@ -3,14 +3,14 @@
   import FactList from "./FactList.svelte";
   import ItemSources from "./ItemSources.svelte";
 
-  let { cls }: { cls: ItemClass } = $props();
+  let { itemClass }: { itemClass: ItemClass } = $props();
 
   /** The items that share one fixed unidentified look, cheapest first */
   const lookalikes = $derived.by(() => {
     const itemsByLook = new Map<string, Item[]>();
-    for (const item of itemsOf(cls)) {
-      if (!item.desc || item.kn !== 0 || item.shuf || item.unique) continue;
-      itemsByLook.set(item.desc, [...(itemsByLook.get(item.desc) ?? []), item]);
+    for (const item of itemsOf(itemClass)) {
+      if (!item.look || item.nameKnown || item.shuffleGroup || item.unique) continue;
+      itemsByLook.set(item.look, [...(itemsByLook.get(item.look) ?? []), item]);
     }
     return [...itemsByLook.entries()]
       .filter(([, items]) => items.length > 1)
@@ -33,7 +33,7 @@
               {#if index === 0}<td class="app" rowspan={items.length}>{look}</td>{/if}
               <td class="name">{item.name}</td>
               <td class="num">{item.cost}</td>
-              <td class="num">{item.wt}</td>
+              <td class="num">{item.weight}</td>
               <td>
                 {#if note}<FactList facts={note.note} />{/if}
                 <ItemSources {item} />

@@ -6,4 +6,4 @@
   let { item }: { item: Item } = $props();
 </script>
 
-<Sources links={objectLinks(item.cls, item.name, itemNote(item)?.src)} />
+<Sources links={objectLinks(item.class, item.name, itemNote(item)?.src)} />

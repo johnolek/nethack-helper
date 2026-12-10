@@ -19,11 +19,11 @@
   const monster = $derived(monsterBySlug(slug));
 
   function mostDamage(attack: Attack): string {
-    return attack[2] && isActive(attack) ? String(attack[2] * attack[3]) : "–";
+    return attack.dice && isActive(attack) ? String(attack.dice * attack.sides) : "–";
   }
 
   function effectText(attack: Attack): string {
-    const kind = attack[0];
+    const kind = attack.kind;
     return (
       (attackEffect(attack) || "physical") +
       (kind === "weap" ? ", plus the damage of its weapon" : "") +
@@ -63,12 +63,12 @@
   {@const index = MONSTERS.indexOf(monster)}
   {@const previous = MONSTERS[index - 1]}
   {@const next = MONSTERS[index + 1]}
-  {@const kin = MONSTERS.filter((other) => other.sym === monster.sym)}
+  {@const kin = MONSTERS.filter((other) => other.symbol === monster.symbol)}
   {@const foodFacts = foodTamingFacts(monster)}
-  {@const resistances = monster.res.map(resistanceName).join(", ")}
+  {@const resistances = monster.resists.map(resistanceName).join(", ")}
   {@const traits = capitalize(traitWords(monster))}
   <PageTitle title={capitalize(monster.name)} />
-  <p class="crumbs"><a href="#/monsters">Monsters</a> / <span class="g {colorClass(monster.color)}">{symbolText(monster.sym)}</span>{" "}{capitalize(monster.cls)}</p>
+  <p class="crumbs"><a href="#/monsters">Monsters</a> / <span class="g {colorClass(monster.color)}">{symbolText(monster.symbol)}</span>{" "}{capitalize(monster.kind)}</p>
   <h1>{displayName(monster)}</h1>
   <div class="mdetail">
     <div class="mdetail-card">
@@ -93,14 +93,14 @@
       {/if}
 
       <h2>Attacks</h2>
-      {#if monster.atk.length}
+      {#if monster.attacks.length}
         <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Attack</th><th class="num">Dice</th><th class="num">Most</th><th>Effect</th></tr>
             </thead>
             <tbody>
-              {#each monster.atk as attack}
+              {#each monster.attacks as attack}
                 <tr>
                   <td>{attackKind(attack)}</td>
                   <td class="num">{attackDice(attack) || "–"}</td>
@@ -140,7 +140,7 @@
         <dt>Elbereth</dt>
         <dd>{ignoresElbereth(monster) ? "Ignores it." : "Respects it."}</dd>
         <dt>Alignment</dt>
-        <dd>{alignmentText(monster.align)}</dd>
+        <dd>{alignmentText(monster.alignment)}</dd>
         {#if resistances}
           <dt>Resists</dt>
           <dd>{resistances}</dd>
@@ -152,7 +152,7 @@
         <dt>Appears</dt>
         <dd>{appearsText(monster)}</dd>
         <dt>Body</dt>
-        <dd>{capitalize(monster.size)}, weight {monster.wt}, {monster.nutr} nutrition</dd>
+        <dd>{capitalize(monster.size)}, weight {monster.weight}, {monster.nutrition} nutrition</dd>
         {#if monster.female && monster.female !== monster.name}
           <dt>Female</dt>
           <dd>{capitalize(monster.female)}</dd>
@@ -164,7 +164,7 @@
   </div>
 
   {#if kin.length > 1}
-    <h2 class="kin-h">More <span class="g {colorClass(monster.color)}">{symbolText(monster.sym)}</span></h2>
+    <h2 class="kin-h">More <span class="g {colorClass(monster.color)}">{symbolText(monster.symbol)}</span></h2>
     <ul class="kin">
       {#each kin as other}
         <li>

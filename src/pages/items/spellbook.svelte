@@ -39,5 +39,5 @@
 <p class="src">src/spell.c study_book() · src/spell.c percent_success() · src/spell.c spelleffects() · include/objects.h SPELL("blank paper"</p>
 
 <h2>Every spellbook</h2>
-<ItemTable cls="spellbook" sort="level" />
+<ItemTable itemClass="spellbook" sort="level" />
 <p class="src">Spell · include/objects.h #define SPELL(</p>

@@ -3,8 +3,8 @@ import { priceGroups, priceMatches, type Quote } from "./price-identify";
 
 const QUOTE: Quote = { mode: "buy", price: 0, quantity: 1, cha: 11, sucker: false };
 
-function matchedBases(cls: "scroll" | "spellbook" | "armor", quote: Partial<Quote>): [number, string | number][] {
-  return priceMatches(cls, priceGroups(cls), { ...QUOTE, ...quote }).map((match) => [match.group.base, match.fit]);
+function matchedBases(itemClass: "scroll" | "spellbook" | "armor", quote: Partial<Quote>): [number, string | number][] {
+  return priceMatches(itemClass, priceGroups(itemClass), { ...QUOTE, ...quote }).map((match) => [match.group.base, match.fit]);
 }
 
 test("the only scroll at base 20 is identify", () => {

@@ -9,7 +9,7 @@
 <p class="lead">Potion colors are shuffled every game. Water is always "clear".</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="potion" />
+<PriceCalculator itemClass="potion" />
 <p class="src">include/objects.h POTION("gain ability" · src/o_init.c obj_shuffle_range()</p>
 
 <h2>Drinking an unknown potion</h2>

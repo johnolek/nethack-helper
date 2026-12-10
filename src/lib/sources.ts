@@ -63,8 +63,8 @@ function entryLinks(entry: EntrySource, path: string, noteReferences: string | u
   return links;
 }
 
-export function objectLinks(cls: string, name: string, noteReferences?: string): SourceLink[] {
-  return entryLinks(LINKS.objects[`${cls}/${name}`] ?? {}, "include/objects.h", noteReferences);
+export function objectLinks(itemClass: string, name: string, noteReferences?: string): SourceLink[] {
+  return entryLinks(LINKS.objects[`${itemClass}/${name}`] ?? {}, "include/objects.h", noteReferences);
 }
 
 export function monsterLinks(id: string, noteReferences?: string): SourceLink[] {

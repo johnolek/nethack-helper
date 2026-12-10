@@ -28,7 +28,7 @@ test("a passive attack takes no HP on its turn", () => {
 
 test("a weapon attack is marked as adding the weapon", () => {
   expect(damageText(monster("hill-orc"))).toBe("1–6+");
-  expect(attackText(monster("hill-orc").atk[0])).toBe("Weapon 1d6 plus its weapon");
+  expect(attackText(monster("hill-orc").attacks[0])).toBe("Weapon 1d6 plus its weapon");
 });
 
 test("hit points run from level + 1 to 8 a level", () => {

@@ -10,7 +10,7 @@
 <p class="lead">Tool looks are not shuffled. Several tools share one name until identified: every bag is a "bag" and every lamp a "lamp".</p>
 
 <h2>Same look, different tool</h2>
-<Lookalikes cls="tool" />
+<Lookalikes itemClass="tool" />
 <p class="src">include/objects.h CONTAINER("sack"</p>
 
 <h2>Tests without a shop</h2>
@@ -81,5 +81,5 @@
 <p class="src">src/music.c do_play_instrument() · src/music.c do_improvisation() · src/mkobj.c hornoplenty()</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="tool" />
+<PriceCalculator itemClass="tool" />
 <p class="src">include/objects.h TOOL("tallow candle"</p>

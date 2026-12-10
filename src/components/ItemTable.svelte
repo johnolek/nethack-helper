@@ -10,31 +10,31 @@
   import Sources from "./Sources.svelte";
 
   interface Props {
-    cls: ItemClass;
+    itemClass: ItemClass;
     /** The column the table starts sorted by */
     sort?: string;
     descending?: boolean;
   }
 
-  let { cls, sort = "cost", descending = false }: Props = $props();
+  let { itemClass, sort = "cost", descending = false }: Props = $props();
 
   let query = $state("");
 
-  const items = $derived(itemsOf(cls));
-  const columns = $derived(itemColumns(cls, items));
+  const items = $derived(itemsOf(itemClass));
+  const columns = $derived(itemColumns(itemClass, items));
   const wanted = $derived(query.trim().toLowerCase());
   const shown = $derived(items.filter((item) => !wanted || searchedText(item).includes(wanted)));
-  const sources = $derived(tellSources(cls));
+  const sources = $derived(tellSources(itemClass));
 
   function searchedText(item: Item): string {
     const tell = itemTell(item);
     const tellText = tell ? `${tell.msg} ${tell.none ?? ""}` : "";
-    return `${item.name} ${item.desc ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${tellText}`.toLowerCase();
+    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${tellText}`.toLowerCase();
   }
 
   // Weapons show only their numbers
   function hasNoteBelow(item: Item): boolean {
-    return cls !== "weapon" && (!!itemNote(item) || !!itemTell(item));
+    return itemClass !== "weapon" && (!!itemNote(item) || !!itemTell(item));
   }
 </script>
 
@@ -59,7 +59,7 @@
 {/snippet}
 
 <div class="wide">
-  <div class="filterbar"><input type="search" placeholder="Filter {CLASS_TITLES[cls].toLowerCase()}" aria-label="Filter" bind:value={query} /></div>
+  <div class="filterbar"><input type="search" placeholder="Filter {CLASS_TITLES[itemClass].toLowerCase()}" aria-label="Filter" bind:value={query} /></div>
   <DataTable {columns} rows={shown} sort={{ key: sort, direction: descending ? -1 : 1 }} rowId={(item) => slug(item.name)} {cell} {below} hasBelow={hasNoteBelow} />
   {#if sources}<Sources refs={sources} />{/if}
 </div>

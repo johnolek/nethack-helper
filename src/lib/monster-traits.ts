@@ -6,51 +6,51 @@ import { capitalize } from "./text";
 
 /** onscary() in src/monmove.c. Shopkeepers and guards are @, and the Riders are unique. */
 export function ignoresElbereth(monster: Monster): boolean {
-  if (monster.sym === "@" || monster.id === "MINOTAUR" || monster.id === "ANGEL" || generatedAs(monster, "uniq")) return true;
-  return hasFlag(monster, "minion", "m2") && typeof monster.align === "number" && monster.align > 0;
+  if (monster.symbol === "@" || monster.id === "MINOTAUR" || monster.id === "ANGEL" || generatedAs(monster, "uniq")) return true;
+  return hasFlag(monster, "minion") && typeof monster.alignment === "number" && monster.alignment > 0;
 }
 
 // hates_silver() in src/mondata.c
 function hatesSilver(monster: Monster): boolean {
-  if (hasFlag(monster, "were", "m2") || hasFlag(monster, "demon", "m2")) return true;
-  return monster.sym === "V" || monster.id === "SHADE" || (monster.sym === "i" && monster.id !== "TENGU");
+  if (hasFlag(monster, "were") || hasFlag(monster, "demon")) return true;
+  return monster.symbol === "V" || monster.id === "SHADE" || (monster.symbol === "i" && monster.id !== "TENGU");
 }
 
-export function alignmentText(align: Monster["align"]): string {
-  if (align === "unaligned") return "Unaligned";
-  if (align > 0) return `Lawful (${align})`;
-  return align < 0 ? `Chaotic (${align})` : "Neutral";
+export function alignmentText(alignment: Monster["alignment"]): string {
+  if (alignment === "unaligned") return "Unaligned";
+  if (alignment > 0) return `Lawful (${alignment})`;
+  return alignment < 0 ? `Chaotic (${alignment})` : "Neutral";
 }
 
-const TRAIT_WORDS: [flag: string, set: "m1" | "m2" | "m3", words: string][] = [
-  ["fly", "m1", "flies"],
-  ["swim", "m1", "swims"],
-  ["amphibious", "m1", "amphibious"],
-  ["wallwalk", "m1", "walks through walls"],
-  ["tunnel", "m1", "digs"],
-  ["see_invis", "m1", "sees invisible"],
-  ["regen", "m1", "regenerates"],
-  ["hide", "m1", "hides under items"],
-  ["conceal", "m1", "hides"],
-  ["undead", "m2", "undead"],
-  ["demon", "m2", "demon"],
-  ["peaceful", "m2", "always peaceful"],
-  ["hostile", "m2", "always hostile"],
-  ["domestic", "m2", "can be a pet"],
-  ["wander", "m2", "wanders"],
-  ["stalk", "m2", "follows you up and down stairs"],
-  ["collect", "m2", "picks up items"],
-  ["greedy", "m2", "picks up gold"],
-  ["jewels", "m2", "picks up gems"],
-  ["magic", "m2", "picks up magic items"],
-  ["infravisible", "m3", "visible by infravision"],
-  ["displaces", "m3", "swaps places with other monsters"],
+const TRAIT_WORDS: [flag: string, words: string][] = [
+  ["fly", "flies"],
+  ["swim", "swims"],
+  ["amphibious", "amphibious"],
+  ["wallwalk", "walks through walls"],
+  ["tunnel", "digs"],
+  ["see_invis", "sees invisible"],
+  ["regen", "regenerates"],
+  ["hide", "hides under items"],
+  ["conceal", "hides"],
+  ["undead", "undead"],
+  ["demon", "demon"],
+  ["peaceful", "always peaceful"],
+  ["hostile", "always hostile"],
+  ["domestic", "can be a pet"],
+  ["wander", "wanders"],
+  ["stalk", "follows you up and down stairs"],
+  ["collect", "picks up items"],
+  ["greedy", "picks up gold"],
+  ["jewels", "picks up gems"],
+  ["magic", "picks up magic items"],
+  ["infravisible", "visible by infravision"],
+  ["displaces", "swaps places with other monsters"],
 ];
 
 /** Its traits as a comma-separated phrase */
 export function traitWords(monster: Monster): string {
-  return TRAIT_WORDS.filter(([flag, set]) => hasFlag(monster, flag, set))
-    .map(([, , words]) => words)
+  return TRAIT_WORDS.filter(([flag]) => hasFlag(monster, flag))
+    .map(([, words]) => words)
     .join(", ");
 }
 
@@ -74,28 +74,28 @@ function traitBadges(monster: Monster): Badge[] {
   add(attacksFromAfar(monster), "ranged", "Attacks from a distance.");
   if (generatedAs(monster, "lgroup")) badges.push(gray("large groups", "Turns up in a group. Two times in three the group is large."));
   else if (generatedAs(monster, "sgroup")) badges.push(gray("groups", "Half the time it turns up with a small group."));
-  add(hasFlag(monster, "stalk", "m2"), "follows on stairs", "Follows you up or down stairs when it is next to you.");
+  add(hasFlag(monster, "stalk"), "follows on stairs", "Follows you up or down stairs when it is next to you.");
   add(hasFlag(monster, "tport"), "teleports", "Teleports around the level.");
-  add(isCovetous(monster) || hasFlag(monster, "wantsarti", "m3"), "covetous", "Teleports next to you. When it is hurt, it teleports to the stairs and heals.");
-  add(hasFlag(monster, "shapeshifter", "m2"), "shapeshifter", "Turns into other monsters.");
-  add(hasFlag(monster, "were", "m2"), "changes form", "Switches between its human and animal forms.");
+  add(isCovetous(monster) || hasFlag(monster, "wantsarti"), "covetous", "Teleports next to you. When it is hurt, it teleports to the stairs and heals.");
+  add(hasFlag(monster, "shapeshifter"), "shapeshifter", "Turns into other monsters.");
+  add(hasFlag(monster, "were"), "changes form", "Switches between its human and animal forms.");
   add(hasFlag(monster, "see_invis"), "sees invisible", "Sees you when you are invisible.");
   add(hasFlag(monster, "fly"), "flies", "Crosses water and lava.");
   add(hasFlag(monster, "swim"), "swims", "Moves through water.");
   add(hasFlag(monster, "wallwalk"), "through walls", "Moves through walls and solid rock.");
   add(hasFlag(monster, "tunnel"), "digs", hasFlag(monster, "needpick") ? "Digs through walls and rock while it carries a pick." : "Digs through walls and rock.");
   add(hasFlag(monster, "amorphous"), "under doors", "Flows under closed doors.");
-  add(hasFlag(monster, "rockthrow", "m2"), "boulders", "Throws boulders and walks through squares that hold one.");
+  add(hasFlag(monster, "rockthrow"), "boulders", "Throws boulders and walks through squares that hold one.");
   add(hasFlag(monster, "metallivore"), "eats metal", "Eats metal items lying on the floor.");
   add(hasFlag(monster, "hide") || hasFlag(monster, "conceal"), "hides", "Hides until you come close.");
   add(hasFlag(monster, "regen"), "regenerates", "Regains 1 HP every turn. Other monsters regain 1 every 20 turns.");
   add(hasFlag(monster, "mindless"), "mindless", "Telepathy does not show it.");
-  add(hasFlag(monster, "undead", "m2"), "undead", "Blessed weapons do extra damage. Level drain does not affect it.");
-  add(hasFlag(monster, "demon", "m2"), "demon", "Blessed weapons do extra damage. Level drain does not affect it.");
+  add(hasFlag(monster, "undead"), "undead", "Blessed weapons do extra damage. Level drain does not affect it.");
+  add(hasFlag(monster, "demon"), "demon", "Blessed weapons do extra damage. Level drain does not affect it.");
   add(hatesSilver(monster), "hates silver", "Silver weapons do extra damage.");
-  const resistances = monster.res.map(resistanceName).join(", ");
-  add(monster.res.length > 0, `resists ${resistances}`, `Not affected by ${resistances}.`);
-  add(hasFlag(monster, "peaceful", "m2"), "peaceful", "Always peaceful when it is created.");
+  const resistances = monster.resists.map(resistanceName).join(", ");
+  add(monster.resists.length > 0, `resists ${resistances}`, `Not affected by ${resistances}.`);
+  add(hasFlag(monster, "peaceful"), "peaceful", "Always peaceful when it is created.");
   return badges;
 }
 
@@ -110,7 +110,7 @@ function corpseBadges(monster: Monster): Badge[] {
   if (!leavesCorpse(monster)) return [];
   if (hasDeadlyCorpse(monster)) return [{ label: "deadly corpse", tip: corpseText(monster), color: "red" }];
   const badges: Badge[] = [];
-  if (hasFlag(monster, "were", "m2")) badges.push({ label: "lycanthropy corpse", tip: "Eating it gives you lycanthropy.", color: "magenta" });
+  if (hasFlag(monster, "were")) badges.push({ label: "lycanthropy corpse", tip: "Eating it gives you lycanthropy.", color: "magenta" });
   if (hasFlag(monster, "pois")) badges.push({ label: "poisonous corpse", tip: "Eating it usually costs Strength and HP. Poison resistance stops it.", color: "green" });
   if (hasFlag(monster, "acid")) badges.push({ label: "acidic corpse", tip: "Eating it does a little acid damage. It cures stoning.", color: "white" });
   const gifts = lastingGifts(monster);
@@ -136,13 +136,13 @@ export function smallCardBadges(monster: Monster): Badge[] {
 const FREQUENCY_WORDS = ["never at random", "very rare", "rare", "uncommon", "common", "very common", "very common", "very common"];
 
 export function isRandomlyGenerated(monster: Monster): boolean {
-  return monster.freq > 0 && !generatedAs(monster, "nogen") && !generatedAs(monster, "uniq");
+  return monster.frequency > 0 && !generatedAs(monster, "nogen") && !generatedAs(monster, "uniq");
 }
 
 export function frequencyWord(monster: Monster): string {
   if (generatedAs(monster, "uniq")) return "Unique";
   if (!isRandomlyGenerated(monster)) return "Never at random";
-  return capitalize(FREQUENCY_WORDS[monster.freq]);
+  return capitalize(FREQUENCY_WORDS[monster.frequency]);
 }
 
 /** "in small groups", "only in Gehennom" */
@@ -158,7 +158,7 @@ export function groupsAndPlaces(monster: Monster): string[] {
 const RARITY_COLORS = [null, "magenta", "blue", "cyan", "green", "gray"];
 
 export function rarityColor(monster: Monster): string {
-  return isRandomlyGenerated(monster) ? RARITY_COLORS[Math.min(5, monster.freq)]! : "gray";
+  return isRandomlyGenerated(monster) ? RARITY_COLORS[Math.min(5, monster.frequency)]! : "gray";
 }
 
 /** A stat drawn as a bar that fills up to its value */
@@ -199,16 +199,16 @@ export function statBars(monster: Monster): StatBar[] {
     {
       icon: "sparkles",
       label: "MR",
-      value: `${monster.mr}%`,
-      fill: Math.min(1, monster.mr / 100),
-      tip: `Magic resistance ${monster.mr}%: how often it resists wands and spells.`,
+      value: `${monster.magicResistance}%`,
+      fill: Math.min(1, monster.magicResistance / 100),
+      tip: `Magic resistance ${monster.magicResistance}%: how often it resists wands and spells.`,
     },
     {
       icon: "stairs-down",
       label: "Diff",
-      value: String(monster.diff),
-      fill: Math.min(1, monster.diff / FULL_DIFFICULTY),
-      tip: `Difficulty ${monster.diff}. It can appear at random once (dungeon level + your level) ÷ 2 reaches ${monster.diff}. The bar is full at ${FULL_DIFFICULTY}.`,
+      value: String(monster.difficulty),
+      fill: Math.min(1, monster.difficulty / FULL_DIFFICULTY),
+      tip: `Difficulty ${monster.difficulty}. It can appear at random once (dungeon level + your level) ÷ 2 reaches ${monster.difficulty}. The bar is full at ${FULL_DIFFICULTY}.`,
     },
   ];
 }

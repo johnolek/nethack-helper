@@ -71,17 +71,17 @@ const ATTACK_EFFECTS: Record<string, string> = {
 };
 
 export function attackKind(attack: Attack): string {
-  return ATTACK_KINDS[attack[0]] ?? attack[0];
+  return ATTACK_KINDS[attack.kind] ?? attack.kind;
 }
 
 /** What the attack does beyond plain damage, or "" */
 export function attackEffect(attack: Attack): string {
-  return ATTACK_EFFECTS[attack[1]] ?? "";
+  return ATTACK_EFFECTS[attack.effect] ?? "";
 }
 
 /** The damage dice as "2d6". No dice count means level + 1 dice. */
 export function attackDice(attack: Attack): string {
-  const [kind, effect, dice, sides] = attack;
+  const { kind, effect, dice, sides } = attack;
   if (kind === "none" && effect === "plys") return "";
   if (dice) return `${dice}d${sides}`;
   return sides ? `(level+1)d${sides}` : "";
@@ -89,32 +89,32 @@ export function attackDice(attack: Attack): string {
 
 /** One attack as a sentence: "Bite 1d6, poison (Str)" */
 export function attackText(attack: Attack): string {
-  const effect = ATTACK_EFFECTS[attack[1]] ?? (attack[1] === "phys" ? "" : attack[1]);
+  const effect = ATTACK_EFFECTS[attack.effect] ?? (attack.effect === "phys" ? "" : attack.effect);
   let rest = attackDice(attack);
   if (effect) rest += (rest ? ", " : "") + effect;
-  if (attack[0] === "weap") rest += (rest ? " " : "") + "plus its weapon";
-  if (attack[0] === "none") rest += (rest ? " " : "") + "when you hit it";
+  if (attack.kind === "weap") rest += (rest ? " " : "") + "plus its weapon";
+  if (attack.kind === "none") rest += (rest ? " " : "") + "when you hit it";
   return attackKind(attack) + (rest ? ` ${rest}` : "");
 }
 
 /** An attack it makes on its own turn, by other means than a spell */
 export function isActive(attack: Attack): boolean {
-  return attack[0] !== "none" && attack[0] !== "boom" && attack[0] !== "magc";
+  return attack.kind !== "none" && attack.kind !== "boom" && attack.kind !== "magc";
 }
 
 // mattacku() in src/mhitu.c uses breath and spit only when it is not next to you
 function isRanged(attack: Attack): boolean {
-  return attack[0] === "brea" || attack[0] === "spit";
+  return attack.kind === "brea" || attack.kind === "spit";
 }
 
 // For these the dice set how long the effect lasts (make_blinded, drain_en)
 const EFFECTS_WITHOUT_HP_LOSS = ["blnd", "dren", "halu", "curs", "conf"];
 
 function takesHpAdjacent(attack: Attack): boolean {
-  if (!isActive(attack) || isRanged(attack) || !attack[2]) return false;
+  if (!isActive(attack) || isRanged(attack) || !attack.dice) return false;
   // gazemu() only takes HP with fire
-  if (attack[0] === "gaze") return attack[1] === "fire";
-  return !EFFECTS_WITHOUT_HP_LOSS.includes(attack[1]);
+  if (attack.kind === "gaze") return attack.effect === "fire";
+  return !EFFECTS_WITHOUT_HP_LOSS.includes(attack.effect);
 }
 
 export interface Damage {
@@ -126,7 +126,7 @@ export interface Damage {
 /** HP lost in one turn next to it if every attack hits */
 export function damagePerTurn(monster: Monster): Damage {
   const damage = { min: 0, max: 0, average: 0 };
-  for (const [, , dice, sides] of monster.atk.filter(takesHpAdjacent)) {
+  for (const { dice, sides } of monster.attacks.filter(takesHpAdjacent)) {
     damage.min += dice;
     damage.max += dice * sides;
     damage.average += (dice * (sides + 1)) / 2;
@@ -136,7 +136,7 @@ export function damagePerTurn(monster: Monster): Damage {
 
 /** Its weapon attack adds whatever weapon it holds */
 export function isArmed(monster: Monster): boolean {
-  return monster.atk.some((attack) => attack[0] === "weap");
+  return monster.attacks.some((attack) => attack.kind === "weap");
 }
 
 /** "2–12", with a "+" when a held weapon adds more */
@@ -148,12 +148,12 @@ export function damageText(monster: Monster): string {
 }
 
 export function attacksFromAfar(monster: Monster): boolean {
-  return monster.atk.some((attack) => isRanged(attack) || attack[0] === "gaze");
+  return monster.attacks.some((attack) => isRanged(attack) || attack.kind === "gaze");
 }
 
 /** The ranged attacks with dice, as text */
 export function rangedAttackTexts(monster: Monster): string[] {
-  return monster.atk.filter((attack) => isRanged(attack) && attack[2]).map(attackText);
+  return monster.attacks.filter((attack) => isRanged(attack) && attack.dice).map(attackText);
 }
 
 export type EffectIcon =
@@ -282,8 +282,8 @@ const ATTACK_EFFECT_LIST: AttackEffect[] = [
 ];
 
 function earns(attack: Attack, effect: AttackEffect): boolean {
-  if (effect.exceptKinds?.includes(attack[0])) return false;
-  return !!effect.effects?.includes(attack[1]) || !!effect.kinds?.includes(attack[0]);
+  if (effect.exceptKinds?.includes(attack.kind)) return false;
+  return !!effect.effects?.includes(attack.effect) || !!effect.kinds?.includes(attack.kind);
 }
 
 export interface MonsterEffect {
@@ -296,8 +296,8 @@ export interface MonsterEffect {
 export function attackEffects(monster: Monster): MonsterEffect[] {
   const found: MonsterEffect[] = [];
   for (const effect of ATTACK_EFFECT_LIST) {
-    const attacks = monster.atk.filter((attack) => earns(attack, effect));
-    if (attacks.length) found.push({ effect, passive: attacks.every((attack) => attack[0] === "none") });
+    const attacks = monster.attacks.filter((attack) => earns(attack, effect));
+    if (attacks.length) found.push({ effect, passive: attacks.every((attack) => attack.kind === "none") });
   }
   return found;
 }

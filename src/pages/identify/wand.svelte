@@ -55,5 +55,5 @@
 <p class="src">src/engrave.c doengrave_sfx_item_WAN() · src/zap.c zapnodir() · include/objects.h WAND("sleep" · src/pickup.c mbag_explodes()</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="wand" />
+<PriceCalculator itemClass="wand" />
 <p class="src">include/objects.h WAND("light"</p>

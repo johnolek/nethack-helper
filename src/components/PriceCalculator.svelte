@@ -11,10 +11,10 @@
 
   interface Props {
     /** The one class the calculator is for. It offers every class unless given. */
-    cls?: ItemClass;
+    itemClass?: ItemClass;
   }
 
-  let { cls }: Props = $props();
+  let { itemClass: fixedClass }: Props = $props();
 
   // A group this small has room for each item's chance
   const MOST_ITEMS_WITH_CHANCES = 12;
@@ -24,7 +24,7 @@
   let price: number | null = $state(null);
   let quantity: number | null = $state(1);
 
-  const itemClass = $derived(cls ?? pickedClass);
+  const itemClass = $derived(fixedClass ?? pickedClass);
   const terms = $derived(priceTerms());
   const groups = $derived(priceGroups(itemClass));
   const matches = $derived(price == null ? [] : priceMatches(itemClass, groups, { mode, price, quantity: Math.max(1, quantity || 1), ...terms }));
@@ -64,7 +64,7 @@
   <div class="panel calc">
     <h3 class="no-id">What did the shopkeeper say?</h3>
     <div class="row">
-      {#if !cls}
+      {#if !fixedClass}
         <label
           >Class<select aria-label="Item class" bind:value={pickedClass}>
             {#each PRICE_CLASSES as priceClass}

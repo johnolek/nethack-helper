@@ -10,16 +10,16 @@
   const SLOT_TITLES: Record<string, string> = { helmet: "Helmets", cloak: "Cloaks", gloves: "Gloves", boots: "Boots" };
 
   const groups = Object.keys(SLOT_TITLES).map((slot) => {
-    const items = OBJECTS.filter((object): object is Item => object.shuf === slot && isListedItem(object));
+    const items = OBJECTS.filter((object): object is Item => object.shuffleGroup === slot && isListedItem(object));
     const columns: Column<Item>[] = [
       { key: "name", label: "Item", cellClass: "name" },
       { key: "cost", label: "Base", numeric: true },
       { key: "ac", label: "AC", numeric: true },
-      { key: "wt", label: "Weight", numeric: true },
+      { key: "weight", label: "Weight", numeric: true },
       chanceColumn(items),
     ];
     const looks = items
-      .map((item) => item.desc)
+      .map((item) => item.look)
       .sort()
       .join(", ");
     return { title: SLOT_TITLES[slot], items, columns, looks };

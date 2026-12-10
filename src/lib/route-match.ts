@@ -8,7 +8,7 @@ export interface RouteMatch {
 }
 
 /**
- * Patterns look like "monster/:slug" or "items/:cls?". The first one the address fits wins.
+ * Patterns look like "monster/:slug" or "items/:tab?". The first one the address fits wins.
  */
 export function matchRoute(patterns: Record<string, string>, path: string): RouteMatch | null {
   const segments = path ? path.split("/") : [];

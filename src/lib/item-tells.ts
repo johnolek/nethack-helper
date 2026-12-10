@@ -28,8 +28,8 @@ const SCROLL_INK: Record<string, number> = {
 
 /** The base ink a magic marker spends writing the item, or null when it cannot be written */
 export function markerInk(item: Item): number | null {
-  if (item.cls === "scroll") return SCROLL_INK[item.name] ?? null;
-  if (item.cls === "spellbook" && item.level) return item.level * 10;
+  if (item.class === "scroll") return SCROLL_INK[item.name] ?? null;
+  if (item.class === "spellbook" && item.level) return item.level * 10;
   return null;
 }
 
@@ -58,12 +58,12 @@ export interface ItemTell extends Tell {
 }
 
 export function itemTell(item: Item): ItemTell | null {
-  const test = TESTS[item.cls];
+  const test = TESTS[item.class];
   const tell = test?.tell(item.name);
   return test && tell ? { ...tell, label: test.label } : null;
 }
 
 /** The sources for a class's test, or null when the class has none */
-export function tellSources(cls: ObjectClass): string | null {
-  return TESTS[cls]?.src ?? null;
+export function tellSources(itemClass: ObjectClass): string | null {
+  return TESTS[itemClass]?.src ?? null;
 }

@@ -65,5 +65,5 @@
 <p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe() · src/mkobj.c WAN_WISHING</p>
 
 <h2>Every wand</h2>
-<ItemTable cls="wand" />
+<ItemTable itemClass="wand" />
 <p class="src">include/objects.h #define WAND(</p>

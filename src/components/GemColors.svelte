@@ -9,18 +9,18 @@
   function colors() {
     const stonesByColor = new Map<string, GameObject[]>();
     for (const object of OBJECTS) {
-      if (object.cls !== "gem" || !object.desc || object.desc === "gray") continue;
-      stonesByColor.set(object.desc, [...(stonesByColor.get(object.desc) ?? []), object]);
+      if (object.class !== "gem" || !object.look || object.look === "gray") continue;
+      stonesByColor.set(object.look, [...(stonesByColor.get(object.look) ?? []), object]);
     }
     return [...stonesByColor.entries()]
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([color, stones]) => {
-        const glass = stones.find((stone) => stone.mat === "glass");
-        const total = stones.reduce((sum, stone) => sum + stone.prob!, 0);
+        const glass = stones.find((stone) => stone.material === "glass");
+        const total = stones.reduce((sum, stone) => sum + stone.probability, 0);
         return {
           color,
-          gems: stones.filter((stone) => stone.mat !== "glass").sort((a, b) => b.cost - a.cost),
-          glassChance: glass ? percent((100 * glass.prob!) / total) : "0%",
+          gems: stones.filter((stone) => stone.material !== "glass").sort((a, b) => b.cost - a.cost),
+          glassChance: glass ? percent((100 * glass.probability) / total) : "0%",
         };
       });
   }
@@ -39,7 +39,7 @@
             <td>
               <span class="chips">
                 {#each gems as gem}
-                  {@const hard = gem.mohs! >= HARD_MOHS}
+                  {@const hard = gem.hardness! >= HARD_MOHS}
                   <span class="chip">{gem.name}<small class="mute">{gem.cost} zm{hard ? ", hard" : ""}</small></span>
                 {/each}
               </span>

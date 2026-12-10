@@ -9,7 +9,7 @@
 <p class="lead">Scroll labels such as ZELGO MER are shuffled every game.</p>
 
 <h2>Narrow it down by price</h2>
-<PriceCalculator cls="scroll" />
+<PriceCalculator itemClass="scroll" />
 <p class="src">include/objects.h SCROLL("enchant armor" · src/o_init.c obj_shuffle_range()</p>
 
 <h2>Read-testing</h2>

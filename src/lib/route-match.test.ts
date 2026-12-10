@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { matchRoute } from "./route-match";
 
-const ROUTES = { home: "", monsters: "monsters", monster: "monster/:slug", items: "items/:cls?" };
+const ROUTES = { home: "", monsters: "monsters", monster: "monster/:slug", items: "items/:tab?" };
 
 test("the empty address is the start page", () => {
   expect(matchRoute(ROUTES, "")).toEqual({ name: "home", params: {}, section: null, base: "" });
@@ -17,7 +17,7 @@ test("one part past the pattern is the section to scroll to", () => {
 
 test("an optional part may be left out", () => {
   expect(matchRoute(ROUTES, "items")).toEqual({ name: "items", params: {}, section: null, base: "items" });
-  expect(matchRoute(ROUTES, "items/potion/healing")).toEqual({ name: "items", params: { cls: "potion" }, section: "healing", base: "items/potion" });
+  expect(matchRoute(ROUTES, "items/potion/healing")).toEqual({ name: "items", params: { tab: "potion" }, section: "healing", base: "items/potion" });
 });
 
 test("an address that fits no pattern matches nothing", () => {

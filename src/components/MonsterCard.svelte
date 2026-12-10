@@ -88,7 +88,7 @@
     </span>
     <span class="mc-art"><Tile tile={monster.tile} size={64} />{@render effectIcons()}</span>
     <span class="mc-damage-hp">
-      <span class="mc-sym {colorClass(monster.color)}" data-tip="{capitalize(monster.cls)}. {symbolTip(monster)}">{symbolText(monster.sym)}</span>
+      <span class="mc-sym {colorClass(monster.color)}" data-tip="{capitalize(monster.kind)}. {symbolTip(monster)}">{symbolText(monster.symbol)}</span>
       {@render damageAndHp()}
     </span>
     <span class="mc-stats">{@render bars(SMALL_BAR_WIDTH)}</span>
@@ -103,8 +103,8 @@
     </header>
     <div class="mc-art"><Tile tile={monster.tile} size={192} label={capitalize(monster.name)} /></div>
     <div class="mc-type">
-      <span>{capitalize(monster.cls)}</span>
-      <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.sym}">{symbolText(monster.sym)}</button>
+      <span>{capitalize(monster.kind)}</span>
+      <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.symbol}">{symbolText(monster.symbol)}</button>
     </div>
     <div class="mc-damage-hp">{@render damageAndHp()}</div>
     <div class="mc-stats">
@@ -114,7 +114,7 @@
       >
       <button type="button" class="mc-gen b-{rarityColor(monster)}" data-tip={frequencyTip(monster)}
         >{#if isRandomlyGenerated(monster)}<span class="mc-pips" aria-hidden="true"
-            >{#each FREQUENCY_STEPS as step}<span class={{ on: step <= monster.freq }}></span>{/each}</span
+            >{#each FREQUENCY_STEPS as step}<span class={{ on: step <= monster.frequency }}></span>{/each}</span
           >{/if}<b>{frequencyWord(monster)}</b>{groupsAndPlacesText}</button
       >
     </div>

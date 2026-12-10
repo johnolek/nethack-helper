@@ -11,30 +11,30 @@ export interface PriceGroup {
   water: boolean;
 }
 
-function pricedItems(cls: ItemClass): Item[] {
-  return itemsOf(cls).filter((item) => !item.unique && item.sn !== "FAKE_AMULET_OF_YENDOR");
+function pricedItems(itemClass: ItemClass): Item[] {
+  return itemsOf(itemClass).filter((item) => !item.unique && item.id !== "FAKE_AMULET_OF_YENDOR");
 }
 
 function mostCommonFirst(a: Item, b: Item): number {
-  return (b.prob ?? 0) - (a.prob ?? 0) || (a.name < b.name ? -1 : 1);
+  return b.probability - a.probability || (a.name < b.name ? -1 : 1);
 }
 
-export function priceGroups(cls: ItemClass): PriceGroup[] {
+export function priceGroups(itemClass: ItemClass): PriceGroup[] {
   const itemsByBase = new Map<number, Item[]>();
-  for (const item of pricedItems(cls)) {
+  for (const item of pricedItems(itemClass)) {
     const items = itemsByBase.get(item.cost) ?? [];
     items.push(item);
     itemsByBase.set(item.cost, items);
   }
   const bases = [...itemsByBase.keys()].sort((a, b) => a - b);
   const groups = bases.map((base) => ({ base, items: itemsByBase.get(base)!.sort(mostCommonFirst), water: false }));
-  if (cls === "potion") groups.unshift({ base: 0, items: [], water: true });
+  if (itemClass === "potion") groups.unshift({ base: 0, items: [], water: true });
   return groups;
 }
 
 /** Water, blank paper and the like always look the same, so an unknown shuffled look is never one of them */
 export function hasFixedLook(item: Item): boolean {
-  return ["scroll", "potion", "spellbook", "amulet"].includes(item.cls) && !item.shuf && !!item.desc;
+  return ["scroll", "potion", "spellbook", "amulet"].includes(item.class) && !item.shuffleGroup && !!item.look;
 }
 
 export type TradeMode = "buy" | "sell";
@@ -65,7 +65,7 @@ function quotedPrices(base: number, quote: Quote): [number, number] {
 }
 
 /** The groups a shopkeeper's price fits. A group is listed once, for the first way it fits. */
-export function priceMatches(cls: ItemClass, groups: PriceGroup[], quote: Quote): PriceMatch[] {
+export function priceMatches(itemClass: ItemClass, groups: PriceGroup[], quote: Quote): PriceMatch[] {
   const matches: PriceMatch[] = [];
   const matched = (group: PriceGroup) => matches.some((match) => match.group === group);
   for (const group of groups) {
@@ -73,7 +73,7 @@ export function priceMatches(cls: ItemClass, groups: PriceGroup[], quote: Quote)
     if (plain === quote.price) matches.push({ group, fit: "plain" });
     else if (adjusted === quote.price) matches.push({ group, fit: "adjusted" });
   }
-  if (cls !== "armor") return matches;
+  if (itemClass !== "armor") return matches;
   // getprice() in src/shk.c adds 10 for each point of enchantment
   for (const group of groups) {
     for (let enchantment = 1; enchantment <= 3; enchantment++) {

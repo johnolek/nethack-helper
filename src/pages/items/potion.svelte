@@ -70,5 +70,5 @@
 <p class="src">src/potion.c potion_dip() · src/potion.c mixtype() · src/potion.c H2Opotion_dip() · src/trap.c water_damage()</p>
 
 <h2>Every potion</h2>
-<ItemTable cls="potion" />
+<ItemTable itemClass="potion" />
 <p class="src">Potion · include/objects.h #define POTION(</p>

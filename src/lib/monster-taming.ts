@@ -7,8 +7,8 @@ const DOG_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG"];
 /** The facts about taming it with thrown food, or null when food cannot tame it */
 export function foodTamingFacts(monster: Monster): string[] | null {
   if (monster.id === "MONKEY" || monster.id === "APE") return ["Throw (t) a banana at it.", "Other food does nothing, not even peace."];
-  if (!hasFlag(monster, "domestic", "m2")) return null;
-  if (monster.sym === "u")
+  if (!hasFlag(monster, "domestic")) return null;
+  if (monster.symbol === "u")
     return [
       "Throw (t) an apple or carrot, its favorites.",
       "Also works: any other fruit or vegetable, garlic, wolfsbane, a fresh lichen corpse.",
@@ -32,21 +32,21 @@ export function isFoodTameable(monster: Monster): boolean {
 /** The percent chance it resists a scroll of taming: rn2(100 + 9 - level) < magic resistance */
 function tamingResistChance(monster: Monster): number {
   const level = Math.min(50, Math.max(1, monster.level));
-  return Math.min(100, Math.round((100 * monster.mr) / (109 - level)));
+  return Math.min(100, Math.round((100 * monster.magicResistance) / (109 - level)));
 }
 
 function isImmuneToTaming(monster: Monster): boolean {
-  return monster.id === "MEDUSA" || monster.id === "WIZARD_OF_YENDOR" || hasFlag(monster, "wantsarti", "m3");
+  return monster.id === "MEDUSA" || monster.id === "WIZARD_OF_YENDOR" || hasFlag(monster, "wantsarti");
 }
 
 /** It is after the Amulet or an invocation item */
 export function isCovetous(monster: Monster): boolean {
-  return ["wantsamul", "wantsbook", "wantscand", "covetous"].some((flag) => hasFlag(monster, flag, "m3"));
+  return ["wantsamul", "wantsbook", "wantscand", "covetous"].some((flag) => hasFlag(monster, flag));
 }
 
 function isMagicTameable(monster: Monster): boolean {
   if (isImmuneToTaming(monster) || tamingResistChance(monster) >= 100) return false;
-  return !hasFlag(monster, "human", "m2") && !hasFlag(monster, "demon", "m2") && !isCovetous(monster);
+  return !hasFlag(monster, "human") && !hasFlag(monster, "demon") && !isCovetous(monster);
 }
 
 export function isTameable(monster: Monster): boolean {
@@ -58,9 +58,9 @@ export function magicTamingFacts(monster: Monster): string[] {
   const resistChance = tamingResistChance(monster);
   if (resistChance >= 100) return ["No. It always resists taming magic."];
   let facts = ["Yes: scroll of taming, charm monster spell or magic harp."];
-  if (hasFlag(monster, "minion", "m2")) facts = ["Yes if it turned up on its own.", "One sent by a god: peaceful only."];
-  if (hasFlag(monster, "human", "m2")) facts = ["No. Humans: peaceful only."];
-  else if (hasFlag(monster, "demon", "m2")) facts = ["No. Demons: peaceful only, unless you are polymorphed into a demon."];
+  if (hasFlag(monster, "minion")) facts = ["Yes if it turned up on its own.", "One sent by a god: peaceful only."];
+  if (hasFlag(monster, "human")) facts = ["No. Humans: peaceful only."];
+  else if (hasFlag(monster, "demon")) facts = ["No. Demons: peaceful only, unless you are polymorphed into a demon."];
   else if (isCovetous(monster)) facts = ["No. It is after the Amulet or an invocation item: peaceful only."];
   if (resistChance > 0) facts.push(`Resists a scroll of taming about ${resistChance}% of the time.`);
   return facts;
@@ -75,7 +75,7 @@ export function petDietFacts(monster: Monster): string[] {
   const treats: string[] = [];
   if (eatsMeat) treats.push("tripe rations", "meatballs", "meat sticks");
   if (eatsPlants) treats.push("apples", "carrots");
-  if (eatsPlants && monster.sym === "Y") treats.push("bananas");
+  if (eatsPlants && monster.symbol === "Y") treats.push("bananas");
   const facts = [`Favorite treats: ${treats.join(", ")}.`];
   if (eatsMeat && eatsPlants) facts.push("Also eats fresh corpses and most other food.");
   else if (eatsMeat) facts.push("Also eats fresh meat corpses.", "When hungry: prepared food like food rations.", "Fruit and vegetables: only when starving.");

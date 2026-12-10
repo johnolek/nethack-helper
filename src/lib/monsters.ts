@@ -1,45 +1,11 @@
 import encyclopediaJson from "../data/generated/encyclopedia.json";
+import type { Attack, Monster } from "../data/game-data";
 import monstersJson from "../data/generated/monsters.json";
 import { capitalize, slug } from "./text";
 
-/** [kind, effect, number of dice, sides], with the AT_ and AD_ prefixes dropped */
-export type Attack = [kind: string, effect: string, dice: number, sides: number];
+export type { Attack, Monster };
 
-/** One entry of include/monsters.h, with the field names scripts/build-data.ts gives it */
-export interface Monster {
-  id: string;
-  name: string;
-  male?: string;
-  female?: string;
-  sym: string;
-  /** What the game calls the symbol's class, such as "dog or other canine" */
-  cls: string;
-  level: number;
-  speed: number;
-  ac: number;
-  /** Magic resistance, percent */
-  mr: number;
-  align: number | "unaligned";
-  /** 0 to 5: how often it is created at random */
-  freq: number;
-  /** The G_ flags */
-  gen: string[];
-  atk: Attack[];
-  wt: number;
-  nutr: number;
-  size: string;
-  res: string[];
-  conveys: string[];
-  m1: string[];
-  m2: string[];
-  m3: string[];
-  diff: number;
-  color: string;
-  /** The male tile. The female tile is the next one in the sheet. */
-  tile: number;
-}
-
-export const MONSTERS = monstersJson as unknown as Monster[];
+export const MONSTERS = monstersJson as Monster[];
 
 const ENCYCLOPEDIA: Record<string, string[]> = encyclopediaJson;
 
@@ -48,14 +14,12 @@ export function encyclopediaText(monster: Monster): string[] {
   return ENCYCLOPEDIA[monster.id] ?? [];
 }
 
-type FlagSet = "m1" | "m2" | "m3";
-
-export function hasFlag(monster: Monster, flag: string, set: FlagSet = "m1"): boolean {
-  return monster[set].includes(flag);
+export function hasFlag(monster: Monster, flag: string): boolean {
+  return monster.flags.includes(flag);
 }
 
 export function generatedAs(monster: Monster, flag: string): boolean {
-  return monster.gen.includes(flag);
+  return monster.generationFlags.includes(flag);
 }
 
 // The second of two monsters sharing a name is addressed by its id (the human form of each werecreature)
@@ -124,8 +88,8 @@ export function colorWords(color: string): string {
 }
 
 /** A blank symbol as a no-break space, so it keeps its width */
-export function symbolText(sym: string): string {
-  return sym === " " ? " " : sym;
+export function symbolText(symbol: string): string {
+  return symbol === " " ? "\u00a0" : symbol;
 }
 
 const RESISTANCE_NAMES: Record<string, string> = {

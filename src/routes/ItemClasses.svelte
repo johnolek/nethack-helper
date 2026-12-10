@@ -19,14 +19,14 @@
     color: string;
     tabs: Tab[];
     /** The tab in the address, when it names one */
-    cls?: string;
+    tab?: string;
   }
 
-  let { base, title, glyph, color, tabs, cls }: Props = $props();
+  let { base, title, glyph, color, tabs, tab: tabInAddress }: Props = $props();
 
   const savedTabKey = $derived(`nethack-helper.${base}.tab`);
   // An address without a tab shows the one looked at last
-  const tab = $derived(tabs.find((candidate) => candidate.key === cls) ?? tabs.find((candidate) => candidate.key === loadSaved(savedTabKey, "")) ?? tabs[0]);
+  const tab = $derived(tabs.find((candidate) => candidate.key === tabInAddress) ?? tabs.find((candidate) => candidate.key === loadSaved(savedTabKey, "")) ?? tabs[0]);
   const page = $derived(pageAt(`${base}/${tab.key}`));
 
   $effect(() => saveValue(savedTabKey, tab.key));
