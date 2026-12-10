@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Magic";
-  export const summary = "Spell failure rate in numbers, energy, hunger and spell memory";
+  export const summary = "Spell failure rate, energy, spell memory, wishes";
 </script>
 
 <script lang="ts">
@@ -80,4 +80,30 @@
 <li>Casting a forgotten spell gives <span class="msg">Your knowledge of this spell is twisted.</span> It backfires and drains 1 up to the spell&rsquo;s cost in energy.</li>
 </ul>
 <p class="src">src/spell.c spelleffects_check() · src/spell.c KEEN · src/spell.c spell_backfire()</p>
+
+<h2>Wishes</h2>
+<h3>Where they come from</h3>
+<ul>
+<li>A wand of wishing. One is in the <a href="#/guide/endgame/the-castle">Castle</a>.</li>
+<li>A djinni from a <a href="#/guide/items/things-you-meet-early">magic lamp</a> or a <a href="#/guide/items/drinking-unknown-potions">smoky potion</a>.</li>
+<li>A water demon from a <a href="#/guide/dungeon/fountains">fountain</a>.</li>
+<li>Sitting on a <a href="#/guide/dungeon/thrones">throne</a>.</li>
+<li>Picking up the Amulet of Yendor for the first time.</li>
+</ul>
+<p class="src">src/zap.c makewish() · src/allmain.c The Amulet is bestowing a wish upon you!</p>
+
+<h3>What you can ask for</h3>
+<ul>
+<li>You type the item as the game would name it: <code>2 blessed scrolls of charging</code>, <code>blessed +2 gray dragon scale mail</code>.</li>
+<li>Text the game cannot read gets another try, five in all. Typing <code>nothing</code> gives up the wish without using an item.</li>
+<li><strong>Blessed or cursed:</strong> you get what you ask for when Luck is 0 or more. With negative Luck, &ldquo;blessed&rdquo; and &ldquo;uncursed&rdquo; both come out cursed.</li>
+<li><strong>Enchantment</strong> on weapons, armor and charged rings: the game rolls 1 to 5. Asking for more than the roll gives +0. So +2 works 4 times in 5, +3 works 3 in 5, +5 works 1 in 5, and +6 or more never does.</li>
+<li>With negative Luck, asking for +3 or more gives the same number below zero.</li>
+<li><strong>Quantity</strong> on items that stack: the game rolls 1 to 6. Asking for fewer than the roll gives that many. Otherwise you get what one item of that kind normally comes as.</li>
+<li>Up to 7 candles, or up to 20 arrows, darts, rocks and other missiles, are always given.</li>
+<li><strong>Rustproof</strong> and <strong>poisoned</strong> are granted when Luck is 0 or more.</li>
+<li><strong>Artifacts:</strong> see <a href="#/guide/artifacts/wishing-and-naming">Wishing and naming</a>.</li>
+<li>The Amulet of Yendor comes out as a cheap plastic imitation. The Candelabrum comes out as a candle, the Bell of Opening as a plain bell, the Book of the Dead as a blank spellbook and a magic lamp as an oil lamp.</li>
+</ul>
+<p class="src">src/objnam.c readobjnam() · src/objnam.c d.cnt < rnd(6) · src/objnam.c d.spe > rnd(5) · src/objnam.c d.typ = FAKE_AMULET_OF_YENDOR · src/zap.c MAXWISHTRY</p>
 </GuidePage>
