@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Your character";
-  export const summary = "Attributes, what exercises them, and what each one changes";
+  export const summary = "Attributes, exercise, intrinsics and resistances";
 </script>
 
 <script lang="ts">
@@ -118,4 +118,39 @@
 <li>A potion or spell of restore ability brings a lowered attribute back to its former high.</li>
 </ul>
 <p class="src">src/potion.c peffect_gain_ability() · src/attrib.c adjattrib() · src/attrib.c poisoned() · src/potion.c peffect_restore_ability()</p>
+
+<h2>Intrinsics and resistances</h2>
+<ul>
+<li>An intrinsic is a property you have yourself. It stays until something takes it away.</li>
+<li>The same property from a worn or wielded item lasts only while the item is on.</li>
+<li><code>#attributes</code> (<kbd>Ctrl</kbd>+<kbd>X</kbd>) lists the ones you know you have.</li>
+<li>Your role and race give some at set experience levels. Each <a href="#/guide/basics/picking-a-role">role&rsquo;s page</a> has its list.</li>
+</ul>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Property</th><th>From eating a corpse that gives it</th><th>From being crowned</th></tr></thead>
+<tbody>
+<tr><td>Fire resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
+<tr><td>Cold resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
+<tr><td>Sleep resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
+<tr><td>Shock resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
+<tr><td>Poison resistance</td><td>Monster&rsquo;s level in 15. Killer bee or scorpion: 1 time in 4 it is certain.</td><td>Yes</td></tr>
+<tr><td>Disintegration resistance</td><td>Monster&rsquo;s level in 15</td><td></td></tr>
+<tr><td>Telepathy</td><td>Always</td><td></td></tr>
+<tr><td>Teleportitis</td><td>Monster&rsquo;s level in 10</td><td></td></tr>
+<tr><td>Teleport control</td><td>Monster&rsquo;s level in 12</td><td></td></tr>
+<tr><td>Acid resistance</td><td>Monster&rsquo;s level in 3, for a limited time</td><td></td></tr>
+<tr><td>Stoning resistance</td><td>Monster&rsquo;s level in 6, for a limited time</td><td></td></tr>
+<tr><td>See invisible</td><td></td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>&ldquo;Level in 15&rdquo; means a level 5 monster gives it 5 times in 15 and a level 15 monster always does.</li>
+<li>Each monster&rsquo;s page says what its corpse can give. A corpse that can give several things gives at most one per meal.</li>
+<li>The item tables list every ring, amulet and piece of armor that gives a property while worn.</li>
+<li><a href="#/guide/dungeon/magic-resistance-and-reflection">Magic resistance and reflection</a> come only from items.</li>
+<li>A gremlin that hits you at night can take one intrinsic away.</li>
+</ul>
+<p class="src">src/eat.c should_givit() · src/eat.c temp_givit() · src/eat.c intrinsic_possible() · src/eat.c corpse_intrinsic() · src/pray.c gcrownu() · src/sit.c attrcurse()</p>
 </GuidePage>
