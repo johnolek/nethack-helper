@@ -16,6 +16,33 @@
     'yellowish brown': ['amber', 'topaz'], orange: ['jacinth', 'agate'], yellow: ['citrine', 'chrysoberyl'],
     black: ['black opal', 'jet'], green: ['emerald', 'jade'], violet: ['amethyst', 'fluorite'] };
 
+  /* What using the type does to you while you don't know what it is, uncursed.
+     An unlisted type is good when it is magical or a real gem.
+     Every other unlisted type is neutral. */
+  var BAD = {
+    scroll: ['destroy armor', 'create monster', 'amnesia', 'fire', 'punishment'],
+    potion: ['confusion', 'blindness', 'paralysis', 'hallucination', 'sleeping', 'sickness', 'acid', 'booze'],
+    ring: ['hunger', 'aggravate monster', 'teleportation', 'polymorph'],
+    wand: ['create monster'],
+    amulet: ['amulet of strangulation', 'amulet of restful sleep'],
+    armor: ['gauntlets of fumbling', 'fumble boots', 'levitation boots', 'helm of opposite alignment', 'dunce cap'],
+    gem: ['loadstone']
+  };
+  var NEUTRAL = {
+    scroll: ['light', 'gold detection', 'food detection', 'teleportation'],
+    potion: ['levitation', 'polymorph', 'invisibility', 'monster detection', 'object detection'],
+    ring: ['adornment', 'levitation', 'invisibility', 'protection from shape changers'],
+    wand: ['light', 'opening', 'locking', 'probing', 'undead turning', 'secret door detection', 'make invisible', 'stasis'],
+    amulet: ['amulet of change', 'amulet of unchanging'],
+    gem: ['touchstone']
+  };
+  var LEANS = [{ k: 'good', t: 'Good' }, { k: 'neutral', t: 'Neutral' }, { k: 'bad', t: 'Bad' }];
+  function lean(o) {
+    if ((BAD[o.cls] || []).indexOf(o.name) >= 0) return 'bad';
+    if ((NEUTRAL[o.cls] || []).indexOf(o.name) >= 0) return 'neutral';
+    return o.magic || (o.cls === 'gem' && o.mat === 'gemstone') ? 'good' : 'neutral';
+  }
+
   // ------------------------------------------------------- names of a type --
   // Mirrors obj_typename() in src/objnam.c
   function namePrefix(o) {
@@ -180,7 +207,7 @@
     rows.forEach(function (row) { if (row.types.length > 1) narrowByPrice(row, s); });
     narrowByEachOther(rows);
     return {
-      rows: rows,
+      rows: rows.filter(function (row) { return (row.line.buy || row.line.sell) && typesBehind(row.line.looks).length > 1; }),
       known: known,
       misfits: known.filter(function (l) { return charismaAlonePrices(l.known) && !fits(l.known, l, s, { buy: true }); }),
       unread: lines.filter(function (l) { return !l.known && !l.looks; })
@@ -197,15 +224,25 @@
     noSell: 'The sell price fits none of these, so it was left out.',
     nothing: 'These prices fit none of these, so they were left out.'
   };
+  function chance(types) { return types.reduce(function (sum, o) { return sum + (o.prob || 0); }, 0); }
+  function leanGroup(l, row) {
+    var types = row.types.filter(function (o) { return lean(o) === l.k; });
+    var all = chance(row.types);
+    if (!types.length) return null;
+    return h('div', { class: 'lean ' + l.k }, [
+      h('span', { class: 'lean-head' }, l.t + (all && types.length < row.types.length ? ' ' + NH.pct(100 * chance(types) / all) : '')),
+      h('span', { class: 'chips' }, types.map(function (o) {
+        return h('a', { class: 'chip', href: NH.itemHref(o), title: NH.noteText(o) }, [
+          o.name, all && row.types.length > 1 ? h('small', null, NH.pct(100 * (o.prob || 0) / all)) : null]);
+      }))
+    ]);
+  }
   function resultRow(row) {
-    var priced = !!(row.line.buy || row.line.sell);
     return h('tr', null, [
       h('td', { class: 'game' }, row.line.text),
       h('td', { class: 'game' }, quoteText(row.line)),
-      h('td', null, [
-        NH.itemChips(row.types, { sure: row.types.length === 1, anyWater: true }),
-        priced && row.note ? h('div', { class: 'mute' }, NOTES[row.note]) : null
-      ])
+      h('td', null, LEANS.map(function (l) { return leanGroup(l, row); }).concat(
+        row.note ? h('div', { class: 'mute' }, NOTES[row.note]) : null))
     ]);
   }
 
@@ -239,14 +276,12 @@
         out.appendChild(h('p', null, 'These identified items have prices that do not fit this Charisma: ' +
           r.misfits.map(function (l) { return l.text + ' {' + quoteText(l) + '}'; }).join(', ') + '.'));
       if (r.rows.length) {
-        var priced = r.rows.filter(function (row) { return row.line.buy || row.line.sell; });
-        var rest = r.rows.filter(function (row) { return priced.indexOf(row) < 0; });
         out.appendChild(h('div', { class: 'table-wrap' }, h('table', { class: 'rows' }, [
           h('thead', null, h('tr', null, [h('th', null, 'Looks like'), h('th', null, 'Prices seen'), h('th', null, 'Can be')])),
-          h('tbody', null, priced.concat(rest).map(resultRow))
+          h('tbody', null, r.rows.map(resultRow))
         ])));
       } else {
-        out.appendChild(h('p', null, 'Everything in this list is identified.'));
+        out.appendChild(h('p', null, 'No unidentified line here has a price.'));
       }
       if (r.unread.length)
         out.appendChild(h('p', { class: 'mute' }, 'Lines not read: ' + r.unread.map(function (l) { return l.text; }).join(', ') + '.'));

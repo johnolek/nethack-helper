@@ -137,6 +137,8 @@ NH.addContent("identify/discoveries", { title: "Identify: Discoveries", route: "
 <li>Each price has to fit the type at the Charisma chosen above. Armor is also tried at +1 to +3.</li>
 <li>A line with one answer left rules that answer out for the others.</li>
 <li>Sell prices say nothing about a gem. See <a href="#/identify/gem">Gems</a>.</li>
+<li>Good, neutral and bad say what using the item does to you while you do not know what it is, if it is uncursed. An item that is not magical is neutral.</li>
+<li>A line with no price is left out. So is a look that only one item has, such as "crude dagger".</li>
 </ul>
 <p class="src">src/o_init.c dodiscovered() · src/shk.c record_price_quote() · src/shk.c append_price_quote() · src/shk.c sellobj() · src/objnam.c doname_base()</p>
 ` });

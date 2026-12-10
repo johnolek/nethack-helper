@@ -41,8 +41,8 @@
     var total = live.reduce(function (s, o) { return s + (o.prob || 0); }, 0);
     return h('span', { class: 'chips' }, items.map(function (o) {
       var fixed = fixedLook(o);
-      var c = h('a', { class: opts.sure ? 'chip sure' : 'chip', href: NH.itemHref(o),
-        title: NH.noteText(o), style: opts.sure ? 'text-decoration:none' : 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' && !opts.anyWater ? 'holy or unholy water' : o.name);
+      var c = h('a', { class: 'chip', href: NH.itemHref(o),
+        title: NH.noteText(o), style: 'text-decoration:none;color:inherit' }, o.sn === 'POT_WATER' ? 'holy or unholy water' : o.name);
       if (fixed)
         c.appendChild(h('small', { class: 'mute' }, 'always "' + o.desc + '"'));
       else if (opts.pct !== false && total > 0 && live.length > 1)
@@ -396,7 +396,6 @@
   var UI = { calc: mountCalc, items: mountItems, engrave: mountEngrave, sink: mountSink, shuffled: mountShuffled,
     lookalikes: mountLookalikes, gems: mountGems, all: mountAll, read: mountRead };
   Object.keys(UI).forEach(function (k) { NH.widgets[k] = UI[k]; });
-  NH.itemChips = chips;
   NH.priceSettings = settingsControls;
 })();
 

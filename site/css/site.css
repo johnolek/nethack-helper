@@ -235,6 +235,12 @@ button.x:hover { color: var(--hi); }
 .calc .match b { font-family: var(--mono); }
 .calc h3 { margin-top: 0; }
 .calc td.game { font: 0.84rem var(--mono); }
+.lean { display: flex; gap: 0.6rem; align-items: baseline; margin: 0.25rem 0; }
+.lean-head { flex: none; width: 6.5rem; font: 700 0.8rem/1.5 var(--mono); color: var(--mute); }
+.lean .chip { text-decoration: none; }
+.lean .chip small { color: inherit; opacity: 0.75; }
+.lean.good .lean-head, .lean.good .chip { color: var(--c-green); border-color: var(--c-green); }
+.lean.bad .lean-head, .lean.bad .chip { color: var(--c-red); border-color: var(--c-red); }
 
 /* tabs on Identify and Items: one class at a time */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1.6rem; font: 0.86rem/1.5 var(--mono); }
