@@ -1,3 +1,5 @@
+import { itemMessages, messageLabel } from "./item-tells";
+import { messageScore } from "./message-score";
 import { itemNoteText, fullName, itemHref, isListedItem, OBJECTS } from "./objects";
 import { MONSTERS, monsterHref } from "./monsters";
 import { uniqueId } from "./page-dom";
@@ -75,10 +77,10 @@ function shortened(text: string): string {
 }
 
 export function search(rawQuery: string, limit = 40): SearchResult[] {
-  const query = rawQuery.trim().toLowerCase();
+  const query = rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
   if (query.length < 2) return [];
   sections ??= PAGES.flatMap(pageSections);
-  const words = query.split(/\s+/);
+  const words = query.split(" ");
   const scored: (SearchResult & { points: number })[] = [];
   const add = (points: number, bonus: number, result: SearchResult) => {
     if (points) scored.push({ ...result, points: points + bonus });
@@ -93,6 +95,17 @@ export function search(rawQuery: string, limit = 40): SearchResult[] {
       href: itemHref(object),
       detail: `${look}Base price ${object.cost}${note ? `. ${note}` : ""}`,
     });
+    for (const message of itemMessages(object)) {
+      if (!message.msg) continue;
+      const parts = [fullName(object), messageLabel(message)];
+      if (message.what) parts.push(message.what);
+      add(messageScore(query, message.msg), 0, {
+        kind: "message",
+        title: message.msg,
+        href: itemHref(object),
+        detail: parts.join(" · "),
+      });
+    }
   }
   for (const monster of MONSTERS) {
     add(score(query, words, monster.name, monster.kind), 2, {

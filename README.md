@@ -45,7 +45,7 @@ npm run build    # the published site, in dist/
       role-notes/           hand-written notes for each role, shown on the role's page
       data/                 the game's data and the hand-written notes beside it
         game-data.ts        the shapes the generator and the site share
-        item-notes.ts       hand-written item notes, engrave and sink messages
+        item-notes.ts       hand-written item notes and the lines items print
         monster-notes.ts    hand-written monster notes (what it does, its corpse)
         level-notes.ts      the marks and legends of the special level maps
         starting-kit-extras.ts
@@ -71,6 +71,9 @@ npm run build    # the published site, in dist/
 - **A role note**: edit the role's file in `src/role-notes/`.
 - **An item note**: edit `src/data/item-notes.ts`. Keys are the item names used in
   `objects.json`.
+- **A line an item prints**: add it to `ITEM_MESSAGES` in the same file, with how the
+  item was used and the state it was in. The item's table row lists it and search
+  finds it. Text in parentheses stands for what the game fills in.
 - **A level's notes**: edit `src/data/level-notes.ts`. Keys are the level files' names in
   `nethack-git/dat`.
 - **A role's kit extras**: edit `src/data/starting-kit-extras.ts`. Keys are the role names

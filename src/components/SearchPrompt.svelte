@@ -1,6 +1,7 @@
 <script lang="ts">
   import { router } from "../lib/router.svelte";
   import { search } from "../lib/search";
+  import BucText from "./BucText.svelte";
 
   interface Props {
     /** The id of the text box */
@@ -43,7 +44,7 @@
 </script>
 
 <form class="prompt" role="search" onsubmit={openActive}>
-  <label for={id} id="{id}-label">What do you want to look up? [item, monster, role, command or topic]</label>
+  <label for={id} id="{id}-label">What do you want to look up? [item, monster, role, command, message or topic]</label>
   <div class="line">
     <span class="caret" aria-hidden="true">&gt;</span><input
       {id}
@@ -62,7 +63,9 @@
     {#each results as result, index}
       <li>
         <a href={result.href} class:active={index === active} onclick={onopened}
-          ><span class="kind">{result.kind}</span><span class="t">{result.title}</span>{#if result.detail}<span class="s">{result.detail}</span>{/if}</a
+          ><span class="kind">{result.kind}</span><span class="t" class:msg={result.kind === "message"}>{result.title}</span>{#if result.detail}<span class="s"
+              ><BucText text={result.detail} /></span
+            >{/if}</a
         >
       </li>
     {:else}
@@ -82,7 +85,8 @@
   .results li { margin: 0; border-bottom: 1px solid var(--rule); }
   .results a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.1rem 1rem; padding: 0.45rem 0.5rem; margin: 0 -0.5rem; text-decoration: none; color: var(--ink); }
   .results a.active { background: var(--sel-bg); color: var(--sel-ink); }
-  .results a.active .kind, .results a.active .t, .results a.active .s { color: inherit; }
+  .results a.active .kind, .results a.active .t, .results a.active .s, .results a.active .s :global(span) { color: inherit; }
+  .results a.active .t.msg::before, .results a.active .t.msg::after { color: inherit; }
   .results a:hover .t, .results a:focus .t { text-decoration: underline; }
   .results .kind { font: 0.78rem var(--mono); color: var(--mute); padding-top: 0.2rem; }
   .results .t { color: var(--hi); font-family: var(--mono); font-size: 0.95rem; }
