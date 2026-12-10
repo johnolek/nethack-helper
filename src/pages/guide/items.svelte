@@ -220,35 +220,35 @@
 <li><strong>Levitation:</strong> while levitating you cannot go down stairs.</li>
 <li><strong>Confusion</strong>: 16&ndash;22 turns from an uncursed potion.</li>
 </ul>
-<h3>Paralysis</h3>
+<h3>Potion of paralysis</h3>
 <ul>
 <li>Freezes you for 25&ndash;34 turns (blessed 13&ndash;22, cursed 37&ndash;46).</li>
 <li>Free action prevents it.</li>
 </ul>
-<h3>Sleeping</h3>
+<h3>Potion of sleeping</h3>
 <ul>
 <li>Sleep for the same number of turns as paralysis.</li>
 <li>Sleep resistance or free action prevents it.</li>
 </ul>
-<h3>Polymorph</h3>
+<h3>Potion of polymorph</h3>
 <ul>
 <li>Turns you into a random monster for a while.</li>
 <li>A form too big for your armor destroys your body armor and shirt. Your cloak falls off.</li>
 <li>Other forms can make body armor, gloves, boots or a helmet fall off.</li>
 </ul>
-<h3>Sickness</h3>
+<h3>Potion of sickness</h3>
 <ul>
 <li>Lowers a random attribute by 3&ndash;6 and deals 1&ndash;10 damage (cursed 6&ndash;15).</li>
 <li>With poison resistance: attribute lowered by 1, 1&ndash;2 damage.</li>
 <li>Blessed: 1 damage.</li>
 </ul>
-<h3>Acid</h3>
+<h3>Potion of acid</h3>
 <ul>
 <li>Deals 1d8 damage (blessed 1d4, cursed 2d8).</li>
 <li>Acid resistance prevents the damage.</li>
 <li>Cures stoning.</li>
 </ul>
-<h3>Booze</h3>
+<h3>Potion of booze</h3>
 <ul>
 <li>Confuses you unless it is blessed.</li>
 <li>Cursed: also knocks you out for 1&ndash;15 turns.</li>
