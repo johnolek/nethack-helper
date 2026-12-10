@@ -3,9 +3,13 @@
   import Contents from "../components/Contents.svelte";
   import FactList from "../components/FactList.svelte";
   import ItemName from "../components/ItemName.svelte";
+  import LevelMap from "../components/LevelMap.svelte";
   import PageTitle from "../components/PageTitle.svelte";
   import Sources from "../components/Sources.svelte";
+  import TabPanel from "../components/TabPanel.svelte";
+  import Tabs from "../components/Tabs.svelte";
   import Tile from "../components/Tile.svelte";
+  import { LEVEL_NOTES } from "../data/level-notes";
   import { STARTING_KIT_EXTRAS } from "../data/starting-kit-extras";
   import { monsterByName, monsterHref } from "../lib/monsters";
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
@@ -31,6 +35,14 @@
   const role = $derived(roleBySlug(slug));
   const notes = $derived(role ? roleNotes(role) : null);
   const monster = $derived(role ? monsterByName(role.monster) : null);
+
+  // The quest's three fixed levels, by the ending of their level file's name. The levels between them are random.
+  const QUEST_STAGES = [
+    { file: "strt", title: "Home level" },
+    { file: "loca", title: "Middle level" },
+    { file: "goal", title: "Bottom level" },
+  ];
+  const questMaps = $derived(role ? QUEST_STAGES.map((stage) => ({ ...stage, level: `${role.code}-${stage.file}` })).filter((stage) => LEVEL_NOTES[stage.level]) : []);
 
   function kitObject(kitItem: KitItem): Item | null {
     const object = OBJECTS.find((candidate) => candidate.id === kitItem.id);
@@ -240,6 +252,18 @@
       {/if}
     </dl>
     <Sources refs="Quest · dat/dungeon.lua The Quest · include/quest.h MIN_QUEST_LEVEL · src/quest.c ok_to_quest()" />
+    {#key role.code}
+      <Tabs label="Quest levels">
+        {#each questMaps as stage}
+          <TabPanel name={stage.title}>
+            <h4>{stage.title}</h4>
+            <LevelMap level={stage.level} label="Map of the {role.name} quest's {stage.title.toLowerCase()}" />
+            <Sources refs="dat/{stage.level}.lua" />
+          </TabPanel>
+        {/each}
+      </Tabs>
+    {/key}
+    <FactList facts={["The levels between these three are random."]} />
 
     <h2>Rank titles</h2>
     <div class="table-wrap">

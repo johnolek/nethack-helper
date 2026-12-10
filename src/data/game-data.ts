@@ -106,6 +106,17 @@ export interface KitItem {
   blessed: boolean;
 }
 
+/** What a quest level's Lua file places at fixed squares of its map */
+export interface QuestLevel {
+  /** "none", "leftRight", or null when the game may flip it both ways */
+  flips: "none" | "leftRight" | null;
+  features: [kind: "stairsUp" | "stairsDown" | "altar" | "fountain" | "portal", x: number, y: number][];
+  /** Doors cut into the map's walls */
+  cutDoors: [x: number, y: number][];
+  leader: [x: number, y: number] | null;
+  nemesis: [x: number, y: number] | null;
+}
+
 /** One entry of roles[] in src/role.c */
 export interface Role {
   name: string;

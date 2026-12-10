@@ -1,5 +1,8 @@
 // What is worth knowing about a special level's map: its doors, the spots that matter, and what changes from game to game
 import type { FeatureKind, TILES, WallSet } from "../lib/levelmap";
+import type { QuestLevel, Role } from "./game-data";
+import questLevelsJson from "./generated/quest-levels.json";
+import rolesJson from "./generated/roles.json";
 
 export type MarkKind = "door" | "spot" | "vary";
 
@@ -44,8 +47,7 @@ export interface LevelNotes {
   legend: LegendEntry[];
 }
 
-// Keyed by the level file's name in nethack-git/dat
-export const LEVEL_NOTES: Record<string, LevelNotes> = {
+const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
   "minend-1": {
     walls: "mines",
     features: [["stairsUp", 36, 4]],
@@ -422,3 +424,40 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
     legend: [{ text: "Pillars of wall are added to the room in one of several patterns." }, { text: "The up and down stairs are placed at random." }],
   },
 };
+
+const QUEST_LEVELS = questLevelsJson as unknown as Record<string, QuestLevel>;
+const ROLES = rolesJson as Role[];
+
+const QUEST_FEATURE_LEGEND: Record<QuestLevel["features"][number][0], LegendEntry> = {
+  portal: { terrain: "portal", glyph: "^", text: "The magic portal back to the dungeon, where you arrive." },
+  stairsUp: { terrain: "stairsUp", glyph: "<", text: "Up stairs." },
+  stairsDown: { terrain: "stairsDown", glyph: ">", text: "Down stairs." },
+  altar: { terrain: "altar", glyph: "_", text: "Altar." },
+  fountain: { terrain: "fountain", glyph: "{", text: "Fountain." },
+};
+
+function capitalized(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/** The notes of a quest level, made from what its level file places at fixed squares */
+function questNotes(name: string, level: QuestLevel): LevelNotes {
+  const role = ROLES.find((candidate) => name.startsWith(candidate.code))!;
+  const kinds = [...new Set(level.features.map(([kind]) => kind))];
+  const legend = kinds.map((kind) => QUEST_FEATURE_LEGEND[kind]);
+  const spots: Mark[] = [];
+  if (level.leader) {
+    spots.push(["L", ...level.leader]);
+    legend.push({ mark: "spot", label: "L", text: `${capitalized(role.quest.leader)}, your quest leader.` });
+  }
+  if (level.nemesis) {
+    spots.push(["N", ...level.nemesis]);
+    legend.push({ mark: "spot", label: "N", text: `${capitalized(role.quest.nemesis)}, your quest nemesis.` });
+  }
+  return { flips: level.flips ?? undefined, features: level.features, cutDoors: level.cutDoors, spots, legend };
+}
+
+const QUEST_NOTES = Object.entries(QUEST_LEVELS).map(([name, level]) => [name, questNotes(name, level)]);
+
+// Keyed by the level file's name in nethack-git/dat
+export const LEVEL_NOTES: Record<string, LevelNotes> = { ...HAND_WRITTEN_NOTES, ...Object.fromEntries(QUEST_NOTES) };

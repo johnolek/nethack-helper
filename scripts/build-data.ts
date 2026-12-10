@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Attack, GameObject, Intrinsic, KitItem, Monster, ObjectClass, Role } from "../src/data/game-data.ts";
+import type { Attack, GameObject, Intrinsic, KitItem, Monster, ObjectClass, QuestLevel, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
 
@@ -1109,13 +1109,74 @@ const LEVEL_MAPS = ["minend-1", "minend-2", "minend-3", "knox", "medusa-1", "med
   "wizard1", "wizard2", "wizard3", "sanctum", "astral",
   "bigrm-1", "bigrm-2", "bigrm-3", "bigrm-4", "bigrm-5", "bigrm-6", "bigrm-7", "bigrm-8", "bigrm-9", "bigrm-10", "bigrm-12", "bigrm-13"];
 
+const MAP_PATTERN = /des\.map\([^)]*?\[\[\n(.*?)\]\]/s;
+
 /** The rows of the first des.map() in a level's Lua file, padded to one width */
 function levelMap(nethackDirectory: string, level: string): string[] {
   const lua = readSourceFile(nethackDirectory, `dat/${level}.lua`);
-  const map = /des\.map\(.*?\[\[\n(.*?)\]\]/s.exec(lua)!;
+  const map = MAP_PATTERN.exec(lua)!;
   const rows = map[1].split("\n").slice(0, -1);
   const width = Math.max(...rows.map((row) => row.length));
   return rows.map((row) => row.padEnd(width));
+}
+
+const QUEST_STAGES = ["strt", "loca", "goal"];
+
+/** The quest level files that hold a map, such as Arc-strt */
+function questLevels(nethackDirectory: string, roles: Role[]): string[] {
+  const names = roles.flatMap((role) => QUEST_STAGES.map((stage) => `${role.code}-${stage}`));
+  // the Monk's middle level picks one of several small maps at random, so it has no single map to show
+  return names.filter((level) => MAP_PATTERN.test(readSourceFile(nethackDirectory, `dat/${level}.lua`)));
+}
+
+function points(lua: string, pattern: RegExp): [number, number][] {
+  return [...lua.matchAll(pattern)].map((match) => [Number(match[1]), Number(match[2])]);
+}
+
+/** Where a level file puts the named monster, when it gives the square as numbers */
+function monsterSquare(lua: string, name: string): [number, number] | null {
+  const id = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const table = new RegExp(`des\\.monster\\(\\s*\\{\\s*id\\s*=\\s*"${id}"\\s*,\\s*x\\s*=\\s*(\\d+)\\s*,\\s*y\\s*=\\s*(\\d+)`, "i");
+  const coord = new RegExp(`des\\.monster\\(\\s*\\{\\s*id\\s*=\\s*"${id}"\\s*,\\s*coord\\s*=\\s*\\{\\s*(\\d+)\\s*,\\s*(\\d+)`, "i");
+  const plain = new RegExp(`des\\.monster\\(\\s*"${id}"\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)`, "i");
+  const match = table.exec(lua) ?? coord.exec(lua) ?? plain.exec(lua);
+  return match ? [Number(match[1]), Number(match[2])] : null;
+}
+
+function questLevel(nethackDirectory: string, level: string, role: Role): QuestLevel {
+  const lua = stripLuaComments(readSourceFile(nethackDirectory, `dat/${level}.lua`));
+  const rows = levelMap(nethackDirectory, level);
+  const flags = /des\.level_flags\((.*?)\)/.exec(lua)?.[1] ?? "";
+  const stairs = [...lua.matchAll(/des\.stair\(\s*"(up|down)"\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g)];
+  // a square the level file names beyond the map's edge lies in the random part of the level
+  const onMap = (x: number, y: number) => rows[y]?.[x] !== undefined;
+  const placed = (square: [number, number] | null) => (square && onMap(...square) ? square : null);
+  const doors = points(lua, /des\.door\(\s*"\w+"\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g);
+  return {
+    flips: flags.includes('"noflip"') ? "none" : flags.includes('"noflipy"') ? "leftRight" : null,
+    features: ([
+      ...stairs.map((match): QuestLevel["features"][number] => [match[1] === "up" ? "stairsUp" : "stairsDown", Number(match[2]), Number(match[3])]),
+      ...points(lua, /des\.altar\(\s*\{[^}]*?x\s*=\s*(\d+)\s*,\s*y\s*=\s*(\d+)/g).map(([x, y]): QuestLevel["features"][number] => ["altar", x, y]),
+      ...points(lua, /des\.feature\(\s*"fountain"\s*,\s*(\d+)\s*,\s*(\d+)/g).map(([x, y]): QuestLevel["features"][number] => ["fountain", x, y]),
+      // the magic portal back to the dungeon, when its region is one square of the map
+      ...points(lua, /des\.levregion\(\s*\{\s*region\s*=\s*\{\s*(\d+)\s*,\s*(\d+)\s*,\s*\1\s*,\s*\2\s*\}\s*,\s*type\s*=\s*"branch"/g).map(([x, y]): QuestLevel["features"][number] => ["portal", x, y]),
+    ] as QuestLevel["features"]).filter(([, x, y]) => onMap(x, y)),
+    // a door the map already draws needs no cutting
+    cutDoors: doors.filter(([x, y]) => onMap(x, y) && !"+S".includes(rows[y][x])),
+    leader: placed(monsterSquare(lua, role.quest.leader)),
+    nemesis: placed(monsterSquare(lua, role.quest.nemesis)),
+  };
+}
+
+function stripLuaComments(lua: string): string {
+  return lua.replace(/^\s*--.*$/gm, "");
+}
+
+function questLevelsJson(nethackDirectory: string, roles: Role[]): string {
+  const entries = roles.flatMap((role) =>
+    questLevels(nethackDirectory, [role]).map((level): JsonEntry => [level, JSON.stringify(questLevel(nethackDirectory, level, role))]),
+  );
+  return linePerEntry(entries);
 }
 
 // ------------------------------------------------------------------ files --
@@ -1144,8 +1205,8 @@ function encyclopediaJson(encyclopedia: Map<string, string[]>): string {
   return linePerEntry(entries);
 }
 
-function levelMapsJson(nethackDirectory: string): string {
-  const entries = LEVEL_MAPS.map((level): JsonEntry => {
+function levelMapsJson(nethackDirectory: string, roles: Role[]): string {
+  const entries = [...LEVEL_MAPS, ...questLevels(nethackDirectory, roles)].map((level): JsonEntry => {
     const rows = levelMap(nethackDirectory, level);
     const quoted = rows.map((row) => JSON.stringify(row));
     return [level, linePerItem(quoted)];
@@ -1177,7 +1238,8 @@ writeGeneratedFile("monsters.json", recordPerLine(monsters));
 writeGeneratedFile("roles.json", recordPerLine(roles));
 writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
-writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory));
+writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory, roles));
+writeGeneratedFile("quest-levels.json", questLevelsJson(nethackDirectory, roles));
 console.log("source", source);
 console.log("objects", gameObjects.length, JSON.stringify(objectCountByClass(gameObjects)));
 console.log("monsters", monsters.length, "with encyclopedia text", encyclopedia.size);
