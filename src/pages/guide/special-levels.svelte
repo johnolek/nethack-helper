@@ -271,6 +271,28 @@
 <li>Eating her corpse turns you to stone.</li>
 </ul>
 <p class="src">Medusa · src/mhitu.c gazemu() · src/apply.c use_mirror() · include/mondata.h flesh_petrifies</p>
+<Tabs label="Medusa layouts">
+<TabPanel name="Layout 1">
+<h4>Layout 1</h4>
+<LevelMap level="medusa-1" label="Map of Medusa's level, layout 1, with the stairs, doors and Medusa's place marked" />
+<p class="src">dat/medusa-1.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 2">
+<h4>Layout 2</h4>
+<LevelMap level="medusa-2" label="Map of Medusa's level, layout 2, with the stairs, doors and Medusa's place marked" />
+<p class="src">dat/medusa-2.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 3">
+<h4>Layout 3</h4>
+<LevelMap level="medusa-3" label="Map of Medusa's level, layout 3, with the stairs, doors and Medusa's place marked" />
+<p class="src">dat/medusa-3.lua des.map</p>
+</TabPanel>
+<TabPanel name="Layout 4">
+<h4>Layout 4</h4>
+<LevelMap level="medusa-4" label="Map of Medusa's level, layout 4, with the stairs, doors and Medusa's place marked" />
+<p class="src">dat/medusa-4.lua des.map</p>
+</TabPanel>
+</Tabs>
 
 <h3>Crossing the water to Medusa</h3>
 <div class="table-wrap">
