@@ -3,11 +3,9 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
+import type { Attack, GameObject, Intrinsic, KitItem, Monster, ObjectClass, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
-
-/** A number the source spells out, or the name of the constant it uses in its place */
-type NumberOrName = number | string;
 
 interface FileLine {
   /** A line of code, or what follows the # of a preprocessor line with its continuation lines joined on */
@@ -181,16 +179,28 @@ function cString(token: string): string | null {
   return literals.map((literal) => literal[1]).join("");
 }
 
-function numberOrName(token: string): NumberOrName {
-  const trimmed = token.trim();
-  // A number with a leading zero is octal in C and stays as written
-  return /^-?(0|[1-9]\d*)$/.test(trimmed) ? Number(trimmed) : trimmed;
+function isWholeNumber(token: string): boolean {
+  // A number with a leading zero is octal in C
+  return /^[+-]?(0|[1-9]\d*)$/.test(token.trim());
 }
 
 function wholeNumber(token: string): number {
-  const trimmed = token.trim();
-  if (!/^[+-]?\d+$/.test(trimmed)) throw new Error(`not a whole number: ${token}`);
-  return Number(trimmed);
+  if (!isWholeNumber(token)) throw new Error(`not a whole number: ${token}`);
+  return Number(token.trim());
+}
+
+function isSet(token: string): boolean {
+  return wholeNumber(token) !== 0;
+}
+
+function required<Value>(value: Value | null | undefined, what: string): Value {
+  if (value === null || value === undefined) throw new Error(`the source gives no ${what}`);
+  return value;
+}
+
+function requiredString(token: string, what: string): string {
+  const text = cString(token);
+  return required(text, what);
 }
 
 /** CLR_BRIGHT_BLUE becomes "bright blue" */
@@ -198,42 +208,36 @@ function plainWords(token: string): string {
   return token.trim().toLowerCase().replaceAll("clr_", "").replaceAll("hi_", "").replaceAll("_", " ");
 }
 
-/** P_SHORT_SWORD becomes "short sword" */
+/** P_BOW and -P_BOW both become "bow". Ammunition and missiles have a negative skill (is_ammo() in include/obj.h). */
 function skillName(token: string): string {
-  return plainWords(token).replace("p ", "");
+  const words = plainWords(token).replace("p ", "");
+  return words.startsWith("-") ? words.slice(1) : words;
 }
 
 // ---------------------------------------------------------------- objects --
 
-type FieldValue = number | string | null;
+/** An object's shuffle group and tile depend on the objects around it */
+type ObjectEntry = Omit<GameObject, "shuffleGroup" | "tile">;
 
-/** One entry of include/objects.h. Its other fields depend on the macro that declares it. */
-interface GameObject {
-  cls: string;
-  /** The C name, such as SCR_MAIL */
-  sn: string;
-  name: string | null;
-  [field: string]: FieldValue | undefined;
-}
+type MacroFields = Omit<ObjectEntry, "class" | "id" | "name">;
 
 interface ObjectTile {
   number: number;
-  description: string | null;
+  look: string | null;
   name: string;
 }
 
-const CLASS_OF: Record<string, string> = {
+const CLASS_OF: Record<string, ObjectClass> = {
   WEAPON: "weapon", PROJECTILE: "weapon", BOW: "weapon", ARMOR: "armor", HELM: "armor", CLOAK: "armor", SHIELD: "armor",
   GLOVES: "armor", BOOTS: "armor", DRGN_ARMR: "armor", RING: "ring", AMULET: "amulet", TOOL: "tool", CONTAINER: "tool",
   EYEWEAR: "tool", WEPTOOL: "tool", FOOD: "food", POTION: "potion", SCROLL: "scroll", XTRA_SCROLL_LABEL: "scroll",
   SPELL: "spellbook", WAND: "wand", COIN: "coin", GEM: "gem", ROCK: "gem",
 };
 
-const SYMBOL_CLASS: Record<string, string> = {
+const SYMBOL_CLASS: Record<string, ObjectClass> = {
   WEAPON_CLASS: "weapon", ARMOR_CLASS: "armor", RING_CLASS: "ring", AMULET_CLASS: "amulet", TOOL_CLASS: "tool",
   FOOD_CLASS: "food", POTION_CLASS: "potion", SCROLL_CLASS: "scroll", SPBOOK_CLASS: "spellbook", WAND_CLASS: "wand",
   COIN_CLASS: "coin", GEM_CLASS: "gem", ROCK_CLASS: "rock", BALL_CLASS: "ball", CHAIN_CLASS: "chain", VENOM_CLASS: "venom",
-  ILLOBJ_CLASS: "strange",
 };
 
 const SLOT: Record<string, string> = {
@@ -250,33 +254,47 @@ const ARMOR_SHUFFLE = [
 ];
 
 /** An entry written with OBJECT() itself, or null for one the site leaves out */
-function plainObject(args: string[]): GameObject | null {
+function plainObject(args: string[]): ObjectEntry | null {
   const [
-    objToken, bitsToken, powerToken, classToken, prob, delay, weight, cost,
-    smallDamage, largeDamage, , , nutrition, color, sn,
+    objToken, bitsToken, , classToken, probability, delay, weight, cost,
+    smallDamage, largeDamage, , , nutrition, , id,
   ] = args;
   const names = wrappedArguments(objToken, "OBJ");
   const bits = wrappedArguments(bitsToken, "BITS");
   if (names === null || bits === null) return null;
   const classSymbol = classToken.trim();
-  const cls = SYMBOL_CLASS[classSymbol] ?? classSymbol;
   const name = cString(names[0]);
-  const desc = cString(names[1]);
-  if (cls === "strange" || (name === null && desc === null)) return null;
-  const power = powerToken.trim();
+  const look = cString(names[1]);
+  if (classSymbol === "ILLOBJ_CLASS" || (name === null && look === null)) return null;
+  const objectClass = SYMBOL_CLASS[classSymbol];
+  // BITS(nmkn,mrg,uskn,ctnr,mgc,chrg,uniq,nwsh,big,tuf,dir,sub,mtrl) in include/objects.h
+  const [nameKnown, , , , magic, , unique, , , , , , material] = bits;
   return {
-    name, desc, cls, kn: numberOrName(bits[0]), merge: numberOrName(bits[1]), magic: numberOrName(bits[4]),
-    unique: numberOrName(bits[6]), nowish: numberOrName(bits[7]), mat: plainWords(bits[12]),
-    power: power === "0" ? null : plainWords(power), prob: numberOrName(prob), delay: numberOrName(delay),
-    wt: numberOrName(weight), cost: numberOrName(cost), sdam: numberOrName(smallDamage), ldam: numberOrName(largeDamage),
-    nutr: numberOrName(nutrition), color: plainWords(color), sn: sn.trim(),
+    class: required(objectClass, `class for ${classSymbol}`),
+    id: id.trim(),
+    name,
+    look,
+    nameKnown: isSet(nameKnown),
+    magic: isSet(magic),
+    unique: isSet(unique),
+    material: plainWords(material),
+    probability: wholeNumber(probability),
+    delay: wholeNumber(delay),
+    weight: wholeNumber(weight),
+    cost: wholeNumber(cost),
+    smallDamage: wholeNumber(smallDamage),
+    largeDamage: wholeNumber(largeDamage),
+    nutrition: wholeNumber(nutrition),
   };
 }
 
 /** A scroll look with no scroll type behind it */
-function spareScrollLabel(args: string[]): GameObject {
-  const [label, sn] = args;
-  return { name: null, desc: cString(label), cls: "scroll", prob: 0, cost: 100, wt: 5, magic: 1, sn: sn.trim(), extra_label: 1 };
+function spareScrollLabel(args: string[]): ObjectEntry {
+  const [label, id] = args;
+  return {
+    class: "scroll", id: id.trim(), name: null, look: cString(label), magic: true, probability: 0, weight: 5, cost: 100,
+    extraLabel: true,
+  };
 }
 
 /** The armor macros of include/objects.h store 10 - ac as the armor bonus */
@@ -291,34 +309,31 @@ function armorSlot(macro: string, args: NamedArguments): string {
   return SLOT[subclass] ?? subclass;
 }
 
-/** The fields an object macro's arguments give. The file lists them in this order. */
-function macroFields(macro: string, args: NamedArguments): Record<string, FieldValue> {
+function macroFields(macro: string, args: NamedArguments): MacroFields {
   switch (macro) {
     case "WEAPON":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), merge: numberOrName(args.mg), big: numberOrName(args.bi),
-        prob: numberOrName(args.prob), wt: numberOrName(args.wt), cost: numberOrName(args.cost), sdam: numberOrName(args.sdam),
-        ldam: numberOrName(args.ldam), hit: numberOrName(args.hitbon), dmgtype: plainWords(args.typ),
-        skill: skillName(args.sub), mat: plainWords(args.metal),
+        look: cString(args.desc), nameKnown: isSet(args.kn), twoHanded: isSet(args.bi), probability: wholeNumber(args.prob),
+        weight: wholeNumber(args.wt), cost: wholeNumber(args.cost), smallDamage: wholeNumber(args.sdam),
+        largeDamage: wholeNumber(args.ldam), toHit: wholeNumber(args.hitbon), skill: skillName(args.sub),
+        material: plainWords(args.metal),
       };
     case "PROJECTILE":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), merge: 1, prob: numberOrName(args.prob), wt: numberOrName(args.wt),
-        cost: numberOrName(args.cost), sdam: numberOrName(args.sdam), ldam: numberOrName(args.ldam),
-        hit: numberOrName(args.hitbon), dmgtype: "pierce",
-        // A projectile's skill is written negative: -P_BOW
-        skill: plainWords(args.sub).replace("-p ", "").replace("p ", ""), mat: plainWords(args.metal), launcher: 1,
+        look: cString(args.desc), nameKnown: isSet(args.kn), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        cost: wholeNumber(args.cost), smallDamage: wholeNumber(args.sdam), largeDamage: wholeNumber(args.ldam),
+        toHit: wholeNumber(args.hitbon), skill: skillName(args.sub), material: plainWords(args.metal),
       };
     case "BOW":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), prob: numberOrName(args.prob), wt: numberOrName(args.wt),
-        cost: numberOrName(args.cost), sdam: 2, ldam: 2, hit: numberOrName(args.hitbon), skill: skillName(args.sub),
-        mat: plainWords(args.metal),
+        look: cString(args.desc), nameKnown: isSet(args.kn), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        cost: wholeNumber(args.cost), smallDamage: 2, largeDamage: 2, toHit: wholeNumber(args.hitbon),
+        skill: skillName(args.sub), material: plainWords(args.metal),
       };
     case "DRGN_ARMR":
       return {
-        desc: null, kn: 1, magic: numberOrName(args.mgc), power: args.power.trim(), prob: 0, delay: 5, wt: 40,
-        cost: numberOrName(args.cost), ac: armorBonus(args.ac), mc: 0, slot: "body", mat: "dragon hide",
+        look: null, nameKnown: true, magic: isSet(args.mgc), probability: 0, delay: 5, weight: 40,
+        cost: wholeNumber(args.cost), ac: armorBonus(args.ac), magicCancellation: 0, slot: "body", material: "dragon hide",
       };
     case "ARMOR":
     case "HELM":
@@ -327,138 +342,138 @@ function macroFields(macro: string, args: NamedArguments): Record<string, FieldV
     case "GLOVES":
     case "BOOTS":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), magic: numberOrName(args.mgc),
-        power: (args.power || args.pow).trim(), prob: numberOrName(args.prob), delay: numberOrName(args.delay),
-        wt: numberOrName(args.wt), cost: numberOrName(args.cost), ac: armorBonus(args.ac), mc: numberOrName(args.can),
-        slot: armorSlot(macro, args), mat: plainWords(args.metal),
+        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), probability: wholeNumber(args.prob),
+        delay: wholeNumber(args.delay), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost), ac: armorBonus(args.ac),
+        magicCancellation: wholeNumber(args.can), slot: armorSlot(macro, args), material: plainWords(args.metal),
       };
     case "RING":
       return {
-        desc: cString(args.stone), kn: 0, power: args.power.trim(), cost: numberOrName(args.cost),
-        magic: numberOrName(args.mgc), charged: numberOrName(args.spec), mohs: numberOrName(args.mohs),
-        mat: plainWords(args.metal), wt: 3, prob: 1,
+        look: cString(args.stone), magic: isSet(args.mgc), charged: isSet(args.spec), probability: 1, weight: 3,
+        cost: wholeNumber(args.cost), hardness: wholeNumber(args.mohs), material: plainWords(args.metal),
       };
     case "AMULET":
-      return {
-        desc: cString(args.desc), kn: 0, power: args.power.trim(), prob: numberOrName(args.prob), wt: 20, cost: 150, magic: 1,
-        mat: "iron",
-      };
+      return { look: cString(args.desc), magic: true, probability: wholeNumber(args.prob), weight: 20, cost: 150, material: "iron" };
     case "TOOL":
     case "CONTAINER":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), merge: numberOrName(args.mrg ?? "0"),
-        magic: numberOrName(args.mgc), charged: numberOrName(args.chg), prob: numberOrName(args.prob),
-        wt: numberOrName(args.wt), cost: numberOrName(args.cost), mat: plainWords(args.mat),
-        container: macro === "CONTAINER" ? 1 : 0,
+        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), charged: isSet(args.chg),
+        probability: wholeNumber(args.prob), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost),
+        material: plainWords(args.mat),
       };
     case "EYEWEAR":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), merge: 0, magic: 0, charged: 0, prob: numberOrName(args.prob),
-        wt: numberOrName(args.wt), cost: numberOrName(args.cost), mat: plainWords(args.mat), eyewear: 1,
+        look: cString(args.desc), nameKnown: isSet(args.kn), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        cost: wholeNumber(args.cost), material: plainWords(args.mat),
       };
-    case "WEPTOOL": {
-      const hit = numberOrName(args.hitbon);
-      const fields = {
-        desc: cString(args.desc), kn: numberOrName(args.kn), magic: numberOrName(args.mgc), big: numberOrName(args.bi),
-        prob: numberOrName(args.prob), wt: numberOrName(args.wt), cost: numberOrName(args.cost), sdam: numberOrName(args.sdam),
-        ldam: numberOrName(args.ldam), hit, skill: skillName(args.sub), mat: plainWords(args.mat), weptool: 1,
+    case "WEPTOOL":
+      return {
+        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), twoHanded: isSet(args.bi),
+        probability: wholeNumber(args.prob), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost),
+        smallDamage: wholeNumber(args.sdam), largeDamage: wholeNumber(args.ldam),
+        // The source passes a strike mode where the weapon macros pass a to-hit bonus
+        toHit: isWholeNumber(args.hitbon) ? wholeNumber(args.hitbon) : 0,
+        skill: skillName(args.sub), material: plainWords(args.mat), weaponTool: true,
       };
-      // The source passes a strike mode where the weapon macros pass a to-hit bonus
-      if (typeof hit === "string") return { ...fields, hit: 0, dmgtype: plainWords(hit) };
-      return fields;
-    }
     case "FOOD": {
       const nutrition = wholeNumber(args.nutrition);
       return {
-        desc: null, kn: 1, prob: numberOrName(args.prob), delay: numberOrName(args.delay), wt: numberOrName(args.wt),
-        nutr: nutrition, cost: Math.floor(nutrition / 20) + 5, mat: plainWords(args.tin),
+        look: null, nameKnown: true, probability: wholeNumber(args.prob), delay: wholeNumber(args.delay),
+        weight: wholeNumber(args.wt), nutrition, cost: Math.floor(nutrition / 20) + 5, material: plainWords(args.tin),
       };
     }
     case "POTION":
       return {
-        desc: cString(args.desc), kn: 0, magic: numberOrName(args.mgc), power: args.power.trim(), prob: numberOrName(args.prob),
-        cost: numberOrName(args.cost), wt: 20,
+        look: cString(args.desc), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 20,
+        cost: wholeNumber(args.cost),
       };
     case "SCROLL":
       return {
-        desc: cString(args.text), kn: 0, magic: numberOrName(args.mgc), prob: numberOrName(args.prob),
-        cost: numberOrName(args.cost), wt: 5,
+        look: cString(args.text), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 5,
+        cost: wholeNumber(args.cost),
       };
     case "SPELL": {
       const level = wholeNumber(args.level);
       return {
-        desc: cString(args.desc), kn: 0, school: skillName(args.sub).replaceAll(" spell", ""), prob: numberOrName(args.prob),
-        delay: numberOrName(args.delay), level, magic: numberOrName(args.mgc), dir: plainWords(args.dir), cost: level * 100,
-        wt: 50,
+        look: cString(args.desc), magic: isSet(args.mgc), school: skillName(args.sub).replaceAll(" spell", ""),
+        probability: wholeNumber(args.prob), delay: wholeNumber(args.delay), level, direction: plainWords(args.dir),
+        weight: 50, cost: level * 100,
       };
     }
-    case "WAND": {
-      const fields = {
-        desc: cString(args.typ), kn: 0, prob: numberOrName(args.prob), cost: numberOrName(args.cost),
-        magic: numberOrName(args.mgc), dir: plainWords(args.dir), mat: plainWords(args.metal), wt: 7,
+    case "WAND":
+      return {
+        look: cString(args.typ), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 7,
+        cost: wholeNumber(args.cost), direction: plainWords(args.dir), material: plainWords(args.metal),
+        // A wand look with no wand type behind it
+        extraLabel: cString(args.name) === null,
       };
-      // A wand look with no wand type behind it
-      if (cString(args.name) === null) return { ...fields, extra_label: 1 };
-      return fields;
-    }
     case "COIN":
-      return { desc: null, kn: 1, prob: numberOrName(args.prob), cost: numberOrName(args.worth), wt: 1 };
+      return { look: null, nameKnown: true, probability: wholeNumber(args.prob), weight: 1, cost: wholeNumber(args.worth) };
     case "GEM":
       return {
-        desc: cString(args.desc), kn: 0, prob: numberOrName(args.prob), wt: numberOrName(args.wt),
-        cost: numberOrName(args.gval), mohs: numberOrName(args.mohs), mat: plainWords(args.glass),
-        color: plainWords(args.color),
+        look: cString(args.desc), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        cost: wholeNumber(args.gval), hardness: wholeNumber(args.mohs), material: plainWords(args.glass),
       };
     case "ROCK":
       return {
-        desc: cString(args.desc), kn: numberOrName(args.kn), prob: numberOrName(args.prob), wt: numberOrName(args.wt),
-        cost: numberOrName(args.gval), magic: numberOrName(args.mgc), mohs: numberOrName(args.mohs),
-        mat: plainWords(args.glass),
+        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), probability: wholeNumber(args.prob),
+        weight: wholeNumber(args.wt), cost: wholeNumber(args.gval), hardness: wholeNumber(args.mohs),
+        material: plainWords(args.glass),
       };
     default:
-      return {};
+      throw new Error(`no fields for the macro ${macro}`);
   }
 }
 
-function macroObject(macro: string, args: NamedArguments): GameObject {
-  const sn = (args.sn || args.snam).trim();
-  const gameObject: GameObject = { cls: CLASS_OF[macro], sn, name: cString(args.name), ...macroFields(macro, args) };
-  if (gameObject.power === "0") gameObject.power = null;
-  else if (typeof gameObject.power === "string") gameObject.power = plainWords(gameObject.power);
-  return gameObject;
+function macroObject(macro: string, args: NamedArguments): ObjectEntry {
+  const id = (args.sn || args.snam).trim();
+  return { class: CLASS_OF[macro], id, name: cString(args.name), ...macroFields(macro, args) };
 }
 
-function lastIndexOfObject(gameObjects: GameObject[], sn: string): number {
-  const index = gameObjects.findLastIndex((gameObject) => gameObject.sn === sn);
-  if (index === -1) throw new Error(`no object ${sn}`);
+function objectEntries(nethackDirectory: string): ObjectEntry[] {
+  const header = readSourceFile(nethackDirectory, "include/objects.h");
+  const parameters = macroParameters(header);
+  const macros = [...Object.keys(CLASS_OF), "OBJECT"];
+  const entries: ObjectEntry[] = [];
+  const code = codeOf(header);
+  for (const call of findCalls(code, macros)) {
+    if (call.macro === "OBJECT") {
+      const objectEntry = plainObject(call.args);
+      if (objectEntry) entries.push(objectEntry);
+    } else if (call.macro === "XTRA_SCROLL_LABEL") {
+      entries.push(spareScrollLabel(call.args));
+    } else {
+      const macroParameterNames = parameters.get(call.macro)!;
+      const args = namedArguments(macroParameterNames, call.args);
+      entries.push(macroObject(call.macro, args));
+    }
+  }
+  return entries;
+}
+
+function lastIndexOfObject(entries: ObjectEntry[], id: string): number {
+  const index = entries.findLastIndex((objectEntry) => objectEntry.id === id);
+  if (index === -1) throw new Error(`no object ${id}`);
   return index;
 }
 
 /** Whether the object's look is one of the randomized looks of its class */
-function hasShuffledLook(gameObject: GameObject): boolean {
-  const cls = gameObject.cls;
-  if (cls === "ring" || cls === "wand") return true;
-  if (cls === "potion") return gameObject.sn !== "POT_WATER";
-  if (["amulet", "scroll", "spellbook"].includes(cls)) return Boolean(gameObject.magic) && !gameObject.unique;
+function hasShuffledLook(objectEntry: ObjectEntry): boolean {
+  const objectClass = objectEntry.class;
+  if (objectClass === "ring" || objectClass === "wand") return true;
+  if (objectClass === "potion") return objectEntry.id !== "POT_WATER";
+  if (["amulet", "scroll", "spellbook"].includes(objectClass)) return objectEntry.magic === true && !objectEntry.unique;
   return false;
 }
 
-/** Marks which looks are randomized together */
-function addShuffleGroups(gameObjects: GameObject[]): void {
-  for (const gameObject of gameObjects) {
-    if (hasShuffledLook(gameObject)) gameObject.shuf = gameObject.cls;
-  }
+/** The group each object's look is shuffled within, or undefined for a look that never changes */
+function shuffleGroups(entries: ObjectEntry[]): (string | undefined)[] {
+  const groups: (string | undefined)[] = entries.map((objectEntry) => (hasShuffledLook(objectEntry) ? objectEntry.class : undefined));
   for (const [first, last] of ARMOR_SHUFFLE) {
-    const firstIndex = lastIndexOfObject(gameObjects, first);
-    const lastIndex = lastIndexOfObject(gameObjects, last);
-    for (const gameObject of gameObjects.slice(firstIndex, lastIndex + 1)) gameObject.shuf = gameObject.slot;
+    const firstIndex = lastIndexOfObject(entries, first);
+    const lastIndex = lastIndexOfObject(entries, last);
+    for (let index = firstIndex; index <= lastIndex; index += 1) groups[index] = entries[index].slot;
   }
-}
-
-function dropEmptyFields(gameObject: GameObject): void {
-  for (const [field, value] of Object.entries(gameObject)) {
-    if (value === null && field !== "name" && field !== "desc") delete gameObject[field];
-  }
+  return groups;
 }
 
 /** The tiles of win/share/objects.txt, each headed "# tile 19 (runed arrow / elven arrow)" or "# tile 21 (silver arrow)" */
@@ -468,9 +483,9 @@ function objectTiles(nethackDirectory: string): ObjectTile[] {
   return headings.map((heading) => {
     const label = heading[2];
     const divider = label.indexOf(" / ");
-    const description = divider === -1 ? null : label.slice(0, divider);
+    const look = divider === -1 ? null : label.slice(0, divider);
     const name = divider === -1 ? label : label.slice(divider + 3);
-    return { number: Number(heading[1]), description, name };
+    return { number: Number(heading[1]), look, name };
   });
 }
 
@@ -480,101 +495,87 @@ function monsterTileCount(nethackDirectory: string): number {
   return headings.length;
 }
 
-function tileShowsObject(tile: ObjectTile, gameObject: GameObject): boolean {
-  const name = gameObject.name;
-  const description = gameObject.desc ?? null;
-  if (!name) return description === tile.description || description === tile.name;
-  return tile.name === name && (tile.description === null || description === null || tile.description === description);
+function tileShowsObject(tile: ObjectTile, objectEntry: ObjectEntry): boolean {
+  const name = objectEntry.name;
+  const look = objectEntry.look;
+  if (!name) return look === tile.look || look === tile.name;
+  return tile.name === name && (tile.look === null || look === null || tile.look === look);
 }
 
 /**
- * Gives each object the index of its tile in a tile2bmp sheet.
+ * The index of each object's tile in a tile2bmp sheet.
  * The tile list is in objects.h order. It starts with a tile per class and has tiles for objects the build leaves out.
  */
-function addObjectTiles(gameObjects: GameObject[], nethackDirectory: string): void {
+function objectTileNumbers(entries: ObjectEntry[], nethackDirectory: string): number[] {
   const tiles = objectTiles(nethackDirectory);
   // The sheet has every monster tile first, then the objects
   const firstObjectTile = monsterTileCount(nethackDirectory);
+  const numbers: number[] = [];
   let tileIndex = 0;
-  for (const gameObject of gameObjects) {
-    while (tileIndex < tiles.length && !tileShowsObject(tiles[tileIndex], gameObject)) tileIndex += 1;
-    if (tileIndex >= tiles.length) throw new Error(`no tile for object ${gameObject.name || gameObject.desc}`);
-    gameObject.tile = firstObjectTile + tiles[tileIndex].number;
+  for (const objectEntry of entries) {
+    while (tileIndex < tiles.length && !tileShowsObject(tiles[tileIndex], objectEntry)) tileIndex += 1;
+    if (tileIndex >= tiles.length) throw new Error(`no tile for object ${objectEntry.name || objectEntry.look}`);
+    numbers.push(firstObjectTile + tiles[tileIndex].number);
     tileIndex += 1;
   }
+  return numbers;
+}
+
+// objects.json lists an object's fields in this order
+// JSON.stringify leaves out a field that is undefined
+function orderedObject(objectEntry: ObjectEntry, shuffleGroup: string | undefined, tile: number): GameObject {
+  return {
+    class: objectEntry.class,
+    id: objectEntry.id,
+    name: objectEntry.name,
+    look: objectEntry.look,
+    nameKnown: objectEntry.nameKnown || undefined,
+    magic: objectEntry.magic || undefined,
+    unique: objectEntry.unique || undefined,
+    material: objectEntry.material,
+    probability: objectEntry.probability,
+    delay: objectEntry.delay,
+    weight: objectEntry.weight,
+    cost: objectEntry.cost,
+    smallDamage: objectEntry.smallDamage,
+    largeDamage: objectEntry.largeDamage,
+    nutrition: objectEntry.nutrition,
+    twoHanded: objectEntry.twoHanded || undefined,
+    toHit: objectEntry.toHit,
+    skill: objectEntry.skill,
+    ac: objectEntry.ac,
+    magicCancellation: objectEntry.magicCancellation,
+    slot: objectEntry.slot,
+    charged: objectEntry.charged || undefined,
+    hardness: objectEntry.hardness,
+    weaponTool: objectEntry.weaponTool || undefined,
+    school: objectEntry.school,
+    level: objectEntry.level,
+    direction: objectEntry.direction,
+    extraLabel: objectEntry.extraLabel || undefined,
+    shuffleGroup,
+    tile,
+  };
 }
 
 function buildObjects(nethackDirectory: string): GameObject[] {
-  const header = readSourceFile(nethackDirectory, "include/objects.h");
-  const parameters = macroParameters(header);
-  const macros = [...Object.keys(CLASS_OF), "OBJECT"];
-  const gameObjects: GameObject[] = [];
-  const code = codeOf(header);
-  for (const call of findCalls(code, macros)) {
-    if (call.macro === "OBJECT") {
-      const gameObject = plainObject(call.args);
-      if (gameObject) gameObjects.push(gameObject);
-    } else if (call.macro === "XTRA_SCROLL_LABEL") {
-      gameObjects.push(spareScrollLabel(call.args));
-    } else {
-      const macroParameterNames = parameters.get(call.macro)!;
-      const args = namedArguments(macroParameterNames, call.args);
-      gameObjects.push(macroObject(call.macro, args));
-    }
-  }
-  addShuffleGroups(gameObjects);
-  for (const gameObject of gameObjects) {
-    dropEmptyFields(gameObject);
-    const skill = gameObject.skill;
-    if (typeof skill === "string" && skill.startsWith("-")) gameObject.skill = skill.slice(1);
-  }
-  addObjectTiles(gameObjects, nethackDirectory);
-  return gameObjects;
+  const entries = objectEntries(nethackDirectory);
+  const groups = shuffleGroups(entries);
+  const tiles = objectTileNumbers(entries, nethackDirectory);
+  return entries.map((objectEntry, index) => orderedObject(objectEntry, groups[index], tiles[index]));
 }
 
 // --------------------------------------------------------------- monsters --
 
-/** [kind, effect, number of dice, sides], with the AT_ and AD_ prefixes dropped */
-type Attack = [kind: string, effect: string, dice: NumberOrName, sides: NumberOrName];
-
-/** One entry of include/monsters.h */
-interface Monster {
-  name: string | null;
-  sym: string;
-  cls: string | null;
-  level: NumberOrName;
-  speed: NumberOrName;
-  ac: NumberOrName;
-  mr: NumberOrName;
-  align: NumberOrName;
-  freq: number;
-  gen: string[];
-  atk: Attack[];
-  wt: NumberOrName;
-  nutr: NumberOrName;
-  sound: string;
-  size: string;
-  res: string[];
-  conveys: string[];
-  m1: string[];
-  m2: string[];
-  m3: string[];
-  diff: NumberOrName;
-  color: string;
-  /** The C name without its PM_ prefix */
-  id: string;
-  male?: string;
-  female?: string;
-  tile?: number;
-}
+type MonsterEntry = Omit<Monster, "tile">;
 
 interface MonsterClass {
   symbol: string;
-  description: string | null;
+  description: string;
 }
 
 interface MonsterNames {
-  name: string | null;
+  name: string;
   male: string | null;
   female: string | null;
 }
@@ -584,6 +585,9 @@ interface MonsterTile {
   name: string;
   gender: string;
 }
+
+// A_NONE and the three alignments of include/align.h
+const MONSTER_ALIGNMENT: Record<string, number | "unaligned"> = { A_NONE: "unaligned", A_CHAOTIC: -1, A_NEUTRAL: 0, A_LAWFUL: 1 };
 
 /** The symbol and description of each monster class: the MONSYM() entries of include/defsym.h */
 function monsterClasses(nethackDirectory: string): Map<string, MonsterClass> {
@@ -596,28 +600,28 @@ function monsterClasses(nethackDirectory: string): Map<string, MonsterClass> {
     if (call.args.length < 5 || !/^\d+$/.test(index.trim())) continue;
     const quoted = character.trim();
     const symbol = quoted.slice(1, -1).replaceAll("\\'", "'");
-    classes.set(className.trim(), { symbol, description: cString(description) });
+    classes.set(className.trim(), { symbol, description: requiredString(description, `description of ${className}`) });
   }
   return classes;
 }
 
-/** The alignments, and the weights include/weight.h names */
-function monsterConstants(nethackDirectory: string): Map<string, NumberOrName> {
-  const constants = new Map<string, NumberOrName>([
-    ["A_NONE", "unaligned"],
-    ["A_CHAOTIC", -1],
-    ["A_NEUTRAL", 0],
-    ["A_LAWFUL", 1],
-  ]);
+/** The weights include/weight.h names */
+function namedWeights(nethackDirectory: string): Map<string, number> {
   const header = readSourceFile(nethackDirectory, "include/weight.h");
   const uncommented = stripComments(header);
-  for (const weight of uncommented.matchAll(/\b(WT_\w+)\s*=\s*(\d+)/g)) constants.set(weight[1], Number(weight[2]));
-  return constants;
+  const weights = new Map<string, number>();
+  for (const weight of uncommented.matchAll(/\b(WT_\w+)\s*=\s*(\d+)/g)) weights.set(weight[1], Number(weight[2]));
+  return weights;
 }
 
-function constantOrNumber(token: string, constants: Map<string, NumberOrName>): NumberOrName {
-  const constant = constants.get(token.trim());
-  return constant === undefined ? numberOrName(token) : constant;
+function weightOrNumber(token: string, weights: Map<string, number>): number {
+  const weight = weights.get(token.trim());
+  return weight === undefined ? wholeNumber(token) : weight;
+}
+
+function monsterAlignment(token: string): number | "unaligned" {
+  const alignment = MONSTER_ALIGNMENT[token.trim()];
+  return alignment === undefined ? wholeNumber(token) : alignment;
 }
 
 /** NAM("name"), or NAMS("male", "female", "either") for a monster whose name depends on its gender */
@@ -625,12 +629,13 @@ function monsterNames(token: string): MonsterNames {
   const byGender = wrappedArguments(token, "NAMS");
   if (byGender === null || byGender.length === 0) {
     const single = wrappedArguments(token, "NAM")!;
-    return { name: cString(single[0]), male: null, female: null };
+    return { name: requiredString(single[0], `name in ${token}`), male: null, female: null };
   }
   const male = cString(byGender[0]);
   const female = cString(byGender[1]);
   const either = cString(byGender[2]);
-  return { name: either || male, male, female };
+  const name = either || male;
+  return { name: required(name, `name in ${token}`), male, female };
 }
 
 function monsterAttacks(token: string, attackLists: Map<string, string>): Attack[] {
@@ -640,7 +645,12 @@ function monsterAttacks(token: string, attackLists: Map<string, string>): Attack
     const attack = wrappedArguments(attackToken, "ATTK");
     if (attack === null || attack.length === 0) continue;
     const [kind, effect, dice, sides] = attack;
-    attacks.push([kind.trim().slice(3).toLowerCase(), effect.trim().slice(3).toLowerCase(), numberOrName(dice), numberOrName(sides)]);
+    attacks.push({
+      kind: kind.trim().slice(3).toLowerCase(),
+      effect: effect.trim().slice(3).toLowerCase(),
+      dice: wholeNumber(dice),
+      sides: wholeNumber(sides),
+    });
   }
   return attacks;
 }
@@ -655,49 +665,47 @@ function readMonster(
   args: string[],
   classes: Map<string, MonsterClass>,
   attackLists: Map<string, string>,
-  constants: Map<string, NumberOrName>,
-): Monster {
+  weights: Map<string, number>,
+): MonsterEntry {
   const [
     nameToken, classToken, levelToken, generation, attackToken, sizeToken,
-    resists, conveys, flags1, flags2, flags3, difficulty, color, id,
+    resists, conveys, flags1, flags2, flags3, difficulty, color, constant,
   ] = args;
+  const id = constant.trim();
   const names = monsterNames(nameToken);
-  const levelTokens = wrappedArguments(levelToken, "LVL")!;
-  const level = levelTokens.map((token) => constantOrNumber(token, constants));
-  const [experienceLevel, speed, armorClass, magicResistance, alignment] = level;
+  const [level, speed, armorClass, magicResistance, alignment] = wrappedArguments(levelToken, "LVL")!;
   const generationList = generation.trim().replace(/^[()]+|[()]+$/g, "");
   const generationFlags = generationList.split("|").map((flag) => flag.trim());
   const frequency = generationFlags.find((flag) => /^\d+$/.test(flag));
-  const [weight, nutrition, sound, size] = wrappedArguments(sizeToken, "SIZ")!;
+  const [weight, nutrition, , size] = wrappedArguments(sizeToken, "SIZ")!;
   const monsterClass = classes.get(classToken.trim()) ?? { symbol: "?", description: "" };
-  const monster: Monster = {
+  const flags = [...flagNames(flags1, "M1_"), ...flagNames(flags2, "M2_"), ...flagNames(flags3, "M3_")];
+  // The flags of the three sets go in one list and are told apart by name
+  if (new Set(flags).size !== flags.length) throw new Error(`${id} has a flag in two sets`);
+  return {
+    id,
     name: names.name,
-    sym: monsterClass.symbol,
-    cls: monsterClass.description,
-    level: experienceLevel,
-    speed,
-    ac: armorClass,
-    mr: magicResistance,
-    align: typeof alignment === "number" ? alignment : plainWords(alignment),
-    freq: frequency === undefined ? 0 : Number(frequency),
-    gen: flagNames(generationList, "G_"),
-    atk: monsterAttacks(attackToken, attackLists),
-    wt: constantOrNumber(weight, constants),
-    nutr: constantOrNumber(nutrition, constants),
-    sound: sound.trim().slice(3).toLowerCase(),
+    male: names.male || undefined,
+    female: names.female || undefined,
+    symbol: monsterClass.symbol,
+    kind: monsterClass.description,
+    level: wholeNumber(level),
+    speed: wholeNumber(speed),
+    ac: wholeNumber(armorClass),
+    magicResistance: wholeNumber(magicResistance),
+    alignment: monsterAlignment(alignment),
+    frequency: frequency === undefined ? 0 : Number(frequency),
+    generationFlags: flagNames(generationList, "G_"),
+    attacks: monsterAttacks(attackToken, attackLists),
+    weight: weightOrNumber(weight, weights),
+    nutrition: weightOrNumber(nutrition, weights),
     size: size.trim().slice(3).toLowerCase(),
-    res: flagNames(resists, "MR_"),
+    resists: flagNames(resists, "MR_"),
     conveys: flagNames(conveys, "MR_"),
-    m1: flagNames(flags1, "M1_"),
-    m2: flagNames(flags2, "M2_"),
-    m3: flagNames(flags3, "M3_"),
-    diff: numberOrName(difficulty),
+    flags,
+    difficulty: wholeNumber(difficulty),
     color: plainWords(color),
-    id: id.trim(),
   };
-  if (names.male) monster.male = names.male;
-  if (names.female) monster.female = names.female;
-  return monster;
 }
 
 /** The tiles of win/share/monsters.txt, each headed "# tile 0 (giant ant,male)" */
@@ -707,36 +715,38 @@ function monsterTiles(nethackDirectory: string): MonsterTile[] {
   return headings.map((heading) => ({ number: Number(heading[1]), name: heading[2], gender: heading[3] }));
 }
 
-function tileShowsMonster(tile: MonsterTile, monster: Monster): boolean {
-  return tile.gender === "male" && (tile.name === monster.name || tile.name === monster.male);
+function tileShowsMonster(tile: MonsterTile, monsterEntry: MonsterEntry): boolean {
+  return tile.gender === "male" && (tile.name === monsterEntry.name || tile.name === monsterEntry.male);
 }
 
 /**
- * Gives each monster the index of its male tile in a tile2bmp sheet.
+ * The index of each monster's male tile in a tile2bmp sheet.
  * The tile list is in monsters.h order and has tiles for monsters the build leaves out.
  * Walking both lists in step keeps apart two monsters with one name, such as the forms of a werejackal.
  */
-function addMonsterTiles(monsters: Monster[], nethackDirectory: string): void {
+function monsterTileNumbers(entries: MonsterEntry[], nethackDirectory: string): number[] {
   const tiles = monsterTiles(nethackDirectory);
+  const numbers: number[] = [];
   let tileIndex = 0;
-  for (const monster of monsters) {
-    while (tileIndex < tiles.length && !tileShowsMonster(tiles[tileIndex], monster)) tileIndex += 1;
-    if (tileIndex >= tiles.length) throw new Error(`no tile for monster ${monster.name}`);
-    monster.tile = tiles[tileIndex].number;
+  for (const monsterEntry of entries) {
+    while (tileIndex < tiles.length && !tileShowsMonster(tiles[tileIndex], monsterEntry)) tileIndex += 1;
+    if (tileIndex >= tiles.length) throw new Error(`no tile for monster ${monsterEntry.name}`);
+    numbers.push(tiles[tileIndex].number);
     tileIndex += 1;
   }
+  return numbers;
 }
 
 function buildMonsters(nethackDirectory: string): Monster[] {
   const classes = monsterClasses(nethackDirectory);
-  const constants = monsterConstants(nethackDirectory);
+  const weights = namedWeights(nethackDirectory);
   const header = readSourceFile(nethackDirectory, "include/monsters.h");
   const attackLists = macroReplacements(header);
   const code = codeOf(header);
   const calls = findCalls(code, ["MON"]);
-  const monsters = calls.map((call) => readMonster(call.args, classes, attackLists, constants));
-  addMonsterTiles(monsters, nethackDirectory);
-  return monsters;
+  const entries = calls.map((call) => readMonster(call.args, classes, attackLists, weights));
+  const tiles = monsterTileNumbers(entries, nethackDirectory);
+  return entries.map((monsterEntry, index) => ({ ...monsterEntry, tile: tiles[index] }));
 }
 
 // ------------------------------------------------------------------ roles --
@@ -759,20 +769,6 @@ interface RoleTables {
   skills: string;
   /** The innate array of src/attrib.c */
   intrinsics: string;
-}
-
-interface KitItem {
-  name: string;
-  sn: string | null;
-  qty: number | string;
-  spe: number | null;
-  blessed: boolean;
-}
-
-interface Intrinsic {
-  level: number;
-  what: string;
-  msg: string | null;
 }
 
 const INTRINSIC: Record<string, string> = {
@@ -798,41 +794,6 @@ const ROLE_TABLES: Record<string, RoleTables> = {
   Wizard: { kits: ["Wizard"], skills: "Skill_W", intrinsics: "wiz_abil" },
 };
 
-// The random extras u_init_role() in src/u_init.c hands out. The chances are worked out from the order of its rn2() calls.
-const ROLE_EXTRAS: Record<string, { item: string; chance: string }[]> = {
-  Archeologist: [
-    { item: "tin opener", chance: "1 in 10" },
-    { item: "oil lamp", chance: "9 in 40" },
-    { item: "magic marker", chance: "27 in 200" },
-  ],
-  Barbarian: [{ item: "oil lamp", chance: "1 in 6" }],
-  Healer: [
-    { item: "1001 to 2000 gold", chance: "always" },
-    { item: "oil lamp", chance: "1 in 25" },
-  ],
-  Knight: [{ item: "intrinsic jumping, like a knight in chess", chance: "always" }],
-  Monk: [
-    { item: "a spellbook of healing, protection or confuse monster", chance: "always" },
-    { item: "magic marker", chance: "1 in 4" },
-    { item: "oil lamp", chance: "3 in 40" },
-  ],
-  Priest: [
-    { item: "magic marker", chance: "1 in 5" },
-    { item: "oil lamp", chance: "2 in 25" },
-  ],
-  Rogue: [{ item: "blindfold", chance: "1 in 5" }],
-  Samurai: [{ item: "blindfold", chance: "1 in 5" }],
-  Tourist: [
-    { item: "up to 1000 gold", chance: "always" },
-    { item: "tin opener", chance: "1 in 25" },
-    { item: "leash", chance: "about 1 in 26" },
-    { item: "towel", chance: "about 1 in 27" },
-    { item: "magic marker", chance: "about 1 in 23" },
-  ],
-  Valkyrie: [{ item: "oil lamp", chance: "1 in 6" }],
-  Wizard: [{ item: "blindfold", chance: "1 in 5" }],
-};
-
 const SKILL_LEVEL: Record<string, string> = {
   P_BASIC: "Basic", P_SKILLED: "Skilled", P_EXPERT: "Expert", P_MASTER: "Master", P_GRAND_MASTER: "Grand Master",
 };
@@ -841,7 +802,7 @@ const STAT: Record<string, string> = { A_STR: "Str", A_INT: "Int", A_WIS: "Wis",
 
 const RACES: Record<string, string> = { MH_HUMAN: "human", MH_ELF: "elf", MH_DWARF: "dwarf", MH_GNOME: "gnome", MH_ORC: "orc" };
 
-const ALIGNMENTS: Record<string, string> = { ROLE_LAWFUL: "lawful", ROLE_NEUTRAL: "neutral", ROLE_CHAOTIC: "chaotic" };
+const ROLE_ALIGNMENT: Record<string, string> = { ROLE_LAWFUL: "lawful", ROLE_NEUTRAL: "neutral", ROLE_CHAOTIC: "chaotic" };
 
 const CLASS_PREFIX: Record<string, string> = {
   potion: "potion of ", scroll: "scroll of ", wand: "wand of ", ring: "ring of ", spellbook: "spellbook of ",
@@ -901,26 +862,26 @@ function artifactNames(nethackDirectory: string): Map<string, string> {
   return names;
 }
 
-function itemName(objectsBySn: Map<string, GameObject>, sn: string, classSymbol: string): string {
-  const gameObject = objectsBySn.get(sn);
-  if (gameObject) return (CLASS_PREFIX[gameObject.cls] ?? "") + gameObject.name;
-  return RANDOM_ITEM[classSymbol] ?? sn.toLowerCase();
+function itemName(objectsById: Map<string, GameObject>, id: string, classSymbol: string): string {
+  const gameObject = objectsById.get(id);
+  if (gameObject) return (CLASS_PREFIX[gameObject.class] ?? "") + gameObject.name;
+  return RANDOM_ITEM[classSymbol] ?? id.toLowerCase();
 }
 
 /** One starting kit: the rows of a struct trobj array in src/u_init.c */
-function startingKit(kitCode: string, table: string, objectsBySn: Map<string, GameObject>): KitItem[] {
+function startingKit(kitCode: string, table: string, objectsById: Map<string, GameObject>): KitItem[] {
   const items: KitItem[] = [];
   for (const row of arrayRows(kitCode, `struct trobj ${table}`)) {
     if (row.length === 0 || row[0] === "0") continue;
     if (row.length !== 6) throw new Error(`a row of ${table} has ${row.length} fields, and struct trobj has 6`);
-    const [sn, enchantment, classSymbol, lowestQuantity, highestQuantity, blessed] = row;
+    const [id, enchantment, classSymbol, lowestQuantity, highestQuantity, blessed] = row;
     // UNDEF_SPE, '\177' in src/u_init.c, leaves the enchantment to the game
     const fixedEnchantment = !["UNDEF_SPE", "'\\177'"].includes(enchantment);
     items.push({
-      name: itemName(objectsBySn, sn, classSymbol),
-      sn: sn === "UNDEF_TYP" ? null : sn,
-      qty: lowestQuantity === highestQuantity ? wholeNumber(lowestQuantity) : `${lowestQuantity}–${highestQuantity}`,
-      spe: fixedEnchantment ? wholeNumber(enchantment) : null,
+      name: itemName(objectsById, id, classSymbol),
+      id: id === "UNDEF_TYP" ? null : id,
+      quantity: lowestQuantity === highestQuantity ? wholeNumber(lowestQuantity) : `${lowestQuantity}–${highestQuantity}`,
+      enchantment: fixedEnchantment ? wholeNumber(enchantment) : null,
       blessed: blessed === "1",
     });
   }
@@ -928,10 +889,10 @@ function startingKit(kitCode: string, table: string, objectsBySn: Map<string, Ga
 }
 
 /** Each skill a role can train and how far: the rows of a struct def_skill array in src/u_init.c */
-function roleSkills(kitCode: string, table: string): [skill: string, highest: string][] {
+function roleSkills(kitCode: string, table: string): Role["skills"] {
   const rows = arrayRows(kitCode, `def_skill ${table}`);
   const trained = rows.filter((row) => row.length > 0 && row[0] !== "P_NONE");
-  return trained.map(([skill, highest]) => [skillName(skill), SKILL_LEVEL[highest] ?? highest]);
+  return trained.map(([skill, highest]) => ({ skill: skillName(skill), highest: SKILL_LEVEL[highest] ?? highest }));
 }
 
 /** What a role or race gains and at which level: the rows of an innate array in src/attrib.c */
@@ -943,7 +904,7 @@ function intrinsics(intrinsicCode: string, table: string): Intrinsic[] {
   return gains.map(([level, ability, gainMessage]) => {
     const property = ability.replace(/[&()\s]/g, "");
     const feeling = cString(gainMessage);
-    return { level: wholeNumber(level), what: INTRINSIC[property] ?? property, msg: feeling ? `You feel ${feeling}!` : null };
+    return { level: wholeNumber(level), what: INTRINSIC[property] ?? property, message: feeling ? `You feel ${feeling}!` : null };
   });
 }
 
@@ -959,10 +920,10 @@ function roleRows(nethackDirectory: string): RoleRow[] {
   return table.filter((row): row is RoleRow => Array.isArray(row) && Array.isArray(row[0]) && row[0][0] !== "0");
 }
 
-function god(align: string, token: string) {
+function god(alignment: string, token: string): Role["gods"][number] {
   const name = cString(token) ?? "";
   // A leading underscore marks a goddess (align_gtitle() in src/pray.c)
-  return { align, name: name.replace(/^_+/, "") || null, goddess: name.startsWith("_") };
+  return { alignment, name: name.replace(/^_+/, "") || null, goddess: name.startsWith("_") };
 }
 
 function monsterName(monstersByConstant: Map<string, Monster>, constant: string): string | null {
@@ -970,8 +931,8 @@ function monsterName(monstersByConstant: Map<string, Monster>, constant: string)
   return monster ? monster.name : null;
 }
 
-function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monsters: Monster[]) {
-  const objectsBySn = new Map(gameObjects.map((gameObject) => [gameObject.sn, gameObject]));
+function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monsters: Monster[]): Role[] {
+  const objectsById = new Map(gameObjects.map((gameObject) => [gameObject.id, gameObject]));
   const monstersByConstant = new Map(monsters.map((monster) => ["PM_" + monster.id, monster]));
   const artifacts = artifactNames(nethackDirectory);
   const classes = monsterClasses(nethackDirectory);
@@ -984,52 +945,57 @@ function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monster
   return roleRows(nethackDirectory).map((row) => {
     const [
       name, rank, lgod, ngod, cgod, filecode, homebase, intermed, , petnum, ldrnum, guardnum, neminum,
-      enemy1num, enemy2num, enemy1sym, enemy2sym, questarti, allow, attrbase, , hpadv, enadv, , initrecord,
+      enemy1num, enemy2num, enemy1sym, enemy2sym, questarti, allow, , , hpadv, , , ,
       spelbase, spelheal, spelshld, spelarmr, spelstat, spelspec, spelsbon,
     ] = row;
-    const roleName = cString(name[0])!;
+    const roleName = requiredString(name[0], "role name");
     const tables = ROLE_TABLES[roleName];
     const allowed = allow.split("|").map((flag) => flag.trim());
-    const enemies = [named(enemy1num), named(enemy2num)].filter((enemy) => enemy);
+    const enemies = [named(enemy1num), named(enemy2num)].filter((enemy) => enemy !== null);
     const enemySymbols = [enemy1sym.trim(), enemy2sym.trim()].filter((symbol) => classes.has(symbol));
     const stat = spelstat.trim();
-    return {
+    const leader = named(ldrnum);
+    const guardian = named(guardnum);
+    const nemesis = named(neminum);
+    const artifact = artifacts.get(questarti.trim());
+    const role: Role = {
       name: roleName,
       female: cString(name[1]),
-      code: cString(filecode),
-      ranks: rank.map(([title, femaleTitle]) => [cString(title), cString(femaleTitle)]),
+      code: requiredString(filecode, `code of ${roleName}`),
+      ranks: rank.map(([title, femaleTitle]) => ({
+        title: requiredString(title, `rank title of ${roleName}`),
+        femaleTitle: cString(femaleTitle),
+      })),
       gods: [god("lawful", lgod), god("neutral", ngod), god("chaotic", cgod)],
       races: allowed.filter((flag) => Object.hasOwn(RACES, flag)).map((flag) => RACES[flag]),
-      aligns: allowed.filter((flag) => Object.hasOwn(ALIGNMENTS, flag)).map((flag) => ALIGNMENTS[flag]),
+      alignments: allowed.filter((flag) => Object.hasOwn(ROLE_ALIGNMENT, flag)).map((flag) => ROLE_ALIGNMENT[flag]),
       pet: named(petnum),
       quest: {
-        home: cString(homebase),
-        goal: cString(intermed),
-        leader: named(ldrnum),
-        guardian: named(guardnum),
-        nemesis: named(neminum),
+        home: requiredString(homebase, `quest home of ${roleName}`),
+        goal: requiredString(intermed, `quest goal of ${roleName}`),
+        leader: required(leader, `quest leader of ${roleName}`),
+        guardian: required(guardian, `quest guardian of ${roleName}`),
+        nemesis: required(nemesis, `quest nemesis of ${roleName}`),
         enemies,
-        enemy_classes: enemySymbols.map((symbol) => classes.get(symbol)!.description),
-        artifact: artifacts.get(questarti.trim()) ?? null,
+        enemyKinds: enemySymbols.map((symbol) => classes.get(symbol)!.description),
+        artifact: required(artifact, `quest artifact of ${roleName}`),
       },
-      attr_base: attrbase.map(wholeNumber),
-      hp: hpadv.map(wholeNumber),
-      energy: enadv.map(wholeNumber),
-      align_record: wholeNumber(initrecord),
+      // infix, the fixed hit points of a new character (struct RoleAdvance in include/you.h)
+      startingHp: wholeNumber(hpadv[0]),
       spell: {
         base: wholeNumber(spelbase),
         heal: wholeNumber(spelheal),
         shield: wholeNumber(spelshld),
         armor: wholeNumber(spelarmr),
         stat: STAT[stat] ?? stat,
-        special: itemName(objectsBySn, spelspec.trim(), "").replaceAll("spellbook of ", ""),
-        special_bonus: wholeNumber(spelsbon),
+        special: itemName(objectsById, spelspec.trim(), "").replaceAll("spellbook of ", ""),
+        specialBonus: wholeNumber(spelsbon),
       },
-      inventory: tables.kits.map((kit) => startingKit(kitCode, kit, objectsBySn)),
-      extras: ROLE_EXTRAS[roleName] ?? [],
+      kits: tables.kits.map((kit) => startingKit(kitCode, kit, objectsById)),
       skills: roleSkills(kitCode, tables.skills),
       intrinsics: intrinsics(intrinsicCode, tables.intrinsics),
     };
+    return role;
   });
 }
 
@@ -1163,7 +1129,7 @@ function version(nethackDirectory: string): string {
 
 function objectCountByClass(gameObjects: GameObject[]): Record<string, number> {
   const counts: Record<string, number> = {};
-  for (const gameObject of gameObjects) counts[gameObject.cls] = (counts[gameObject.cls] ?? 0) + 1;
+  for (const gameObject of gameObjects) counts[gameObject.class] = (counts[gameObject.class] ?? 0) + 1;
   return counts;
 }
 
@@ -1184,6 +1150,11 @@ function levelMapsJson(nethackDirectory: string): string {
   return linePerEntry(entries);
 }
 
+function raceIntrinsicsJson(raceIntrinsics: Record<string, Intrinsic[]>): string {
+  const entries = Object.entries(raceIntrinsics).map(([race, gained]): JsonEntry => [race, JSON.stringify(gained)]);
+  return linePerEntry(entries);
+}
+
 function recordPerLine(records: object[]): string {
   const lines = records.map((record) => JSON.stringify(record));
   return linePerItem(lines);
@@ -1201,7 +1172,7 @@ writeGeneratedFile("nethack-source.json", JSON.stringify(source));
 writeGeneratedFile("objects.json", recordPerLine(gameObjects));
 writeGeneratedFile("monsters.json", recordPerLine(monsters));
 writeGeneratedFile("roles.json", recordPerLine(roles));
-writeGeneratedFile("race-intrinsics.json", JSON.stringify(raceIntrinsics));
+writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
 writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory));
 console.log("source", source);

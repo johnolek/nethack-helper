@@ -14,6 +14,7 @@ import {
   writeGeneratedFile,
 } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
+import type { GameObject, Monster } from "../src/data/game-data.ts";
 
 const WIKI_DUMP = join(ROOT_DIRECTORY, "nethackwiki_current.xml");
 const SITE_DIRECTORY = join(ROOT_DIRECTORY, "src");
@@ -46,16 +47,6 @@ interface EntrySource {
   line?: number;
   /** The wiki page with the entry's name, when there is one */
   wiki?: string;
-}
-
-interface GeneratedMonster {
-  id: string;
-  name: string;
-}
-
-interface GeneratedObject {
-  cls: string;
-  name: string | null;
 }
 
 function repositoryUrl(): string {
@@ -219,7 +210,7 @@ function sourceEntries(sources: Map<string, EntrySource>): JsonEntry[] {
 function monsterSources(titles: Set<string>): JsonEntry[] {
   const lines = sourceLines("include/monsters.h")!;
   const sources = new Map<string, EntrySource>();
-  for (const monster of readGenerated("monsters.json") as GeneratedMonster[]) {
+  for (const monster of readGenerated("monsters.json") as Monster[]) {
     const quoted = `"${monster.name}"`;
     const lineIndex = lines.findIndex((line) => line.includes(quoted) && line.includes("MON("));
     const title = wikiTitle(monster.name, titles);
@@ -234,9 +225,9 @@ function lineIndexes(lines: string[], text: string): number[] {
 }
 
 /** The index of the one line of include/objects.h that declares the object, or -1 when no line or several could */
-function objectLineIndex(lines: string[], gameObject: GeneratedObject): number {
+function objectLineIndex(lines: string[], gameObject: GameObject): number {
   const quoted = `"${gameObject.name}"`;
-  const macro = OBJECT_MACRO[gameObject.cls] ?? "(";
+  const macro = OBJECT_MACRO[gameObject.class] ?? "(";
   const declared = lineIndexes(lines, macro + quoted);
   const candidates = declared.length > 0 ? declared : lineIndexes(lines, quoted);
   return candidates.length === 1 ? candidates[0] : -1;
@@ -246,12 +237,12 @@ function objectLineIndex(lines: string[], gameObject: GeneratedObject): number {
 function objectSources(titles: Set<string>): JsonEntry[] {
   const lines = sourceLines("include/objects.h")!;
   const sources = new Map<string, EntrySource>();
-  for (const gameObject of readGenerated("objects.json") as GeneratedObject[]) {
+  for (const gameObject of readGenerated("objects.json") as GameObject[]) {
     if (!gameObject.name) continue;
-    const wikiName = (WIKI_OBJECT_PREFIX[gameObject.cls] ?? "") + gameObject.name;
+    const wikiName = (WIKI_OBJECT_PREFIX[gameObject.class] ?? "") + gameObject.name;
     const lineIndex = objectLineIndex(lines, gameObject);
     const title = wikiTitle(wikiName, titles);
-    sources.set(`${gameObject.cls}/${gameObject.name}`, entrySource(lineIndex, title));
+    sources.set(`${gameObject.class}/${gameObject.name}`, entrySource(lineIndex, title));
   }
   return sourceEntries(sources);
 }
