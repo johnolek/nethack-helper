@@ -1,9 +1,14 @@
 // The wording of a monster card's tooltips and of the small card's spoken label
 import { attackEffects, damagePerTurn, damageText, isArmed, rangedAttackTexts, type MonsterEffect } from "./monster-attacks";
 import { hpText, levelRange, startingHp } from "./monster-hp";
-import { isRandomlyGenerated, smallCardBadges } from "./monster-traits";
+import { isRandomlyGenerated, smallCardBadges, traitEffects } from "./monster-traits";
 import { colorWords, displayName, type Monster } from "./monsters";
 import { capitalize } from "./text";
+
+/** The icons at the top of the card: what its attacks do, then its traits */
+export function cardEffects(monster: Monster): MonsterEffect[] {
+  return [...attackEffects(monster), ...traitEffects(monster)];
+}
 
 export function effectTip({ effect, passive }: MonsterEffect): string {
   return `${capitalize(effect.label)}${passive ? ", when you hit it. " : ". "}${effect.shortTip ?? effect.tip}`;
@@ -58,7 +63,7 @@ export function smallCardLabel(monster: Monster): string {
     `level ${monster.level}`,
     `damage ${damageText(monster).replace("+", " plus weapon")}`,
     `hit points ${hpText(startingHp(monster))}`,
-    ...attackEffects(monster).map(({ effect }) => effect.label),
+    ...cardEffects(monster).map(({ effect }) => effect.label),
     ...smallCardBadges(monster).map((badge) => badge.label),
   ];
   return words.join(", ");

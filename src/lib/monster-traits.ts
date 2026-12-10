@@ -1,4 +1,4 @@
-import { attacksFromAfar } from "./monster-attacks";
+import { attacksFromAfar, neverAttacks, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
 import { isCovetous, isFoodTameable, isTameable } from "./monster-taming";
 import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
@@ -71,24 +71,15 @@ function traitBadges(monster: Monster): Badge[] {
   const add = (applies: boolean, label: string, tip: string) => {
     if (applies) badges.push(gray(label, tip));
   };
-  add(attacksFromAfar(monster), "ranged", "Attacks from a distance.");
   if (generatedAs(monster, "lgroup")) badges.push(gray("large groups", "Turns up in a group. Two times in three the group is large."));
   else if (generatedAs(monster, "sgroup")) badges.push(gray("groups", "Half the time it turns up with a small group."));
   add(hasFlag(monster, "stalk"), "follows on stairs", "Follows you up or down stairs when it is next to you.");
-  add(hasFlag(monster, "tport"), "teleports", "Teleports around the level.");
-  add(isCovetous(monster) || hasFlag(monster, "wantsarti"), "covetous", "Teleports next to you. When it is hurt, it teleports to the stairs and heals.");
-  add(hasFlag(monster, "shapeshifter"), "shapeshifter", "Turns into other monsters.");
-  add(hasFlag(monster, "were"), "changes form", "Switches between its human and animal forms.");
   add(hasFlag(monster, "see_invis"), "sees invisible", "Sees you when you are invisible.");
-  add(hasFlag(monster, "fly"), "flies", "Crosses water and lava.");
   add(hasFlag(monster, "swim"), "swims", "Moves through water.");
-  add(hasFlag(monster, "wallwalk"), "through walls", "Moves through walls and solid rock.");
   add(hasFlag(monster, "tunnel"), "digs", hasFlag(monster, "needpick") ? "Digs through walls and rock while it carries a pick." : "Digs through walls and rock.");
   add(hasFlag(monster, "amorphous"), "under doors", "Flows under closed doors.");
   add(hasFlag(monster, "rockthrow"), "boulders", "Throws boulders and walks through squares that hold one.");
   add(hasFlag(monster, "metallivore"), "eats metal", "Eats metal items lying on the floor.");
-  add(hasFlag(monster, "hide") || hasFlag(monster, "conceal"), "hides", "Hides until you come close.");
-  add(hasFlag(monster, "regen"), "regenerates", "Regains 1 HP every turn. Other monsters regain 1 every 20 turns.");
   add(hasFlag(monster, "mindless"), "mindless", "Telepathy does not show it.");
   add(hasFlag(monster, "undead"), "undead", "Blessed weapons do extra damage. Level drain does not affect it.");
   add(hasFlag(monster, "demon"), "demon", "Blessed weapons do extra damage. Level drain does not affect it.");
@@ -120,6 +111,29 @@ function corpseBadges(monster: Monster): Badge[] {
     badges.push({ label: `gives ${names}`, tip: `Chance that eating one corpse gives you: ${chances}.`, color: "bright-cyan" });
   }
   return badges;
+}
+
+function grayIcon(label: string, icon: SpecialAttribute["icon"], tip: string): SpecialAttribute {
+  return { label, icon, color: "gray", tip };
+}
+
+/** The traits drawn as icons at the top of the card */
+export function traitEffects(monster: Monster): MonsterEffect[] {
+  const attributes: SpecialAttribute[] = [];
+  const add = (applies: boolean, attribute: SpecialAttribute) => {
+    if (applies) attributes.push(attribute);
+  };
+  add(neverAttacks(monster), { label: "doesn't attack", icon: "sword-off", color: "bright-green", tip: "It does nothing to you on its own turn." });
+  add(attacksFromAfar(monster), grayIcon("ranged", "target-arrow", "Attacks from a distance."));
+  add(isCovetous(monster) || hasFlag(monster, "wantsarti"), grayIcon("covetous", "magnet", "Teleports next to you. When it is hurt, it teleports to the stairs and heals."));
+  add(hasFlag(monster, "tport"), grayIcon("teleports", "arrows-random", "Moves around the level by teleporting."));
+  add(hasFlag(monster, "wallwalk"), grayIcon("through walls", "wall", "Moves through walls and solid rock."));
+  add(hasFlag(monster, "fly"), grayIcon("flies", "feather", "Crosses water and lava."));
+  add(hasFlag(monster, "hide") || hasFlag(monster, "conceal"), grayIcon("hides", "spy", "You don't see it until you come close."));
+  add(hasFlag(monster, "shapeshifter"), grayIcon("shapeshifter", "transform", "Turns into other monsters."));
+  add(hasFlag(monster, "were"), grayIcon("changes form", "paw", "Switches between its human and animal forms."));
+  add(hasFlag(monster, "regen"), grayIcon("regenerates", "heart-plus", "Regains 1 HP every turn. Other monsters regain 1 every 20 turns."));
+  return attributes.map((effect) => ({ effect, passive: false }));
 }
 
 /** The badges on the full card. Elbereth has its own line there. */

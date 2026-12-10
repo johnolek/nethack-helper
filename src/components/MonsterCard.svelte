@@ -1,8 +1,8 @@
 <script lang="ts">
   // A monster's card: the game's own data, what its attacks do, and its encyclopedia text.
   // The small card is a link to the monster's page and leaves out the text.
-  import { attackEffects, damageText } from "../lib/monster-attacks";
-  import { damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
+  import { damageText } from "../lib/monster-attacks";
+  import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
   import { barColor, cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { colorClass, displayName, encyclopediaText, monsterHref, symbolText, type Monster } from "../lib/monsters";
@@ -23,7 +23,7 @@
   const FREQUENCY_STEPS = [1, 2, 3, 4, 5];
 
   const name = $derived(displayName(monster));
-  const effects = $derived(attackEffects(monster));
+  const effects = $derived(cardEffects(monster));
   const badges = $derived(small ? smallCardBadges(monster) : cardBadges(monster));
   const scaredByElbereth = $derived(!ignoresElbereth(monster));
   const text = $derived(encyclopediaText(monster));
@@ -83,9 +83,9 @@
   <a class="mcard mini" href={monsterHref(monster)} aria-label={smallCardLabel(monster)}>
     <span class="mc-head">
       <span class="mc-name" data-tip={name.length > LONGEST_SMALL_NAME ? name : undefined}>{name}</span>
-      <span class="mc-lvl" data-tip={levelTip(monster)}>{monster.level}</span>
+      <span class="mc-level-row"><span class="mc-lvl" data-tip={levelTip(monster)}>{monster.level}</span>{@render effectIcons()}</span>
     </span>
-    <span class="mc-art"><Tile tile={monster.tile} size={64} />{@render effectIcons()}</span>
+    <span class="mc-art"><Tile tile={monster.tile} size={64} /></span>
     <span class="mc-damage-hp">
       <span class="mc-sym {colorClass(monster.color)}" data-tip="{capitalize(monster.kind)}. {symbolTip(monster)}">{symbolText(monster.symbol)}</span>
       {@render damageAndHp()}
@@ -97,8 +97,10 @@
   <article class="mcard" aria-label="Card: {name}">
     <header class="mc-head">
       <h2 class="mc-name" data-tip={name.length > LONGEST_NAME ? name : undefined}>{name}</h2>
-      {@render effectIcons()}
-      <button type="button" class="mc-lvl" data-tip={levelTip(monster)} aria-label="Level {monster.level}">{monster.level}</button>
+      <div class="mc-level-row">
+        <button type="button" class="mc-lvl" data-tip={levelTip(monster)} aria-label="Level {monster.level}">{monster.level}</button>
+        {@render effectIcons()}
+      </div>
     </header>
     <div class="mc-art"><Tile tile={monster.tile} size={192} label={capitalize(monster.name)} /></div>
     <div class="mc-type">
@@ -136,7 +138,7 @@
     display: flex; flex-direction: column; width: 23rem; max-width: 100%;
     border: 1px solid var(--rule-hi); background: var(--bg); color: var(--ink); font-family: var(--mono);
   }
-  .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
+  .mc-head { display: grid; gap: 0.35rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
   .mc-name { min-width: 0; font: 700 1.05rem/1.25 var(--mono); color: var(--hi); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-lvl {
     flex: none; display: grid; place-items: center; width: 1.95rem; height: 1.95rem;
@@ -147,7 +149,8 @@
   .mc-type > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-sym { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #000; border: 1px solid var(--rule-hi); font-weight: 700; font-size: 1.05rem; }
   :global(:root[data-theme="light"]) .mc-sym { background: #fff; }
-  .mc-effects { display: flex; gap: 0.25rem; margin-left: auto; }
+  .mc-level-row { display: flex; align-items: center; gap: 0.5rem; }
+  .mc-effects { display: flex; flex-wrap: wrap; gap: 0.25rem; }
   .mc-effect { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0.2rem; background: var(--b); color: var(--bg); }
   .mc-effect :global(.ic) { width: 100%; height: 100%; }
   .mc-effect.passive { background: none; border: 1px solid var(--b); color: var(--b); }
@@ -194,14 +197,10 @@
   .mini .mc-head { padding: 0.25rem 0.3rem 0.25rem 0.5rem; }
   .mini .mc-name { font-size: 0.82rem; }
   .mini .mc-lvl { width: 1.45rem; height: 1.45rem; font-size: 0.74rem; border-width: 1px; }
-  .mini .mc-art {
-    position: relative; height: 4.9rem;
-    /* the art is black in both themes
-       effect icons on it use the dark theme's colors */
-    --bg: #000; --c-red: #ef5f5f; --c-green: #5fd75f; --c-blue: #6f8fff; --c-magenta: #d77fd7; --c-cyan: #5fd7d7;
-    --c-yellow: #f5e15a; --c-white: #fff; --c-bright-green: #87ff87;
-  }
-  .mini .mc-effects { position: absolute; top: 0.25rem; right: 0.25rem; gap: 0.15rem; }
+  .mini .mc-art { height: 4.9rem; }
+  .mini .mc-head { gap: 0.2rem; }
+  .mini .mc-level-row { gap: 0.3rem; }
+  .mini .mc-effects { gap: 0.15rem; }
   .mini .mc-effect { width: 1.1rem; height: 1.1rem; padding: 0.12rem; }
   .mini .mc-damage-hp { grid-template-columns: auto 1fr 1fr; }
   .mini .mc-damage-hp > * { column-gap: 0.3rem; padding: 0.2rem 0.3rem; }

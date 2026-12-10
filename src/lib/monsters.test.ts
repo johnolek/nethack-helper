@@ -1,8 +1,9 @@
 import { expect, test } from "vitest";
-import { attackEffects, attackText, damagePerTurn, damageText } from "./monster-attacks";
+import { attackEffects, attackText, damagePerTurn, damageText, neverAttacks } from "./monster-attacks";
 import { corpseText, giftChance, corpseGifts } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
+import { cardEffects } from "./monster-card";
 import { barColor, ignoresElbereth } from "./monster-traits";
 import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
 
@@ -56,6 +57,19 @@ test("a cockatrice corpse is named for what it does", () => {
 test("a dog is tamed with food, a shopkeeper with nothing", () => {
   expect(foodTamingFacts(monster("little-dog"))).not.toBeNull();
   expect(isTameable(monster("shopkeeper"))).toBe(false);
+});
+
+test("a monster with only passive attacks never attacks", () => {
+  expect(neverAttacks(monster("floating-eye"))).toBe(true);
+  expect(neverAttacks(monster("gas-spore"))).toBe(true);
+  expect(neverAttacks(monster("shrieker"))).toBe(true);
+  expect(neverAttacks(monster("kobold-shaman"))).toBe(false);
+  expect(neverAttacks(monster("soldier-ant"))).toBe(false);
+});
+
+test("a card's icons are its attack effects, then its traits", () => {
+  expect(cardEffects(monster("floating-eye")).map((found) => found.effect.label)).toEqual(["paralysis", "doesn't attack", "flies"]);
+  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels", "flies", "shapeshifter", "regenerates"]);
 });
 
 test("a minotaur ignores Elbereth", () => {

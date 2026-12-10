@@ -16,7 +16,7 @@
 <li>It can be created a level below that, or up to half again above it.</li>
 <li>Its level is higher deeper in the dungeon, and when your experience level is well above its own.</li>
 </ul></li>
-<li><strong>Colored squares:</strong> what its attacks do.
+<li><strong>Colored squares:</strong> its special attributes.
 <ul>
 <li>Outlined: a passive attack. It happens when you attack it in melee.</li>
 <li>Attacks on the monster's page explains each one.</li>

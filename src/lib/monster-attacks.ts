@@ -151,6 +151,11 @@ export function attacksFromAfar(monster: Monster): boolean {
   return monster.attacks.some((attack) => isRanged(attack) || attack.kind === "gaze");
 }
 
+/** noattacks() in src/mondata.c */
+export function neverAttacks(monster: Monster): boolean {
+  return monster.attacks.every((attack) => attack.kind === "none" || attack.kind === "boom");
+}
+
 /** The ranged attacks with dice, as text */
 export function rangedAttackTexts(monster: Monster): string[] {
   return monster.attacks.filter((attack) => isRanged(attack) && attack.dice).map(attackText);
@@ -197,10 +202,20 @@ export type EffectIcon =
   | "wind"
   | "bomb"
   | "wand"
-  | "lifebuoy";
+  | "lifebuoy"
+  | "sword-off"
+  | "target-arrow"
+  | "feather"
+  | "wall"
+  | "arrows-random"
+  | "magnet"
+  | "transform"
+  | "paw"
+  | "spy"
+  | "heart-plus";
 
-/** Something an attack does to you beyond damage */
-export interface AttackEffect {
+/** A fact about a monster drawn as an icon at the top of its card */
+export interface SpecialAttribute {
   label: string;
   icon: EffectIcon;
   color: string;
@@ -216,7 +231,7 @@ export interface AttackEffect {
 }
 
 // Most severe first
-const ATTACK_EFFECT_LIST: AttackEffect[] = [
+const ATTACK_EFFECT_LIST: SpecialAttribute[] = [
   { label: "stoning", icon: "mountain", color: "red", effects: ["ston"], tip: "Turns you to stone." },
   { label: "slime", icon: "biohazard", color: "red", effects: ["slim"], tip: "Turns you into green slime." },
   { label: "death", icon: "skull", color: "red", effects: ["deth"], tip: "Its touch can kill you outright." },
@@ -281,13 +296,13 @@ const ATTACK_EFFECT_LIST: AttackEffect[] = [
   { label: "heals you", icon: "lifebuoy", color: "bright-green", effects: ["heal"], tip: "Heals you while you wield no weapon and wear no armor." },
 ];
 
-function earns(attack: Attack, effect: AttackEffect): boolean {
+function earns(attack: Attack, effect: SpecialAttribute): boolean {
   if (effect.exceptKinds?.includes(attack.kind)) return false;
   return !!effect.effects?.includes(attack.effect) || !!effect.kinds?.includes(attack.kind);
 }
 
 export interface MonsterEffect {
-  effect: AttackEffect;
+  effect: SpecialAttribute;
   /** Only happens when you hit it */
   passive: boolean;
 }
