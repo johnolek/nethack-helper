@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Special levels";
-  export const summary = "The Gnomish Mines, Minetown, Mines' End, Sokoban, Medusa";
+  export const summary = "The Gnomish Mines, Minetown, Mines' End, Sokoban, Fort Ludios, Medusa";
 </script>
 
 <script lang="ts">
@@ -222,6 +222,29 @@
 <li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 3 times in 4 and the other 1 time in 4.</li>
 </ul>
 <p class="src">Sokoban · dat/soko1-1.lua bag of holding · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
+
+<h2>Fort Ludios</h2>
+<ul>
+<li>An optional level reached only by a magic portal. Nothing in it is needed to win.</li>
+<li>The portal is inside a vault: a closed 2 by 2 room of gold with no door.
+<ul>
+<li>Only a vault in the main dungeon deeper than level 10 and above Medusa can hold it.</li>
+<li>Each such vault has a 1 in 3 chance, until one gets it.</li>
+<li>A level that already has a branch, or the Quest portal, is skipped.</li>
+</ul></li>
+<li>The level is the same every game apart from three squares. It can be flipped.</li>
+</ul>
+<LevelMap level="knox" label="Map of Fort Ludios with the arrival portal, the secret doors, the moat, the towers and the squares that change marked" />
+<ul>
+<li>You cannot teleport within the level, and none of its walls can be dug.</li>
+<li>Placed monsters: Croesus, 16 soldiers, a lieutenant, 4 dragons, 4 giant eels and a stone giant.</li>
+<li>The room west of the fort is a treasure zoo: sleeping monsters, each on a pile of gold.</li>
+<li>The room in the east is a barracks full of soldiers.</li>
+<li>The vault west of the throne room has gold on all 60 squares, 600 to 900 on each.</li>
+<li>1 vault square in 3 is trapped: a land mine 2 times in 3, otherwise a spiked pit.</li>
+<li>No monster is generated inside the vault or the towers.</li>
+</ul>
+<p class="src">Fort Ludios · dat/knox.lua Fort's entry is via a secret door · src/mklev.c mk_knox_portal() · src/mklev.c The portal to Ludios is special</p>
 
 <h2>Medusa</h2>
 <ul>

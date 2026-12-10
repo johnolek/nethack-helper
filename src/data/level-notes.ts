@@ -1,9 +1,13 @@
 // What is worth knowing about a special level's map: its doors, the spots that matter, and what changes from game to game
+import type { FeatureKind, TILES, WallSet } from "../lib/levelmap";
+
 export type MarkKind = "door" | "spot" | "vary";
 
 /** A label on a square. x and y count from 0 at the map's top left, as in the level file. */
 export type Mark = [label: string, x: number, y: number];
 export type Rect = [left: number, top: number, right: number, bottom: number];
+/** Stairs, an altar, a portal: something the level file puts on a square */
+export type Feature = [kind: FeatureKind, x: number, y: number];
 
 export interface LegendEntry {
   text: string;
@@ -11,7 +15,7 @@ export interface LegendEntry {
   mark?: MarkKind;
   label?: string;
   /** A kind of square and the symbol the game draws for it */
-  terrain?: "stairsUp" | "fountain";
+  terrain?: keyof typeof TILES;
   glyph?: string;
   rock?: boolean;
   /** The part carved at random each game */
@@ -19,9 +23,13 @@ export interface LegendEntry {
 }
 
 export interface LevelNotes {
-  stairs: [x: number, y: number];
-  doors: Mark[];
-  spots: Mark[];
+  /** The tiles its walls are drawn with. The main dungeon's unless given. */
+  walls?: WallSet;
+  /** Which flips the game may apply. Both unless given. */
+  flips?: "none" | "leftRight";
+  features?: Feature[];
+  doors?: Mark[];
+  spots?: Mark[];
   /** Squares that differ from game to game */
   varies?: Mark[];
   /** What lies beyond the map's edge. Solid rock unless given. */
@@ -37,7 +45,8 @@ export interface LevelNotes {
 // Keyed by the level file's name in nethack-git/dat
 export const LEVEL_NOTES: Record<string, LevelNotes> = {
   "minend-1": {
-    stairs: [36, 4],
+    walls: "mines",
+    features: [["stairsUp", 36, 4]],
     doors: [["1", 7, 16], ["2", 22, 8], ["3", 26, 8], ["4", 40, 14], ["5", 50, 3], ["6", 51, 16], ["7", 66, 2]],
     spots: [["A", 8, 16], ["B", 13, 7], ["C", 21, 8], ["D", 41, 14], ["E", 50, 4], ["F", 50, 16], ["G", 66, 1]],
     legend: [
@@ -47,7 +56,8 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
     ],
   },
   "minend-2": {
-    stairs: [36, 4],
+    walls: "mines",
+    features: [["stairsUp", 36, 4]],
     doors: [["1", 12, 2], ["2", 11, 6], ["3", 18, 14]],
     spots: [["A", 70, 5], ["B", 69, 4], ["B", 70, 4], ["B", 69, 5], ["C", 10, 7], ["C", 10, 8], ["C", 10, 9]],
     varies: [["v", 55, 14], ["v", 56, 14], ["v", 61, 15], ["v", 52, 5], ["w", 18, 1], ["w", 7, 12], ["w", 8, 12],
@@ -67,7 +77,8 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
   "minend-3": {
     fill: "-",
     dark: true,
-    stairs: [42, 8],
+    walls: "mines",
+    features: [["stairsUp", 42, 8]],
     lit: [38, 6, 46, 10],
     fixed: [[0, 12, 5, 16], [9, 5, 15, 11], [37, 5, 47, 11], [67, 3, 73, 7]],
     doors: [["1", 37, 8], ["2", 47, 8], ["3", 73, 5], ["4", 2, 13], ["5", 2, 15]],
@@ -79,6 +90,24 @@ export const LEVEL_NOTES: Record<string, LevelNotes> = {
       { terrain: "stairsUp", glyph: "<", text: "Up stairs, where you arrive. The room around it is the only lit part of the level." },
       { maze: true, text: "Random maze, carved differently each game. Its walls are not where this map shows them." },
       { text: "The room around B and the niches at A and C cannot be dug." },
+    ],
+  },
+  knox: {
+    walls: "knox",
+    features: [["portal", 8, 16]],
+    doors: [["1", 6, 14], ["2", 4, 9], ["3", 4, 3], ["4", 9, 3], ["5", 21, 7], ["5", 46, 7], ["5", 21, 12], ["5", 46, 12]],
+    varies: [["a", 47, 9], ["a", 47, 10], ["b", 36, 9], ["b", 36, 10], ["c", 43, 9], ["c", 43, 10]],
+    spots: [["A", 20, 6], ["B", 47, 6], ["C", 20, 13], ["D", 47, 13]],
+    legend: [
+      { terrain: "portal", glyph: "^", text: "The magic portal, where you arrive. The room is dark." },
+      { mark: "door", label: "1-4", text: "Secret doors, each a closed door once found. 1 leads out of the arrival room into a treasure zoo." },
+      { mark: "door", label: "5", text: "Secret doors into the four corner towers." },
+      { mark: "vary", label: "a", text: "The fort's only way in: a secret door at one of these two squares. The other is wall." },
+      { mark: "vary", label: "b", text: "The secret door between the throne room and the vault, at one of these two squares." },
+      { mark: "vary", label: "c", text: "The throne, with Croesus on it, at one of these two squares." },
+      { mark: "spot", label: "A-D", text: "The tower treasures, three gems each: diamonds at A, rubies at B, emeralds at C, amethysts at D." },
+      { terrain: "water", glyph: "}", text: "The moat, with four giant eels. Nothing bridges it." },
+      { terrain: "door", glyph: "+", text: "Doors. The one east of the treasure zoo is locked." },
     ],
   },
 };

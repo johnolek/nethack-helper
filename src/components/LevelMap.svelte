@@ -23,7 +23,7 @@
 <script lang="ts">
   // A special level's map, drawn as tiles or as text, with buttons to flip it
   import { LEVEL_NOTES, type LegendEntry, type MarkKind } from "../data/level-notes";
-  import { cellTile, flipped, levelCells, textRuns, TILES, type Cell } from "../lib/levelmap";
+  import { cellTile, flipped, levelCells, textRuns, TILES, type Cell, type WallSet } from "../lib/levelmap";
   import Tile from "./Tile.svelte";
 
   interface Props {
@@ -39,6 +39,8 @@
   let flippedLeftRight = $state(false);
   let flippedTopBottom = $state(false);
   let canvas: HTMLCanvasElement;
+  let frame: HTMLDivElement;
+  let onScreen = $state(false);
 
   const details = $derived(LEVEL_NOTES[level]);
   const rows = $derived(flipped(levelCells(level), flippedLeftRight, flippedTopBottom));
@@ -56,7 +58,7 @@
     context.fillText(cell.label, (x + 0.5) * TILE_PX, (y + 0.5) * TILE_PX + 2);
   }
 
-  function draw(image: HTMLImageElement, cells: Cell[][], fill: string): void {
+  function draw(image: HTMLImageElement, cells: Cell[][], fill: string, walls: WallSet): void {
     canvas.width = cells[0].length * TILE_PX;
     canvas.height = cells.length * TILE_PX;
     const context = canvas.getContext("2d")!;
@@ -71,7 +73,7 @@
           drawMark(context, cell, x, y);
           return;
         }
-        const tile = cellTile(cells, x, y, fill);
+        const tile = cellTile(cells, x, y, fill, walls);
         if (tile !== null) drawTile(context, image, tile, x, y);
         if (!cell.fixed) {
           context.fillStyle = MAZE_TINT;
@@ -81,13 +83,27 @@
     });
   }
 
+  // A map in a tab that is not showing, or far down the page, is not drawn: a drawn canvas holds several megabytes
+  $effect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  });
+
   $effect(() => {
     if (drawnAs !== "tiles") return;
+    if (!onScreen) {
+      canvas.width = 0;
+      return;
+    }
     const cells = rows;
     const fill = details.fill ?? " ";
+    const walls = details.walls ?? "main";
     let current = true;
     loadSheet().then((image) => {
-      if (current) draw(image, cells, fill);
+      if (current) draw(image, cells, fill, walls);
     });
     return () => {
       current = false;
@@ -117,11 +133,15 @@
       <button type="button" aria-pressed={drawnAs === "tiles"} onclick={() => (drawnAs = "tiles")}>Tiles</button>
       <button type="button" aria-pressed={drawnAs === "text"} onclick={() => (drawnAs = "text")}>ASCII</button>
     </span>
-    <button class="btn" type="button" aria-pressed={flippedLeftRight} onclick={() => (flippedLeftRight = !flippedLeftRight)}>Flip left-right</button>
-    <button class="btn" type="button" aria-pressed={flippedTopBottom} onclick={() => (flippedTopBottom = !flippedTopBottom)}>Flip top-bottom</button>
+    {#if details.flips !== "none"}
+      <button class="btn" type="button" aria-pressed={flippedLeftRight} onclick={() => (flippedLeftRight = !flippedLeftRight)}>Flip left-right</button>
+    {/if}
+    {#if !details.flips}
+      <button class="btn" type="button" aria-pressed={flippedTopBottom} onclick={() => (flippedTopBottom = !flippedTopBottom)}>Flip top-bottom</button>
+    {/if}
   </div>
-  <div class="lm-scroll">
-    <canvas hidden={drawnAs !== "tiles"} bind:this={canvas}>{label}</canvas>
+  <div class="lm-scroll" bind:this={frame}>
+    <canvas hidden={drawnAs !== "tiles"} bind:this={canvas} style="aspect-ratio:{rows[0].length}/{rows.length};max-width:{rows[0].length * 1.3}rem;min-width:{rows[0].length * 0.8}rem">{label}</canvas>
     <pre class="lm-text" hidden={drawnAs !== "text"}>{#if drawnAs === "text"}{#each rows as row}{#each textRuns(row) as run}{#if run.class}<span class={run.class}>{run.text}</span>{:else}{run.text}{/if}{/each}{"\n"}{/each}{/if}</pre>
   </div>
   <ul class="lm-legend">
@@ -137,8 +157,8 @@
   .lm-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
   .lm-bar .btn[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
   .lm-scroll { overflow-x: auto; }
-  /* 75 squares across: below this width a square is too small to read its letter */
-  .lm-scroll canvas { display: block; width: 100%; min-width: 60rem; }
+  /* the inline widths keep a square between 0.8rem, where its letter is still readable, and 1.3rem */
+  .lm-scroll canvas { display: block; width: 100%; }
   .lm-text { margin: 0; font: 700 0.8rem/1.2 var(--mono); color: var(--ink); width: max-content; }
   .lm-door, .lm-spot, .lm-vary { color: #000; }
   .lm-door { background: #ef5f5f; } .lm-spot { background: #f5e15a; } .lm-vary { background: #5fd7d7; }
