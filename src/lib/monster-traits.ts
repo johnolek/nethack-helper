@@ -212,39 +212,3 @@ export function statBars(monster: Monster): StatBar[] {
     },
   ];
 }
-
-/** A run of a stat bar's text drawn one way */
-export interface BarRun {
-  text: string;
-  /** Inside the filled part, so drawn in inverse video */
-  filled: boolean;
-  /** Starts at the reference mark */
-  marked: boolean;
-}
-
-// A bar too long to leave room after it keeps the value inside its end
-function valueStart(bar: StatBar, filledWidth: number, width: number): number {
-  const afterBar = Math.max(bar.label.length, filledWidth) + 1;
-  if (afterBar + bar.value.length <= width) return afterBar;
-  return filledWidth - bar.value.length;
-}
-
-/**
- * A stat as one line of text in inverse video up to its value, the way the game's
- * hitpointbar option draws HP on the status line.
- */
-export function barRuns(bar: StatBar, width: number): BarRun[] {
-  const filledWidth = Math.round(bar.fill * width);
-  const start = valueStart(bar, filledWidth, width);
-  const text = (bar.label + " ".repeat(start - bar.label.length) + bar.value).padEnd(width);
-  const markAt = bar.mark === undefined ? null : Math.round(bar.mark * width);
-  const cuts = [0, filledWidth, width, ...(markAt === null ? [] : [markAt, markAt + 1])].sort((a, b) => a - b);
-  const runs: BarRun[] = [];
-  for (let i = 0; i + 1 < cuts.length; i++) {
-    const from = cuts[i];
-    const to = cuts[i + 1];
-    if (to === from) continue;
-    runs.push({ text: text.slice(from, to), filled: from < filledWidth, marked: from === markAt });
-  }
-  return runs;
-}

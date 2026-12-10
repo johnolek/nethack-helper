@@ -3,7 +3,7 @@ import { attackEffects, attackText, damagePerTurn, damageText } from "./monster-
 import { corpseText, giftChance, corpseGifts } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
-import { barRuns, ignoresElbereth } from "./monster-traits";
+import { ignoresElbereth } from "./monster-traits";
 import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
 
 function monster(slug: string) {
@@ -61,12 +61,4 @@ test("a dog is tamed with food, a shopkeeper with nothing", () => {
 test("a minotaur ignores Elbereth", () => {
   expect(ignoresElbereth(monster("minotaur"))).toBe(true);
   expect(ignoresElbereth(monster("soldier-ant"))).toBe(false);
-});
-
-test("a stat bar is filled up to its value, with the value after the fill", () => {
-  const bar = { icon: "run" as const, label: "Speed", value: "12", fill: 0.5, tip: "" };
-  expect(barRuns(bar, 10)).toEqual([
-    { text: "Speed", filled: true, marked: false },
-    { text: " 12  ", filled: false, marked: false },
-  ]);
 });

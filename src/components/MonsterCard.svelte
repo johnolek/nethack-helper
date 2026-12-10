@@ -4,7 +4,7 @@
   import { attackEffects, damageText } from "../lib/monster-attacks";
   import { damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
-  import { barRuns, cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { colorClass, displayName, encyclopediaText, monsterHref, symbolText, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
@@ -17,9 +17,6 @@
 
   let { monster, small = false }: Props = $props();
 
-  // How many characters wide the stat bars are
-  const BAR_WIDTH = 32;
-  const SMALL_BAR_WIDTH = 18;
   // A name longer than this is cut off, so the whole of it goes in a tooltip
   const LONGEST_NAME = 20;
   const LONGEST_SMALL_NAME = 13;
@@ -58,11 +55,13 @@
   >
 {/snippet}
 
-{#snippet bars(width: number)}
+{#snippet bars()}
   {#each statBars(monster) as bar}
     <svelte:element this={tipTag} type={tipType} class="mc-bar" data-tip={bar.tip}
-      ><Icon name={bar.icon} /><span class="mc-bar-text"
-        >{#each barRuns(bar, width) as run}<span class={{ mark: run.marked, inv: run.filled }}>{run.text}</span>{/each}</span
+      ><Icon name={bar.icon} /><span class="mc-bar-label">{bar.label}</span><span class="mc-bar-value">{bar.value}</span
+      ><span class="mc-bar-track"
+        ><span class="mc-bar-fill" style:width="{bar.fill * 100}%"></span
+        >{#if bar.mark !== undefined}<span class="mc-bar-mark" style:left="{bar.mark * 100}%"></span>{/if}</span
       ></svelte:element
     >
   {/each}
@@ -91,7 +90,7 @@
       <span class="mc-sym {colorClass(monster.color)}" data-tip="{capitalize(monster.kind)}. {symbolTip(monster)}">{symbolText(monster.symbol)}</span>
       {@render damageAndHp()}
     </span>
-    <span class="mc-stats">{@render bars(SMALL_BAR_WIDTH)}</span>
+    <span class="mc-stats">{@render bars()}</span>
     {@render badgeRow(badges)}
   </a>
 {:else}
@@ -108,7 +107,7 @@
     </div>
     <div class="mc-damage-hp">{@render damageAndHp()}</div>
     <div class="mc-stats">
-      {@render bars(BAR_WIDTH)}
+      {@render bars()}
       <button type="button" class="mc-elbereth" data-tip={scaredByElbereth ? "Elbereth scares it while you stand on the engraving." : "Elbereth does not scare it."}
         ><Icon name="writing-sign" />Elbereth<b class={scaredByElbereth ? "c-green" : "c-red"}>{scaredByElbereth ? "scares it" : "ignores it"}</b></button
       >
@@ -160,14 +159,15 @@
   .mc-damage-hp b { font-size: 1.3rem; line-height: 1.15; color: var(--hi); white-space: nowrap; }
   .mc-damage-hp small { font-size: 0.7rem; color: var(--mute); }
 
-  /* stats drawn like the game's hitpointbar: inverse video up to the value */
   .mc-stats { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; line-height: 1.55; }
   .mc-bar { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
   .mc-bar > :global(.ic), .mc-elbereth :global(.ic) { color: var(--mute); }
-  .mc-bar-text { white-space: pre; }
-  .mc-bar-text .inv { background: var(--ink); color: var(--bg); }
-  .mc-bar-text .mark { border-left: 1px solid var(--mute); margin-left: -1px; }
-  .mc-bar-text .mark.inv { border-left: 2px solid var(--bg); margin-left: -2px; }
+  .mc-bar-label { flex: none; width: 5ch; }
+  .mc-bar-value { flex: none; width: 4ch; text-align: right; color: var(--hi); }
+  .mc-bar-track { flex: 1; position: relative; height: 1em; padding: 1px; border: 1px solid var(--rule-hi); }
+  .mc-bar-fill { display: block; height: 100%; background: var(--ink); }
+  /* a mark the height of the track would not show on a filled bar */
+  .mc-bar-mark { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--hi); }
   .mc-elbereth { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-top: 0.25rem; color: var(--mute); }
   .mc-gen { display: flex; align-items: center; width: 100%; margin-top: 0.15rem; padding-left: 1.5rem; color: var(--mute); }
   .mc-gen b { color: var(--b); }
