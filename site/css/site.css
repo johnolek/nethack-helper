@@ -148,7 +148,7 @@ kbd { border: 1px solid var(--rule-hi); padding: 0 0.3em; color: var(--hi); whit
 
 /* a level map: js/levelmap.js */
 main > .prose:has(.levelmap) { max-width: none; }
-.prose > .levelmap { max-width: none; margin: 1rem 0 1.3rem; }
+.prose > .levelmap, .tabbed > section > .levelmap { max-width: none; margin: 1rem 0 1.3rem; }
 .levelmap [hidden] { display: none; }
 .lm-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
 .lm-bar .btn[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
@@ -246,9 +246,15 @@ button.x:hover { color: var(--hi); }
 
 /* tabs on Identify and Items: one class at a time */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1.6rem; font: 0.86rem/1.5 var(--mono); }
-.tabs a { display: inline-flex; gap: 0.6ch; padding: 0.2rem 0.6rem; border: 1px solid var(--rule-hi); color: var(--ink); text-decoration: none; }
-.tabs a:hover { border-color: var(--hi); color: var(--hi); }
-.tabs a[aria-current="page"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
+.tabs a, .tabs button { display: inline-flex; gap: 0.6ch; padding: 0.2rem 0.6rem; border: 1px solid var(--rule-hi); color: var(--ink); text-decoration: none; }
+.tabs button { background: none; border-radius: 0; cursor: pointer; font: inherit; }
+.tabs a:hover, .tabs button:hover { border-color: var(--hi); color: var(--hi); }
+.tabs a[aria-current="page"], .tabs button[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
+/* panels switched in place (js/core.js NH.widgets.tabs); the tab names the panel, so its heading only prints */
+.prose > .tabbed { max-width: none; }
+.tabbed > .tabs { margin-bottom: 0.8rem; }
+.tabbed > section > * { max-width: 42rem; }
+.tabbed > section > h4:first-child { display: none; }
 .tabs a[aria-current="page"] .g { color: inherit; }
 
 /* ---------------------------------------------------------------- tooltip */
@@ -536,6 +542,7 @@ h3.branch { margin: 1.8rem 0 0.2rem; padding: 0 0.5rem; background: var(--sel-bg
 }
 @media print {
   #side, .filterbar, .calc, .tabs, .search-bar { display: none; }
+  .tabbed > section[hidden], .tabbed > section > h4:first-child { display: block; }
   body { display: block; }
 }
 

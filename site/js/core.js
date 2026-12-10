@@ -433,6 +433,23 @@
     });
   };
 
+  /* <div data-ui="tabs"> holding <section data-tab="Name"> panels: one panel shows at a time. */
+  NH.widgets.tabs = function (el) {
+    var panels = Array.prototype.slice.call(el.children);
+    var buttons = panels.map(function (panel) {
+      return h('button', { type: 'button', onclick: function () { show(panel); } }, panel.getAttribute('data-tab'));
+    });
+    function show(shown) {
+      panels.forEach(function (panel, i) {
+        panel.hidden = panel !== shown;
+        buttons[i].setAttribute('aria-pressed', String(panel === shown));
+      });
+    }
+    el.className = 'tabbed';
+    el.insertBefore(h('div', { class: 'tabs', role: 'group', 'aria-label': el.getAttribute('data-label') }, buttons), el.firstChild);
+    show(panels[0]);
+  };
+
   // ---------------------------------------------------------------- content --
   /* Pages written by hand live in pages/*.js as NH.addContent(key, {...}). */
   NH.content = NH.content || {};

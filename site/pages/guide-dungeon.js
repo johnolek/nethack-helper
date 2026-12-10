@@ -137,10 +137,15 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>Three layouts: the Gnome King's Wine Cellar, the Catacombs, the Mimic of the Mines.</li>
 </ul>
 <p class="src">Mines' End · dat/minend-2.lua luckstone · dat/minend-3.lua luckstone</p>
+<div data-ui="tabs" data-label="Mines' End layouts">
+<section data-tab="Gnome King's Wine Cellar">
 <h4>Gnome King's Wine Cellar</h4>
 <div data-ui="levelmap" data-level="minend-2" data-label="Map of the Gnome King's Wine Cellar with the secret doors, the treasure, the wine cellar and the squares that change marked"></div>
 <p class="src">dat/minend-2.lua Gnome King's wine cellar</p>
+</section>
+<section data-tab="Catacombs">
 <h4>Catacombs</h4>
+<div data-ui="levelmap" data-level="minend-3" data-label="Map of the Catacombs with the five secret doors and three luckstone spots marked"></div>
 <ul>
 <li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors 1 and 2 on the map.</li>
 <li>Everything outside that room is a dark maze of narrow passages, with a few small rooms and two fountains.</li>
@@ -159,9 +164,11 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 <li>The level&rsquo;s random gems can also include gray stones, a loadstone among them.</li>
 <li>7 random traps. At this depth one can be a polymorph trap (see Polymorph traps under How fast it gets harder).</li>
 </ul>
-<div data-ui="levelmap" data-level="minend-3" data-label="Map of the Catacombs with the five secret doors and three luckstone spots marked"></div>
 <p class="src">Catacombs · dat/minend-3.lua · src/sp_lev.c sel_set_door() · src/teleport.c level_tele_trap() · src/teleport.c random_teleport_level() · include/objects.h ROCK("luckstone"</p>
+</section>
+<section data-tab="Mimic of the Mines">
 <h4>Mimic of the Mines</h4>
+<div data-ui="levelmap" data-level="minend-1" data-label="Map of the Mimic of the Mines with the seven secret doors and seven niches marked"></div>
 <ul>
 <li>The level:
 <ul>
@@ -197,8 +204,9 @@ NH.addContent("guide/dungeon", { title: "The dungeon", route: "guide/dungeon", s
 </ul></li>
 <li>Touching a mimic sticks you to it.</li>
 </ul>
-<div data-ui="levelmap" data-level="minend-1" data-label="Map of the Mimic of the Mines with the seven secret doors and seven niches marked"></div>
 <p class="src">dat/minend-1.lua Mimic of the Mines · src/dokick.c really_kick_object() · src/detect.c dosearch0() · src/detect.c mfind0()</p>
+</section>
+</div>
 
 <h2>Sokoban</h2>
 <p>A side branch named after the Japanese box-pushing puzzle game.</p>
