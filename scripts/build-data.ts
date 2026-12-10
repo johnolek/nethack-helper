@@ -944,7 +944,7 @@ function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monster
 
   return roleRows(nethackDirectory).map((row) => {
     const [
-      name, rank, lgod, ngod, cgod, filecode, homebase, intermed, , petnum, ldrnum, guardnum, neminum,
+      name, rank, lgod, ngod, cgod, filecode, homebase, intermed, mnum, petnum, ldrnum, guardnum, neminum,
       enemy1num, enemy2num, enemy1sym, enemy2sym, questarti, allow, , , hpadv, , , ,
       spelbase, spelheal, spelshld, spelarmr, spelstat, spelspec, spelsbon,
     ] = row;
@@ -962,6 +962,7 @@ function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monster
       name: roleName,
       female: cString(name[1]),
       code: requiredString(filecode, `code of ${roleName}`),
+      monster: required(named(mnum), `monster of ${roleName}`),
       ranks: rank.map(([title, femaleTitle]) => ({
         title: requiredString(title, `rank title of ${roleName}`),
         femaleTitle: cString(femaleTitle),

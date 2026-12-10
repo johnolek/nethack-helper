@@ -112,6 +112,8 @@ export interface Role {
   female: string | null;
   /** The three-letter code, such as Val */
   code: string;
+  /** The name of the monster a hero of this role is, such as cave dweller */
+  monster: string;
   ranks: { title: string; femaleTitle: string | null }[];
   gods: { alignment: string; name: string | null; goddess: boolean }[];
   races: string[];

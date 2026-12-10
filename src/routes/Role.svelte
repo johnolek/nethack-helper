@@ -5,6 +5,7 @@
   import ItemName from "../components/ItemName.svelte";
   import PageTitle from "../components/PageTitle.svelte";
   import Sources from "../components/Sources.svelte";
+  import Tile from "../components/Tile.svelte";
   import { STARTING_KIT_EXTRAS } from "../data/starting-kit-extras";
   import { monsterByName, monsterHref } from "../lib/monsters";
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
@@ -29,6 +30,7 @@
 
   const role = $derived(roleBySlug(slug));
   const notes = $derived(role ? roleNotes(role) : null);
+  const monster = $derived(role ? monsterByName(role.monster) : null);
 
   function kitObject(kitItem: KitItem): Item | null {
     const object = OBJECTS.find((candidate) => candidate.id === kitItem.id);
@@ -96,7 +98,10 @@
   {@const quest = role.quest}
   {@const extras = STARTING_KIT_EXTRAS[role.name] ?? []}
   <PageTitle title={role.name} />
-  <h1><span class="g c-white" aria-hidden="true">@</span>{role.name}{role.female ? ` / ${role.female}` : ""}</h1>
+  <h1 class="role-heading">
+    {#if monster}<Tile tile={monster.tile} size={48} /><Tile tile={monster.tile + 1} size={48} />{/if}
+    {role.name}{role.female ? ` / ${role.female}` : ""}
+  </h1>
   {#if notes?.summary}<p class="intro">{notes.summary}</p>{/if}
   <Contents />
   <div class="prose">
@@ -257,6 +262,8 @@
 {/if}
 
 <style>
+  .role-heading { display: flex; align-items: center; gap: 0.6rem; }
+  .role-heading :global(.tile) { background-color: #000; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.6rem; max-width: 42rem; }
   .skills table { margin: 0.4rem 0 1rem; }
   table.kit { margin-bottom: 0.6rem; }
