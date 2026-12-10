@@ -27,24 +27,14 @@
       <div class="table-wrap">
         <table style="max-width:26rem">
           <thead>
-            <tr><th class="num">Level</th><th class="num">Base price</th><th class="num">Chance to backfire</th><th></th></tr>
+            <tr><th class="num">Level</th><th class="num">Base price</th><th class="num">Chance to backfire</th></tr>
           </thead>
           <tbody>
             {#each SPELL_LEVELS as spellLevel}
-              {@const chance = backfireChance(spellLevel)}
               <tr>
                 <td class="num">{spellLevel}</td>
                 <td class="num">{spellLevel * 100}</td>
-                <td class="num">{chance}%</td>
-                <td>
-                  {#if chance === 0}
-                    <span class="tag good">safe</span>
-                  {:else if chance <= 20}
-                    <span class="tag care">risky</span>
-                  {:else}
-                    <span class="tag bad">leave it</span>
-                  {/if}
-                </td>
+                <td class="num">{backfireChance(spellLevel)}%</td>
               </tr>
             {/each}
           </tbody>

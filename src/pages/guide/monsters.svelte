@@ -9,7 +9,7 @@
 
 <GuidePage {title} glyph="d" color="red">
 <h2>Reading a monster card</h2>
-<p>Every monster has a card on the <a href="#/monsters">Monsters</a> page. Its own page adds hit points by level, each attack, eating it and taming it.</p>
+<p>Every monster has a card on the <a href="#/monsters">Monsters</a> page. Its own page adds each attack, eating it and taming it.</p>
 <ul>
 <li><strong>Circle:</strong> its level.
 <ul>

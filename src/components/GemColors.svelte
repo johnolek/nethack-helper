@@ -30,7 +30,7 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Colour</th><th>Real gems of that colour</th><th class="num">Chance it is glass</th></tr>
+        <tr><th>Color</th><th>Real gems of that color</th><th class="num">Chance it is glass</th></tr>
       </thead>
       <tbody>
         {#each colors() as { color, gems, glassChance }}
@@ -40,7 +40,7 @@
               <span class="chips">
                 {#each gems as gem}
                   {@const hard = gem.mohs! >= HARD_MOHS}
-                  <span class={["chip", { good: hard }]}>{gem.name}<small class="mute">{gem.cost} zm{hard ? ", hard" : ""}</small></span>
+                  <span class="chip">{gem.name}<small class="mute">{gem.cost} zm{hard ? ", hard" : ""}</small></span>
                 {/each}
               </span>
             </td>
