@@ -96,8 +96,8 @@
         {#if matches.length > 1}
           <p class="mute">
             {mode === "sell"
-              ? "Two groups fit. A shopkeeper either always offers the lower price or never does."
-              : "Two groups fit. The one-third markup is fixed per item. Another item of the same kind can differ."}
+              ? "More than one group fits. A shopkeeper either always offers the lower price or never does."
+              : "More than one group fits. The one-third markup is fixed per item. Another item of the same kind can differ."}
           </p>
         {/if}
       {/if}

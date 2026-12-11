@@ -3,7 +3,7 @@
   import { charismaBand } from "../lib/shop-prices";
 </script>
 
-<label title="Wearing a dunce cap, a Tourist below XL15, or a Hawaiian shirt or T-shirt with nothing over it"
+<label data-tip="A Tourist below experience level 15, or anyone wearing a dunce cap or a shirt with nothing over it"
   ><input
     type="checkbox"
     checked={priceSettings.sucker}

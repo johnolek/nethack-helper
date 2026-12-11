@@ -100,7 +100,7 @@
 <tr><td><kbd>p</kbd></td><td>Pay a shopkeeper.</td></tr>
 <tr><td><code>#name</code> <kbd>M-n</kbd> or <kbd>C</kbd></td><td>Name a monster, an individual item or an object type, or annotate the current level.</td></tr>
 <tr><td><code>#adjust</code> <kbd>M-a</kbd></td><td>Change an item's inventory letter, or merge and split stacks.</td></tr>
-<tr><td><code>#dip</code> <kbd>M-d</kbd></td><td>Dip an item into a potion, fountain or pool.<a href="#/items/potion">Potions</a> lists what dipping does.</td></tr>
+<tr><td><code>#dip</code> <kbd>M-d</kbd></td><td>Dip an item into a potion, fountain or pool. <a href="#/items/potion">Potions</a> lists what dipping does.</td></tr>
 <tr><td><code>#loot</code> <kbd>M-l</kbd></td><td>Open a box or chest on the floor.</td></tr>
 <tr><td><code>#tip</code> <kbd>M-T</kbd></td><td>Tip out a container's contents.</td></tr>
 <tr><td><code>#force</code> <kbd>M-f</kbd></td><td>Force the lock of a box on the floor with your wielded weapon. A blade pries it and can break. A blunt weapon bashes it and destroys the box 1 in 3.</td></tr>
