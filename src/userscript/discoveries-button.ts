@@ -1,9 +1,9 @@
 // The discoveries list (the \ command) gets a button when it has an unidentified line with a price.
 // The button writes under each such line what it can still be.
-import type { Hero, LineOdds, PossibleType, Shopper } from "../api/discoveries";
+import type { LineOdds, PossibleType } from "../api/discoveries";
+import { discoveriesDialog, lineElements, listText } from "./discoveries-list";
+import { discoveriesApi, hero, type DiscoveriesApi } from "./hero";
 import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL, watchPage } from "./shared";
-
-type DiscoveriesApi = typeof import("../api/discoveries");
 
 const COPY = {
   button: "Analyze items",
@@ -31,60 +31,7 @@ a.${ADDED}-row:hover { text-decoration: underline; }
 ${FADE_KEYFRAMES}
 `;
 
-/** Every NetHack text window is a .text-dialog. The discoveries list is told apart by its first line. */
-function discoveriesDialog(): HTMLElement | null {
-  for (const dialog of document.querySelectorAll<HTMLElement>(".dialog.text-dialog")) {
-    const firstLine = dialog.querySelector(".text-body > div");
-    if (firstLine?.textContent?.startsWith("Discoveries,")) return dialog;
-  }
-  return null;
-}
-
-function lineElements(dialog: HTMLElement): HTMLElement[] {
-  return [...dialog.querySelectorAll<HTMLElement>(".text-body > div")];
-}
-
-function listText(lines: HTMLElement[]): string {
-  return lines.map((line) => line.textContent ?? "").join("\n");
-}
-
-/** A number from the status panel, by its label there: "Ch" or "XL" */
-function statusNumber(label: string): number | null {
-  for (const stat of document.querySelectorAll(".stats .stat")) {
-    const labelElement = stat.querySelector(".stat-label");
-    const labelText = labelElement?.textContent ?? "";
-    if (labelText.trim() !== label) continue;
-    const valueElement = stat.querySelector(".stat-value");
-    const valueText = valueElement?.textContent ?? "";
-    const value = Number.parseInt(valueText, 10);
-    return Number.isNaN(value) ? null : value;
-  }
-  return null;
-}
-
-/** The last word of the status panel's "Neutral human wizard" */
-function roleName(): string {
-  const summaryElement = document.querySelector(".stats .stats-sub");
-  const summary = summaryElement?.textContent ?? "";
-  const words = summary.trim().split(" ");
-  return words[words.length - 1];
-}
-
-function wornLines(): string[] {
-  const inventoryLines = [...document.querySelectorAll(".inventory .inv-item .inv-text")];
-  const texts = inventoryLines.map((line) => line.textContent ?? "");
-  return texts.filter((text) => text.includes("(being worn)"));
-}
-
-function shopper(): Shopper {
-  return { role: roleName(), level: statusNumber("XL"), worn: wornLines() };
-}
-
-function hero(api: DiscoveriesApi): Hero {
-  return { charisma: statusNumber("Ch"), sucker: api.chargedAsSucker(shopper()) };
-}
-
-function shareText(share: number): string {
+export function shareText(share: number): string {
   const percent = Math.round(share * 100);
   return percent < 1 ? COPY.underOnePercent : `${percent}%`;
 }
@@ -107,7 +54,7 @@ function typeRow(type: PossibleType, odds: LineOdds): HTMLAnchorElement {
 }
 
 /** A line with every price left out says nothing */
-function leftOutText(odds: LineOdds): string | null {
+export function leftOutText(odds: Pick<LineOdds, "leftOut" | "sell">): string | null {
   if (odds.leftOut === "noSell") return COPY.ignoredSell;
   if (odds.leftOut === "lowSell" && odds.sell) return COPY.onlyUsedSell(odds.sell.max);
   return null;
@@ -136,12 +83,8 @@ function showError(button: HTMLButtonElement): void {
   button.before(error);
 }
 
-function discoveriesApi(): Promise<DiscoveriesApi> {
-  return import(`${SITE_URL}/api/discoveries.js`);
-}
-
 function allOdds(api: DiscoveriesApi, dialog: HTMLElement): LineOdds[] {
-  return api.discoveryOdds(listText(lineElements(dialog)), hero(api));
+  return api.discoveryOdds(listText(dialog), hero(api));
 }
 
 async function analyze(dialog: HTMLElement, button: HTMLButtonElement): Promise<void> {

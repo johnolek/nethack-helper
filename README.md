@@ -31,13 +31,20 @@ It also underlines each monster's name in the message feed. Clicking a name open
 monster's page from this site in a frame over the game. Escape, the Close button or a
 click outside the frame closes it, and the game gets no keys while it is open.
 
+Each unidentified item in the inventory sidebar gets a `?` button. Clicking it opens a
+window over the game that lists the types the item can be, most likely first, each with
+its chance, its base price and a line about it, linked to its page here. For each click
+the script runs the game's Discoveries command from the Info menu with the menu and the
+list hidden, reads the list and closes it. That takes no game time. The button does
+nothing while the game is waiting for an answer to something else.
+
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
 the script a higher `@version`, taken from the build's time.
 
 The script reads the hero's Charisma, role and experience level from the status panel and
 the worn items from the inventory sidebar, then imports `api/discoveries.js` from this
-site. That module exports two functions:
+site. That module exports four functions:
 
 - `chargedAsSucker({ role, level, worn })` returns whether shopkeepers charge a third
   more. `worn` holds the inventory line of each worn item.
@@ -50,6 +57,15 @@ site. That module exports two functions:
   names the prices that fit no type and were set aside: `lowSell` kept only `sell.max`,
   `noSell` kept the buy price, `nothing` kept no price. A `charisma` of `null` works the
   Charisma out from the identified lines.
+- `isUnidentified(inventoryLine)` returns whether a line of the inventory is an
+  unidentified item whose look more than one type can have.
+- `itemOdds(inventoryLine, listText, { charisma, sucker })` returns what that item can
+  be as `{ types, buy, sell, leftOut }`, priced or not. `listText` is the discoveries
+  list, which holds the identified types and the prices. Each of `types` also has `cost`,
+  the base price, and `note`, the first line of the type's note here. `buy` and `sell`
+  are the quoted prices as `{ min, max }`, or `null`. It returns `null` when
+  `isUnidentified` is false, and when the hero's own name for the item's type is on no
+  line of the list or on more than one.
 
 For the message feed the script imports `api/names.js`, which exports one function:
 
