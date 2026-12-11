@@ -15,80 +15,78 @@
 
 <h2>The Gnomish Mines</h2>
 <ul>
-<li>Entrance: a second down staircase on level 2, 3 or 4.</li>
-<li>8 or 9 levels deep.</li>
-<li>Open caves with no corridors.</li>
+<li>The entrance is a second down staircase on dungeon level 2, 3 or 4.</li>
+<li>The Mines are 8 or 9 levels deep.</li>
+<li>Their levels are open caves with no corridors.</li>
 </ul>
 <h3>Each ordinary Mines level</h3>
 <ul>
-<li>Lit or dark with equal chance.</li>
-<li>6 to 8 gnomes, a gnome lord, 2 dwarves.</li>
-<li>3 more random monsters from the gnome (<span class="g c-brown">G</span>) or dwarf (<span class="g c-red">h</span>) classes.</li>
+<li>The level is lit 50% of the time and dark the rest.</li>
+<li>It starts with 6 to 8 gnomes, a gnome lord and 2 dwarves.</li>
+<li>It also starts with 3 random monsters from the gnome (<span class="g c-brown">G</span>) or dwarf (<span class="g c-red">h</span>) classes.</li>
 </ul>
 <h3>Peacefulness of gnomes, dwarves and hobbits</h3>
 <ul>
-<li>Gnome or dwarf hero: all gnomes and dwarves peaceful.</li>
-<li>Other heroes: hostile unless it shares your alignment.</li>
+<li>When you are a gnome or a dwarf, all gnomes and dwarves are peaceful.</li>
+<li>Otherwise each one is hostile unless it shares your alignment.</li>
 <li>Gnomes are neutral. Dwarves and hobbits are lawful.</li>
-<li>Same alignment, still hostile: gnome half the time, dwarf 1 time in 6.</li>
+<li>A gnome that shares your alignment is still hostile 50% of the time, and a dwarf 17% of the time.</li>
 </ul>
 <h3>What dwarves carry</h3>
 <ul>
-<li>One dwarf in 4: a dwarvish iron helm ("hard hat"), a short sword, and either a mattock or an axe or spear with a shield.</li>
-<li>Of the others, 1 in 3: a pick-axe.</li>
-<li>Overall: pick-axe 1 dwarf in 4, mattock 1 in 8.</li>
+<li>25% of dwarves carry a dwarvish iron helm ("hard hat"), a short sword, and either a mattock or an axe or spear with a shield.</li>
+<li>33% of the other dwarves carry a pick-axe.</li>
+<li>Overall, 25% of dwarves carry a pick-axe and 13% carry a mattock.</li>
 </ul>
 <p class="src">dat/minefill.lua · src/sp_lev.c case LVLINIT_MINES: · src/makemon.c peace_minded() · src/makemon.c m_initweap()</p>
 <h2>Minetown</h2>
 <ul>
-<li>The third or fourth level of the Mines: dungeon level 5 to 8.</li>
-<li>One of 7 layouts. Six have shops and a temple with a priest. The seventh is Orcish Town.</li>
-<li>The temple priest sells protection; see <a href="#/guide/dungeon/buying-protection">Buying protection</a>.</li>
-<li>Items dropped on the temple altar show whether they are cursed; see <a href="#/guide/dungeon/altars">Altars</a>.</li>
+<li>Minetown is the third or fourth level of the Mines, on dungeon level 5 to 8.</li>
+<li>It has one of 7 layouts. Six have shops and a temple with a priest. The seventh is Orcish Town.</li>
+<li>The temple priest sells protection. See <a href="#/guide/dungeon/buying-protection">Buying protection</a>.</li>
+<li>Items dropped on the temple altar show whether they are cursed. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 </ul>
 <h3>Bustling Town</h3>
 <ul>
-<li>The only layout with trees: two, beside one of its fountains. Ordinary Mines levels have none.</li>
-<li>A candle shop, a tool shop, a general store, a food shop and a temple.</li>
-<li>Placed peaceful: 2 gnomes, 2 dwarves, a hobbit, a goblin, a kobold and a dog.</li>
-<li>Its other 8 gnomes, 3 gnome lords and 3 dwarves follow the usual peacefulness rule.</li>
+<li>Bustling Town is the only layout with trees. It has two, beside one of its fountains. Ordinary Mines levels have none.</li>
+<li>It has a candle shop, a tool shop, a general store, a food shop and a temple.</li>
+<li>It starts with 2 gnomes, 2 dwarves, a hobbit, a goblin, a kobold and a dog that are all peaceful.</li>
+<li>Its other 8 gnomes, 3 gnome lords and 3 dwarves follow the rule in <a href="#/guide/special-levels/peacefulness-of-gnomes-dwarves-and-hobbits">Peacefulness of gnomes, dwarves and hobbits</a>.</li>
 </ul>
 <h3>Other layouts</h3>
 <ul>
 <li>Only the Watch, the shopkeepers and the priest start peaceful.</li>
-<li>Gnomes and dwarves follow the usual peacefulness rule.</li>
-<li>Town Square, Alley Town, College Town and Bazaar Town are one big walled town with ordinary rooms placed around it. The up and down stairs are each in one of those outer rooms, joined to the rest by corridors. Arriving by stairs puts you in a small closed room, not in the town.</li>
-<li>Each door of those rooms is secret 1 time in 8. A room whose walls show no doorway has secret doors; searching beside the wall finds them.</li>
+<li>Gnomes and dwarves follow the rule in <a href="#/guide/special-levels/peacefulness-of-gnomes-dwarves-and-hobbits">Peacefulness of gnomes, dwarves and hobbits</a>.</li>
+<li>Town Square, Alley Town, College Town and Bazaar Town are one big walled town with ordinary rooms placed around it. The up and down stairs are each in one of those outer rooms, joined to the rest by corridors.</li>
+<li>Each door of those rooms is secret 13% of the time. A room whose walls show no doorway has secret doors. Searching beside the wall finds them.</li>
 </ul>
 <h3>Orcish Town</h3>
 <ul>
-<li>The town after orcs sacked it.</li>
-<li>The shopkeepers are dead.</li>
-<li>No priest.</li>
-<li>The altar is unaligned.</li>
+<li>Orcish Town is the town after orcs sacked it.</li>
+<li>The shopkeepers are dead, there is no priest and the altar is unaligned.</li>
 <li>Hostile orcs fill the level.</li>
 </ul>
 <p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua · dat/minetn-4.lua · src/mklev.c dodoor()</p>
 <h3>The Watch</h3>
 <ul>
-<li>Digging into a town door, wall, fountain or tree: a warning, then an arrest.</li>
-<li>Zapping digging at one: arrest at once.</li>
-<li>Attacking a peaceful monster where a watchman can see you: <span class="msg">Halt!  You're under arrest!</span></li>
+<li>Digging into a town door, wall, fountain or tree brings a warning the first time and an arrest the next.</li>
+<li>A zap of digging at one brings an arrest at once.</li>
+<li>Attacking a peaceful monster where a watchman can see you brings <span class="msg">Halt!  You're under arrest!</span></li>
 <li>Killing hostile gnomes and dwarves gets no reaction.</li>
 <li>The knock spell and a wand of opening unlock doors with no reaction.</li>
 </ul>
 <h4>Picking a door's lock while a peaceful watchman can see you</h4>
 <ul>
 <li>A lock pick, a credit card and a key all count.</li>
-<li>Each turn he notices 1 time in 3.</li>
-<li>First time for that door: <span class="msg">Hey, stop picking that lock!</span></li>
-<li>Next time: he arrests you and the whole Watch turns hostile.</li>
+<li>Each turn he notices 33% of the time.</li>
+<li>The first time he notices at that door he says <span class="msg">Hey, stop picking that lock!</span></li>
+<li>The next time he arrests you and the whole Watch turns hostile.</li>
 <li>Locking a door draws no warning.</li>
 </ul>
 <h4>Kicking a door with a watchman in view</h4>
 <ul>
-<li>Door breaks open: arrest at once.</li>
-<li>Door stays shut: <span class="msg">Hey, stop damaging that door!</span> the first time, an arrest the next.</li>
+<li>A door that breaks open brings an arrest at once.</li>
+<li>A door that stays shut brings <span class="msg">Hey, stop damaging that door!</span> the first time and an arrest the next.</li>
 </ul>
 <p class="src">src/monmove.c watch_on_duty() · src/dokick.c watchman_door_damage() · src/dig.c watch_dig() · src/mon.c peacefuls_respond()</p>
 <h3>Maps of Minetown</h3>
@@ -112,8 +110,8 @@
 </Tabs>
 <h2>Mines' End</h2>
 <ul>
-<li>The bottom level of the Mines. It holds a luckstone.</li>
-<li>Three layouts: the Gnome King's Wine Cellar, the Catacombs, the Mimic of the Mines.</li>
+<li>Mines' End is the bottom level of the Mines. It holds a luckstone.</li>
+<li>It has three layouts: the Gnome King's Wine Cellar, the Catacombs and the Mimic of the Mines.</li>
 </ul>
 <p class="src">Mines' End · dat/minend-2.lua luckstone · dat/minend-3.lua luckstone</p>
 <Tabs label="Mines' End layouts">
@@ -129,17 +127,15 @@
 <li>You arrive by the up stairs in the middle of a small lit room, 9 squares by 5. Its only exits are secret doors 1 and 2 on the map.</li>
 <li>Everything outside that room is a dark maze of narrow passages, with a few small rooms and two fountains.</li>
 <li>Magic mapping does not work here.</li>
-<li>Placed monsters: 5 mummies, an ettin mummy, 5 zombies, 2 vampires and 4 floating eyes, plus the level's ordinary random monsters.</li>
-<li>Loot: 2 diamonds, 3 emeralds, 2 rubies, 2 amethysts and 7 random gems or glass; 5 scrolls, 4 spellbooks and 3 random objects.</li>
+<li>The level starts with 5 mummies, an ettin mummy, 5 zombies, 2 vampires and 4 floating eyes, plus its ordinary random monsters.</li>
+<li>Its loot is 2 diamonds, 3 emeralds, 2 rubies, 2 amethysts, 7 random gems or glass, 5 scrolls, 4 spellbooks and 3 random objects.</li>
 <li>The luckstone and a flint stone sit at two of three spots: the niches at A and C at one end of the level, or the small room at B at the other end. Each of those two spots also has a level teleporter. All three spots are behind secret doors: A behind 5, C behind 4, B behind 3.</li>
-<li>5 secret doors in all; every other wall in the fixed rooms is solid.</li>
-<li>Stepping onto a stone's spot fires its level teleporter before you can pick anything up. The trap is then gone, so the stone is there to collect when you come back.
-<ul>
-<li>Where it sends you: 1 time in 5, a random spot on this same level. Otherwise a random level from Dlvl 1 up to the one above this. You are confused for a few turns afterwards.</li>
-<li>Magic resistance stops it (<span class="msg">You feel a wrenching sensation.</span>), but then the trap stays.</li>
+<li>There are 5 secret doors in all. Every other wall in the fixed rooms is solid.</li>
+<li>Stepping onto a stone's spot fires its level teleporter before you can pick anything up. The trap is then gone.</li>
+<li>20% of the time the teleporter does nothing more than <span class="msg">You shudder for a moment.</span> Otherwise it sends you to a random level from dungeon level 1 up to the one above this one. You are confused for a few turns afterward.</li>
+<li>Magic resistance stops the teleporter with <span class="msg">You feel a wrenching sensation.</span> The trap then stays.</li>
 <li>Teleport control lets you pick the level.</li>
-</ul></li>
-<li>The luckstone and the flint look alike (gray stones) and both weigh 10, so the kick test can&rsquo;t tell them apart. A shopkeeper can: a luckstone&rsquo;s base price is 60, a flint&rsquo;s is 1. The game gives no message when you pick up the luckstone.</li>
+<li>The luckstone and the flint are both gray stones that weigh 10, and both slide when kicked. A shop&rsquo;s price tells them apart: a luckstone&rsquo;s base price is 60 and a flint&rsquo;s is 1. The game gives no message when you pick up the luckstone.</li>
 <li>The level&rsquo;s random gems can also include gray stones, a loadstone among them.</li>
 <li>7 random traps. At this depth one can be a polymorph trap. See <a href="#/guide/traps/polymorph-traps">Polymorph traps</a>.</li>
 </ul>
@@ -149,38 +145,19 @@
 <h4>Mimic of the Mines</h4>
 <LevelMap level="minend-1" label="Map of the Mimic of the Mines with the seven secret doors and seven niches marked" />
 <ul>
-<li>The level:
-<ul>
 <li>Small closets ("niches") sit behind locked secret doors that look like ordinary wall.</li>
-<li>Special levels can be flipped: the layout may be upside down or mirrored.</li>
+<li>The level can be flipped left to right or top to bottom.</li>
 <li>None of the level's walls can be dug.</li>
-</ul></li>
-<li>The 7 niches:
-<ul>
-<li>Contents are shuffled every game.</li>
-<li>One real luckstone.</li>
-<li>One real loadstone.</li>
-<li>Four mimics disguised as gray stones: luckstone, loadstone, flint, touchstone.</li>
-<li>One empty niche.</li>
-<li>One niche is in the open with no door.</li>
-<li>The other six each have one secret door. One of them has a second secret door in front of it.</li>
-</ul></li>
-<li>Only the real luckstone and real loadstone niches have a <strong>ruby and worthless red glass</strong>.</li>
-<li>Kicking a gray stone:
-<ul>
+<li>The contents of the 7 niches are shuffled every game. One holds the real luckstone and one the real loadstone. Four hold mimics disguised as gray stones: a luckstone, a loadstone, a flint and a touchstone. One is empty.</li>
+<li>One niche is in the open with no door. The other six each have one secret door. One of them has a second secret door in front of it.</li>
+<li>Only the real luckstone and real loadstone niches have a ruby and worthless red glass.</li>
 <li>A kick moves an object only if half your Strength minus its weight &divide; 40 is at least 2.</li>
-<li>Loadstone (weight 500): never moves. <span class="msg">Thump!</span></li>
-<li>Luckstone (weight 10): knocked away.</li>
-<li>A wall or closed door right behind the stone: any stone goes <span class="msg">Thump!</span></li>
+<li>A kicked loadstone (weight 500) never moves and gives <span class="msg">Thump!</span> A kicked luckstone (weight 10) is knocked away.</li>
+<li>Any stone with a wall or closed door right behind it gives <span class="msg">Thump!</span></li>
 <li>A kick moves only the top object of a pile.</li>
-</ul></li>
-<li>Loadstones are generated cursed. A cursed loadstone cannot be dropped once picked up.</li>
-<li>Searching (<kbd>s</kbd>):
-<ul>
-<li>Reveals a disguised mimic next to you.</li>
-<li>Finds each adjacent secret door 1 time in 7 at Luck 0.</li>
-<li>A count repeats it: <kbd>n</kbd><kbd>20</kbd><kbd>s</kbd> with number_pad on, <kbd>20s</kbd> without it.</li>
-</ul></li>
+<li>Every loadstone created at random is cursed. A cursed loadstone cannot be dropped once picked up.</li>
+<li>Searching with <kbd>s</kbd> reveals a disguised mimic next to you. It finds each adjacent secret door 14% of the time at Luck 0.</li>
+<li>A count repeats the search: <kbd>n</kbd><kbd>20</kbd><kbd>s</kbd> with <code>number_pad</code> on, <kbd>20s</kbd> without it.</li>
 <li>Touching a mimic sticks you to it.</li>
 </ul>
 <p class="src">dat/minend-1.lua Mimic of the Mines · src/dokick.c really_kick_object() · src/detect.c dosearch0() · src/detect.c mfind0()</p>
@@ -200,7 +177,7 @@
 <li>Boulders pushed into the holes and pits clear the way. A filled hole becomes floor.</li>
 <li>A boulder cannot be pushed diagonally.</li>
 <li>You cannot squeeze diagonally between boulders.</li>
-<li><strong>No flying over:</strong> levitating, flying, jumping or being thrown across a hole or pit drops you into it.</li>
+<li>Levitating, flying, jumping or being thrown across a hole or pit drops you into it.</li>
 </ul>
 <h3>Spare boulders</h3>
 <ul>
@@ -209,7 +186,7 @@
 </ul>
 <h3>Luck penalties, &minus;1 each</h3>
 <ul>
-<li>Breaking a boulder (force bolt, wand of striking).</li>
+<li>Breaking a boulder, as force bolt and a wand of striking do.</li>
 <li>Polymorphing a boulder.</li>
 <li>Reading a scroll of earth.</li>
 <li>Squeezing onto a boulder's square.</li>
@@ -218,7 +195,7 @@
 </ul>
 <h3>Other rules</h3>
 <ul>
-<li>No teleporting.</li>
+<li>You cannot teleport.</li>
 <li>The walls cannot be dug.</li>
 <li>Digging down works on every level except the entrance level, whose floor is hard. It costs no Luck and drops you to the level below.</li>
 </ul>
@@ -228,26 +205,24 @@
 <li>Triggering one rolls a boulder along the corridor.</li>
 <li>They start with no boulder of their own.</li>
 </ul>
-<h3>Pets and those traps</h3>
+<h3>Pets and rolling boulder traps</h3>
 <ul>
-<li>5.0.0: pets treat the traps as dangerous.</li>
-<li>An unleashed pet steps onto a trap it has seen 1 time in 40. It can get stuck between two of them.</li>
-<li>A leashed pet steps onto it.</li>
-<li>5.0.1: monsters ignore these traps.</li>
+<li>In 5.0.0 pets treat these traps as dangerous. An unleashed pet steps onto one it has seen 3% of the time, and it can get stuck between two of them. A leashed pet steps onto one.</li>
+<li>In 5.0.1 monsters, pets among them, are not scared of these traps.</li>
 </ul>
 <h3>Loot</h3>
 <ul>
-<li>Every level: 4 food items, a ring and a wand.</li>
-<li>Entrance level: also 2 scrolls of earth.</li>
-<li>Top level: a treasure zoo (a room full of sleeping monsters and gold) and the prize.</li>
-<li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 3 times in 4 and the other 1 time in 4.</li>
+<li>Every level has 4 food items, a ring and a wand.</li>
+<li>The entrance level also has 2 scrolls of earth.</li>
+<li>The top level has a treasure zoo (a room full of sleeping monsters and gold) and the prize.</li>
+<li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 75% of the time and the other prize 25% of the time.</li>
 </ul>
 <p class="src">Sokoban · dat/soko1-1.lua bag of holding · dat/soko1-1.lua noteleport · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
 
 <h2>The Big Room</h2>
 <ul>
-<li>One huge open level, on dungeon level 10 to 12, in 40% of games.</li>
-<li>Thirteen layouts. Twelve are drawn from a map. The other is a maze of wide corridors scattered with boulders.</li>
+<li>The Big Room is one huge open level, on dungeon level 10 to 12, in 40% of games.</li>
+<li>It has thirteen layouts. Twelve are drawn from a map. The other is a maze of wide corridors scattered with boulders.</li>
 <li>Monsters, items and traps are placed at random on all of them.</li>
 </ul>
 <p class="src">Big Room · dat/dungeon.lua name = "bigrm" · dat/bigrm-11.lua Boulder "maze" with wide corridors</p>
@@ -316,46 +291,44 @@
 
 <h2>Fort Ludios</h2>
 <ul>
-<li>An optional level reached only by a magic portal. Nothing in it is needed to win.</li>
-<li>The portal is inside a vault: a closed 2 by 2 room of gold with no door.
-<ul>
-<li>Only a vault in the main dungeon deeper than level 10 and above Medusa can hold it.</li>
-<li>Each such vault has a 1 in 3 chance, until one gets it.</li>
+<li>Fort Ludios is an optional level reached only by a magic portal. Nothing in it is needed to win.</li>
+<li>The portal is inside a vault, a closed 2 by 2 room of gold with no door.</li>
+<li>Only a vault in the main dungeon deeper than dungeon level 10 and above Medusa can hold it.</li>
+<li>Each such vault has a 33% chance, until one gets it.</li>
 <li>A level that already has a branch, or the Quest portal, is skipped.</li>
-</ul></li>
 <li>The level is the same every game apart from three squares. It can be flipped.</li>
 </ul>
 <LevelMap level="knox" label="Map of Fort Ludios with the arrival portal, the secret doors, the moat, the towers and the squares that change marked" />
 <ul>
 <li>You cannot teleport within the level, and none of its walls can be dug.</li>
-<li>Placed monsters: Croesus, 16 soldiers, a lieutenant, 4 dragons, 4 giant eels and a stone giant.</li>
+<li>The level starts with Croesus, 16 soldiers, a lieutenant, 4 dragons, 4 giant eels and a stone giant.</li>
 <li>The room west of the fort is a treasure zoo: sleeping monsters, each on a pile of gold.</li>
 <li>The room in the east is a barracks full of soldiers.</li>
 <li>The vault west of the throne room has gold on all 60 squares, 600 to 900 on each.</li>
-<li>1 vault square in 3 is trapped: a land mine 2 times in 3, otherwise a spiked pit.</li>
-<li>No monster is generated inside the vault or the towers.</li>
+<li>33% of vault squares are trapped. A trapped square has a land mine 67% of the time and a spiked pit the rest.</li>
+<li>No monster is created inside the vault or the towers.</li>
 </ul>
 <p class="src">Fort Ludios · dat/knox.lua Fort's entry is via a secret door · src/mklev.c mk_knox_portal() · src/mklev.c The portal to Ludios is special</p>
 
 <h2>Medusa</h2>
 <h3>Her gaze</h3>
 <ul>
-<li>Stones you only if you can see her.</li>
+<li>Her gaze turns you to stone only if you can see her.</li>
 <li>Being blind protects you completely.</li>
 <li>Being invisible does not protect you.</li>
-<li>Reflection sends it back at her. The reflected gaze stones her if she can see you.</li>
+<li>Reflection sends it back at her. The reflected gaze turns her to stone if she can see you.</li>
 <li>Telepathy (from eating a floating eye corpse) shows you every monster with a mind while you are blind.</li>
 </ul>
 <h3>A mirror applied toward her</h3>
 <ul>
-<li>Stones her if she is awake.</li>
-<li>Fails while you are invisible. She cannot see invisible: she <span class="msg">fails to notice your mirror</span>.</li>
-<li>Works while you are blindfolded.</li>
+<li>The mirror turns her to stone if she is awake.</li>
+<li>It fails while you are invisible. She cannot see invisible, and she <span class="msg">fails to notice your mirror</span>.</li>
+<li>It works while you are blindfolded.</li>
 </ul>
 <h3>Her level</h3>
 <ul>
-<li>Four layouts. On all of them her island lies across water from the up stairs.</li>
-<li>No teleporting on the level.</li>
+<li>The level has four layouts. On all of them her island lies across water from the up stairs.</li>
+<li>You cannot teleport on the level.</li>
 <li>She starts asleep on the down stairs.</li>
 <li>Eating her corpse turns you to stone.</li>
 </ul>
@@ -389,71 +362,65 @@
 <table>
 <thead><tr><th>Way across</th><th>How common</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td class="name">Potion of levitation</td><td>4% of potions; base 200</td><td>Blessed: 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. Uncursed: 11&ndash;150 turns. Cursed: you come down the next turn.</td></tr>
-<tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook; base 400</td><td>Like an uncursed potion. Skilled in escape spells: like a blessed one.</td></tr>
-<tr><td class="name">Ring of levitation</td><td>1 ring in 28; base 200</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
-<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>Same as the ring. Nine in 10 randomly generated pairs are cursed.</td></tr>
+<tr><td class="name">Potion of levitation</td><td>4% of potions. Base 200.</td><td>A blessed potion lasts 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. An uncursed potion lasts 11&ndash;150 turns. After a cursed potion you come down the next turn.</td></tr>
+<tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook. Base 400.</td><td>The spell works like an uncursed potion. When you are Skilled in escape spells it works like a blessed one.</td></tr>
+<tr><td class="name">Ring of levitation</td><td>4% of rings. Base 200.</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
+<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of pairs created at random are cursed.</td></tr>
 <tr><td class="name">Water walking boots</td><td>Base 50, like speed and jumping boots</td><td>You walk on the water.</td></tr>
-<tr><td class="name">Amulet of flying</td><td>6% of amulets; new in 5.0</td><td>You fly over the water.</td></tr>
-<tr><td class="name">Wand of cold, frost horn, cone of cold</td><td>Wand: 4% of wands, base 175. Horn: base 50. Spell: level 4 attack</td><td>Each ray travels 7 to 13 squares and freezes the water it crosses. A wand or horn starts with 4 to 8 charges. The ice lasts 50 to 2,000 turns. Occasionally it never melts. Without cold resistance you slip on the ice every other step.</td></tr>
-<tr><td class="name">Amulet of magical breathing</td><td>7.5% of amulets</td><td>You walk along the bottom. Eels cannot drown you. Your pack gets wet when you go in and 1 step in 5 after that: scrolls blank, potions dilute, spellbooks fade. Only an oilskin sack, ice box, large box or chest keeps its contents dry. A cursed one leaks 1 time in 3.</td></tr>
-<tr><td class="name">Boulders</td><td>Boulders on the level; scrolls of earth</td><td>A boulder pushed into water fills that square 9 times in 10.</td></tr>
+<tr><td class="name">Amulet of flying</td><td>6% of amulets. New in 5.0.</td><td>You fly over the water.</td></tr>
+<tr><td class="name">Wand of cold, frost horn, cone of cold</td><td>The wand is 4% of wands, base 175. The horn is base 50. The spell is a level 4 attack spell.</td><td>Each ray travels 7 to 13 squares and freezes the water it crosses. A wand or horn starts with 4 to 8 charges. The ice lasts 50 to 2,000 turns. Occasionally it never melts. Without cold resistance you slip on the ice every other step.</td></tr>
+<tr><td class="name">Amulet of magical breathing</td><td>7.5% of amulets</td><td>You walk along the bottom. Eels cannot drown you. Your pack gets wet when you go in and on 20% of your steps after that. Scrolls blank, potions dilute and spellbooks fade. Only an oilskin sack, ice box, large box or chest keeps its contents dry. A cursed one leaks 33% of the time.</td></tr>
+<tr><td class="name">Boulders</td><td>Boulders on the level. Scrolls of earth.</td><td>A boulder pushed into water fills that square 90% of the time.</td></tr>
 </tbody>
 </table>
 </div>
-<ul>
-<li>Medusa's gaze works once she wakes; see <a href="#medusa">Medusa</a>.</li>
-</ul>
+<p>Medusa's gaze works once she wakes. See <a href="#medusa">Medusa</a>.</p>
 <h4>Eels</h4>
 <ul>
 <li>Eels drown you even while you float.</li>
 <li>Giant eels, electric eels and the kraken attack from a water square next to you.</li>
-<li>One hit in 10 wraps around you.</li>
-<li>Once you are wrapped, its next hit drowns you.</li>
+<li>10% of their hits wrap around you.</li>
+<li>Once one is wrapped around you, its next hit drowns you.</li>
 <li>Levitation, flying, water walking and ice do not stop this.</li>
 <li>Magical breathing stops the drowning.</li>
-<li>An oilskin cloak, or a greased cloak or body armor if it is your outermost layer, makes them slip off. A cursed one works 2 times in 3.</li>
+<li>An oilskin cloak, or a greased cloak or body armor if it is your outermost layer, makes them slip off. A cursed one works 67% of the time.</li>
 </ul>
 <p class="src">src/potion.c peffect_levitation() · src/zap.c start_melt_ice_timeout() · src/trap.c water_damage() · src/mhitu.c u_slip_free()</p>
 
 <h3>Digging down past the water</h3>
-<p>Medusa's level has no hard floor.</p>
-<ul>
-<li>Medusa stays alive. Climbing back up from the Castle puts you on her down stairs, where she starts asleep.</li>
-</ul>
+<p>Medusa's level has no hard floor. Digging down leaves Medusa alive. Climbing back up from the Castle puts you on her down stairs, where she starts asleep.</p>
 <h4>Digging down on the up-stairs island</h4>
 <ul>
-<li>A pick-axe or dwarvish mattock applied with <kbd>&gt;</kbd> as the direction, or a wand of digging zapped down.</li>
+<li>A pick-axe or dwarvish mattock applied with <kbd>&gt;</kbd> as the direction digs a hole. So does a wand of digging zapped down.</li>
 <li>You fall to the Castle level and land on its west side, near its up stairs.</li>
 </ul>
 <h4>A hole dug beside water</h4>
 <ul>
-<li>It can fill up and drop you in.</li>
-<li>One water square next to you: 1 in 2.</li>
-<li>Two: 2 in 3, and so on.</li>
-<li>No water on any of the eight sides: safe.</li>
+<li>The hole can fill with water and drop you in.</li>
+<li>With one water square next to you the chance is 50%. With two it is 67%, and each further water square raises it.</li>
+<li>With no water on any of the eight sides the hole stays dry.</li>
 </ul>
 <h4>Safe squares by layout</h4>
 <ul>
-<li>Layouts 1 and 2: dozens near the up stairs.</li>
-<li>Layout 3: none on the up-stairs island.</li>
-<li>Layout 4: the up stairs are at a random spot in the east. Only the walled room there has any.</li>
+<li>Layouts 1 and 2 have dozens near the up stairs.</li>
+<li>Layout 3 has none on the up-stairs island.</li>
+<li>On layout 4 the up stairs are at a random spot in the east. Only the walled room there has any.</li>
 </ul>
 <h4>Telling the layouts apart</h4>
 <ul>
-<li><strong>1:</strong> you arrive on an island in the west. Her walled building is in the middle of the map.</li>
-<li><strong>2:</strong> you arrive inside a dark walled hall in the west that also holds a titan and a gremlin.</li>
-<li><strong>3:</strong> you arrive on a small island at the top center. Trees everywhere.</li>
-<li><strong>4:</strong> you arrive in the east. Her palace with fountains is in the west. A kraken and a yellow dragon live there.</li>
+<li><strong>Layout 1.</strong> You arrive on an island in the west. Her walled building is in the middle of the map.</li>
+<li><strong>Layout 2.</strong> You arrive inside a dark walled hall in the west that also holds a titan and a gremlin.</li>
+<li><strong>Layout 3.</strong> You arrive on a small island at the top center. Trees cover the level.</li>
+<li><strong>Layout 4.</strong> You arrive in the east. Her palace with fountains is in the west. A kraken and a yellow dragon live there.</li>
 </ul>
 <p class="src">src/dungeon.c Can_dig_down() · src/dig.c fillholetyp() · dat/castle.lua dir="down" · dat/medusa-4.lua stair-up</p>
 
 <h3>Getting the crossing items</h3>
 <ul>
-<li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 1 time in 4 (3 in 4 on layout 2).</li>
+<li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 25% of the time (75% on layout 2).</li>
 <li>Dwarves carry pick-axes and mattocks. See <a href="#/guide/special-levels/what-dwarves-carry">What dwarves carry</a>.</li>
 <li><a href="#/identify/wand">Wands</a> has the engraving messages of a wand of digging and a wand of cold.</li>
-<li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Price ID</a>.</li>
+<li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Identify by price</a>.</li>
 <li>An altar shows whether boots or a ring are cursed. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 <li>While levitating you cannot go downstairs or pick anything up.</li>
 <li>Cursed levitation boots or a cursed ring of levitation will not come off.</li>
