@@ -12,12 +12,12 @@ const ATTACK_KINDS: Record<string, string> = {
   engl: "Engulf",
   brea: "Breath",
   expl: "Explodes at you",
-  boom: "Explodes when killed",
+  boom: "When it dies",
   gaze: "Gaze",
   tent: "Tentacles",
   weap: "Weapon",
   magc: "Spell",
-  none: "Passive",
+  none: "When you hit it",
 };
 
 const ATTACK_EFFECTS: Record<string, string> = {
@@ -93,7 +93,6 @@ export function attackText(attack: Attack): string {
   let rest = attackDice(attack);
   if (effect) rest += (rest ? ", " : "") + effect;
   if (attack.kind === "weap") rest += (rest ? " " : "") + "plus its weapon";
-  if (attack.kind === "none") rest += (rest ? " " : "") + "when you hit it";
   return attackKind(attack) + (rest ? ` ${rest}` : "");
 }
 
@@ -314,6 +313,44 @@ export function attackEffectLabels(): string[] {
 
 export function hasAttackEffect(monster: Monster, label: string): boolean {
   return attackEffects(monster).some(({ effect }) => effect.label === label);
+}
+
+/** Attacks that come one after another and are the same, as one line of the card */
+export interface AttackLine {
+  attack: Attack;
+  times: number;
+}
+
+function isSameAttack(a: Attack, b: Attack): boolean {
+  return a.kind === b.kind && a.effect === b.effect && a.dice === b.dice && a.sides === b.sides;
+}
+
+export function attackLines(monster: Monster): AttackLine[] {
+  const lines: AttackLine[] = [];
+  for (const attack of monster.attacks) {
+    const last = lines.at(-1);
+    if (last && isSameAttack(last.attack, attack)) last.times += 1;
+    else lines.push({ attack, times: 1 });
+  }
+  return lines;
+}
+
+function timesText(times: number): string {
+  if (times === 1) return "";
+  return times === 2 ? " (twice)" : ` (${times} times)`;
+}
+
+/** "Claw 1d4 (twice)", or "Touch" for an attack with no dice */
+export function attackLineName({ attack, times }: AttackLine): string {
+  const dice = attackDice(attack);
+  return attackKind(attack) + (dice ? ` ${dice}` : "") + timesText(times);
+}
+
+/** What the attack does beyond its dice, as sentences */
+export function attackNotes(attack: Attack): string[] {
+  const notes = ATTACK_EFFECT_LIST.filter((effect) => earns(attack, effect)).map((effect) => effect.shortTip ?? effect.tip);
+  if (attack.kind === "weap") notes.push("Adds the damage of the weapon it holds.");
+  return notes;
 }
 
 /** The card's color for what the attack does beyond damage, or null for plain damage */

@@ -10,6 +10,10 @@ export function ignoresElbereth(monster: Monster): boolean {
   return hasFlag(monster, "minion") && typeof monster.alignment === "number" && monster.alignment > 0;
 }
 
+export function elberethText(monster: Monster): string {
+  return ignoresElbereth(monster) ? "Elbereth does not scare it." : "Elbereth scares it.";
+}
+
 // hates_silver() in src/mondata.c
 function hatesSilver(monster: Monster): boolean {
   if (hasFlag(monster, "were") || hasFlag(monster, "demon")) return true;
@@ -136,14 +140,14 @@ export function traitEffects(monster: Monster): MonsterEffect[] {
   return attributes.map((effect) => ({ effect, passive: false }));
 }
 
-/** The badges on the full card. Elbereth has its own line there. */
+/** The badges on the full card */
 export function cardBadges(monster: Monster): Badge[] {
   return [...traitBadges(monster), ...tamingBadges(monster), ...corpseBadges(monster)];
 }
 
 /** The badges on the small card. Only a monster that ignores Elbereth gets a badge for it. */
 export function smallCardBadges(monster: Monster): Badge[] {
-  const elbereth: Badge[] = ignoresElbereth(monster) ? [{ label: "no Elbereth", tip: "Elbereth does not scare it.", color: "red", outlined: true }] : [];
+  const elbereth: Badge[] = ignoresElbereth(monster) ? [{ label: "no Elbereth", tip: elberethText(monster), color: "red", outlined: true }] : [];
   return [...elbereth, ...cardBadges(monster)];
 }
 

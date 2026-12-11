@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { attackEffectColor, attackEffectLabels, attackEffects, attackText, damagePerTurn, damageText, hasAttackEffect, neverAttacks } from "./monster-attacks";
+import { attackEffectColor, attackEffectLabels, attackEffects, attackKind, attackLineName, attackLines, attackNotes, attackText, damagePerTurn, damageText, hasAttackEffect, neverAttacks } from "./monster-attacks";
 import { corpseEatingTurns, corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
@@ -123,4 +123,28 @@ test("a speed bar is green below 12, yellow at 12 and red above", () => {
   expect(speedColor(9)).toBe("green");
   expect(speedColor(12)).toBe("yellow");
   expect(speedColor(13)).toBe("red");
+});
+
+test("the attack that answers your hit is named for when it happens", () => {
+  expect(attackKind(monster("floating-eye").attacks[0])).toBe("When you hit it");
+  expect(attackKind(monster("gas-spore").attacks[0])).toBe("When it dies");
+});
+
+test("an owlbear's two claws are one line of its card", () => {
+  expect(attackLines(monster("owlbear")).map(attackLineName)).toEqual(["Claw 1d6 (twice)", "Hug 2d8"]);
+});
+
+test("a mind flayer's three tentacles are counted", () => {
+  expect(attackLines(monster("mind-flayer")).map(attackLineName)).toEqual(["Weapon 1d4", "Tentacles 2d1 (3 times)"]);
+});
+
+test("a cockatrice's touch has no dice and says what it does", () => {
+  const lines = attackLines(monster("cockatrice"));
+  expect(lines.map(attackLineName)).toEqual(["Bite 1d3", "Touch", "When you hit it"]);
+  expect(attackNotes(lines[1].attack)).toEqual(["Turns you to stone."]);
+  expect(attackNotes(lines[0].attack)).toEqual([]);
+});
+
+test("a weapon attack says the weapon adds damage", () => {
+  expect(attackNotes(monster("hill-orc").attacks[0])).toEqual(["Adds the damage of the weapon it holds."]);
 });

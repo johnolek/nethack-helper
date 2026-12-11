@@ -1,11 +1,11 @@
 <script lang="ts">
-  // A monster's card: the game's own data, what its attacks do, and its encyclopedia text.
-  // The small card is a link to the monster's page and leaves out the text.
-  import { damageText } from "../lib/monster-attacks";
+  // A monster's card: the game's own data and what its attacks do.
+  // The small card is a link to the monster's page and leaves out the list of attacks.
+  import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
-  import { cardBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
-  import { colorClass, displayName, encyclopediaText, monsterHref, symbolText, type Monster } from "../lib/monsters";
+  import { cardBadges, elberethText, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
   import Tile from "./Tile.svelte";
@@ -26,12 +26,17 @@
   const effects = $derived(cardEffects(monster));
   const badges = $derived(small ? smallCardBadges(monster) : cardBadges(monster));
   const scaredByElbereth = $derived(!ignoresElbereth(monster));
-  const text = $derived(encyclopediaText(monster));
+  const lines = $derived(attackLines(monster));
   const groupsAndPlacesText = $derived(groupsAndPlaces(monster).map((words) => `, ${words}`).join(""));
   // A part with a tooltip is a button on the full card, so the keyboard reaches the tooltip.
   // The small card is one link, and a link cannot hold buttons.
   const tipTag = $derived(small ? "span" : "button");
   const tipType = $derived(small ? undefined : "button");
+
+  function effectColorClass(attack: Attack): string {
+    const color = attackEffectColor(attack);
+    return color ? `c-${color}` : "";
+  }
 </script>
 
 {#snippet effectIcons()}
@@ -108,11 +113,20 @@
       <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.symbol}">{symbolText(monster.symbol)}</button>
     </div>
     <div class="mc-damage-hp">{@render damageAndHp()}</div>
+    <ul class="mc-attacks" aria-label="Attacks">
+      {#each lines as line}
+        <li>
+          <b>{attackLineName(line)}</b>
+          {#if attackEffect(line.attack)}<span class={effectColorClass(line.attack)}>{attackEffect(line.attack)}</span>{/if}
+          {#each attackNotes(line.attack) as note}<small>{note}</small>{/each}
+        </li>
+      {:else}
+        <li>It has no attacks.</li>
+      {/each}
+    </ul>
     <div class="mc-stats">
       {@render bars()}
-      <button type="button" class="mc-elbereth" data-tip={scaredByElbereth ? "Elbereth scares it while you stand on the engraving." : "Elbereth does not scare it."}
-        ><Icon name="writing-sign" />Elbereth<b class={scaredByElbereth ? "c-green" : "c-red"}>{scaredByElbereth ? "scares it" : "ignores it"}</b></button
-      >
+      <div class="mc-elbereth"><Icon name="writing-sign" /><b class={scaredByElbereth ? "c-green" : "c-red"}>{elberethText(monster)}</b></div>
       <button type="button" class="mc-gen b-{rarityColor(monster)}" data-tip={frequencyTip(monster)}
         >{#if isRandomlyGenerated(monster)}<span class="mc-pips" aria-hidden="true"
             >{#each FREQUENCY_STEPS as step}<span class={{ on: step <= monster.frequency }}></span>{/each}</span
@@ -120,13 +134,6 @@
       >
     </div>
     {@render badgeRow(badges)}
-    <div class="mc-text">
-      {#each text as paragraph}
-        <p class={{ cite: paragraph.startsWith("— ") }}>{paragraph}</p>
-      {:else}
-        <p class="none">The game has no encyclopedia entry for this one.</p>
-      {/each}
-    </div>
   </article>
 {/if}
 
@@ -163,6 +170,12 @@
   .mc-damage-hp b { font-size: 1.3rem; line-height: 1.15; color: var(--hi); white-space: nowrap; }
   .mc-damage-hp small { font-size: 0.7rem; color: var(--mute); }
 
+  .mc-attacks { list-style: none; margin: 0; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; line-height: 1.45; }
+  .mc-attacks li { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1ch; }
+  .mc-attacks li + li { margin-top: 0.3rem; }
+  .mc-attacks b { color: var(--hi); }
+  .mc-attacks small { flex-basis: 100%; font-size: 0.78rem; color: var(--mute); }
+
   .mc-stats { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; line-height: 1.55; }
   .mc-bar { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
   .mc-bar > :global(.ic), .mc-elbereth :global(.ic) { color: var(--mute); }
@@ -178,10 +191,8 @@
   .mc-pips { flex: none; display: flex; gap: 3px; margin-right: 1ch; }
   .mc-pips span { width: 0.85rem; height: 0.7rem; border: 1px solid var(--rule-hi); }
   .mc-pips .on { background: var(--b); border-color: var(--b); }
-  .mc-text { padding: 0.55rem 0.8rem 0.7rem; font: 0.94rem/1.5 var(--serif); white-space: pre-line; flex: 1; }
-  .mc-text p { margin: 0.45rem 0; }
-  .mc-text .cite { text-align: right; font-style: italic; color: var(--mute); }
-  .mc-text .none { color: var(--mute); }
+
+  article.mcard > :last-child { border-bottom: 0; }
 
   /* badges on monster cards */
   .mc-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
