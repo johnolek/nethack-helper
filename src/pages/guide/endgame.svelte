@@ -46,6 +46,7 @@
 
 <h2>The Castle</h2>
 <ul>
+<li>One of the four corner towers holds a locked chest with a wand of wishing and a potion of gain level.</li>
 <li>The last level of the main dungeon. It has no stairs down, and you cannot teleport within it.</li>
 <li>A moat surrounds it. The drawbridge on the west side starts closed.</li>
 <li>Ways to open the drawbridge:
@@ -58,7 +59,6 @@
 <li>A successful prayer can also teach you the tune.</li>
 <li>The other way in is across the moat, by levitation or water walking for example.</li>
 <li>Inside: four storerooms (armor, weapons, food, gems) and soldiers.</li>
-<li>One of the four corner towers holds a locked chest with a wand of wishing and a potion of gain level.</li>
 <li>Five trap doors at the east end drop you into the Valley of the Dead.</li>
 </ul>
 <LevelMap level="castle" label="Map of the Castle with the drawbridge, the towers, the storerooms, the secret doors and the trap doors marked" />
@@ -80,6 +80,15 @@
 <li><strong>The vibrating square</strong> is on the level above the Sanctum. That level has no stairs down. Stepping on the square gives <span class="msg">You feel a strange vibration under your feet.</span></li>
 </ul>
 <p class="src">dat/dungeon.lua name = "Gehennom" · dat/valley.lua The altar of Moloch · dat/juiblex.lua Juiblex · dat/orcus.lua Orcus · dat/baalz.lua Baalzebub · dat/asmodeus.lua Asmodeus · dat/tower1.lua Vlad the Impaler · dat/wizard1.lua Wizard of Yendor · dat/wizard3.lua type="portal" · dat/fakewiz1.lua type="portal" · src/hack.c invocation_message()</p>
+
+<h3>Demon lords who ask for gold</h3>
+<ul>
+<li>A demon lord or prince that is generated peaceful comes to you and names a price for safe passage.</li>
+<li>The price is 1% to 80% of the gold you carry, or 21% to 100% in its own lair. It is halved when its alignment is on the same side as yours.</li>
+<li>Paying the price makes it vanish. An offer short by less than a random 1 to 5 &times; Charisma also works.</li>
+<li>It turns hostile when you carry no gold, offer too little, or wield Excalibur or Demonbane.</li>
+</ul>
+<p class="src">src/minion.c demon_talk()</p>
 
 <h3>Maps of Gehennom</h3>
 <p>Each of these is a fixed piece. The Valley and the Sanctum fill their level. The others sit inside a random maze.</p>
@@ -141,15 +150,6 @@
 <p class="src">dat/wizard1.lua des.map</p>
 </TabPanel>
 </Tabs>
-
-<h3>Demon lords who ask for gold</h3>
-<ul>
-<li>A demon lord or prince that is generated peaceful comes to you and names a price for safe passage.</li>
-<li>The price is 1% to 80% of the gold you carry, or 21% to 100% in its own lair. It is halved when its alignment is on the same side as yours.</li>
-<li>Paying the price makes it vanish. An offer short by less than a random 1 to 5 &times; Charisma also works.</li>
-<li>It turns hostile when you carry no gold, offer too little, or wield Excalibur or Demonbane.</li>
-</ul>
-<p class="src">src/minion.c demon_talk()</p>
 
 <h2>The invocation</h2>
 <ul>

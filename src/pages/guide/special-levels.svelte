@@ -67,25 +67,6 @@
 <li>Hostile orcs fill the level.</li>
 </ul>
 <p class="src">Minetown · dat/dungeon.lua · dat/minetn-6.lua · dat/minetn-1.lua · dat/minetn-4.lua · src/mklev.c dodoor()</p>
-<h3>Maps of Minetown</h3>
-<p>Three of the layouts are drawn from a fixed map. Town Square, Alley Town, College Town and Bazaar Town are built from rooms and have no map here.</p>
-<Tabs label="Minetown layouts">
-<TabPanel name="Orcish Town">
-<h4>Orcish Town</h4>
-<LevelMap level="minetn-1" label="Map of Orcish Town with its altar, fountains, doors and iron bars marked" />
-<p class="src">dat/minetn-1.lua des.map</p>
-</TabPanel>
-<TabPanel name="Grotto Town">
-<h4>Grotto Town</h4>
-<LevelMap level="minetn-5" label="Map of Grotto Town with its shops, temple and fountains marked" />
-<p class="src">dat/minetn-5.lua des.map</p>
-</TabPanel>
-<TabPanel name="Bustling Town">
-<h4>Bustling Town</h4>
-<LevelMap level="minetn-6" label="Map of Bustling Town with its shops, temple and fountains marked" />
-<p class="src">dat/minetn-6.lua des.map</p>
-</TabPanel>
-</Tabs>
 <h3>The Watch</h3>
 <ul>
 <li>Digging into a town door, wall, fountain or tree: a warning, then an arrest.</li>
@@ -107,6 +88,25 @@
 <li>Door stays shut: <span class="msg">Hey, stop damaging that door!</span> the first time, an arrest the next.</li>
 </ul>
 <p class="src">src/monmove.c watch_on_duty() · src/dokick.c watchman_door_damage() · src/dig.c watch_dig() · src/mon.c peacefuls_respond()</p>
+<h3>Maps of Minetown</h3>
+<p>Three of the layouts are drawn from a fixed map. Town Square, Alley Town, College Town and Bazaar Town are built from rooms and have no map here.</p>
+<Tabs label="Minetown layouts">
+<TabPanel name="Orcish Town">
+<h4>Orcish Town</h4>
+<LevelMap level="minetn-1" label="Map of Orcish Town with its altar, fountains, doors and iron bars marked" />
+<p class="src">dat/minetn-1.lua des.map</p>
+</TabPanel>
+<TabPanel name="Grotto Town">
+<h4>Grotto Town</h4>
+<LevelMap level="minetn-5" label="Map of Grotto Town with its shops, temple and fountains marked" />
+<p class="src">dat/minetn-5.lua des.map</p>
+</TabPanel>
+<TabPanel name="Bustling Town">
+<h4>Bustling Town</h4>
+<LevelMap level="minetn-6" label="Map of Bustling Town with its shops, temple and fountains marked" />
+<p class="src">dat/minetn-6.lua des.map</p>
+</TabPanel>
+</Tabs>
 <h2>Mines' End</h2>
 <ul>
 <li>The bottom level of the Mines. It holds a luckstone.</li>
@@ -218,7 +218,6 @@
 <li>No teleporting.</li>
 <li>The walls cannot be dug.</li>
 <li>Digging down works on every level except the entrance level, whose floor is hard. It costs no Luck and drops you to the level below.</li>
-<li><strong>Followers:</strong> a monster next to you when you change level comes along if it is a stalker: soldiers and the Watch, trolls, zombies, vampires, wraiths and most demons.</li>
 </ul>
 <h3>Rolling boulder traps (new in 5.0)</h3>
 <ul>
@@ -240,7 +239,7 @@
 <li>Top level: a treasure zoo (a room full of sleeping monsters and gold) and the prize.</li>
 <li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 3 times in 4 and the other 1 time in 4.</li>
 </ul>
-<p class="src">Sokoban · dat/soko1-1.lua bag of holding · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
+<p class="src">Sokoban · dat/soko1-1.lua bag of holding · dat/soko1-1.lua noteleport · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
 
 <h2>The Big Room</h2>
 <ul>
@@ -336,15 +335,6 @@
 <p class="src">Fort Ludios · dat/knox.lua Fort's entry is via a secret door · src/mklev.c mk_knox_portal() · src/mklev.c The portal to Ludios is special</p>
 
 <h2>Medusa</h2>
-<ul>
-<li>Eating her corpse turns you to stone.</li>
-</ul>
-<h3>Her level</h3>
-<ul>
-<li>Four layouts. On all of them her island lies across water from the up stairs.</li>
-<li>No teleporting on the level.</li>
-<li>She starts asleep on the down stairs.</li>
-</ul>
 <h3>Her gaze</h3>
 <ul>
 <li>Stones you only if you can see her.</li>
@@ -358,6 +348,13 @@
 <li>Stones her if she is awake.</li>
 <li>Fails while you are invisible. She cannot see invisible: she <span class="msg">fails to notice your mirror</span>.</li>
 <li>Works while you are blindfolded.</li>
+</ul>
+<h3>Her level</h3>
+<ul>
+<li>Four layouts. On all of them her island lies across water from the up stairs.</li>
+<li>No teleporting on the level.</li>
+<li>She starts asleep on the down stairs.</li>
+<li>Eating her corpse turns you to stone.</li>
 </ul>
 <p class="src">Medusa · src/mhitu.c gazemu() · src/apply.c use_mirror() · include/mondata.h flesh_petrifies</p>
 <h3>Maps of Medusa's level</h3>
@@ -451,32 +448,13 @@
 <h3>Getting the crossing items</h3>
 <ul>
 <li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 1 time in 4 (3 in 4 on layout 2).</li>
-</ul>
-<h4>Digging tools</h4>
-<ul>
-<li>A dwarf carries a pick-axe 1 time in 4, a mattock 1 time in 8.</li>
-<li>Shopkeepers will not let you in while you carry a pick-axe or mattock.</li>
-</ul>
-<h4>The engrave test</h4>
-<ul>
-<li>Engraving with a wand of digging identifies it.</li>
-<li>Wand of cold: <span class="msg">A few ice cubes drop from the wand.</span></li>
-<li>A monster that zaps a cold ray at you drops the wand when you kill it.</li>
-</ul>
-<h4>Shop prices</h4>
-<ul>
-<li>Boots at base 30: levitation or fumble.</li>
-<li>Boots at base 50: water walking, speed or jumping.</li>
-<li>Potions and rings at base 200 include levitation.</li>
-<li>See the <a href="#/identify/price">price calculator</a>.</li>
-</ul>
-<h4>Curses</h4>
-<ul>
-<li>An altar shows whether boots or a ring are cursed.</li>
+<li>Dwarves carry pick-axes and mattocks. See <a href="#/guide/special-levels/what-dwarves-carry">What dwarves carry</a>.</li>
+<li><a href="#/identify/wand">Wands</a> has the engraving messages of a wand of digging and a wand of cold.</li>
+<li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Price ID</a>.</li>
+<li>An altar shows whether boots or a ring are cursed. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 <li>While levitating you cannot go downstairs or pick anything up.</li>
 <li>Cursed levitation boots or a cursed ring of levitation will not come off.</li>
 <li>Prayer counts them as major trouble.</li>
-<li>Remove curse frees them.</li>
 </ul>
-<p class="src">src/makemon.c m_initweap() · src/engrave.c ice cubes · src/pray.c TROUBLE_CURSED_LEVITATION · dat/medusa-2.lua levitation boots</p>
+<p class="src">dat/medusa-2.lua levitation boots · src/pray.c TROUBLE_CURSED_LEVITATION</p>
 </GuidePage>

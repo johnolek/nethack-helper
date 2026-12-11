@@ -348,6 +348,7 @@
 <li>your steed, or</li>
 <li>a monster that follows you between levels and is not fleeing.</li>
 </ul></li>
+<li>Monsters that follow you to other levels include soldiers and the Watch, trolls, zombies, vampires, wraiths and most demons.</li>
 <li>Every other monster stays on the level.</li>
 <li>A pet next to you stays behind while it is eating or stuck in a trap.</li>
 </ul>
