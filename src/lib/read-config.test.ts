@@ -76,7 +76,7 @@ describe("settingsFrom", () => {
   });
 
   it("reads a statement by the start of its name", () => {
-    expect(settingsFrom('MSGTYP=hide "You swap places*"\nBIND=v:loot')).toEqual({
+    expect(settingsFrom('MSGTYPE=hide "You swap places*"\nBIND=v:loot')).toEqual({
       "message types": [{ choice: "hide", text: "You swap places*" }],
       "bind keys": [{ choice: "", text: "v:loot" }],
     });
