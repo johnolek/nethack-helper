@@ -23,8 +23,9 @@ the back button work.
 ## The nethack.app userscript
 
 A userscript for https://nethack.app adds an "Analyze items" button to the game's
-discoveries list (the `\` command). Pressing it writes under each unidentified line that
-has a shop price the types it can still be, most likely first, each linked to its page here.
+discoveries list (the `\` command) when the list has an unidentified line with a shop
+price. Pressing it writes under each such line the types it can still be, most likely
+first, each linked to its page here.
 
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives

@@ -1,5 +1,5 @@
-// The discoveries list (the \ command) gets a button that writes under each unidentified line
-// with a price what it can still be.
+// The discoveries list (the \ command) gets a button when it has an unidentified line with a price.
+// The button writes under each such line what it can still be.
 import type { Hero, LineOdds, PossibleType, Shopper } from "../api/discoveries";
 import { ADDED, addStyles, SITE_URL, watchPage } from "./shared";
 
@@ -9,7 +9,6 @@ const COPY = {
   button: "Analyze items",
   working: "Analyzing...",
   failed: "Couldn't reach Pocket NetHack",
-  nothingPriced: "No unidentified line here has a price",
   underOnePercent: "<1%",
   ignoredSell: "ignored sell price",
   onlyUsedSell: (price: number) => `only used sell price of ${price}`,
@@ -25,11 +24,9 @@ a.${ADDED}-row:hover { text-decoration: underline; }
 .${ADDED}-row.good { color: var(--hp, #3fb950); }
 .${ADDED}-row.bad { color: var(--danger, #e5534b); }
 .${ADDED}-row.left-out { color: var(--muted, #9a9a9a); }
-.${ADDED}-note, .${ADDED}-error { align-self: center; }
-.${ADDED}-note { color: var(--muted, #9a9a9a); }
-.${ADDED}-error { color: var(--danger, #e5534b); }
+.${ADDED}-error { align-self: center; color: var(--danger, #e5534b); }
 @media (prefers-reduced-motion: no-preference) {
-  .${ADDED}-row, .${ADDED}-note, .${ADDED}-error { animation: ${ADDED}-fade 0.2s ease-out; }
+  .${ADDED}-row, .${ADDED}-error, button.${IN_DIALOG} { animation: ${ADDED}-fade 0.2s ease-out; }
 }
 @keyframes ${ADDED}-fade { from { opacity: 0; } }
 `;
@@ -123,8 +120,8 @@ function leftOutRow(text: string): HTMLElement {
   return row;
 }
 
-function writeOdds(lines: HTMLElement[], allOdds: LineOdds[]): void {
-  for (const odds of allOdds) {
+function writeOdds(lines: HTMLElement[], everyLine: LineOdds[]): void {
+  for (const odds of everyLine) {
     const line = lines[odds.index];
     for (const type of odds.types) line.append(typeRow(type, odds));
     const leftOut = leftOutText(odds);
@@ -132,11 +129,19 @@ function writeOdds(lines: HTMLElement[], allOdds: LineOdds[]): void {
   }
 }
 
-function showNote(button: HTMLButtonElement, text: string, kind: "note" | "error"): void {
-  const note = document.createElement("span");
-  note.className = `${IN_DIALOG} ${ADDED}-${kind}`;
-  note.textContent = text;
-  button.before(note);
+function showError(button: HTMLButtonElement): void {
+  const error = document.createElement("span");
+  error.className = `${IN_DIALOG} ${ADDED}-error`;
+  error.textContent = COPY.failed;
+  button.before(error);
+}
+
+function discoveriesApi(): Promise<DiscoveriesApi> {
+  return import(`${SITE_URL}/api/discoveries.js`);
+}
+
+function allOdds(api: DiscoveriesApi, dialog: HTMLElement): LineOdds[] {
+  return api.discoveryOdds(listText(lineElements(dialog)), hero(api));
 }
 
 async function analyze(dialog: HTMLElement, button: HTMLButtonElement): Promise<void> {
@@ -144,18 +149,25 @@ async function analyze(dialog: HTMLElement, button: HTMLButtonElement): Promise<
   button.disabled = true;
   button.textContent = COPY.working;
   try {
-    const api: DiscoveriesApi = await import(`${SITE_URL}/api/discoveries.js`);
-    const lines = lineElements(dialog);
-    const allOdds = api.discoveryOdds(listText(lines), hero(api));
-    if (allOdds.length) writeOdds(lines, allOdds);
-    else showNote(button, COPY.nothingPriced, "note");
+    const api = await discoveriesApi();
+    writeOdds(lineElements(dialog), allOdds(api, dialog));
     button.hidden = true;
   } catch (error) {
     console.error(error);
-    showNote(button, COPY.failed, "error");
+    showError(button);
   } finally {
     button.disabled = false;
     button.textContent = COPY.button;
+  }
+}
+
+/** Shows the button when the list has a line to write under */
+async function offerAnalysis(dialog: HTMLElement, button: HTMLButtonElement): Promise<void> {
+  try {
+    const api = await discoveriesApi();
+    button.hidden = allOdds(api, dialog).length === 0;
+  } catch (error) {
+    console.error(error);
   }
 }
 
@@ -164,8 +176,11 @@ function addButton(dialog: HTMLElement): void {
   button.type = "button";
   button.className = IN_DIALOG;
   button.textContent = COPY.button;
+  // Hidden, it still marks the dialog as looked at while the site answers
+  button.hidden = true;
   button.addEventListener("click", () => void analyze(dialog, button));
   dialog.querySelector(".dialog-buttons")?.prepend(button);
+  void offerAnalysis(dialog, button);
 }
 
 /** Runs after every change to the page, its own included, so it changes nothing once the dialog is in order */
