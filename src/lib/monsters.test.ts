@@ -105,7 +105,7 @@ test("a monster with only passive attacks never attacks", () => {
 
 test("a card's icons are its attack effects, then its traits", () => {
   expect(cardEffects(monster("floating-eye")).map((found) => found.effect.label)).toEqual(["paralysis", "doesn't attack", "flies"]);
-  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["level drain", "flies", "shapeshifter", "regenerates"]);
+  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels", "flies", "shapeshifter", "regenerates"]);
 });
 
 test("a minotaur ignores Elbereth", () => {
