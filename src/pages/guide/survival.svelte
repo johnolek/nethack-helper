@@ -92,7 +92,7 @@
 <li>Each faint leaves you helpless for 10 turns or more.</li>
 <li><strong>Food:</strong> anything you eat adds its nutrition.</li>
 <li><strong>Prayer</strong> cures. Hungry is only minor trouble.</li>
-<li><a href="#/guide/basics/hunger-in-numbers">Hunger in numbers</a> has when you starve.</li>
+<li><a href="#/guide/survival/hunger-in-numbers">Hunger in numbers</a> has when you starve.</li>
 </ul>
 <p class="src">src/eat.c newuhs() · src/eat.c gethungry() · src/pray.c in_trouble()</p>
 <h3>Held or drowning</h3>
@@ -456,6 +456,25 @@
 <ul>
 <li>A corpse&rsquo;s age counts from when the monster died.</li>
 </ul>
+<h3>Hunger in numbers</h3>
+<ul>
+<li>You start with 900 nutrition.</li>
+<li>It drops by 1 each turn, moving or waiting.</li>
+<li>Each melee attack costs 1 more.</li>
+<li>Worn rings and amulets, regeneration, Hunger, Conflict and being Stressed or worse cost extra.</li>
+<li>Fainting lasts 10 turns plus 1 per 10 nutrition below 0.</li>
+<li>Below &minus;(100 + 10 &times; Con) you starve.</li>
+<li>A food ration is 800 nutrition.</li>
+<li>A prayer that fixes your hunger sets nutrition back to 900.</li>
+</ul>
+<h4>What the status line shows</h4>
+<ul>
+<li>Hungry: 150 or less.</li>
+<li>Weak: 50 or less.</li>
+<li>Fainting: 0 or less.</li>
+<li>Satiated: above 1000.</li>
+</ul>
+<p class="src">src/eat.c gethungry() · src/eat.c newuhs() · src/pray.c fix_worst_trouble()</p>
 <h3>Tainted corpses</h3>
 <ul>
 <li>An uncursed corpse can be tainted from 60 turns old, and is always tainted from 174.</li>

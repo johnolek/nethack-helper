@@ -180,6 +180,40 @@
 </ul>
 <p class="src">Holy water · src/pray.c water_prayer() · src/potion.c H2Opotion_dip() · src/fountain.c dipfountain()</p>
 
+<h3>Buying protection</h3>
+<div class="callout fix">
+<ul>
+<li>Protection costs 300 to 500 gold for each experience level you have reached: 2,700 to 4,500 at XL 9.</li>
+<li>Carrying three times the price or more raises it.</li>
+<li>In 3.6.7 the price was 400 &times; your level.</li>
+<li>A peaceful priest in their own temple sells protection, whatever their alignment.</li>
+<li><code>#chat</code> to them while you carry gold and they ask a question such as <span class="msg">How much will you offer (suggested: 200 or 400)?</span></li>
+<li>Paying the first number buys a spell of clairvoyance.</li>
+<li>Paying the second number buys protection, which lowers your AC.</li>
+<li><strong>The formula</strong> (<code>src/priest.c</code>):
+<ul>
+<li>Base = highest XL reached &times; a random 150&ndash;250, re-rolled at every <code>#chat</code>.</li>
+<li>Multiplier = gold carried &divide; (3 &times; base), rounded down, at least 1.</li>
+<li>Gold inside a bag does not count.</li>
+<li>The prompt shows base &times; multiplier and twice that.</li>
+</ul></li>
+<li>What an offer buys:
+<ul>
+<li>From the second number up to just under three times the first: protection.</li>
+<li>Each 2 &times; base of the offer adds AC: 2 to 4 points the first time you get protection, then 1 point each.</li>
+<li>From 9 points on, each further point comes only 1 time in N, where N is the points you already have.</li>
+<li>Protection stops at 20 points.</li>
+<li>Three times the first number or more: no AC.</li>
+</ul></li>
+<li>Refusing a priest raises that priest&rsquo;s range by 40 for the rest of the game.
+<ul>
+<li>A refusal is an offer of 0, or less than the first number while you carry more than twice your offer.</li>
+<li>Offering 0 to a priest of your own alignment also costs 1 point of alignment.</li>
+</ul></li>
+</ul>
+</div>
+<p class="src">src/priest.c priest_talk() · src/hack.c money_cnt() · Aligned cleric</p>
+
 <h2>Special rooms</h2>
 <ul>
 <li>A sleeping monster on nearly every square.</li>

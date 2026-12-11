@@ -41,7 +41,7 @@
 <ul>
 <li>The third or fourth level of the Mines: dungeon level 5 to 8.</li>
 <li>One of 7 layouts. Six have shops and a temple with a priest. The seventh is Orcish Town.</li>
-<li>The temple priest sells protection; see <a href="#/guide/basics/buying-protection">Buying protection</a>.</li>
+<li>The temple priest sells protection; see <a href="#/guide/dungeon/buying-protection">Buying protection</a>.</li>
 <li>Items dropped on the temple altar show whether they are cursed; see <a href="#/guide/dungeon/altars">Altars</a>.</li>
 </ul>
 <h3>Bustling Town</h3>

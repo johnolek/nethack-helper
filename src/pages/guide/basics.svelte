@@ -75,6 +75,7 @@
 
 <h2>Options</h2>
 <ul>
+<li>The <a href="#/options">Options</a> page lists every option and writes the configuration file lines for the ones you set.</li>
 <li>Options go in the configuration file after <code>OPTIONS=</code>, such as <code>OPTIONS=mention_walls</code>.</li>
 <li>One line can hold several, separated by commas.</li>
 <li><code>!</code> or <code>no</code> in front of a boolean option turns it off.</li>
@@ -87,21 +88,11 @@
 <table>
 <thead><tr><th>Option</th><th>What it does, and what it costs</th></tr></thead>
 <tbody>
-<tr><td><code>mention_walls</code></td><td>Says why a run stopped or why a step did nothing, such as <span class="msg">You stop in front of the door.</span> Off by default. Costs a few more messages.</td></tr>
-<tr><td><code>runmode:teleport</code></td><td>Draws a run or travel only where it ends. The default, <code>run</code>, redraws every seven or so steps. Costs seeing the way you went.</td></tr>
 <tr><td><code>autopickup,</code><br><code>pickup_types:$?!/="+</code></td><td>Turns autopickup on for gold, scrolls, potions, wands, rings, amulets and spellbooks. Unpaid shop goods are never picked up this way. Things you threw are picked up whatever their kind (<code>pickup_thrown</code>). Things you dropped are not (<code>dropped_nopick</code>). Both options are on by default. Walking over a pile takes everything of the listed kinds. Each spellbook weighs 50.</td></tr>
-<tr><td><code>pickup_burden:</code><br><code>unencumbered</code></td><td>Asks before a pickup that would make you Burdened or worse. The default, Stressed, asks only before a pickup that would leave you Strained or worse. Costs a question now and then.</td></tr>
 <tr><td><code>paranoid_confirmation:</code><br><code>+wand-break</code></td><td>Breaking a wand with <kbd>a</kbd> needs <kbd>yes</kbd> typed out. The <code>+</code> keeps the defaults, <code>pray</code>, <code>trap</code> and <code>swim</code>. A list without <code>+</code> replaces them: <code>paranoid_confirmation:pray wand-break</code> drops the question before stepping onto a known trap and the refusal to walk into water or lava (<code>src/options.c</code>).</td></tr>
-<tr><td><code>!implicit_uncursed</code></td><td>Writes &ldquo;uncursed&rdquo; on every item known to be uncursed. By default the word is left out when the rest of the name implies it. Menu colors can then match uncursed items the way they match blessed and cursed ones. Item names get longer.</td></tr>
-<tr><td><code>sortloot:full</code></td><td>Sorts inventory menus too. The default, <code>loot</code>, sorts only lists without inventory letters, such as pickup and <code>#loot</code>.</td></tr>
-<tr><td><code>disclose:</code><br><code>+i +a +v +g +c +o</code></td><td>When the game ends, shows your inventory (all identified), attributes, kills, genocides, conduct and dungeon overview without asking. The default asks about each, with No as the default answer.</td></tr>
 <tr><td><code>autodig</code></td><td>Moving into rock or a wall while wielding a pick-axe or mattock digs. Pressing <kbd>&gt;</kbd> where there are no stairs digs down. Off by default. In Minetown a watchman who sees you dig into a wall or door warns you once. The next time, the Watch turns hostile (<code>src/dig.c</code> <code>watch_dig()</code>).</td></tr>
-<tr><td><code>autoquiver</code></td><td>Firing with nothing quivered fills the quiver for you. It does not look at curses, enchantment or quality. Off by default.</td></tr>
-<tr><td><code>hilite_status:</code><br><code>hitpoints/&lt;=30%/red/normal</code></td><td>Shows HP in red at 30% or below. Other fields and thresholds use the same form. Works only where the interface draws status colors.</td></tr>
 <tr><td><code>number_pad:1</code></td><td>Moves with the digit keys (<kbd>8</kbd> north, <kbd>6</kbd> east and so on). <kbd>5</kbd> is the run prefix. <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>u</kbd> become help, jump, kick, loot and untrap. A count needs <kbd>n</kbd> first: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> (<code>src/cmd.c</code> <code>commands_init()</code>).</td></tr>
-<tr><td><code>price_quotes</code></td><td>5.0 remembers every buy and sell price a shopkeeper has quoted for each kind of unidentified item. The discoveries list (<kbd>\</kbd>) always shows them. This option adds them wherever the item is named. Off by default. <a href="#/identify">Identify</a> says what the prices mean.</td></tr>
 <tr><td><code>autounlock</code></td><td>What happens when you walk into a locked door or <code>#loot</code> a locked box: any of <code>untrap</code>, <code>apply-key</code>, <code>kick</code> (doors only) and <code>force</code> (boxes only), joined with <code>+</code>. The default is <code>apply-key</code>. Forcing with a blade can snap it: an uncursed +0 blade survives 50 failed turns about two times in three. A cursed blade never snaps. Forcing with a blunt weapon wakes nearby monsters. One blunt success in three smashes the box. Each potion stack in it then loses one potion. Each other stack loses one item 1 time in 3 (<code>src/lock.c</code>).</td></tr>
-<tr><td><code>fireassist</code>, <code>pushweapon</code></td><td><code>fireassist</code> (on by default): <kbd>f</kbd> with ammunition quivered and no launcher wielded swaps to or wields the launcher first. That takes a move and leaves the launcher in your hands. <code>pushweapon</code> (off by default): wielding something new moves the old weapon to the alternate slot. <kbd>x</kbd> swaps back.</td></tr>
 </tbody>
 </table>
 </div>
@@ -116,40 +107,6 @@
 <li>Each role&rsquo;s page lists its races, alignments, starting kit, skills and the intrinsics it gains by level.</li>
 </ul>
 <p class="src">src/role.c const struct Role roles · src/role.c validrace() · src/role.c validalign()</p>
-
-<h2>Buying protection</h2>
-<div class="callout fix">
-<ul>
-<li>A peaceful priest in their own temple sells protection, whatever their alignment.</li>
-<li><code>#chat</code> to them while you carry gold and they ask a question such as <span class="msg">How much will you offer (suggested: 200 or 400)?</span></li>
-<li>Paying the first number buys a spell of clairvoyance.</li>
-<li>Paying the second number buys protection, which lowers your AC.</li>
-<li><strong>The formula</strong> (<code>src/priest.c</code>):
-<ul>
-<li>Base = highest XL reached &times; a random 150&ndash;250, re-rolled at every <code>#chat</code>.</li>
-<li>Multiplier = gold carried &divide; (3 &times; base), rounded down, at least 1.</li>
-<li>Gold inside a bag does not count.</li>
-<li>The prompt shows base &times; multiplier and twice that.</li>
-</ul></li>
-<li>What an offer buys:
-<ul>
-<li>From the second number up to just under three times the first: protection.</li>
-<li>Each 2 &times; base of the offer adds AC: 2 to 4 points the first time you get protection, then 1 point each.</li>
-<li>From 9 points on, each further point comes only 1 time in N, where N is the points you already have.</li>
-<li>Protection stops at 20 points.</li>
-<li>Three times the first number or more: no AC.</li>
-</ul></li>
-<li>Refusing a priest raises that priest&rsquo;s range by 40 for the rest of the game.
-<ul>
-<li>A refusal is an offer of 0, or less than the first number while you carry more than twice your offer.</li>
-<li>Offering 0 to a priest of your own alignment also costs 1 point of alignment.</li>
-</ul></li>
-<li>At XL 9 with a multiplier of 1, protection costs 2,700&ndash;4,500 gold.</li>
-<li>Each level adds 300&ndash;500.</li>
-<li>In 3.6.7 the price was 400 &times; your level.</li>
-</ul>
-</div>
-<p class="src">src/priest.c priest_talk() · src/hack.c money_cnt() · Aligned cleric</p>
 
 <h2>Keys you need first</h2>
 <div class="table-wrap">
@@ -233,26 +190,4 @@
 <li>Conditions from a potion, spell or attack wear off after a number of turns.</li>
 </ul>
 <p class="src">src/botl.c describe_level() · src/insight.c attributes_enlightenment() · src/allmain.c u_calc_moveamt() · src/hack.c carrying_too_much()</p>
-
-<h2>Hunger in numbers</h2>
-<ul>
-<li>You start with 900 nutrition.</li>
-<li>It drops by 1 each turn, moving or waiting.</li>
-<li>Each melee attack costs 1 more.</li>
-<li>Worn rings and amulets, regeneration, Hunger, Conflict and being Stressed or worse cost extra.</li>
-<li>Fainting lasts 10 turns plus 1 per 10 nutrition below 0.</li>
-<li>Below &minus;(100 + 10 &times; Con) you starve.</li>
-<li>Starting a meal while Satiated and passing 2000 nutrition chokes you to death.</li>
-<li>If you do not need to breathe, or 1 time in 20, you vomit instead.</li>
-<li>A food ration is 800 nutrition.</li>
-<li>A prayer that fixes your hunger sets nutrition back to 900.</li>
-</ul>
-<h3>What the status line shows</h3>
-<ul>
-<li>Hungry: 150 or less.</li>
-<li>Weak: 50 or less.</li>
-<li>Fainting: 0 or less.</li>
-<li>Satiated: above 1000.</li>
-</ul>
-<p class="src">src/eat.c gethungry() · src/eat.c newuhs() · src/eat.c choke() · src/pray.c fix_worst_trouble()</p>
 </GuidePage>
