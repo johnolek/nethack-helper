@@ -57,13 +57,34 @@ function otherNames(text: string): NameMatch[] {
   return nameMatches(text).filter((match) => !isMonsterLink(match));
 }
 
-function inside(start: number, others: NameMatch[]): boolean {
+// do_screen_description() in src/pager.c starts a look line with the map symbol, eight spaces and what
+// the symbol can be: "d        a dog or other canine (peaceful jackal)". That part names no monster.
+const SYMBOL_MEANING = /^.? {8}[^(]*/g;
+
+// The first word of the name the player gave a monster or an item
+const GIVEN_NAME = / (?:called|named) \S+/g;
+
+interface Span {
+  start: number;
+  end: number;
+}
+
+function spans(text: string, pattern: RegExp): Span[] {
+  return [...text.matchAll(pattern)].map((found) => ({ start: found.index, end: found.index + found[0].length }));
+}
+
+/** The parts of a line where a monster's name is no monster */
+function otherSpans(text: string): Span[] {
+  return [...otherNames(text), ...spans(text, SYMBOL_MEANING), ...spans(text, GIVEN_NAME)];
+}
+
+function inside(start: number, others: Span[]): boolean {
   return others.some((other) => other.start <= start && start < other.end);
 }
 
 /** The monsters named in a line of the game's messages, in order */
 export function monsterNamesIn(text: string): MonsterName[] {
-  const others = otherNames(text);
+  const others = otherSpans(text);
   const names: MonsterName[] = [];
   for (const found of text.matchAll(MONSTER_NAMES)) {
     const monster = monsterWritten(found[0]);

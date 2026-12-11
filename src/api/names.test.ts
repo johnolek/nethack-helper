@@ -71,3 +71,30 @@ test("a room of bees is not a giant", () => {
 test("being at Death's door is not meeting Death", () => {
   expect(paths("You are at Death's door.")).toEqual([]);
 });
+
+test("what a look line says the map symbol can be names no monster", () => {
+  expect(written("d        a dog or other canine (fox) [seen: normal vision, infravision]")).toEqual(["fox"]);
+  expect(written("f        a cat or other feline (tame kitten) [seen: normal vision, infravision]")).toEqual(["kitten"]);
+  expect(written("d        a dog or other canine (peaceful jackal)")).toEqual(["jackal"]);
+  expect(written("@        a human or elf (human wizard called tester)")).toEqual(["wizard"]);
+  expect(written("~        a long worm tail (tail of a long worm)")).toEqual(["long worm"]);
+  expect(written("R        a rust monster or disenchanter (invisible disenchanter) [seen: see invisible]")).toEqual(["disenchanter"]);
+});
+
+test("a look from the map's menu has only the monster", () => {
+  expect(paths("tame kitten")).toEqual(["#/monster/kitten"]);
+  expect(paths("peaceful jackal")).toEqual(["#/monster/jackal"]);
+  expect(paths("tame kitten called Tom, leashed to you")).toEqual(["#/monster/kitten"]);
+});
+
+test("the name the player gave is not a monster", () => {
+  expect(written("tame kitten called newt")).toEqual(["kitten"]);
+  expect(written("f        a cat or other feline (tame kitten called newt) [seen: normal vision, infravision]")).toEqual(["kitten"]);
+  expect(written("f        a cat or other feline (tame kitten called newt, trapped in a bear trap)")).toEqual(["kitten"]);
+  expect(written("You see here a newt corpse named jackal.")).toEqual(["newt"]);
+});
+
+test("a monster after the name the player gave is still found", () => {
+  expect(written("The potion called foo misses the newt.")).toEqual(["newt"]);
+  expect(written("The dagger named Sting misses the jackal.")).toEqual(["jackal"]);
+});

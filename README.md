@@ -31,6 +31,10 @@ It also underlines each monster's name in the message feed. Clicking a name open
 monster's page from this site in a frame over the game. Escape, the Close button or a
 click outside the frame closes it, and the game gets no keys while it is open.
 
+The `;` command and "Look here" in the map's right-click menu write what they find into
+the feed, where a monster's name is underlined as in any other message. In "d        a dog
+or other canine (fox)" only "fox" is underlined.
+
 Cmd+K on a Mac, or Ctrl+K elsewhere, opens this site's search in the same frame with the
 cursor in the search field. Picking a result shows its page there, and the shortcut opens
 the search again from any page. The frame's "Open in a new tab" link follows the page it
@@ -81,7 +85,9 @@ For the message feed the script imports `api/names.js`, which exports one functi
   named in it as `{ start, end, path }`: where the name sits in the text, and the
   monster's address here from `#/` on. It knows the names the game gives each sex
   ("gnome lord", "priestess") and leaves alone a name inside an item's name ("skeleton
-  key") and the hero's role and race.
+  key") and the hero's role and race. In a line from the `;` command it leaves alone what
+  the map symbol can be ("a dog or other canine"). In any line it leaves alone the
+  word after "called" or "named", which the player chose.
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The
