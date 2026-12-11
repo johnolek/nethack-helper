@@ -55,8 +55,8 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
     ],
   },
   { title: "Roles", items: ROLES.map((role) => ({ path: `role/${roleSlug(role)}`, glyph: "@", color: "white", title: role.name })) },
-  // A new entry goes last: an entry's letter is its position, and players learn the letters
-  { title: "Tools", items: [SOKOBAN_TRAINER, { path: "tools", glyph: "(", color: "brown", title: "All tools" }] },
+  // An entry's letter is its position, so a new entry goes last
+  { title: "Tools", items: [SOKOBAN_TRAINER, { path: "tools", glyph: "(", color: "brown", title: "Tools" }] },
 ];
 
 let keyIndex = 0;

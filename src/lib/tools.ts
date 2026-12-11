@@ -1,4 +1,4 @@
-// The site's calculators and pictures. The Tools page, the menu and the search all read this list.
+// The site's calculators and pictures
 export interface Tool {
   title: string;
   /** The map symbol shown beside the title, and its color */
