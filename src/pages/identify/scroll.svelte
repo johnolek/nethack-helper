@@ -19,8 +19,8 @@
 <h3>Scare monster, when picked up</h3>
 <ul>
 <li>A <span class="cursed">cursed</span> one turns to dust.</li>
-<li>An <span class="uncursed">uncursed</span> one that was picked up before turns to dust.</li>
-<li>A <span class="blessed">blessed</span> one becomes <span class="uncursed">uncursed</span>.</li>
+<li>An uncursed one that was picked up before turns to dust.</li>
+<li>A <span class="blessed">blessed</span> one becomes uncursed.</li>
 <li>Scare monster on the floor keeps most monsters off its square.</li>
 </ul>
 <h3>Reading an unknown scroll</h3>
@@ -31,7 +31,7 @@
 <table>
 <thead><tr><th>Base</th><th>Scrolls</th><th>What reading does</th></tr></thead>
 <tbody>
-<tr><td class="num">20</td><td>identify</td><td>Identifies 1 item you carry. An <span class="uncursed">uncursed</span> scroll identifies more than 1 item 16% of the time. A <span class="blessed">blessed</span> scroll does 80% of the time, or every time if your Luck is above 0. Read while confused, it identifies only itself. So does a <span class="cursed">cursed</span> scroll of a type you have not identified.</td></tr>
+<tr><td class="num">20</td><td>identify</td><td>Identifies 1 item you carry. An uncursed scroll identifies more than 1 item 16% of the time. A <span class="blessed">blessed</span> scroll does 80% of the time, or every time if your Luck is above 0. Read while confused, it identifies only itself. So does a <span class="cursed">cursed</span> scroll of a type you have not identified.</td></tr>
 <tr><td class="num">50</td><td>light</td><td>Lights the area around you. A <span class="cursed">cursed</span> scroll darkens it and puts out the lamps you carry. Read while confused, it creates 3 or 4 tame yellow lights around you, or black lights if the scroll is <span class="cursed">cursed</span>. A <span class="blessed">blessed</span> scroll creates 2 more.</td></tr>
 <tr><td class="num">60</td><td>enchant weapon</td><td>Adds 1 to the enchantment of the weapon you are wielding. A weapon above +5 evaporates 67% of the time. A <span class="cursed">cursed</span> scroll takes 1 away.</td></tr>
 <tr><td class="num">80</td><td>enchant armor, remove curse</td><td>Enchant armor picks one worn piece: the cloak, else the body armor, else the shirt. A worn helmet, pair of gloves, pair of boots and shield then each take over the pick 25% of the time, checked in that order. <span class="cursed">Cursed</span> enchant armor lowers that piece's enchantment.</td></tr>

@@ -17,7 +17,7 @@
 <ul>
 <li>A <span class="blessed">blessed</span> book is always learned.</li>
 <li>A <span class="cursed">cursed</span> book always backfires.</li>
-<li>An <span class="uncursed">uncursed</span> book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
+<li>An uncursed book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
 <li>Wearing lenses adds 2 to that total.</li>
 <li>A backfire has one of the effects under <a href="#/identify/spellbook/what-a-backfire-does">What a backfire does</a>. The book then crumbles to dust 33% of the time.</li>
 <li>Learning a spell, or reading its book again, sets its memory to 20,000 turns.</li>

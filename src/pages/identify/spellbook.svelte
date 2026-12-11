@@ -18,7 +18,7 @@
 <li>A <strong><span class="blessed">blessed</span></strong> book never backfires.</li>
 <li>A <strong><span class="cursed">cursed</span></strong> book always backfires.</li>
 <li>Dropping a spellbook on an altar gives a black flash if it is <span class="cursed">cursed</span> and an amber flash if it is <span class="blessed">blessed</span>.</li>
-<li>An <strong><span class="uncursed">uncursed</span></strong> book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
+<li>An <strong>uncursed</strong> book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
 <li>Wearing lenses adds 2 to that total.</li>
 <li>A book with the "dull" cover can put you to sleep when you start reading it.</li>
 <li>It cannot while you are confused or resist sleep.</li>

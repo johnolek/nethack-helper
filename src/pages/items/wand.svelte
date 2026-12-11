@@ -47,7 +47,7 @@
 </div>
 <h3>Scroll of charging read while confused</h3>
 <ul>
-<li>It adds to your energy (Pw on the status line) instead: 6d4 if <span class="blessed">blessed</span> and 4d4 if <span class="uncursed">uncursed</span>.</li>
+<li>It adds to your energy (Pw on the status line) instead: 6d4 if <span class="blessed">blessed</span> and 4d4 if uncursed.</li>
 <li>If that takes you past your maximum, the maximum rises to match.</li>
 <li>Otherwise your energy is set to its maximum.</li>
 <li>A <span class="cursed">cursed</span> scroll drops your energy to 0.</li>

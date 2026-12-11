@@ -15,7 +15,7 @@
 <li>A shopkeeper buys only the kinds of item the shop sells.</li>
 <li>A general store buys anything.</li>
 <li>Quotes and offers cover the whole stack. Enter the stack size in the calculator, or divide by it.</li>
-<li><span class="blessed">Blessed</span>, <span class="uncursed">uncursed</span> and <span class="cursed">cursed</span> copies cost the same.</li>
+<li><span class="blessed">Blessed</span>, uncursed and <span class="cursed">cursed</span> copies cost the same.</li>
 <li>Water is the one exception.</li>
 </ul>
 <h3>Buy price</h3>
@@ -94,7 +94,7 @@
 </ul>
 <h3>Uncursed water</h3>
 <ul>
-<li><span class="uncursed">Uncursed</span> water has base price 0.</li>
+<li>Uncursed water has base price 0.</li>
 <li>A shopkeeper charges 5 before the buying adjustments.</li>
 <li>Shopkeepers will not buy it.</li>
 <li>Holy and unholy water are base 100.</li>

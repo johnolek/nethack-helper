@@ -60,7 +60,7 @@
 <li>A ring gives a message when its number changes. Only the six numbered rings give them.</li>
 <li>When the number goes up the game says <span class="msg">Your ring spins clockwise for a moment.</span></li>
 <li>When the number goes down the ring spins <span class="msg">counterclockwise</span>.</li>
-<li>An <span class="uncursed">uncursed</span> scroll of charging adds 1 and a <span class="blessed">blessed</span> one adds 1 to 3. A <span class="cursed">cursed</span> one takes away 1 or 2.</li>
+<li>An uncursed scroll of charging adds 1 and a <span class="blessed">blessed</span> one adds 1 to 3. A <span class="cursed">cursed</span> one takes away 1 or 2.</li>
 <li>The ring explodes instead when its number is above a roll from 0 to 6, or is −5 or lower.</li>
 </ul>
 <p class="src">src/read.c recharge()</p>

@@ -13,7 +13,7 @@
 <h2>Shock damage</h2>
 <ul>
 <li>Shock damage, such as a lightning bolt or an electric attack, can reach the rings you carry.</li>
-<li>A ring with a +/− number is charged 67% of the time, as an <span class="uncursed">uncursed</span> scroll of charging would charge it.</li>
+<li>A ring with a +/− number is charged 67% of the time, as an uncursed scroll of charging would charge it.</li>
 <li>Any ring that is not charged that way turns to dust 33% of the time.</li>
 <li>A ring of shock resistance is never affected.</li>
 <li>A worn ring under gloves that are not metal is never affected.</li>

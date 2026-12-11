@@ -46,7 +46,7 @@
 
 {#snippet groupItems(group: PriceGroup, chances: boolean)}
   {#if group.water}
-    <span class="chips"><span class="chip">water (<span class="uncursed">uncursed</span>)</span></span>
+    <span class="chips"><span class="chip">water (uncursed)</span></span>
   {:else}
     <ItemChips items={group.items} {chances} />
   {/if}

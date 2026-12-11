@@ -42,7 +42,7 @@
 </ul>
 <p class="src">src/engrave.c doengrave() · src/engrave.c doengrave_sfx_item_WAN() · src/engrave.c doengrave_sfx_item() · src/zap.c zapnodir() · src/zap.c zappable() · include/objects.h WAND("sleep" · include/objects.h WAND("cancellation" · src/pickup.c mbag_explodes()</p>
 
-<h3>Squares where engraving tells you nothing</h3>
+<h3>Engraving doesn't work everywhere</h3>
 <ul>
 <li>The wand uses no charge on these squares.</li>
 <li>You cannot engrave on a fountain, water or lava.</li>

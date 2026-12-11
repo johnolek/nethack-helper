@@ -18,7 +18,7 @@
 </ul>
 <h3>Drinking an unknown potion</h3>
 <ul>
-<li>The times in the table are for <span class="uncursed">uncursed</span> potions.</li>
+<li>The times in the table are for uncursed potions.</li>
 <li>A <span class="blessed">blessed</span> potion of sleeping or paralysis lasts 12 turns less. A <span class="cursed">cursed</span> one lasts 12 turns more.</li>
 </ul>
 <div class="table-wrap">
@@ -42,7 +42,7 @@
 <ul>
 <li>A <span class="blessed">blessed</span> clear potion is holy water.</li>
 <li>A <span class="cursed">cursed</span> clear potion is unholy water.</li>
-<li>Dipping into holy, unholy and <span class="uncursed">uncursed</span> water is covered under <a href="#/items/potion/dipping-into-water">Dipping into water</a>.</li>
+<li>Dipping into holy, unholy and uncursed water is covered under <a href="#/items/potion/dipping-into-water">Dipping into water</a>.</li>
 </ul>
 <h3>Oil</h3>
 <ul>

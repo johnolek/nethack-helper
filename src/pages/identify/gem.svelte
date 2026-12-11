@@ -26,7 +26,7 @@
 <table>
 <thead><tr><th>Stone</th><th class="num">Base</th><th class="num">Weight</th><th>What it is</th></tr></thead>
 <tbody>
-<tr><td class="name">luckstone</td><td class="num">60</td><td class="num">10</td><td>A luckstone changes how Luck drifts back toward its base value. A <span class="blessed">blessed</span> one keeps good Luck. An <span class="uncursed">uncursed</span> one keeps good and bad Luck. A <span class="cursed">cursed</span> one keeps bad Luck. Mines' End has one.</td></tr>
+<tr><td class="name">luckstone</td><td class="num">60</td><td class="num">10</td><td>A luckstone changes how Luck drifts back toward its base value. A <span class="blessed">blessed</span> one keeps good Luck. An uncursed one keeps good and bad Luck. A <span class="cursed">cursed</span> one keeps bad Luck. Mines' End has one.</td></tr>
 <tr><td class="name">touchstone</td><td class="num">45</td><td class="num">10</td><td>Rubbing a gem on a touchstone tells a real gem from glass. See <a href="#/identify/gem/touchstone">Touchstone</a>.</td></tr>
 <tr><td class="name">flint</td><td class="num">1</td><td class="num">10</td><td>Flint is sling ammunition that deals 1d6. Other stones deal 1d3.</td></tr>
 <tr><td class="name">loadstone</td><td class="num">1</td><td class="num">500</td><td>A loadstone is always generated <span class="cursed">cursed</span>. A <span class="cursed">cursed</span> loadstone cannot be dropped.</td></tr>

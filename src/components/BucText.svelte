@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Text with each "blessed" in green, each "uncursed" in yellow and each "cursed" in red
+  // Text with each "blessed" in green and each "cursed" in red
   import { bucParts } from "../lib/text";
 
   let { text }: { text: string } = $props();

@@ -28,11 +28,11 @@ test("blessed and cursed are cut out as words of their own", () => {
   expect(bucParts("Cursed, it has no effect.")).toEqual([{ text: "Cursed", buc: "cursed" }, { text: ", it has no effect." }]);
 });
 
-test("uncursed is cut out as a word of its own", () => {
-  expect(bucParts("An uncursed scroll does it 20% of the time.")).toEqual([{ text: "An " }, { text: "uncursed", buc: "uncursed" }, { text: " scroll does it 20% of the time." }]);
+test("uncursed gets no color and its cursed is not cut out", () => {
+  expect(bucParts("An uncursed scroll does it 20% of the time.")).toEqual([{ text: "An " }, { text: "uncursed" }, { text: " scroll does it 20% of the time." }]);
 });
 
-test("not cursed, non-cursed and non-blessed are none of the three", () => {
+test("not cursed, non-cursed and non-blessed are neither", () => {
   expect(bucParts("A potion that is not cursed cures blindness.")).toEqual([{ text: "A potion that is " }, { text: "not cursed" }, { text: " cures blindness." }]);
   expect(bucParts("Non-cursed: cures blindness.")).toEqual([{ text: "Non-cursed" }, { text: ": cures blindness." }]);
   expect(bucParts("Read, non-blessed")).toEqual([{ text: "Read, " }, { text: "non-blessed" }]);
