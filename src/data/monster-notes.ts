@@ -9,7 +9,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   GRID_BUG: {
     does: [
       'Cannot move diagonally.',
-      'Bite: 1 point of shock damage.',
+      'Its bite does 1 point of shock damage.',
       'A shock bite destroys rings or wands only when the biter\'s level beats a roll of 0 to 19.',
       'A grid bug is level 0 and never wins that roll.',
     ],
@@ -19,16 +19,16 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   NEWT: {
     does: ['Bite 1d2.'],
     corpse: [
-      'Two times in 3, eating one restores 1 to 3 spell power ("You feel a mild buzz.").',
-      'It always does when your power is at two thirds of its maximum or less.',
-      'When the gain would pass your maximum, the maximum rises by 1 one time in 3.',
+      'Eating one restores 1 to 3 energy 67% of the time ("You feel a mild buzz.").',
+      'It always does when your energy is at two thirds of its maximum or less.',
+      'When the gain would pass your maximum, 33% of the time the maximum rises by 1.',
     ],
     src: 'src/eat.c eye_of_newt_buzz()',
   },
   LICHEN: {
     does: [
       'Its touch does no damage and holds you.',
-      'While held, each try to move away frees you 3 times in 40.',
+      'While held, each try to move away frees you 8% of the time.',
     ],
     corpse: [
       'Vegetarian, 200 nutrition.',
@@ -39,7 +39,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   JACKAL: {
     does: [
       'Bite 1d2.',
-      'Created at random: half the time with a small pack.',
+      'Created at random, it comes with a small group 50% of the time.',
     ],
     corpse: ['Ordinary meat.'],
     src: 'src/makemon.c makemon()',
@@ -47,9 +47,9 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   WEREJACKAL: {
     does: [
       'The jackal form of a werejackal.',
-      'A bite that hits gives you lycanthropy 1 time in 4 ("You feel feverish.").',
-      'Each time it attacks, 1 time in 10 it summons 1 to 5 jackals, coyotes or foxes.',
-      'Lycanthropy cures: prayer, eating a sprig of wolfsbane, drinking holy water.',
+      'A bite that hits gives you lycanthropy 25% of the time ("You feel feverish.").',
+      'Each time it attacks, it summons 1 to 5 jackals, coyotes or foxes 10% of the time.',
+      'Prayer, eating a sprig of wolfsbane and drinking holy water each cure lycanthropy.',
     ],
     corpse: [
       'Turns back into a human when it dies and leaves a human werejackal corpse.',
@@ -61,32 +61,32 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'The human form of a werejackal.',
       'Weapon attack 2d4 plus its weapon.',
-      'Each time it attacks, it turns into a jackal 1 time in 5 by day and 1 time in 3 at night.',
-      'Each time it attacks, it summons 1 to 5 jackals, coyotes or foxes 1 time in 10.',
+      'Each time it attacks, it turns into a jackal 20% of the time by day and 33% at night.',
+      'Each time it attacks, it summons 1 to 5 jackals, coyotes or foxes 10% of the time.',
       'It is an @. Elbereth does not scare it.',
     ],
     corpse: [
       'Eating it gives you lycanthropy.',
-      'Cannibalism for a human character: Luck drops by 2 to 5 and monsters are aggravated for good.',
+      'For a human character it is cannibalism. Luck drops by 2 to 5 and monsters are aggravated for good.',
     ],
     src: 'src/mhitu.c summonmu() · src/eat.c cpostfx() · src/eat.c maybe_cannibal() · src/monmove.c onscary()',
   },
   RABID_RAT: {
     does: [
       'Bite 2d4.',
-      'One hit in 8 also poisons you.',
+      '13% of hits also poison you.',
       'Poison usually takes extra HP and sometimes Constitution.',
       'Poison resistance stops it.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
     ],
     src: 'src/uhitm.c mhitm_ad_drst() · src/attrib.c poisoned() · src/eat.c eatcorpse()',
   },
   ROTHE: {
     does: [
-      'Claw 1d3, bite 1d3, bite 1d8: up to 14 a turn.',
+      'Its claw 1d3, bite 1d3 and bite 1d8 do up to 14 damage a turn.',
       'Elbereth scares it.',
     ],
     corpse: ['Ordinary meat, 100 nutrition.'],
@@ -96,8 +96,8 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Two claws of 1d6.',
       'When both claws hit in the same turn it grabs you in a 2d8 hug.',
-      'It hugs you every turn after that while it holds you: up to 28 a turn.',
-      'While held, each try to move away frees you 3 times in 40.',
+      'It hugs you every turn after that while it holds you, for up to 28 damage a turn.',
+      'While held, each try to move away frees you 8% of the time.',
       'Your arms are pinned. You cannot engrave.',
       'It lets go when it flees.',
       'Teleporting frees you.',
@@ -108,12 +108,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   ACID_BLOB: {
     does: [
       'No attack of its own.',
-      'When you hit it in melee, acid splashes you half the time for 1d8, even if the hit kills it.',
+      'When you hit it in melee, acid splashes you 50% of the time for 1d8, even if the hit kills it.',
       'Acid resistance stops the damage.',
       'The weapon you hit it with can corrode.',
     ],
     corpse: [
-      'Acidic: eating it does 1 to 15 damage unless you resist acid.',
+      'It is acidic. Eating it does 1d15 damage unless you resist acid.',
       'Cures stoning.',
       'Never rots.',
       'Can give acid or stoning resistance for 3d6 turns.',
@@ -127,12 +127,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     ],
     corpse: [
       'Leaves a glob in place of a corpse.',
-      'The glob is acidic: 1 to 15 damage unless you resist acid.',
+      'The glob is acidic and does 1d15 damage unless you resist acid.',
       'The glob cures stoning.',
       'The glob is vegetarian.',
       'Eating it gives fire, cold or poison resistance about 7% of the time each.',
-      'Fire resistance: "You feel a momentary chill."',
-      'Cold resistance: "You feel full of hot air."',
+      'Fire resistance comes with "You feel a momentary chill."',
+      'Cold resistance comes with "You feel full of hot air."',
     ],
     src: 'src/mon.c make_corpse() · src/eat.c eatcorpse() · src/eat.c givit()',
   },
@@ -140,8 +140,8 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'No attack.',
       'Each move it gets while you are next to it, it shrieks and every monster on the level wakes.',
-      'One shriek in 10 also brings a new monster.',
-      'One new monster in 13 is a purple worm, or a baby purple worm where an adult is too difficult for the level.',
+      '10% of shrieks also create a new monster.',
+      '8% of those monsters are purple worms, or baby purple worms where an adult is too difficult for the level.',
     ],
     corpse: [
       'Vegetarian.',
@@ -152,11 +152,11 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   YELLOW_MOLD: {
     does: [
       'Never moves.',
-      'Each time you attack it in melee and it survives, it stuns you 2 times in 3 for 2d4 turns.',
+      'Each time you attack it in melee and it survives, it stuns you 67% of the time for 2d4 turns.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       'Makes you hallucinate for 200 turns.',
       '7% chance of poison resistance.',
     ],
@@ -165,22 +165,22 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   BROWN_MOLD: {
     does: [
       'Never moves.',
-      'Each time you attack it in melee and it survives, 2 times in 3 it does 2d6 cold damage.',
+      'Each time you attack it in melee and it survives, it does 2d6 cold damage 67% of the time.',
       'Cold resistance stops the damage.',
       'The cold it deals heals it and can raise its maximum HP until it splits in two.',
     ],
-    corpse: ['Cold or poison resistance about 3% of the time each.'],
+    corpse: ['Gives cold or poison resistance about 3% of the time each.'],
     src: 'src/uhitm.c passive() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   GREEN_MOLD: {
     does: [
       'Never moves.',
-      'When you hit it in melee, acid splashes you half the time for 2d4, even if the hit kills it.',
+      'When you hit it in melee, acid splashes you 50% of the time for 2d4, even if the hit kills it.',
       'Acid resistance stops the damage.',
       'The weapon you hit it with can corrode.',
     ],
     corpse: [
-      'Acidic: eating it does 1 to 15 damage unless you resist acid.',
+      'It is acidic. Eating it does 1d15 damage unless you resist acid.',
       'Cures stoning.',
       'Can give acid or stoning resistance for 3d6 turns.',
     ],
@@ -189,21 +189,22 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   RED_MOLD: {
     does: [
       'Never moves.',
-      'Each time you attack it in melee and it survives, 2 times in 3 it does 2d4 fire damage.',
+      'Each time you attack it in melee and it survives, it does 2d4 fire damage 67% of the time.',
       'Fire resistance stops it.',
     ],
-    corpse: ['Fire or poison resistance about 3% of the time each.'],
+    corpse: ['Gives fire or poison resistance about 3% of the time each.'],
     src: 'src/uhitm.c passive() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   SPOTTED_JELLY: {
     does: [
       'Never moves.',
-      'When you hit it in melee, acid splashes you half the time for (its level + 1)d6, 6d6 at level 5, even if the hit kills it.',
+      'When you hit it in melee, acid splashes you 50% of the time, even if the hit kills it.',
+      'The splash does (its level + 1)d6, which is 6d6 at level 5.',
       'Acid resistance stops the damage.',
       'The weapon you hit it with can corrode.',
     ],
     corpse: [
-      'Acidic: eating it does 1 to 15 damage unless you resist acid.',
+      'It is acidic. Eating it does 1d15 damage unless you resist acid.',
       'Cures stoning.',
       'Can give acid or stoning resistance for 3d6 turns.',
     ],
@@ -212,19 +213,21 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   BLUE_JELLY: {
     does: [
       'Never moves.',
-      'Each time you attack it in melee and it survives, 2 times in 3 it does (its level + 1)d6 cold damage, 5d6 at level 4.',
+      'Each time you attack it in melee and it survives, it does cold damage 67% of the time.',
+      'The damage is (its level + 1)d6, which is 5d6 at level 4.',
       'Cold resistance stops the damage.',
       'The cold it deals heals it and can raise its maximum HP until it splits in two.',
     ],
-    corpse: ['Cold or poison resistance about 13% of the time each.'],
+    corpse: ['Gives cold or poison resistance about 13% of the time each.'],
     src: 'src/uhitm.c passive() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   FLOATING_EYE: {
     does: [
       'Speed 1.',
       'No active attack.',
-      'Each time you attack it in melee and it survives, 2 times in 3 its gaze paralyzes you for (its level + 1)d70 turns, 3d70 at level 2.',
-      'Wisdom 12 or less: 1 time in 4 the paralysis lasts 127 turns.',
+      'Each time you attack it in melee and it survives, its gaze paralyzes you 67% of the time.',
+      'The paralysis lasts (its level + 1)d70 turns, which is 3d70 at level 2.',
+      'With Wisdom 12 or less, the paralysis lasts 127 turns 25% of the time.',
       'The gaze only works when you can see it and it can see.',
       'Reflection or free action stops it.',
     ],
@@ -247,34 +250,32 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   HOMUNCULUS: {
     does: [
       'Bite 1d3.',
-      'One hit in 5 puts you to sleep for 1 to 10 turns.',
+      '20% of hits put you to sleep for 1 to 10 turns.',
       'Sleep resistance stops it.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
-      'Sleep or poison resistance about 7% of the time each.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
+      'Gives sleep or poison resistance about 7% of the time each.',
     ],
     src: 'src/uhitm.c mhitm_ad_slee() · src/eat.c eatcorpse() · src/eat.c corpse_intrinsic()',
   },
   TENGU: {
     does: [
       'Bite 1d7.',
-      'One move in 5 it teleports.',
-      'It lands next to you half the time, unless it is below 7 HP or peaceful.',
+      'It teleports on 20% of its moves.',
+      'It lands next to you 50% of the time, unless it is below 7 HP or peaceful.',
       'Otherwise it lands somewhere else on the level.',
     ],
     corpse: [
-      'Teleportitis 20% of the time.',
-      'Teleport control 17%.',
-      'Poison resistance 13%.',
+      'Gives teleportitis 20% of the time, teleport control 17% and poison resistance 13%.',
     ],
     src: 'src/monmove.c m_move() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   GNOME: {
     does: [
       'Weapon attack 1d6 plus its weapon.',
-      'In the Gnomish Mines, 1 gnome in 20 is created with a candle.',
+      'In the Gnomish Mines, 5% of gnomes are created with a candle.',
     ],
     corpse: ['Ordinary meat.'],
     src: 'src/makemon.c m_initinv()',
@@ -298,10 +299,10 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   DWARF: {
     does: [
       'Weapon attack 1d8 plus its weapon.',
-      'One dwarf in 4 carries a pick-axe.',
-      '1 in 8 carries a dwarvish mattock (d12).',
+      '25% of dwarves carry a pick-axe.',
+      '13% carry a dwarvish mattock (1d12).',
       'A dwarf with either one digs through rock.',
-      'One in 4 wears a dwarvish iron helm.',
+      '25% wear a dwarvish iron helm.',
     ],
     corpse: ['Ordinary meat.'],
     src: 'src/makemon.c m_initweap() · include/objects.h WEAPON("dwarvish mattock"',
@@ -309,7 +310,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   HILL_ORC: {
     does: [
       'Weapon attack 1d6 plus its weapon.',
-      'Created at random: comes in a group, large 2 times in 3.',
+      'Created at random, it comes in a group. The group is large 67% of the time.',
       'Elbereth scares it.',
     ],
     corpse: ['Ordinary meat.'],
@@ -319,8 +320,8 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Weapon attack 1d6 plus its weapon.',
       'Speed 5.',
-      'Created at random: comes in a group, large 2 times in 3.',
-      'Each one has a 1 in 3 chance each of a scimitar, an orcish shield, a knife and orcish chain mail.',
+      'Created at random, it comes in a group. The group is large 67% of the time.',
+      'Each one has a 33% chance of each of these: a scimitar, an orcish shield, a knife and orcish chain mail.',
     ],
     corpse: ['Ordinary meat.'],
     src: 'src/makemon.c makemon() · src/makemon.c m_initweap()',
@@ -328,9 +329,9 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   URUK_HAI: {
     does: [
       'Weapon attack 1d8 plus its weapon.',
-      'Created at random: comes in a group, large 2 times in 3.',
-      'Each one has a 1 in 3 chance each of an orcish cloak, an orcish short sword, iron shoes, an orcish bow with arrows and an Uruk-hai shield.',
-      'With the orcish short sword (d5) one hit does up to 13.',
+      'Created at random, it comes in a group. The group is large 67% of the time.',
+      'Each one has a 33% chance of each of these: an orcish cloak, an orcish short sword, iron shoes, an orcish bow with arrows and an Uruk-hai shield.',
+      'With the orcish short sword (1d5) one hit does up to 13.',
     ],
     corpse: ['Ordinary meat.'],
     src: 'src/makemon.c makemon() · src/makemon.c m_initweap() · include/objects.h WEAPON("orcish short sword"',
@@ -340,10 +341,10 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Level 12, speed 16.',
       'Two weapon attacks of 4d4 plus its weapon.',
       'Always carries a skeleton key and a wand of striking.',
-      'Three in 4 also carry a potion of healing.',
-      'Half carry a potion of extra healing.',
-      '1 in 4 carry a wand of magic missile.',
-      'Elbereth never scares it.',
+      '75% also carry a potion of healing.',
+      '50% carry a potion of extra healing.',
+      '25% carry a wand of magic missile.',
+      'Elbereth does not scare it.',
       'A locked shop has "Closed for inventory" written in the dust outside its door.',
     ],
     corpse: [],
@@ -379,7 +380,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   KOBOLD_MUMMY: {
     does: [
       'Claw 1d4, speed 8.',
-      'Six in 7 carry a mummy wrapping.',
+      '86% carry a mummy wrapping.',
       'Worn as a cloak, a mummy wrapping makes an invisible wearer visible.',
     ],
     corpse: [
@@ -391,7 +392,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   BAT: {
     does: [
       'Speed 22, bite 1d4.',
-      'One move in 3 it flies in a random direction.',
+      'It flies in a random direction on 33% of its moves.',
     ],
     corpse: ['Stuns you for 30 more turns.'],
     src: 'src/monmove.c m_move() · src/eat.c cpostfx()',
@@ -408,13 +409,13 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Speed 15.',
       'Bite 2d4.',
-      'One hit in 8 also poisons you.',
+      '13% of hits also poison you.',
       'Poison usually takes extra HP and sometimes Strength.',
       'Poison resistance stops the poison.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       '33% chance of poison resistance.',
     ],
     src: 'src/uhitm.c mhitm_ad_drst() · src/eat.c eatcorpse() · src/eat.c should_givit()',
@@ -422,7 +423,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   WATER_DEMON: {
     does: [
       'Quaffing from or dipping into a fountain can release one.',
-      'When it appears it grants a wish (20 minus the level difficulty) percent of the time.',
+      'When one is released it grants a wish (20 minus the level difficulty) percent of the time.',
       'That is 19% on dungeon level 1 and never from level 20 down.',
       'Otherwise it stays as a hostile demon with a weapon, claw and bite of 1d3 each.',
     ],
@@ -434,10 +435,10 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Lawful.',
       'Speed 24, butt 1d12, kick 1d6.',
       'Avoids lining up with you in a straight line, except on levels where teleporting is blocked.',
-      'With nowhere to move, it teleports away half the time.',
+      'With nowhere to move, it teleports away 50% of the time.',
       'Killing a unicorn of your own alignment costs 5 Luck.',
       'A thrown gem makes it peaceful.',
-      'A real gem raises your Luck when the unicorn shares your alignment: by 5 if the gem is identified, 2 if you named its type, 1 otherwise.',
+      'A real gem raises your Luck when the unicorn shares your alignment. The gain is 5 if the gem is identified, 2 if you named its type and 1 otherwise.',
       'From a unicorn of another alignment the Luck change is random.',
     ],
     corpse: [
@@ -450,7 +451,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Neutral.',
       'Speed 24, butt 1d12, kick 1d6.',
-      'Its movement, the Luck cost of killing it and the gem rules are as for the white unicorn, with neutral as its alignment.',
+      'Avoids lining up with you in a straight line, except on levels where teleporting is blocked.',
+      'With nowhere to move, it teleports away 50% of the time.',
+      'Killing a unicorn of your own alignment costs 5 Luck.',
+      'A thrown gem makes it peaceful.',
+      'A real gem raises your Luck when the unicorn shares your alignment. The gain is 5 if the gem is identified, 2 if you named its type and 1 otherwise.',
+      'From a unicorn of another alignment the Luck change is random.',
     ],
     corpse: [
       'Drops a unicorn horn when it dies.',
@@ -462,7 +468,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Chaotic.',
       'Speed 24, butt 1d12, kick 1d6.',
-      'Its movement, the Luck cost of killing it and the gem rules are as for the white unicorn, with chaotic as its alignment.',
+      'Avoids lining up with you in a straight line, except on levels where teleporting is blocked.',
+      'With nowhere to move, it teleports away 50% of the time.',
+      'Killing a unicorn of your own alignment costs 5 Luck.',
+      'A thrown gem makes it peaceful.',
+      'A real gem raises your Luck when the unicorn shares your alignment. The gain is 5 if the gem is identified, 2 if you named its type and 1 otherwise.',
+      'From a unicorn of another alignment the Luck change is random.',
     ],
     corpse: [
       'Drops a unicorn horn when it dies.',
@@ -482,14 +493,14 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   SOLDIER_ANT: {
     does: [
       'Speed 18.',
-      'Bite 2d4 and sting 3d4: up to 20 a turn.',
-      'One sting in 8 also poisons you.',
+      'Its bite 2d4 and sting 3d4 do up to 20 damage a turn.',
+      '13% of stings also poison you.',
       'Poison usually takes extra HP and sometimes Strength.',
       'Poison resistance stops the poison.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       '20% chance of poison resistance.',
     ],
     src: 'src/uhitm.c mhitm_ad_drst() · src/eat.c eatcorpse() · src/eat.c should_givit()',
@@ -497,13 +508,13 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   KILLER_BEE: {
     does: [
       'Speed 18, AC -1, sting 1d3.',
-      'One sting in 8 also poisons you.',
+      '13% of stings also poison you.',
       'Poison resistance stops the poison.',
-      'Created at random: comes in a group, large 2 times in 3.',
+      'Created at random, it comes in a group. The group is large 67% of the time.',
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       '30% chance of poison resistance.',
     ],
     src: 'src/uhitm.c mhitm_ad_drst() · src/makemon.c makemon() · src/eat.c eatcorpse() · src/eat.c should_givit()',
@@ -511,9 +522,9 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   COCKATRICE: {
     does: [
       'Hitting it with no weapon and no gloves, or kicking it without boots, turns you to stone at once.',
-      'When its touch hits, it hisses 1 time in 3.',
-      'A hiss starts slow stoning 1 time in 10, and every time at new moon.',
-      'Slow stoning starts with "You are slowing down."',
+      'When its touch hits, it hisses 33% of the time.',
+      'A hiss starts the stoning countdown 10% of the time, and every time at new moon.',
+      'The stoning countdown starts with "You are slowing down."',
       'Praying, or eating a lizard corpse or an acidic corpse, stops it.',
     ],
     corpse: [
@@ -525,7 +536,11 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   CHICKATRICE: {
     does: [
       'A young cockatrice.',
-      'Its touch, hiss and bare-handed danger work as a cockatrice\'s do.',
+      'Hitting it with no weapon and no gloves, or kicking it without boots, turns you to stone at once.',
+      'When its touch hits, it hisses 33% of the time.',
+      'A hiss starts the stoning countdown 10% of the time, and every time at new moon.',
+      'The stoning countdown starts with "You are slowing down."',
+      'Praying, or eating a lizard corpse or an acidic corpse, stops it.',
     ],
     corpse: [
       'Eating it turns you to stone unless you resist stoning.',
@@ -547,7 +562,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Waits disguised as an object, or as a door in a doorway.',
       'Claw 3d4, speed 3.',
-      'Mimics turn up in shops.',
+      'Mimics are created in shops.',
       'Storerooms, a 5.0 themed room, hold mimics disguised as chests.',
       'A small mimic does not hold you. Large and giant mimics do.',
     ],
@@ -571,7 +586,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     ],
     corpse: [
       'Poisonous.',
-      'Four times in 5, eating it costs 1 to 4 Strength and 1 to 15 HP unless you resist poison.',
+      'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       '33% chance of poison resistance.',
     ],
     src: 'src/eat.c eatcorpse() · src/eat.c should_givit()',
@@ -599,15 +614,21 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'A temple priest.',
       'Weapon attack 4d10, kick 1d4 and clerical spells.',
-      'It is an @. Elbereth never scares it.',
-      'When you #chat with gold in your pack it suggests two donations.',
-      'The base is your highest experience level so far times a random 150 to 250, rolled anew each chat. Losing levels does not lower it.',
-      'Both suggestions are the base, and twice the base, times a multiplier: your carried gold divided by three times the base, rounded down, at least 1.',
-      'Giving at least the smaller suggestion and less than the larger gives temporary clairvoyance.',
-      'Giving at least the larger suggestion and less than one and a half times it buys protection, which lowers your AC.',
-      'Each twice-the-base in that gift is one step: the first step ever gives 2 to 4 points, a later step gives 1 while you have under 9, and above that 1 only one time in your current points, up to 20.',
-      'Giving more than that buys nothing.',
-      'Giving nothing, or less than the smaller suggestion while keeping more than twice the gift, adds 40 per level to that priest\'s base from then on.',
+      'It is an @. Elbereth does not scare it.',
+      'When you #chat with gold in your pack it asks for a donation and suggests two amounts.',
+      'The smaller amount is your highest experience level so far times a number from 150 to 250. The number is rolled anew each chat, and losing levels does not lower the amount.',
+      'The larger amount is twice the smaller.',
+      'When your gold divided by three times the smaller amount is 2 or more, both amounts are multiplied by it, rounded down.',
+      'A gift below the smaller amount buys nothing.',
+      'A gift of at least the smaller amount and below the larger gives temporary clairvoyance.',
+      'A gift of at least the larger amount and below one and a half times it buys protection, which lowers your AC.',
+      'A gift above that buys nothing.',
+      'The gift buys one step of protection for each time the larger amount, before it was multiplied, fits into it.',
+      'The first step ever gives 2 to 4 points of protection.',
+      'A later step gives 1 point while you have fewer than 9.',
+      'From 9 to 19 points a step gives 1 point with a chance of 100% divided by your points, which is 11% at 9 and 5% at 19.',
+      'A priest never raises it past 20.',
+      'Giving nothing, or giving less than the smaller amount while keeping more than twice the gift, raises the number that priest rolls by 40 from then on.',
     ],
     corpse: [],
     src: 'src/priest.c priest_talk() · src/monmove.c onscary()',
@@ -615,17 +636,18 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   TROLL: {
     does: [
       'Speed 12, AC 4.',
-      'Weapon 4d2, claw 4d2, bite 2d6 every turn; a wielded weapon adds its own damage.',
-      'Half are created with a polearm: ranseur (2d4), spetum (1d6+1), partisan or glaive (1d6).',
+      'It attacks with weapon 4d2, claw 4d2 and bite 2d6 every turn. The weapon it is wielding adds its own damage.',
+      '50% are created with a ranseur (2d4), a spetum (1d6+1), a partisan (1d6) or a glaive (1d6).',
       'Regenerates 1 HP every turn.',
       'Elbereth scares it.',
     ],
     corpse: [
       'Meat.',
-      'Rolls 1 in 37 for each turn of its age from 2 to 50, and revives on the first success: about 3 corpses in 4 get up.',
-      'The revived troll has no inventory, and picks weapons up off the floor again.',
+      'About 93% of troll corpses revive, 2 to 100 turns after death.',
+      'The game rolls a 2.7% chance for each of those turns, and the corpse revives on the first success.',
+      'The revived troll has no inventory. It picks weapons up off the floor again.',
       'It revives from your pack, from an unlocked box or sack, and digs itself out if buried.',
-      'It does not revive from a locked container, or 39 times in 40 from a bag of holding.',
+      'It does not revive from a locked container. In a bag of holding it fails to revive 98% of the time.',
       'A corpse that is eaten up, tinned or sacrificed is gone.',
       'A troll that was cancelled when it died, or was killed with Trollsbane, leaves a corpse that only rots.',
       'In an ice box the timer stops.',
@@ -636,12 +658,13 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Speed 10, AC 2.',
       'Weapon 2d6, cold claw 2d6, bite 2d6.',
-      'Polearms, regeneration and reviving are as for the troll.',
+      '50% are created with a polearm.',
+      'Regenerates 1 HP every turn.',
     ],
     corpse: [
       'Meat.',
-      'Revives the way a troll corpse does.',
-      'Taken out of an ice box, an ice troll corpse gets a new revive timer; other trolls\' corpses do not.',
+      'About 93% of its corpses revive, 2 to 100 turns after death, by the same rules as a troll corpse.',
+      'Taken out of an ice box, an ice troll corpse gets a new revive timer. The corpses of other trolls do not.',
     ],
     src: 'include/monsters.h MON(NAM("ice troll") · src/mkobj.c start_corpse_timeout() · src/pickup.c removed_from_icebox()',
   },
@@ -649,11 +672,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Speed 12, AC 0.',
       'Weapon 3d6, claw 2d8, bite 2d6.',
-      'Polearms, regeneration and reviving are as for the troll.',
+      '50% are created with a polearm.',
+      'Regenerates 1 HP every turn.',
     ],
     corpse: [
       'Meat.',
-      'Revives the way a troll corpse does.',
+      'About 93% of its corpses revive, 2 to 100 turns after death, by the same rules as a troll corpse.',
     ],
     src: 'include/monsters.h MON(NAM("rock troll") · src/mkobj.c start_corpse_timeout()',
   },
@@ -661,11 +685,12 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     does: [
       'Speed 12, AC -4.',
       'Weapon 3d6, claw 2d8, bite 2d6.',
-      'Polearms, regeneration and reviving are as for the troll.',
+      '50% are created with a polearm.',
+      'Regenerates 1 HP every turn.',
     ],
     corpse: [
       'Meat.',
-      'Revives the way a troll corpse does.',
+      'About 93% of its corpses revive, 2 to 100 turns after death, by the same rules as a troll corpse.',
     ],
     src: 'include/monsters.h MON(NAM("Olog-hai") · src/mkobj.c start_corpse_timeout()',
   },
