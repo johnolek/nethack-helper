@@ -5,7 +5,10 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 ## Workflow
 - Work in `.claude/worktrees/<topic>` on a branch named for the topic, then fast-forward `main` locally. No PRs. John pushes.
 - A push to `main` runs the check, the specs and the build, then deploys `dist/` to GitHub Pages.
-- Commit messages are a single title line saying what it adds or fixes. No body, no
+- Ideas and tasks are items in the NET tracker project. The Sokoban trainer in `sokoban/`
+  uses SOKO.
+- A commit message is a single title line: the item key, then what it adds or fixes
+  (`NET-12: Fix the level ring on a monster's page`). No body, no tracker URL, no
   attribution trailer.
 
 ## Commands
