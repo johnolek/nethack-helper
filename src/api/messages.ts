@@ -10,6 +10,8 @@ export interface ItemPrinting {
   path: string;
   /** How the line comes about, such as "Drink, cursed" */
   label: string;
+  /** How the item is used, such as "Drink": the label without what else is true */
+  use: string;
   /** What the item's page says of the line, or null when it says nothing */
   what: string | null;
 }
@@ -21,7 +23,13 @@ function printings(): Map<LinePattern, ItemPrinting> {
     for (const message of itemMessages(object)) {
       const pattern = linePattern(message.msg);
       if (!pattern) continue;
-      byPattern.set(pattern, { name: fullName(object), path: itemHref(object), label: messageLabel(message), what: message.what ?? null });
+      byPattern.set(pattern, {
+        name: fullName(object),
+        path: itemHref(object),
+        label: messageLabel(message),
+        use: message.use,
+        what: message.what ?? null,
+      });
     }
   }
   return byPattern;

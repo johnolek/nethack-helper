@@ -108,15 +108,15 @@ For the message feed the script imports `api/names.js`, which exports two functi
 It also imports `api/messages.js`, which exports one function:
 
 - `itemsPrinting(line)` takes one line of the game's messages and returns the items that
-  print it as `{ name, path, label, what }`: the item's full name, its address here from
-  `#/` on, how the line comes about ("Drink, cursed") and what the item's page says of
-  the line, or `null`. An item that prints the line in two ways is listed twice. The
-  whole line has to fit a message in `src/data/item-notes.ts`. A part of the message in
-  parentheses fits any text ("Your (weapon) glows blue for a moment."), or one of the
-  choices when it lists them ("You feel (smart, wise, agile, tough or charismatic)!").
-  A message with one word of its own ("(The monster) vanishes!") fits nothing. When
-  several messages fit, the ones with no open part win, then the ones with the most
-  words of their own.
+  print it as `{ name, path, label, use, what }`: the item's full name, its address here
+  from `#/` on, how the line comes about ("Drink, cursed"), the use alone ("Drink") and
+  what the item's page says of the line, or `null`. An item that prints the line in two
+  ways is listed twice. The whole line has to fit a message in `src/data/item-notes.ts`.
+  A part of the message in parentheses fits any text ("Your (weapon) glows blue for a
+  moment."), or one of the choices when it lists them ("You feel (smart, wise, agile,
+  tough or charismatic)!"). A message with one word of its own ("(The monster)
+  vanishes!") fits nothing. When several messages fit, the ones with no open part win,
+  then the ones with the most words of their own.
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The

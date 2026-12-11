@@ -11,14 +11,14 @@ function labels(line: string): string[] {
 
 test("a line comes with the item that prints it, how, and the item's address", () => {
   expect(itemsPrinting("Your hands begin to glow red.")).toEqual([
-    { name: "scroll of confuse monster", path: "#/items/scroll/confuse-monster", label: "Read", what: null },
+    { name: "scroll of confuse monster", path: "#/items/scroll/confuse-monster", label: "Read", use: "Read", what: null },
   ]);
 });
 
 test("every item that prints the line is listed", () => {
   expect(itemsPrinting("You feel self-knowledgeable...")).toEqual([
-    { name: "potion of enlightenment", path: "#/items/potion/enlightenment", label: "Drink", what: null },
-    { name: "wand of enlightenment", path: "#/items/wand/enlightenment", label: "Engrave", what: "You get the enlightenment screen." },
+    { name: "potion of enlightenment", path: "#/items/potion/enlightenment", label: "Drink", use: "Drink", what: null },
+    { name: "wand of enlightenment", path: "#/items/wand/enlightenment", label: "Engrave", use: "Engrave", what: "You get the enlightenment screen." },
   ]);
   expect(names("The bugs on the floor stop moving!")).toEqual(["wand of sleep", "wand of death"]);
   expect(names("The bugs on the ground stop moving!")).toEqual(["wand of sleep", "wand of death"]);
@@ -27,6 +27,14 @@ test("every item that prints the line is listed", () => {
 test("an item that prints the line in two ways is listed for each", () => {
   const water = itemsPrinting("This burns like acid!").filter((printing) => printing.name === "potion of water");
   expect(water.map((printing) => printing.label)).toEqual(["Drink, blessed, while chaotic, undead or a demon", "Drink, cursed, while lawful"]);
+});
+
+test("the use comes without what else is true", () => {
+  const water = itemsPrinting("This burns like acid!").filter((printing) => printing.name === "potion of water");
+  expect(water.map((printing) => printing.use)).toEqual(["Drink", "Drink"]);
+  expect(itemsPrinting("The sink glows black for a moment.").map((printing) => printing.use)).toEqual(["Drop in a sink"]);
+  expect(itemsPrinting("You yawn.").map((printing) => printing.use)).toEqual(["Drink or vapors"]);
+  expect(itemsPrinting("You shudder in dread.").map((printing) => printing.use)).toEqual(["Zap yourself"]);
 });
 
 test("the line is taken as the game prints it", () => {
@@ -40,7 +48,7 @@ test("the line is taken as the game prints it", () => {
 
 test("a ring dropped in a sink is told by the sink's line", () => {
   expect(itemsPrinting("The sink glows silver for a moment.")).toEqual([
-    { name: "ring of protection", path: "#/items/ring/protection", label: "Drop in a sink", what: null },
+    { name: "ring of protection", path: "#/items/ring/protection", label: "Drop in a sink", use: "Drop in a sink", what: null },
   ]);
   expect(labels("The sink glows black for a moment.")).toEqual(["Drop in a sink, with a negative ring"]);
   expect(names("The sink transforms into an altar!")).toEqual(["ring of polymorph"]);
