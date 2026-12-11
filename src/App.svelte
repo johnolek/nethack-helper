@@ -186,7 +186,7 @@
   }
 
   @media (max-width: 820px) {
-    .search-bar { top: auto; bottom: 0; left: 0; height: auto; padding: 0.8rem 1rem; border-bottom: 0; border-top: 1px solid var(--rule-hi); font-size: 1rem; }
+    .search-bar { top: auto; bottom: 0; left: 0; height: auto; padding: 1.3rem 1rem; border-bottom: 0; border-top: 1px solid var(--rule-hi); font-size: 1rem; }
     .search-bar .keys { display: none; }
     /* the search bar sits along the bottom edge at this width */
     .notices { left: 1rem; right: 1rem; bottom: 4.2rem; }

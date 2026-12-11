@@ -146,6 +146,8 @@ input, select, textarea {
   background: var(--bg); border: 1px solid var(--rule-hi); border-radius: 0; padding: 0.3rem 0.5rem;
 }
 input:hover, select:hover, textarea:hover { border-color: var(--ink); }
+/* a select is as wide as its longest choice */
+select { max-width: 100%; }
 input[type="number"] { width: 6.5rem; }
 input[type="checkbox"] { width: 1rem; height: 1rem; vertical-align: -2px; accent-color: var(--ink); }
 textarea.paste { font-family: var(--mono); font-size: 0.82rem; line-height: 1.4; white-space: pre; }
@@ -209,6 +211,11 @@ dl.facts dd { margin: 0; }
   /* a wrapper that scrolls sideways is its headings' scroll container, so a long table
      scrolls inside the wrapper and its headings stick to the wrapper's top */
   .table-wrap { overflow: auto; max-height: 85vh; --pinned-height: 0px; }
+}
+/* iOS zooms the page in on a focused field whose text is under 16px
+   the zoom stays after the field loses focus */
+@media (pointer: coarse) {
+  input, select, textarea, textarea.paste { font-size: 1rem; }
 }
 @media print {
   :root { --search-bar-height: 0px; }
