@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick, untrack } from "svelte";
+  import InstallNotice from "./components/InstallNotice.svelte";
   import PinnedHeadings from "./components/PinnedHeadings.svelte";
   import SearchBox from "./components/SearchBox.svelte";
   import SideMenu from "./components/SideMenu.svelte";
@@ -159,7 +160,10 @@
 >
 <SearchBox bind:this={searchBox} />
 <Tooltip />
-<UpdateNotice />
+<div class="notices">
+  <UpdateNotice />
+  <InstallNotice />
+</div>
 
 <style>
   .search-bar {
@@ -171,6 +175,11 @@
   .search-bar .caret { color: var(--cursor); font-weight: 700; }
   .search-bar .keys { margin-left: 1.5rem; color: var(--mute); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+  .notices {
+    display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; position: fixed; z-index: 45; right: var(--gutter); bottom: 1rem;
+    max-width: 34rem; pointer-events: none;
+  }
+
   /* a touch screen has no keys to press */
   @media (hover: none), (pointer: coarse) {
     .search-bar .keys { display: none; }
@@ -179,9 +188,11 @@
   @media (max-width: 820px) {
     .search-bar { top: auto; bottom: 0; left: 0; height: auto; padding: 0.8rem 1rem; border-bottom: 0; border-top: 1px solid var(--rule-hi); font-size: 1rem; }
     .search-bar .keys { display: none; }
+    /* the search bar sits along the bottom edge at this width */
+    .notices { left: 1rem; right: 1rem; bottom: 4.2rem; }
   }
 
   @media print {
-    .search-bar { display: none; }
+    .search-bar, .notices { display: none; }
   }
 </style>
