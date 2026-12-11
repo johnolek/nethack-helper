@@ -143,8 +143,8 @@
 <h4>Praying in Gehennom</h4>
 <ul>
 <li>In Gehennom your god cannot help.</li>
-<li>With alignment 0 or below, praying there angers your god.</li>
-<li>With alignment above 0, the game rolls from 0 to one less than your alignment and shifts the roll by Luck. Any result except 0 angers your god.</li>
+<li>With an alignment record of 0 or below, praying there angers your god.</li>
+<li>With an alignment record above 0, the game rolls from 0 to one less than the record and shifts the roll by Luck. Any result except 0 angers your god.</li>
 </ul>
 <h4>Praying too soon</h4>
 <ul>
@@ -154,7 +154,7 @@
 <li>A prayer also fails and angers your god when:
 <ul>
 <li>your Luck is below 0,</li>
-<li>your alignment is below 0, or</li>
+<li>your alignment record is below 0, or</li>
 <li>your god is already angry.</li>
 </ul></li>
 </ul>
@@ -193,15 +193,15 @@
 <p class="src">src/pray.c in_trouble() · src/pray.c worst_cursed_item()</p>
 <h3>What your god fixes</h3>
 <ul>
-<li>The message shows your alignment. Your god is:
+<li>The message shows your alignment record. Your god is:
 <ul>
 <li><span class="msg">well-pleased</span> at 14 or more,</li>
 <li><span class="msg">pleased</span> at 4 to 13,</li>
 <li><span class="msg">satisfied</span> below 4.</li>
 </ul></li>
-<li>With alignment below 4, a successful prayer fixes only your worst major trouble.</li>
-<li>With alignment 0 or below, it fixes that trouble 50% of the time, shifted by Luck.</li>
-<li>With alignment 4 or more, the result is a roll from 1 to Luck + 2.
+<li>With an alignment record below 4, a successful prayer fixes only your worst major trouble.</li>
+<li>With a record of 0 or below, it fixes that trouble 50% of the time, shifted by Luck.</li>
+<li>With a record of 4 or more, the result is a roll from 1 to Luck + 2.
 <ul>
 <li>Away from an altar the roll is capped at 3.</li>
 <li>A 1 fixes your worst major trouble.</li>
@@ -213,7 +213,7 @@
 <li>Away from an altar the chance is 33% at Luck 1, 60% at Luck 3 and 83% at Luck 10.</li>
 <li>At Luck 0 there is no chance away from an altar.</li>
 </ul></li>
-<li>Praying with no trouble at alignment 14 or more can bring a boon.</li>
+<li>Praying with no trouble at an alignment record of 14 or more can bring a boon.</li>
 </ul>
 <h4>On an altar of your own alignment</h4>
 <ul>
@@ -299,14 +299,14 @@
 <li>While you stand on it, a monster next to you that Elbereth scares flees and does not attack in melee. One with nowhere to move still attacks.</li>
 <li>An Elbereth that came with the level also scares monsters while objects lie on it.</li>
 <li>A monster that is not next to you is not scared. It can shoot, zap, breathe or cast at you.</li>
-<li>Elbereth does not scare <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
+<li>Elbereth does not scare <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, a priest in their own temple, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
 <li>Elbereth has no effect in Gehennom, on the Elemental Planes or on the Astral Plane.</li>
 <li>You cannot engrave while engulfed, levitating, or held by a monster with a hug attack such as an owlbear.</li>
 </ul>
 <h3>Attacking from an Elbereth square</h3>
 <ul>
 <li>Attacking a monster that Elbereth scares while you stand on the engraving erases it, a burned one included (<span class="msg">You feel like a hypocrite.</span>).</li>
-<li>The attack also costs 5 alignment, or 1 to 5 if your alignment is 5 or less.</li>
+<li>The attack also lowers your alignment record by 5, or by 1 to 5 if the record is 5 or less.</li>
 <li>Melee, thrown and fired objects, wands and attack spells all count.</li>
 <li>Attacking a peaceful monster from the square does the same.</li>
 <li>Attacking a hostile monster that Elbereth does not scare does neither.</li>
@@ -366,7 +366,7 @@
 <li>Each hit lowers the pet&rsquo;s tameness by 1.</li>
 <li>With aggravate monster or Conflict, each hit halves it.</li>
 <li>At tameness 0 the pet is no longer tame.</li>
-<li>Killing your pet costs 15 alignment and 1 Luck.</li>
+<li>Killing your pet lowers your alignment record by 15 and costs 1 Luck.</li>
 </ul>
 <h4>What a pet attacks</h4>
 <ul>
@@ -401,7 +401,7 @@
 <ul>
 <li>Polymorphing a pet with a wand of polymorph is permanent and picks a random monster.</li>
 <li>The pet stays tame.</li>
-<li>Each zap that the pet does not resist kills it 4% of the time. The death costs 15 alignment and 1 Luck.</li>
+<li>Each zap that the pet does not resist kills it 4% of the time. The death lowers your alignment record by 15 and costs 1 Luck.</li>
 <li>A pet wearing dragon scales or dragon scale mail becomes that dragon.</li>
 </ul>
 <p class="src">src/dogmove.c dog_eat() · src/trap.c untrap_prob() · src/trap.c try_disarm() · src/zap.c bhitm()</p>

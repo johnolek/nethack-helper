@@ -95,7 +95,7 @@
 <ul>
 <li>A lawful or neutral character angers their god and loses 5 Luck.</li>
 <li>A lawful or neutral altar becomes chaotic.</li>
-<li>A chaotic character gains alignment.</li>
+<li>A chaotic character&rsquo;s alignment record rises.</li>
 <li>On a chaotic or unaligned altar the offering summons a demon.</li>
 </ul>
 <h3>Offering a former pet</h3>
@@ -116,7 +116,7 @@
 <h4>Unicorns</h4>
 <ul>
 <li>A unicorn of the altar's own alignment costs 1 Wisdom and upsets the god.</li>
-<li>A unicorn of another alignment, on your own god's altar, gives +5 alignment and 3 extra value.</li>
+<li>A unicorn of another alignment, on your own god's altar, raises your alignment record by 5 and gives 3 extra value.</li>
 </ul>
 <h4>What a sacrifice does</h4>
 <ul>
@@ -191,7 +191,7 @@
 <li>Refusing a priest raises that priest&rsquo;s random number by 40 for the rest of the game.
 <ul>
 <li>A refusal is an offer of 0, or less than the first number while you carry more than twice your offer.</li>
-<li>Offering 0 to a priest of your own alignment also costs 1 point of alignment.</li>
+<li>Offering 0 to a priest of your own alignment also lowers your alignment record by 1.</li>
 </ul></li>
 </ul>
 <h4>What an offer buys</h4>
@@ -450,7 +450,7 @@
 <li>40% of the time the grave holds an old corpse.</li>
 <li>20% of the time a zombie is created, and 20% of the time a mummy.</li>
 <li>Otherwise the grave is empty.</li>
-<li>Lawful characters lose alignment for digging one up.</li>
+<li>Digging one up lowers a lawful character&rsquo;s alignment record.</li>
 </ul>
 <p class="src">src/zap.c break_statue() · src/engrave.c random_engraving() · src/mklev.c makeniche() · src/dig.c dig_up_grave()</p>
 
