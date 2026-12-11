@@ -60,9 +60,9 @@
 </ul>
 <h4>Applying one</h4>
 <ul>
-<li><span class="msg">You produce a high whistling sound.</span> is a tin whistle.</li>
-<li><span class="msg">shrill</span> in place of high is a cursed tin whistle.</li>
-<li><span class="msg">You produce a strange whistling sound.</span> is a magic whistle.</li>
+<li>A tin whistle gives <span class="msg">You produce a high whistling sound.</span></li>
+<li>A cursed tin whistle gives <span class="msg">shrill</span> in place of high.</li>
+<li>A magic whistle gives <span class="msg">You produce a strange whistling sound.</span></li>
 </ul>
 <p class="src">src/apply.c use_whistle() · src/apply.c use_magic_whistle()</p>
 

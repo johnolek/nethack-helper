@@ -46,7 +46,7 @@
 <h3>Dipping into a fountain</h3>
 <ul>
 <li><code>#dip</code>ping a cursed ring into a fountain uncurses it 13% of the time. If you can see, the game says <span class="msg">The water glows for a moment.</span></li>
-<li>A ring that is not cursed gives <span class="msg">A feeling of loss comes over you.</span> 13% of the time.</li>
+<li>13% of the time a ring that is not cursed gives <span class="msg">A feeling of loss comes over you.</span></li>
 <li>A ring that is not cursed becomes cursed 3% of the time, with no message.</li>
 <li>A water demon, a water nymph and water moccasins each come 3% of the time.</li>
 <li>A dip that rusts an iron ring skips all of these 50% of the time.</li>
@@ -58,8 +58,8 @@
 <h3>Ring messages</h3>
 <ul>
 <li>A ring gives a message when its number changes. Only the six numbered rings give them.</li>
-<li><span class="msg">Your ring spins clockwise for a moment.</span> means the number went up.</li>
-<li><span class="msg">counterclockwise</span> means the number went down.</li>
+<li>When the number goes up the game says <span class="msg">Your ring spins clockwise for a moment.</span></li>
+<li>When the number goes down the ring spins <span class="msg">counterclockwise</span>.</li>
 <li>An uncursed scroll of charging adds 1 and a blessed one adds 1 to 3. A cursed one takes away 1 or 2.</li>
 <li>The ring explodes instead when its number is above a roll from 0 to 6, or is −5 or lower.</li>
 </ul>

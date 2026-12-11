@@ -31,7 +31,7 @@
 <table>
 <thead><tr><th>Base</th><th>Scrolls</th><th>What reading does</th></tr></thead>
 <tbody>
-<tr><td class="num">20</td><td>identify</td><td>Identifies 1 item you carry. A blessed scroll identifies more than 1 item 80% of the time and an uncursed scroll 16%. Read while confused, it identifies only itself. So does a cursed scroll of a type you have not identified.</td></tr>
+<tr><td class="num">20</td><td>identify</td><td>Identifies 1 item you carry. An uncursed scroll identifies more than 1 item 16% of the time. A blessed scroll does 80% of the time, or every time if your Luck is above 0. Read while confused, it identifies only itself. So does a cursed scroll of a type you have not identified.</td></tr>
 <tr><td class="num">50</td><td>light</td><td>Lights the area around you. A cursed scroll darkens it and puts out the lamps you carry. Read while confused, it creates 3 or 4 tame yellow lights around you, or black lights if the scroll is cursed. A blessed scroll creates 2 more.</td></tr>
 <tr><td class="num">60</td><td>enchant weapon</td><td>Adds 1 to the enchantment of the weapon you are wielding. A weapon above +5 evaporates 67% of the time. A cursed scroll takes 1 away.</td></tr>
 <tr><td class="num">80</td><td>enchant armor, remove curse</td><td>Enchant armor picks one worn piece: the cloak, else the body armor, else the shirt. A worn helmet, pair of gloves, pair of boots and shield then each take over the pick 25% of the time, checked in that order. Cursed enchant armor lowers that piece's enchantment.</td></tr>
