@@ -441,7 +441,6 @@
 "src/mklev.c mkinvokearea()":2416,
 "src/mklev.c traptype_rnd()":1944,
 "src/mkobj.c WAND_CLASS":45,
-"src/mkobj.c WAN_WISHING":1122,
 "src/mkobj.c blessorcurse()":1870,
 "src/mkobj.c blessorcurse(otmp, 17)":1089,
 "src/mkobj.c case MAGIC_MARKER:":1031,

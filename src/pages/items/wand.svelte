@@ -25,25 +25,10 @@
 <h2>Recharging</h2>
 <ul>
 <li>A scroll of charging (base 300, 16 ink to write) asks which item to charge.</li>
-<li>A magic marker can be recharged once.</li>
-</ul>
-<h3>New charge count</h3>
-<ul>
-<li>Directional wands (fire, cold, digging, striking&hellip;) roll 4&ndash;8.</li>
-<li>Non-directional wands (light, create monster&hellip;) roll 11&ndash;15.</li>
-<li>Blessed charging: that roll.</li>
-<li>Uncursed charging: a random number from 1 up to the roll.</li>
-<li>A wand that already has at least that many charges gets 1 more instead.</li>
+<li>Each wand's entry gives the charges it gets.</li>
 <li>Cursed charging: drains the wand to 0, unless the wand is blessed.</li>
 <li>Each attempt can make the wand explode. The chance depends on times recharged before (the first number in <code>(3:6)</code>): never 0%, once 0.3%, twice 2.3%, three times 7.9%, four 18.7%, five 36%, six 63%, seven always.</li>
 <li>An exploding wand hurts you.</li>
-</ul>
-<h3>Wand of wishing</h3>
-<ul>
-<li>Generated with 1 charge.</li>
-<li>Charging sets it to 1 charge, or adds 1 if it still has charges.</li>
-<li>Blessed and uncursed scrolls give the same result.</li>
-<li>Recharged once already: explodes when charged again.</li>
 </ul>
 <h3>Scroll of charging read while confused</h3>
 <ul>
@@ -52,7 +37,7 @@
 <li>Otherwise your Pw is set to its maximum.</li>
 <li>Cursed: drops your Pw to 0.</li>
 </ul>
-<p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe() · src/mkobj.c WAN_WISHING</p>
+<p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe()</p>
 
 <h2>Every wand</h2>
 <ItemTable itemClass="wand" />
