@@ -1,6 +1,6 @@
 // Published at api/discoveries.js for pages on other sites to import
-import { leanOf, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut, type PriceRange } from "../lib/discoveries";
-import { itemCandidates, readInventoryLine } from "../lib/inventory-line";
+import { leanOf, mostLikelyFirst, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut, type PriceRange, type RuledOut } from "../lib/discoveries";
+import { itemCandidates, ownerName, readInventoryLine } from "../lib/inventory-line";
 import { itemHref, itemNote, type Item } from "../lib/objects";
 
 export { chargedAsSucker, type Shopper } from "../lib/sucker";
@@ -42,10 +42,6 @@ function possibleType(item: Item, total: number): PossibleType {
   };
 }
 
-function mostLikelyFirst(types: Item[]): Item[] {
-  return types.toSorted((a, b) => b.probability - a.probability);
-}
-
 function lineOdds(candidates: Candidates): LineOdds {
   const total = totalProbability(candidates.types);
   return {
@@ -69,9 +65,16 @@ export interface ItemType extends PossibleType {
   note: string;
 }
 
+export interface RuledOutType extends Omit<ItemType, "share"> {
+  /** The inventory's name for the look that is this type: "pink potion". Empty when the list doesn't show it. */
+  owner: string;
+}
+
 export interface ItemOdds {
   /** Most likely first */
   types: ItemType[];
+  /** Types that fit the item's prices but are another look. Most likely first. */
+  ruledOut: RuledOutType[];
   /** The prices shopkeepers have quoted for the item's type */
   buy: PriceRange | null;
   sell: PriceRange | null;
@@ -81,6 +84,11 @@ export interface ItemOdds {
 function itemType(item: Item, total: number): ItemType {
   const note = itemNote(item);
   return { ...possibleType(item, total), cost: item.cost, note: note ? note.note[0] : "" };
+}
+
+function ruledOutType(ruledOut: RuledOut): RuledOutType {
+  const { share: _share, ...type } = itemType(ruledOut.item, 0);
+  return { ...type, owner: ownerName(ruledOut) };
 }
 
 /** Whether a line of the inventory is an unidentified item whose look more than one type can have */
@@ -99,6 +107,7 @@ export function itemOdds(inventoryLine: string, listText: string, hero: Hero): I
   const total = totalProbability(candidates.types);
   return {
     types: mostLikelyFirst(candidates.types).map((item) => itemType(item, total)),
+    ruledOut: candidates.ruledOut.map(ruledOutType),
     buy: candidates.line.buy,
     sell: candidates.line.sell,
     leftOut: candidates.leftOut,

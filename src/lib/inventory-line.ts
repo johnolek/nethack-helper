@@ -1,5 +1,5 @@
 // Reads one line of the inventory and works out what an unidentified item on it can be
-import { objectsByLook, readDiscoveries, typesBehind, type Candidates, type DiscoveryLine } from "./discoveries";
+import { objectsByLook, readDiscoveries, typesBehind, type Candidates, type DiscoveryLine, type RuledOut } from "./discoveries";
 import type { GameObject, ObjectClass } from "./objects";
 
 // The names below mirror xname() in src/objnam.c
@@ -13,6 +13,17 @@ function inventoryName(object: GameObject): string {
   if (object.class === "gem") return `${look} ${object.material === "mineral" ? "stone" : "gem"}`;
   if (object.class === "armor" && (object.slot === "gloves" || object.slot === "boots")) return `pair of ${look}`;
   return look;
+}
+
+// An identified line keeps its look in brackets: "potion of healing (pink)"
+const LOOK_IN_BRACKETS = / \(([^()]*)\)$/;
+
+/** The inventory's name for the look that is a ruled-out type: "pink potion". Empty when the list doesn't show the look. */
+export function ownerName(ruledOut: RuledOut): string {
+  const owner = ruledOut.owner;
+  if (owner.looks) return inventoryName(owner.looks[0]);
+  const look = LOOK_IN_BRACKETS.exec(owner.text);
+  return look ? inventoryName({ ...ruledOut.item, look: look[1] }) : "";
 }
 
 /** "scrolls labeled KIRJE", "pairs of old gloves", "bubbly potions" */
@@ -93,7 +104,7 @@ function isLineOf(item: InventoryItem, line: DiscoveryLine): boolean {
 /** Types that share a look ("bag", "gray stone") each have their own line and prices */
 function anyOf(listed: Candidates[]): Candidates {
   const types = new Set(listed.flatMap((candidates) => candidates.types));
-  return { line: { ...listed[0].line, buy: null, sell: null }, types: [...types], leftOut: null };
+  return { line: { ...listed[0].line, buy: null, sell: null }, types: [...types], leftOut: null, ruledOut: [] };
 }
 
 /**

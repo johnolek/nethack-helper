@@ -1,5 +1,5 @@
 // Each unidentified item in the inventory sidebar gets a button that lists what the item can be
-import type { ItemOdds, ItemType, PriceRange } from "../api/discoveries";
+import type { ItemOdds, ItemType, PriceRange, RuledOutType } from "../api/discoveries";
 import { leftOutText, shareText } from "./discoveries-button";
 import { readDiscoveriesList } from "./discoveries-list";
 import { discoveriesApi, hero, type DiscoveriesApi } from "./hero";
@@ -37,6 +37,7 @@ const STYLES = `
 .${ODDS} td:first-child { white-space: nowrap; }
 .${ODDS} a { color: inherit; text-decoration: none; }
 .${ODDS} a:hover { text-decoration: underline; }
+.${ODDS} .ruled-out a { color: var(--muted, #9a9a9a); text-decoration: line-through; }
 .${ODDS} .good { color: var(--hp, #3fb950); }
 .${ODDS} .bad { color: var(--danger, #e5534b); }
 .${ODDS} .note, .${ODDS} .left-out { color: var(--muted, #9a9a9a); }
@@ -65,7 +66,7 @@ function pricesText(odds: ItemOdds): string {
   return prices.length ? prices.join(", ") : COPY.noPrice;
 }
 
-function typeLink(type: ItemType): HTMLAnchorElement {
+function typeLink(type: ItemType | RuledOutType): HTMLAnchorElement {
   const link = element("a", type.lean, type.name);
   link.href = `${SITE_URL}/${type.path}`;
   link.target = "_blank";
@@ -83,6 +84,17 @@ function typeRow(type: ItemType, showChance: boolean): HTMLTableRowElement {
   return row;
 }
 
+function ruledOutRow(type: RuledOutType, showChance: boolean): HTMLTableRowElement {
+  const row = document.createElement("tr");
+  row.className = "ruled-out";
+  const name = document.createElement("td");
+  name.append(typeLink(type));
+  row.append(name);
+  if (showChance) row.append(element("td", "number", ""));
+  row.append(element("td", "number", `${type.cost}`), element("td", "note", type.owner));
+  return row;
+}
+
 function headingRow(showChance: boolean): HTMLTableRowElement {
   const row = document.createElement("tr");
   row.append(element("th", "", COPY.type));
@@ -91,11 +103,12 @@ function headingRow(showChance: boolean): HTMLTableRowElement {
   return row;
 }
 
-function typesTable(types: ItemType[]): HTMLTableElement {
-  const showChance = types.length > 1;
+function typesTable(odds: ItemOdds): HTMLTableElement {
+  const showChance = odds.types.length > 1;
   const table = document.createElement("table");
   table.append(headingRow(showChance));
-  for (const type of types) table.append(typeRow(type, showChance));
+  for (const type of odds.types) table.append(typeRow(type, showChance));
+  for (const type of odds.ruledOut) table.append(ruledOutRow(type, showChance));
   return table;
 }
 
@@ -105,7 +118,7 @@ let oddsPane: HTMLElement | null = null;
 /** @param odds Null when the hero's name for the item's type is on no line of the list, or on more than one */
 function oddsElements(odds: ItemOdds | null): HTMLElement[] {
   if (!odds) return [element("div", "", COPY.unknownLine)];
-  const elements: HTMLElement[] = [element("div", "", pricesText(odds)), typesTable(odds.types)];
+  const elements: HTMLElement[] = [element("div", "", pricesText(odds)), typesTable(odds)];
   const leftOut = leftOutText(odds);
   if (leftOut) elements.push(element("div", "left-out", leftOut));
   return elements;

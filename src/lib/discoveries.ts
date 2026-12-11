@@ -241,11 +241,20 @@ const ATTEMPTS: { used: PricesUsed; leftOut: LeftOut | null }[] = [
   { used: {}, leftOut: "nothing" },
 ];
 
+/** A type that fits a line's prices but belongs to another line */
+export interface RuledOut {
+  item: Item;
+  /** The identified line for the type, or the unidentified line its price pins to the type */
+  owner: DiscoveryLine;
+}
+
 /** An unidentified line and the types it can still be */
 export interface Candidates {
   line: DiscoveryLine;
   types: Item[];
   leftOut: LeftOut | null;
+  /** Most likely first */
+  ruledOut: RuledOut[];
 }
 
 function narrowByPrice(candidates: Candidates, bands: PriceTerms[]): void {
@@ -273,6 +282,28 @@ function narrowByEachOther(all: Candidates[]): void {
       }
     }
   }
+}
+
+function ownerOf(item: Item, known: DiscoveryLine[], all: Candidates[]): DiscoveryLine | null {
+  const knownLine = known.find((line) => line.known === item);
+  if (knownLine) return knownLine;
+  const pinned = all.find((candidates) => candidates.types.length === 1 && candidates.types[0] === item);
+  return pinned ? pinned.line : null;
+}
+
+/** Fits each type to the prices of the line that narrowed its own types */
+function ruledOutTypes(candidates: Candidates, known: DiscoveryLine[], all: Candidates[], bands: PriceTerms[]): RuledOut[] {
+  // Every type of a fixed look shows this item's own look
+  if (!candidates.line.looks!.some((object) => object.shuffleGroup)) return [];
+  const attempt = ATTEMPTS.find((each) => each.leftOut === candidates.leftOut)!;
+  const others = typesBehind(candidates.line.looks!).filter((item) => !candidates.types.includes(item));
+  const fitting = others.filter((item) => bands.some((terms) => fits(item, candidates.line, terms, attempt.used)));
+  const ruledOut: RuledOut[] = [];
+  for (const item of mostLikelyFirst(fitting)) {
+    const owner = ownerOf(item, known, all);
+    if (owner) ruledOut.push({ item, owner });
+  }
+  return ruledOut;
 }
 
 function everyBand(sucker: boolean): PriceTerms[] {
@@ -316,12 +347,13 @@ export function readDiscoveries(text: string, sucker: boolean, charisma: number 
   const knownTypes = known.map((line) => line.known);
   const all: Candidates[] = lines
     .filter((line) => line.looks)
-    .map((line) => ({ line, types: typesBehind(line.looks!).filter((item) => !knownTypes.includes(item)), leftOut: null }));
+    .map((line) => ({ line, types: typesBehind(line.looks!).filter((item) => !knownTypes.includes(item)), leftOut: null, ruledOut: [] }));
   const evidence = charisma === null ? charismaEvidence(known) : [];
   const fitting = charisma === null ? fittingTerms(evidence, sucker) : [{ cha: charisma, sucker }];
   const bands = fitting.length ? fitting : everyBand(sucker);
   for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, bands);
   narrowByEachOther(all);
+  for (const candidates of all) candidates.ruledOut = ruledOutTypes(candidates, known, all, bands);
   return {
     unidentified: all,
     candidates: all.filter(({ line }) => (line.buy || line.sell) && typesBehind(line.looks!).length > 1),
@@ -342,6 +374,10 @@ export function lineWithQuote(line: DiscoveryLine): string {
 export function quoteText(line: DiscoveryLine): string {
   const rangeText = (word: string, range: PriceRange | null) => (range ? `${word} ${range.min}${range.max > range.min ? `-${range.max}` : ""}` : null);
   return [rangeText("buy", line.buy), rangeText("sell", line.sell)].filter(Boolean).join(" ");
+}
+
+export function mostLikelyFirst(items: Item[]): Item[] {
+  return items.toSorted((a, b) => b.probability - a.probability);
 }
 
 export function totalProbability(items: Item[]): number {

@@ -84,3 +84,39 @@ test("an item with no price has odds and no prices", () => {
 test("a line that is not an unidentified item has no odds", () => {
   expect(itemOdds("an uncursed scroll of light", "", { charisma: 11, sucker: false })).toBeNull();
 });
+
+test("an identified type that fits the item's price is ruled out, named by the look it has in this game", () => {
+  // create monster, taming, amnesia and earth cost 200 and sell for 100
+  // THARR is gold detection's look in the data
+  const list = "Scrolls\n  scroll of taming (THARR)\n  scroll (ABRA KA DABRA) {sell 100}";
+  const odds = itemOdds("a scroll labeled ABRA KA DABRA {sell 100}", list, { charisma: 11, sucker: false });
+  expect(odds?.types.map((type) => type.name)).toEqual(["create monster", "amnesia", "earth"]);
+  expect(odds?.ruledOut.map((type) => [type.name, type.cost, type.owner])).toEqual([["taming", 200, "scroll labeled THARR"]]);
+});
+
+test("a type another line's price pins down is ruled out, named by that line's look", () => {
+  // only identify costs 20
+  const list = "  scroll (ZELGO MER) {buy 20}\n  scroll (KIRJE)";
+  const odds = itemOdds("a scroll labeled KIRJE", list, { charisma: 11, sucker: false });
+  expect(odds?.ruledOut.map((type) => [type.name, type.owner])).toEqual([["identify", "scroll labeled ZELGO MER"]]);
+});
+
+test("an identified type that doesn't fit the item's price is not ruled out", () => {
+  const list = "Scrolls\n  scroll of identify (THARR)\n  scroll (ABRA KA DABRA) {sell 100}";
+  const odds = itemOdds("a scroll labeled ABRA KA DABRA", list, { charisma: 11, sucker: false });
+  expect(odds?.ruledOut).toEqual([]);
+});
+
+test("an item with no price has every identified type of its kind ruled out", () => {
+  const list = "Potions\n  potion of healing (pink)\n  potion of sickness (milky)";
+  const odds = itemOdds("a bubbly potion", list, { charisma: 11, sucker: false });
+  expect(odds?.ruledOut.map((type) => [type.name, type.owner])).toEqual([
+    ["healing", "pink potion"],
+    ["sickness", "milky potion"],
+  ]);
+});
+
+test("the types of a fixed look are never ruled out", () => {
+  const odds = itemOdds("a bag", "  bag of holding (bag)\n  bag", { charisma: 11, sucker: false });
+  expect(odds?.ruledOut).toEqual([]);
+});
