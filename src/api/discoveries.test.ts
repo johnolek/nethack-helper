@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { discoveryOdds } from "./discoveries";
+import { discoveryOdds, isUnidentified, itemOdds } from "./discoveries";
 
 test("a line's types come most likely first with their share of the odds", () => {
   // with remove curse known, 80 is enchant armor or enchant weapon with a third added
@@ -52,4 +52,35 @@ test("identified lines and lines with no price are left out", () => {
 test("a type the game never makes at random has no share", () => {
   const [amulet] = discoveryOdds("  amulet (Amulet of Yendor) {buy 30000}", { charisma: 11, sucker: false });
   expect(amulet.types).toEqual([{ name: "Amulet of Yendor", share: null, lean: "good", path: "#/items/amulet/amulet-of-yendor" }]);
+});
+
+test("an inventory line is unidentified when more than one type has its look", () => {
+  expect(isUnidentified("an uncursed scroll labeled ZELGO MER")).toBe(true);
+  expect(isUnidentified("an uncursed scroll of light")).toBe(false);
+});
+
+test("an item's types come most likely first with their share, base price and note", () => {
+  // with remove curse known, 80 is enchant armor or enchant weapon with a third added
+  const list = "Scrolls\n  scroll of remove curse (KIRJE)\n  scroll (ZELGO MER) {buy 80 sell 30}";
+  const odds = itemOdds("2 uncursed scrolls labeled ZELGO MER", list, { charisma: 11, sucker: false });
+  expect(odds?.types.map((type) => [type.name, type.share, type.cost, type.path])).toEqual([
+    ["enchant weapon", 80 / 143, 60, "#/items/scroll/enchant-weapon"],
+    ["enchant armor", 63 / 143, 80, "#/items/scroll/enchant-armor"],
+  ]);
+  expect(odds?.types[0].lean).toBe("good");
+  expect(odds?.types[0].note).toBe("Adds 1 to the enchantment of the weapon you are wielding.");
+  expect(odds?.buy).toEqual({ min: 80, max: 80 });
+  expect(odds?.sell).toEqual({ min: 30, max: 30 });
+  expect(odds?.leftOut).toBeNull();
+});
+
+test("an item with no price has odds and no prices", () => {
+  const odds = itemOdds("a circular amulet", "", { charisma: 11, sucker: false });
+  expect(odds?.types).toHaveLength(11);
+  expect(odds?.buy).toBeNull();
+  expect(odds?.sell).toBeNull();
+});
+
+test("a line that is not an unidentified item has no odds", () => {
+  expect(itemOdds("an uncursed scroll of light", "", { charisma: 11, sucker: false })).toBeNull();
 });

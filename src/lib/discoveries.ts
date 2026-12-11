@@ -95,7 +95,8 @@ function identifiedNames(object: GameObject): string[] {
 }
 
 const identifiedByName = new Map<string, GameObject>();
-const objectsByLook = new Map<string, GameObject[]>();
+/** The objects behind each unidentified name the list can show: "scroll (ZELGO MER)", "bag" */
+export const objectsByLook = new Map<string, GameObject[]>();
 for (const object of OBJECTS) {
   if (object.class === "coin" || object.id === "SCR_MAIL") continue;
   if (object.name) for (const name of identifiedNames(object)) identifiedByName.set(name, object);
@@ -119,6 +120,8 @@ export interface DiscoveryLine {
   known: GameObject | null;
   /** The objects with this look, when the line is an unidentified item */
   looks: GameObject[] | null;
+  /** The hero's own name for the type */
+  called: string | null;
 }
 
 function quotedRange(quote: string, word: string): PriceRange | null {
@@ -134,7 +137,7 @@ function quotedRange(quote: string, word: string): PriceRange | null {
 function readLine(raw: string, index: number): DiscoveryLine | null {
   let text = raw.replace(/^\s*\*?\s*/, "").replace(/\s+$/, "");
   if (!text || text.startsWith("Discoveries,") || HEADINGS.includes(text)) return null;
-  const line: DiscoveryLine = { index, text, buy: null, sell: null, known: null, looks: null };
+  const line: DiscoveryLine = { index, text, buy: null, sell: null, known: null, looks: null, called: null };
   const quote = /\s*\{([^}]*)\}$/.exec(text);
   if (quote) {
     text = text.slice(0, quote.index);
@@ -142,6 +145,8 @@ function readLine(raw: string, index: number): DiscoveryLine | null {
     line.buy = quotedRange(quote[1], "buy");
     line.sell = quotedRange(quote[1], "sell");
   }
+  const called = / called (.*?)(?=( \([^()]*\))?$)/.exec(text);
+  if (called) line.called = called[1];
   const name = text.replace(/\S+ \[([^\]]+)\]/, "$1").replace(/ called .*?(?=( \([^()]*\))?$)/, "");
   const nameWithoutLook = name.replace(/ \([^()]*\)$/, "");
   if (objectsByLook.has(name)) line.looks = objectsByLook.get(name)!;
@@ -153,7 +158,7 @@ function readLine(raw: string, index: number): DiscoveryLine | null {
  * Every type the look can belong to. A shuffled look can be anything in its shuffle group.
  * A fixed look belongs to the types that list it.
  */
-function typesBehind(looks: GameObject[]): Item[] {
+export function typesBehind(looks: GameObject[]): Item[] {
   const shuffled = looks.find((object) => object.shuffleGroup);
   if (!shuffled) return looks.filter((object): object is Item => !!object.name);
   return itemsOf(shuffled.class).filter((item) => item.shuffleGroup === shuffled.shuffleGroup);
@@ -285,6 +290,8 @@ export function fittingTerms(evidence: DiscoveryLine[], sucker: boolean): PriceT
 }
 
 export interface Reading {
+  /** Every unidentified line */
+  unidentified: Candidates[];
   /** The unidentified lines that have a price and more than one type behind their look */
   candidates: Candidates[];
   known: DiscoveryLine[];
@@ -316,6 +323,7 @@ export function readDiscoveries(text: string, sucker: boolean, charisma: number 
   for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, bands);
   narrowByEachOther(all);
   return {
+    unidentified: all,
     candidates: all.filter(({ line }) => (line.buy || line.sell) && typesBehind(line.looks!).length > 1),
     known,
     evidence,

@@ -1,6 +1,7 @@
 // Published at api/discoveries.js for pages on other sites to import
 import { leanOf, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut, type PriceRange } from "../lib/discoveries";
-import { itemHref, type Item } from "../lib/objects";
+import { itemCandidates, readInventoryLine } from "../lib/inventory-line";
+import { itemHref, itemNote, type Item } from "../lib/objects";
 
 export { chargedAsSucker, type Shopper } from "../lib/sucker";
 export type { Lean, LeftOut, PriceRange };
@@ -41,13 +42,16 @@ function possibleType(item: Item, total: number): PossibleType {
   };
 }
 
+function mostLikelyFirst(types: Item[]): Item[] {
+  return types.toSorted((a, b) => b.probability - a.probability);
+}
+
 function lineOdds(candidates: Candidates): LineOdds {
   const total = totalProbability(candidates.types);
-  const mostLikelyFirst = candidates.types.toSorted((a, b) => b.probability - a.probability);
   return {
     index: candidates.line.index,
     text: candidates.line.text,
-    types: mostLikelyFirst.map((item) => possibleType(item, total)),
+    types: mostLikelyFirst(candidates.types).map((item) => possibleType(item, total)),
     sell: candidates.line.sell,
     leftOut: candidates.leftOut,
   };
@@ -56,4 +60,47 @@ function lineOdds(candidates: Candidates): LineOdds {
 /** What each unidentified line with a price in the game's discoveries list can still be */
 export function discoveryOdds(listText: string, hero: Hero): LineOdds[] {
   return readDiscoveries(listText, hero.sucker, hero.charisma).candidates.map(lineOdds);
+}
+
+export interface ItemType extends PossibleType {
+  /** The base price */
+  cost: number;
+  /** The first line of the site's note on the type. Empty when it has none. */
+  note: string;
+}
+
+export interface ItemOdds {
+  /** Most likely first */
+  types: ItemType[];
+  /** The prices shopkeepers have quoted for the item's type */
+  buy: PriceRange | null;
+  sell: PriceRange | null;
+  leftOut: LeftOut | null;
+}
+
+function itemType(item: Item, total: number): ItemType {
+  const note = itemNote(item);
+  return { ...possibleType(item, total), cost: item.cost, note: note ? note.note[0] : "" };
+}
+
+/** Whether a line of the inventory is an unidentified item whose look more than one type can have */
+export function isUnidentified(inventoryLine: string): boolean {
+  return readInventoryLine(inventoryLine) !== null;
+}
+
+/**
+ * What the item on one line of the inventory can still be, priced or not
+ * @param listText The game's discoveries list
+ * @returns Null when isUnidentified() is false for the line, or the hero's own name for the type is on no line of the list or on more than one
+ */
+export function itemOdds(inventoryLine: string, listText: string, hero: Hero): ItemOdds | null {
+  const candidates = itemCandidates(inventoryLine, listText, hero.sucker, hero.charisma);
+  if (!candidates) return null;
+  const total = totalProbability(candidates.types);
+  return {
+    types: mostLikelyFirst(candidates.types).map((item) => itemType(item, total)),
+    buy: candidates.line.buy,
+    sell: candidates.line.sell,
+    leftOut: candidates.leftOut,
+  };
 }
