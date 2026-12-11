@@ -5,6 +5,10 @@ import { isRandomlyGenerated, smallCardBadges, traitEffects } from "./monster-tr
 import { colorWords, displayName, type Monster } from "./monsters";
 import { capitalize, listWithAnd } from "./text";
 
+function lowerFirst(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1);
+}
+
 /** The icons at the top of the card: what its attacks do, then its traits */
 export function cardEffects(monster: Monster): MonsterEffect[] {
   return [...attackEffects(monster), ...traitEffects(monster)];
@@ -19,7 +23,7 @@ export function damageTip(monster: Monster): string {
   const armed = isArmed(monster);
   if (damage.max) return `The damage (dmg) it does in one turn next to you if every attack hits. The average is ${Math.round(damage.average)}.${armed ? " The weapon it is wielding adds its own damage." : ""}`;
   const ranged = rangedAttackTexts(monster);
-  const fromAfar = ranged.length ? ` From a distance it uses ${listWithAnd(ranged)}.` : "";
+  const fromAfar = ranged.length ? ` From a distance it uses ${listWithAnd(ranged.map(lowerFirst))}.` : "";
   return (armed ? "Its damage (dmg) comes from the weapon it is wielding." : "None of its attacks does damage (dmg) when it is next to you.") + fromAfar;
 }
 

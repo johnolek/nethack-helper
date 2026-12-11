@@ -59,7 +59,7 @@
         {:else if reading.misfits.length}
           <p>No Charisma fits all of these identified items: {evidence}. Every Charisma was tried.</p>
         {:else if reading.fitting.length === 1}
-          <p>{bands}, worked out from {evidence}.</p>
+          <p>{bands} fits {evidence}.</p>
         {:else}
           <p>More than one Charisma fits {evidence}: {bands}. Each was tried.</p>
         {/if}

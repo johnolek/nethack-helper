@@ -173,7 +173,7 @@ export function frequencyWord(monster: Monster): string {
 export function groupsAndPlaces(monster: Monster): string[] {
   const phrases: string[] = [];
   if (generatedAs(monster, "lgroup")) phrases.push("in a group");
-  else if (generatedAs(monster, "sgroup")) phrases.push("50% with a small group");
+  else if (generatedAs(monster, "sgroup")) phrases.push("with a small group 50% of the time");
   if (generatedAs(monster, "hell")) phrases.push("only in Gehennom");
   else if (generatedAs(monster, "nohell")) phrases.push("not in Gehennom");
   return phrases;

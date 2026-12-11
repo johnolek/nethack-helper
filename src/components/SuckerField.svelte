@@ -8,5 +8,5 @@
     type="checkbox"
     checked={priceSettings.sucker}
     onchange={(event) => setPriceSettings({ cha: charismaBand(priceSettings.cha), sucker: event.currentTarget.checked })}
-  />Shopkeepers treat me as a tourist</label
+  />Shopkeepers charge me a third more</label
 >
