@@ -8,6 +8,7 @@
   import { givesForGood, lastingGiftNames } from "../lib/monster-corpse";
   import { isFoodTameable } from "../lib/monster-taming";
   import { isRandomlyGenerated } from "../lib/monster-traits";
+  import { defaultView, isDefaultView, type MonsterView } from "../lib/monster-view";
   import { colorClass, generatedAs, MONSTERS, resistanceName, symbolText, type Monster } from "../lib/monsters";
   import { loadSaved, saveValue } from "../lib/saved";
   import { capitalize } from "../lib/text";
@@ -38,30 +39,16 @@
     matches: (typed) => (typed.length === 1 && leader.symbol === typed) || leader.kind.toLowerCase().includes(typed.toLowerCase()),
   }));
 
-  interface View {
-    /** Text the name has to contain */
-    q: string;
-    /** The map symbols shown. Every symbol when empty. */
-    syms: string[];
-    show: string;
-    /** The name of something a corpse gives for good, or "" for any monster */
-    gift: string;
-    /** The label of something its attacks do beyond damage, or "" for any monster */
-    attack: string;
-    /** A resistance it has, as the data names it, or "" for any monster */
-    resists: string;
-    sort: string;
-  }
-
-  const saved = loadSaved<Partial<View>>(VIEW_KEY, {}) ?? {};
-  const view: View = $state({
-    q: saved.q ?? "",
-    syms: saved.syms ?? [],
-    show: saved.show && SHOWN[saved.show] ? saved.show : "all",
-    gift: saved.gift && GIFT_NAMES.includes(saved.gift) ? saved.gift : "",
-    attack: saved.attack && ATTACK_EFFECT_LABELS.includes(saved.attack) ? saved.attack : "",
-    resists: saved.resists && RESISTANCES.includes(saved.resists) ? saved.resists : "",
-    sort: saved.sort && SORTS[saved.sort] ? saved.sort : "game",
+  const saved = loadSaved<Partial<MonsterView>>(VIEW_KEY, {}) ?? {};
+  const defaults = defaultView();
+  const view: MonsterView = $state({
+    q: saved.q ?? defaults.q,
+    syms: saved.syms ?? defaults.syms,
+    show: saved.show && SHOWN[saved.show] ? saved.show : defaults.show,
+    gift: saved.gift && GIFT_NAMES.includes(saved.gift) ? saved.gift : defaults.gift,
+    attack: saved.attack && ATTACK_EFFECT_LABELS.includes(saved.attack) ? saved.attack : defaults.attack,
+    resists: saved.resists && RESISTANCES.includes(saved.resists) ? saved.resists : defaults.resists,
+    sort: saved.sort && SORTS[saved.sort] ? saved.sort : defaults.sort,
   });
 
   $effect(() => saveValue(VIEW_KEY, $state.snapshot(view)));
@@ -91,6 +78,10 @@
     return true;
   }
 
+  function reset(): void {
+    Object.assign(view, defaultView());
+  }
+
   function symbolId(sym: string): string {
     if (/[a-z]/.test(sym)) return `sym-l${sym}`;
     if (/[A-Z]/.test(sym)) return `sym-u${sym.toLowerCase()}`;
@@ -114,34 +105,45 @@
 <div class="filterbar mfilters">
   <input type="search" placeholder="Name" aria-label="Search monsters by name" bind:value={view.q} />
   <MultiSelect label="Symbols" placeholder="Symbol or kind, e.g. d or dog" options={symbolOptions} bind:selected={view.syms} {rank} optionContent={symbolOption} />
-  <select aria-label="Which monsters" bind:value={view.show}>
-    {#each Object.entries(SHOWN) as [key, label]}
-      <option value={key}>{label}</option>
-    {/each}
-  </select>
-  <select aria-label="What the corpse gives" bind:value={view.gift}>
-    <option value="">Any corpse</option>
-    {#each GIFT_NAMES as giftName}
-      <option value={giftName}>Corpse gives {giftName}</option>
-    {/each}
-  </select>
-  <select aria-label="What its attacks do" bind:value={view.attack}>
-    <option value="">Any attack</option>
-    {#each ATTACK_EFFECT_LABELS as label}
-      <option value={label}>Attack: {label}</option>
-    {/each}
-  </select>
-  <select aria-label="What it resists" bind:value={view.resists}>
-    <option value="">Any resistance</option>
-    {#each RESISTANCES as resistance}
-      <option value={resistance}>Resists {resistanceName(resistance)}</option>
-    {/each}
-  </select>
-  <select aria-label="Sort by" bind:value={view.sort}>
-    {#each Object.entries(SORTS) as [key, sort]}
-      <option value={key}>Sort: {sort.label}</option>
-    {/each}
-  </select>
+  <label>Show
+    <select bind:value={view.show}>
+      {#each Object.entries(SHOWN) as [key, label]}
+        <option value={key}>{label}</option>
+      {/each}
+    </select>
+  </label>
+  <label>Corpse gives
+    <select bind:value={view.gift}>
+      <option value="">Any</option>
+      {#each GIFT_NAMES as giftName}
+        <option value={giftName}>{giftName}</option>
+      {/each}
+    </select>
+  </label>
+  <label>Attack
+    <select bind:value={view.attack}>
+      <option value="">Any</option>
+      {#each ATTACK_EFFECT_LABELS as label}
+        <option value={label}>{label}</option>
+      {/each}
+    </select>
+  </label>
+  <label>Resists
+    <select bind:value={view.resists}>
+      <option value="">Any</option>
+      {#each RESISTANCES as resistance}
+        <option value={resistance}>{resistanceName(resistance)}</option>
+      {/each}
+    </select>
+  </label>
+  <label>Sort
+    <select bind:value={view.sort}>
+      {#each Object.entries(SORTS) as [key, sort]}
+        <option value={key}>{sort.label}</option>
+      {/each}
+    </select>
+  </label>
+  <button type="button" class="btn" disabled={isDefaultView(view)} onclick={reset}>Reset</button>
 </div>
 <p class="count" role="status">{matching.length === MONSTERS.length ? `All ${MONSTERS.length} monsters` : `${matching.length} of ${MONSTERS.length} monsters`}</p>
 <div class="mcards">
@@ -172,6 +174,13 @@
   h2.mgroup .g { font-size: 1.15rem; }
   .mfilters :global(.ms) { flex: 1 1 20rem; }
   .count { font: 0.84rem var(--mono); color: var(--mute); margin: 0.4rem 0 0; }
+
+  @media (max-width: 600px) {
+    .mfilters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.6rem; align-items: end; }
+    .mfilters > input, .mfilters > :global(.ms) { grid-column: 1 / -1; min-width: 0; }
+    .mfilters label { display: grid; gap: 0.1rem; min-width: 0; }
+    .mfilters select { width: 100%; }
+  }
 
   @media (max-width: 820px) {
     .mgrid { grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr)); gap: 0.45rem; }
