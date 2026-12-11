@@ -189,6 +189,19 @@ export interface GameOption {
   description?: string;
   /** The first paragraph of the Guidebook's entry */
   guidebook?: string;
+  /** The word a status condition's option puts on the status line */
+  statusWord?: string;
+}
+
+/** A kind of config file line, from src/cfgfiles.c config_line_stmt[] */
+export interface ConfigStatement {
+  name: string;
+  /** How many letters of the name the game needs to tell it from the others */
+  minLength: number;
+  /** The statement whose handler this one shares */
+  sameAs?: string;
+  /** The first paragraph of the Guidebook's entry */
+  guidebook?: string;
 }
 
 /** Where dat/dungeon.lua puts a special level or the entrance to a branch */

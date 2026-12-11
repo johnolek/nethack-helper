@@ -32,15 +32,19 @@
 
 <h2>Set now and then</h2>
 <OptionRows tier="sometimes" />
-<p class="src">include/optlist.h NHOPTB(showscore · src/options.c optfn_versinfo() · src/options.c optfn_whatis_coord() · src/options.c optfn_menu_objsyms() · src/options.c optfn_sortvanquished() · src/windows.c menuitem_invert_test() · src/eat.c lesshungry() · src/end.c done()</p>
+<p class="src">include/optlist.h NHOPTB(showscore · src/options.c optfn_versinfo() · src/options.c optfn_whatis_coord() · src/options.c optfn_menu_objsyms() · src/options.c optfn_sortvanquished() · src/windows.c menuitem_invert_test() · src/eat.c lesshungry() · src/end.c done() · src/cfgfiles.c cnf_line_SYMBOLS()</p>
 
 <h2>Rarely set</h2>
 <OptionRows tier="rarely" />
-<p class="src">include/optlist.h NHOPTC(menu_select_all · doc/Guidebook.mn Crash Report Options</p>
+<p class="src">include/optlist.h NHOPTC(menu_select_all · doc/Guidebook.mn Crash Report Options · src/cfgfiles.c cnf_line_WIZKIT()</p>
+
+<h2>Status conditions</h2>
+<OptionRows tier="conditions" />
+<p class="src">src/botl.c condtests[CONDITION_COUNT] · src/botl.c conditions[] · src/options.c pfxfn_cond_()</p>
 
 <h2>For one interface or platform</h2>
 <OptionRows tier="interface" />
-<p class="src">include/optlist.h NHOPTC(align_message · doc/Guidebook.mn Window Port Customization options · doc/Guidebook.mn Platform-specific Customization options</p>
+<p class="src">include/optlist.h NHOPTC(align_message · doc/Guidebook.mn Window Port Customization options · doc/Guidebook.mn Platform-specific Customization options · src/cfgfiles.c cnf_line_SOUND()</p>
 
 <h2>Nothing to set</h2>
 <p>Each of these is an entry in the game's options menu for lines set in another section, a name that stands for a family of options, or an option that works only in debug mode.</p>

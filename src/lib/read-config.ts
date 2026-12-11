@@ -1,11 +1,10 @@
 // Reads a config file back into the Options page's settings. It follows src/options.c parseoptions().
-import type { ChoiceControl, ConfigStatement, OptionValue, SetControl, TypedLine } from "../data/option-notes";
-import { OPTION_ROWS, TIER_ORDER, type OptionRow, type OptionSetting, type OptionSettings } from "./options";
+import type { ChoiceControl, OptionValue, SetControl, TypedLine } from "../data/option-notes";
+import { CONFIG_STATEMENTS, OPTION_ROWS, TIER_ORDER, type OptionRow, type OptionSetting, type OptionSettings } from "./options";
 
 /** One thing a config file says: a value for a control, a line for a row that takes several, or a line kept as written */
 type ConfigEntry = { kind: "setting"; name: string; setting: OptionSetting } | { kind: "typedLine"; name: string; typedLine: TypedLine } | { kind: "kept"; line: string };
 
-const OPTIONS: ConfigStatement = { name: "OPTIONS", minLength: 4 };
 const MIN_NAME_LENGTH = 3;
 const ON_WORDS = ["true", "yes", "on"];
 const OFF_WORDS = ["false", "no", "off"];
@@ -23,8 +22,11 @@ function valueStart(text: string): number {
   return text.search(/[=:]/);
 }
 
-function isStatement(keyword: string, statement: ConfigStatement): boolean {
-  return keyword.length >= statement.minLength && statement.name.toLowerCase().startsWith(keyword.toLowerCase());
+/** The statement the game matches a keyword to. A statement that shares another's handler counts as that one. */
+function statementNamed(keyword: string): string | undefined {
+  const typed = keyword.toLowerCase();
+  const statement = CONFIG_STATEMENTS.find((candidate) => typed.length >= candidate.minLength && candidate.name.toLowerCase().startsWith(typed));
+  return statement?.sameAs ?? statement?.name;
 }
 
 /** The row for a name as the game matches it: the whole name, the alias, or enough of the name's start to fit one option only */
@@ -75,7 +77,9 @@ function settingFor(row: OptionRow, negated: boolean, value: string | null): Opt
   const control = row.control;
   if (control.kind === "boolean") return booleanSetting(negated, value);
   if (control.kind === "switch") return !negated && value === null ? true : null;
-  if (negated || !value) return null;
+  if (control.kind === "none" || control.kind === "lines") return null;
+  if (!value) return (negated ? control.negated : control.bare) ?? null;
+  if (negated) return null;
   if (control.kind === "choice") return choiceSetting(control, value);
   if (control.kind === "set") return setSetting(control, value);
   if (control.kind === "text") return value;
@@ -117,11 +121,16 @@ function lineEntries(line: string): ConfigEntry[] {
   if (keywordEnd < 0) return kept;
   const keyword = line.slice(0, keywordEnd).trim();
   const value = line.slice(keywordEnd + 1).trim();
-  if (isStatement(keyword, OPTIONS)) return optionEntries(value);
-  const row = ROWS.find((candidate) => candidate.control.kind === "lines" && isStatement(keyword, candidate.control.statement));
-  if (!row || row.control.kind !== "lines") return kept;
-  const typedLine = row.control.read(value);
-  return typedLine ? [{ kind: "typedLine", name: row.option.name, typedLine }] : kept;
+  const statement = statementNamed(keyword);
+  if (statement === "OPTIONS") return optionEntries(value);
+  const row = ROWS.find((candidate) => candidate.statement !== undefined && candidate.statement === statement);
+  if (!row) return kept;
+  if (row.control.kind === "lines") {
+    const typedLine = row.control.read(value);
+    return typedLine ? [{ kind: "typedLine", name: row.option.name, typedLine }] : kept;
+  }
+  const setting = settingFor(row, false, value);
+  return setting === null ? kept : [{ kind: "setting", name: row.option.name, setting }];
 }
 
 function configEntries(text: string): ConfigEntry[] {

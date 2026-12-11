@@ -31,6 +31,17 @@ describe("the options list", () => {
   });
 });
 
+describe("an option's value when written with none", () => {
+  it("is one of the values the control lists", () => {
+    for (const row of rows) {
+      if (row.control.kind !== "choice" && row.control.kind !== "set") continue;
+      const listed = row.control.values.map((value) => value.value);
+      const shorthand = [row.control.bare ?? [], row.control.negated ?? []].flat();
+      for (const value of shorthand) expect(listed, row.option.name).toContain(value);
+    }
+  });
+});
+
 describe("writeSameLines", () => {
   const autounlock = rows.find((row) => row.option.name === "autounlock")!;
 

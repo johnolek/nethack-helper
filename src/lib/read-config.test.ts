@@ -22,6 +22,13 @@ describe("settingsFrom", () => {
       "message types": [{ choice: "norep", text: "You displaced *." }],
       "bind keys": [{ choice: "", text: "v:loot" }],
       autocompletions: [{ choice: "", text: "zap,!annotate" }],
+      cond_blind: false,
+      cond_held: true,
+      SYMBOLS: [{ choice: "", text: "S_golem:7" }],
+      ROGUESYMBOLS: [{ choice: "", text: "S_golem:7" }],
+      SOUND: [{ choice: "", text: 'MESG "This door is locked" "lock.wav" 100' }],
+      SOUNDDIR: "C:\\nethack\\sounds",
+      WIZKIT: "wizkit.txt",
     };
     const text = optionLines(settings).join("\n");
     expect(settingsFrom(text)).toEqual(settings);
@@ -83,21 +90,55 @@ describe("settingsFrom", () => {
   });
 });
 
+describe("settingsFrom an option with no value", () => {
+  it("reads a name alone as the value the game takes it for", () => {
+    const text = "OPTIONS=number_pad,msg_window,autounlock,statushilites";
+    expect(settingsFrom(text)).toEqual({ number_pad: "1", msg_window: "f", autounlock: ["apply-key"], statushilites: "3" });
+  });
+
+  it("reads ! before a name as the value the game takes it for", () => {
+    const text = "OPTIONS=!msg_window,!autounlock,!paranoid_confirmation,!runmode,!msghistory";
+    expect(settingsFrom(text)).toEqual({ msg_window: "s", autounlock: [], paranoid_confirmation: [], runmode: "teleport", msghistory: "0" });
+  });
+
+  it("keeps a name alone or with ! where the game refuses it", () => {
+    const text = "OPTIONS=!number_pad,runmode,!fruit";
+    expect(keptLinesFrom(text)).toEqual(["OPTIONS=!fruit", "OPTIONS=runmode", "OPTIONS=!number_pad"]);
+  });
+});
+
+describe("settingsFrom a statement", () => {
+  it("reads a statement that sets the same thing as an option into the option's row", () => {
+    const text = "NAME=Merlin\nROLE=Valkyrie\ndogname=Fang\ncatname=Morris";
+    expect(settingsFrom(text)).toEqual({ name: "Merlin", role: "Valkyrie", dogname: "Fang", catname: "Morris" });
+    expect(keptLinesFrom(text)).toEqual([]);
+  });
+
+  it("reads CHARACTER as ROLE", () => {
+    expect(settingsFrom("CHARACTER=Wizard")).toEqual({ role: "Wizard" });
+  });
+
+  it("takes a statement's name shortened as far as the game does", () => {
+    expect(settingsFrom("SYMB=S_golem:7")).toEqual({ SYMBOLS: [{ choice: "", text: "S_golem:7" }] });
+    expect(keptLinesFrom("SYM=S_golem:7")).toEqual(["SYM=S_golem:7"]);
+  });
+});
+
 describe("keptLinesFrom", () => {
   it("skips comments and blank lines", () => {
     expect(keptLinesFrom("# my options\n\n   \nOPTIONS=color")).toEqual([]);
   });
 
   it("keeps a statement the page has no control for", () => {
-    const text = "SYMBOLS=S_ghost:X\nCHOOSE=tty\nNAME=Merlin";
-    expect(keptLinesFrom(text)).toEqual(["SYMBOLS=S_ghost:X", "CHOOSE=tty", "NAME=Merlin"]);
+    const text = "CHOOSE=tty\nHACKDIR=C:\\nethack\nBOULDER=0\nWARNINGS=1 2 3 4 5 6";
+    expect(keptLinesFrom(text)).toEqual(["CHOOSE=tty", "HACKDIR=C:\\nethack", "BOULDER=0", "WARNINGS=1 2 3 4 5 6"]);
     expect(settingsFrom(text)).toEqual({});
   });
 
   it("keeps one option of a line when its name or value is not on the page", () => {
-    const text = "OPTIONS=color,!cond_blind,number_pad:9,pickup_types:$a,male,!fruit";
+    const text = "OPTIONS=color,!cond_nosuch,number_pad:9,pickup_types:$a,male,!fruit";
     expect(settingsFrom(text)).toEqual({ color: true });
-    expect(keptLinesFrom(text)).toEqual(["OPTIONS=!fruit", "OPTIONS=male", "OPTIONS=pickup_types:$a", "OPTIONS=number_pad:9", "OPTIONS=!cond_blind"]);
+    expect(keptLinesFrom(text)).toEqual(["OPTIONS=!fruit", "OPTIONS=male", "OPTIONS=pickup_types:$a", "OPTIONS=number_pad:9", "OPTIONS=!cond_nosuch"]);
   });
 
   it("keeps every line of a section, and reads the lines after the sections end", () => {
@@ -109,8 +150,8 @@ describe("keptLinesFrom", () => {
 
 describe("configFileLines", () => {
   it("writes the kept lines after the page's own, under a comment", () => {
-    const lines = configFileLines({ color: true }, ["SYMBOLS=S_ghost:X"]);
-    expect(lines).toEqual(["OPTIONS=color", "# Not supported here. Kept from imported config.", "SYMBOLS=S_ghost:X"]);
+    const lines = configFileLines({ color: true }, ["CHOOSE=tty"]);
+    expect(lines).toEqual(["OPTIONS=color", "# Not supported here. Kept from imported config.", "CHOOSE=tty"]);
   });
 
   it("writes no comment when nothing is kept", () => {

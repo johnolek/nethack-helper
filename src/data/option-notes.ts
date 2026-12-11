@@ -1,5 +1,7 @@
 // Hand-written notes for the Options page: the order options are listed in, and the values each one takes.
 // An option with no tip here shows the Guidebook's text, read from the source by scripts/build-data.ts.
+import type { GameOption } from "./game-data";
+import generatedOptions from "./generated/options.json";
 
 export interface OptionValue {
   /** What goes in the config line */
@@ -15,6 +17,10 @@ export interface ChoiceControl {
   values: OptionValue[];
   /** The value the game uses when nothing sets the option */
   default?: string;
+  /** The value the game takes the option's name alone to mean */
+  bare?: string;
+  /** The value the game takes ! before the name to mean */
+  negated?: string;
 }
 
 /** Any number of values out of a list */
@@ -27,12 +33,18 @@ export interface SetControl {
   defaults: string[];
   /** The value that stands for none of them. Without one, none of them leaves the option out. */
   none?: string;
+  /** The values the game takes the option's name alone to mean */
+  bare?: string[];
+  /** The values the game takes ! before the name to mean */
+  negated?: string[];
 }
 
 /** A value that is typed */
 export interface TextControl {
   kind: "text";
   placeholder: string;
+  bare?: string;
+  negated?: string;
 }
 
 /** An option written as its bare name, with no value */
@@ -46,13 +58,6 @@ export interface TypedLine {
   text: string;
 }
 
-/** A kind of config file line other than OPTIONS */
-export interface ConfigStatement {
-  name: string;
-  /** How many letters of the name the game needs to tell it from the others */
-  minLength: number;
-}
-
 /** Any number of config lines, each typed, with an optional choice in front */
 export interface LinesControl {
   kind: "lines";
@@ -60,7 +65,8 @@ export interface LinesControl {
   placeholder: string;
   /** The config line for what was typed and the choice made. Without choices the choice is "". */
   line: (typed: string, choice: string) => string;
-  statement: ConfigStatement;
+  /** The config statement that carries one line, as src/cfgfiles.c config_line_stmt[] names it */
+  statement: string;
   /** What was typed and chosen, from the text after the statement's "=". null when the row cannot hold it. */
   read: (value: string) => TypedLine | null;
 }
@@ -70,9 +76,17 @@ export interface OptionNote {
   control?: ChoiceControl | SetControl | TextControl | SwitchControl | LinesControl;
   /** The game asks when nothing sets the option, so the page shows no starting value for it */
   asked?: true;
+  /** A config statement that sets the same thing as the option */
+  statement?: string;
 }
 
-export type OptionTier = "most" | "often" | "sometimes" | "rarely" | "interface" | "elsewhere";
+export type OptionTier = "most" | "often" | "sometimes" | "rarely" | "conditions" | "interface" | "elsewhere";
+
+/** Config statements that get a row. The game's options list has no entry for them. */
+export const STATEMENT_ROWS = ["SYMBOLS", "ROGUESYMBOLS", "WIZKIT", "SOUNDDIR", "SOUND"];
+
+const gameOptions = generatedOptions as GameOption[];
+const conditionOptions = gameOptions.filter((option) => option.statusWord !== undefined);
 
 /** Each tier's options in the order they are listed. The order is a judgment of how often config files set them. */
 export const OPTION_TIERS: Record<OptionTier, string[]> = {
@@ -95,7 +109,7 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "extmenu", "query_menu", "herecmd_menu", "menu_headings", "menu_objsyms", "menu_overlay", "menuinvertmode",
     "sortdiscoveries", "sortvanquished", "scores", "tombstone", "toptenwin", "bones", "checkpoint", "idlecheckpoint",
     "mail", "news", "sparkle", "timed_delay", "standout", "use_inverse", "use_darkgray", "bgcolors", "customcolors",
-    "customsymbols", "roguesymset", "petattr", "glyph", "playmode", "bind keys", "autocompletions", "blind", "deaf", "nudist", "pauper",
+    "customsymbols", "SYMBOLS", "roguesymset", "ROGUESYMBOLS", "petattr", "glyph", "playmode", "bind keys", "autocompletions", "blind", "deaf", "nudist", "pauper",
     "reroll", "acoustics", "sounds", "voices", "silent", "selectsaved", "accessiblemsg", "suppress_alert",
   ],
   rarely: [
@@ -104,15 +118,16 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "menu_shift_left", "menu_shift_right", "DECgraphics", "IBMgraphics", "cursesgraphics", "dungeon", "effects",
     "monsters", "objects", "traps", "warnings", "boulder", "palette", "use_truecolor", "female", "altmeta", "eight_bit_tty", "null",
     "ignintr", "rawio", "status_updates", "soundlib", "vt_tiledata", "vt_sounddata", "crash_email", "crash_name",
-    "crash_urlmax",
+    "crash_urlmax", "WIZKIT",
   ],
+  conditions: conditionOptions.map((option) => option.name),
   interface: [
     "align_message", "align_status", "windowborders", "guicolor", "term_cols", "term_rows", "ascii_map", "tiled_map",
     "map_mode", "tile_file", "tile_width", "tile_height", "font_map", "font_menu", "font_message", "font_status",
     "font_text", "font_size_map", "font_size_menu", "font_size_message", "font_size_status", "font_size_text",
     "fullscreen", "player_selection", "popup_dialog", "preload_tiles", "scroll_amount", "scroll_margin",
     "softkeyboard", "wraptext", "vary_msgcount", "windowcolors", "windowsterminal", "altkeyhandling", "subkeyvalue",
-    "BIOS", "video", "videocolors", "videoshades", "video_width", "video_height",
+    "BIOS", "video", "videocolors", "videoshades", "video_width", "video_height", "SOUNDDIR", "SOUND",
   ],
   elsewhere: [
     "status highlight rules", "status condition fields", "cond_", "font", "IBM_", "windowchain", "wizweight", "sanity_check", "monpolycontrol",
@@ -195,7 +210,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   number_pad: {
     tip: "Which keys move you.",
     control: {
-      kind: "choice",
+      kind: "choice", bare: "1",
       default: "0",
       values: [
         { value: "0", tip: "Letters: h j k l y u b n" },
@@ -215,12 +230,12 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   menucolors: { tip: "Menu lines are colored by the MENUCOLOR lines in the config file." },
   statushilites: {
     tip: "How many turns a status field stays highlighted after it changes. 0 turns every status highlight off. The rules are hilite_status lines.",
-    control: { kind: "text", placeholder: "10" },
+    control: { kind: "text", bare: "3", negated: "0", placeholder: "10" },
   },
   msg_window: {
     tip: "How Ctrl-P shows earlier messages. The tty interface takes all four and starts at s. Curses takes f and r and starts at r.",
     control: {
-      kind: "choice",
+      kind: "choice", bare: "f", negated: "s",
       values: [
         { value: "s", label: "single", tip: "One message per press" },
         { value: "c", label: "combination", tip: "Two presses show one message each, and the third shows the full window" },
@@ -232,7 +247,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   paranoid_confirmation: {
     tip: "The moments the game asks before acting, or wants the whole word yes.",
     control: {
-      kind: "set",
+      kind: "set", negated: [],
       join: " ",
       defaults: ["pray", "swim", "trap"],
       none: "none",
@@ -253,10 +268,11 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  name: { tip: "Your character's name. Ending it with a dash and a role letter also picks the role, as in Merlin-W.", control: { kind: "text", placeholder: "Merlin" } },
+  name: { tip: "Your character's name. Ending it with a dash and a role letter also picks the role, as in Merlin-W.", control: { kind: "text", placeholder: "Merlin" }, statement: "NAME" },
   role: {
     tip: "Your role. The first three letters are enough. Without it the game asks.",
     control: { kind: "text", placeholder: "Valkyrie" },
+    statement: "ROLE",
   },
   race: {
     tip: "Your race. Without it the game asks, unless your role allows only one.",
@@ -295,7 +311,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   pettype: {
     tip: "Your first pet. A choice your role does not allow is ignored.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "none",
       values: [
         { value: "cat", tip: "A kitten" },
         { value: "dog", tip: "A little dog" },
@@ -304,8 +320,8 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  dogname: { tip: "The name of your first dog.", control: { kind: "text", placeholder: "Fang" } },
-  catname: { tip: "The name of your first cat.", control: { kind: "text", placeholder: "Morris" } },
+  dogname: { tip: "The name of your first dog.", control: { kind: "text", placeholder: "Fang" }, statement: "dogname" },
+  catname: { tip: "The name of your first cat.", control: { kind: "text", placeholder: "Morris" }, statement: "catname" },
   horsename: { tip: "The name of your first pony.", control: { kind: "text", placeholder: "Trigger" } },
   fruit: {
     tip: "The name of the fruit the game calls a slime mold. Apple, orange, pear, banana and melon are taken.",
@@ -365,7 +381,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   menustyle: {
     tip: "How you pick items for commands that take several, such as D.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "traditional",
       default: "full",
       values: [
         { value: "traditional", tip: "Type the class symbols, then answer for each item in turn" },
@@ -395,7 +411,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   autounlock: {
     tip: "What walking into a locked door, or looting a locked box, tries.",
     control: {
-      kind: "set",
+      kind: "set", bare: ["apply-key"], negated: [],
       join: "+",
       defaults: ["apply-key"],
       none: "none",
@@ -436,7 +452,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   runmode: {
     tip: "How often the map is redrawn while you run or travel.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "teleport",
       default: "run",
       values: [
         { value: "teleport", tip: "Once, when you arrive" },
@@ -450,7 +466,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   mouse_support: {
     tip: "Whether the mouse works.",
     control: {
-      kind: "choice",
+      kind: "choice", bare: "1",
       values: [
         { value: "0", tip: "Off" },
         { value: "1", tip: "On, and the game changes the terminal's settings to get mouse clicks" },
@@ -458,7 +474,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  msghistory: { tip: "How many messages Ctrl-P can bring back. It starts at 20.", control: { kind: "text", placeholder: "200" } },
+  msghistory: { tip: "How many messages Ctrl-P can bring back. It starts at 20.", control: { kind: "text", negated: "0", placeholder: "200" } },
   disclose: {
     tip:
       "What the game shows when it ends. A list of pairs with spaces between: a prefix, then a letter.\n" +
@@ -481,7 +497,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   whatis_coord: {
     tip: "The coordinates shown after a description when you pick a map square.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "n",
       default: "n",
       values: [
         { value: "c", label: "compass", tip: 'Short compass directions from you: "east", "3s", "2n,4w"' },
@@ -495,7 +511,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   whatis_filter: {
     tip: "Which squares the next-target and previous-target keys stop at when you pick a map square.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "n",
       default: "n",
       values: [
         { value: "n", label: "none", tip: "Every target" },
@@ -507,7 +523,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   menu_objsyms: {
     tip: "Whether item menus show class symbols, or a small tile with a tile map.",
     control: {
-      kind: "choice",
+      kind: "choice", bare: "1", negated: "0",
       default: "4",
       values: [
         { value: "0", label: "none", tip: "No symbols" },
@@ -601,7 +617,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   hilite_status: {
     tip: "Status highlighting rules, one to a line: a field, a threshold and a color or attribute. statushilites turns them on.",
     control: { kind: "lines", placeholder: "hitpoints/<50%/red&bold", line: (typed) => `OPTIONS=hilite_status:${typed}`,
-      statement: { name: "HILITE_STATUS", minLength: 6 },
+      statement: "HILITE_STATUS",
       read: typedAsWritten,
     },
   },
@@ -629,7 +645,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   windowborders: {
     tip: "Boxes around the map, status, message and inventory windows, in curses only.",
     control: {
-      kind: "choice",
+      kind: "choice", negated: "0",
       default: "2",
       values: [
         { value: "0", label: "off", tip: "Never" },
@@ -677,7 +693,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       kind: "lines",
       placeholder: "*arrow",
       line: (typed, choice) => `AUTOPICKUP_EXCEPTION="${choice}${typed}"`,
-      statement: { name: "AUTOPICKUP_EXCEPTION", minLength: 5 },
+      statement: "AUTOPICKUP_EXCEPTION",
       read: autopickupException,
       choices: [
         { value: "<", label: "always", tip: "Autopickup takes an item that matches" },
@@ -688,7 +704,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   "menu colors": {
     tip: "Colors for menu lines that match a pattern, used when menucolors is on. Each is a quoted pattern, =, then a color, with & and an attribute if wanted.",
     control: { kind: "lines", placeholder: '"* cursed *"=red&underline', line: (typed) => `MENUCOLOR=${typed}`,
-      statement: { name: "MENUCOLOR", minLength: 9 },
+      statement: "MENUCOLOR",
       read: typedAsWritten,
     },
   },
@@ -698,7 +714,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       kind: "lines",
       placeholder: "You displaced *.",
       line: (typed, choice) => `MSGTYPE=${choice} "${typed}"`,
-      statement: { name: "MSGTYPE", minLength: 7 },
+      statement: "MSGTYPE",
       read: messageType,
       choices: MESSAGE_TYPES,
     },
@@ -706,16 +722,23 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   "bind keys": {
     tip: "A key and the command it runs, with a colon between.",
     control: { kind: "lines", placeholder: "v:loot", line: (typed) => `BIND=${typed}`,
-      statement: { name: "BINDINGS", minLength: 4 },
+      statement: "BINDINGS",
       read: typedAsWritten,
     },
   },
   autocompletions: {
     tip: "Which extended commands complete as you type after #. Name a command to turn completion on for it, or put ! before the name to turn it off.",
     control: { kind: "lines", placeholder: "zap,!annotate", line: (typed) => `AUTOCOMPLETE=${typed}`,
-      statement: { name: "AUTOCOMPLETE", minLength: 5 },
+      statement: "AUTOCOMPLETE",
       read: typedAsWritten,
     },
+  },
+  SYMBOLS: { control: { kind: "lines", placeholder: "S_golem:7", line: (typed) => `SYMBOLS=${typed}`, statement: "SYMBOLS", read: typedAsWritten } },
+  ROGUESYMBOLS: { control: { kind: "lines", placeholder: "S_golem:7", line: (typed) => `ROGUESYMBOLS=${typed}`, statement: "ROGUESYMBOLS", read: typedAsWritten } },
+  WIZKIT: { control: { kind: "text", placeholder: "wizkit.txt" } },
+  SOUNDDIR: { control: { kind: "text", placeholder: "C:\\nethack\\sounds" } },
+  SOUND: {
+    control: { kind: "lines", placeholder: 'MESG "This door is locked" "lock.wav" 100', line: (typed) => `SOUND=${typed}`, statement: "SOUND", read: typedAsWritten },
   },
   "status highlight rules": { tip: "The hilite_status lines, as the game's options menu lists them." },
   "status condition fields": { tip: "Each status condition has an option of its own that starts with cond_, such as cond_blind." },

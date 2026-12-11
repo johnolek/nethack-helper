@@ -1,12 +1,22 @@
 // The game's options joined with their hand-written notes, and the config lines a set of choices makes.
+import generatedStatements from "../data/generated/config-statements.json";
 import generatedOptions from "../data/generated/options.json";
-import type { GameOption } from "../data/game-data";
-import { OPTION_NOTES, OPTION_TIERS } from "../data/option-notes";
+import type { ConfigStatement, GameOption } from "../data/game-data";
+import { OPTION_NOTES, OPTION_TIERS, STATEMENT_ROWS } from "../data/option-notes";
 import type { ChoiceControl, LinesControl, OptionTier, SetControl, SwitchControl, TextControl, TypedLine } from "../data/option-notes";
 
 export type { TypedLine };
 
-export const GAME_OPTIONS = generatedOptions as GameOption[];
+/** The kinds of config file line, in the order the game tries them */
+export const CONFIG_STATEMENTS = generatedStatements as ConfigStatement[];
+
+function statementOption(name: string): GameOption {
+  const statement = CONFIG_STATEMENTS.find((configStatement) => configStatement.name === name);
+  if (!statement) throw new Error(`no config statement named ${name}`);
+  return { name, kind: "statement", section: "Advanced", setIn: "config", guidebook: statement.guidebook };
+}
+
+export const GAME_OPTIONS = [...(generatedOptions as GameOption[]), ...STATEMENT_ROWS.map(statementOption)];
 
 /** How the page sets an option. "none" is an option an OPTIONS line cannot set. */
 export type OptionControl = { kind: "none" } | { kind: "boolean" } | ChoiceControl | SetControl | TextControl | SwitchControl | LinesControl;
@@ -17,6 +27,8 @@ export interface OptionRow {
   control: OptionControl;
   /** A boolean's value when nothing sets it, where the game has one */
   startsOn?: boolean;
+  /** The config statement that sets the row */
+  statement?: string;
 }
 
 /** What the reader chose for one option: on or off, one value, the values picked from a set, or typed lines */
@@ -35,21 +47,33 @@ function controlFor(option: GameOption): OptionControl {
   return option.kind === "boolean" ? { kind: "boolean" } : UNTYPED;
 }
 
+function conditionTip(option: GameOption): string {
+  return option.statusWord ? `The status line shows ${option.statusWord}.` : "";
+}
+
+function statementFor(option: GameOption, control: OptionControl): string | undefined {
+  if (control.kind === "lines") return control.statement;
+  if (STATEMENT_ROWS.includes(option.name)) return option.name;
+  return OPTION_NOTES[option.name]?.statement;
+}
+
 function rowFor(name: string): OptionRow {
   const option = GAME_OPTIONS.find((gameOption) => gameOption.name === name);
   if (!option) throw new Error(`no option named ${name}`);
-  const tip = OPTION_NOTES[name]?.tip ?? option.guidebook ?? option.description ?? "";
+  const tip = OPTION_NOTES[name]?.tip ?? option.guidebook ?? option.description ?? conditionTip(option);
   const startsOn = OPTION_NOTES[name]?.asked ? undefined : option.on;
-  return { option, tip, control: controlFor(option), startsOn };
+  const control = controlFor(option);
+  return { option, tip, control, startsOn, statement: statementFor(option, control) };
 }
 
-export const TIER_ORDER: OptionTier[] = ["most", "often", "sometimes", "rarely", "interface", "elsewhere"];
+export const TIER_ORDER: OptionTier[] = ["most", "often", "sometimes", "rarely", "conditions", "interface", "elsewhere"];
 
 export const OPTION_ROWS: Record<OptionTier, OptionRow[]> = {
   most: OPTION_TIERS.most.map(rowFor),
   often: OPTION_TIERS.often.map(rowFor),
   sometimes: OPTION_TIERS.sometimes.map(rowFor),
   rarely: OPTION_TIERS.rarely.map(rowFor),
+  conditions: OPTION_TIERS.conditions.map(rowFor),
   interface: OPTION_TIERS.interface.map(rowFor),
   elsewhere: OPTION_TIERS.elsewhere.map(rowFor),
 };
@@ -94,10 +118,17 @@ function linesFrom(control: LinesControl, typed: TypedLine[]): string[] {
   return filled.map((typedLine) => control.line(typedLine.text.trim(), typedLine.choice));
 }
 
+/** The line for a statement that has a text box */
+function statementLines(row: OptionRow, setting: OptionSetting): string[] {
+  const typed = typeof setting === "string" ? setting.trim() : "";
+  return typed ? [`${row.option.name}=${typed}`] : [];
+}
+
 /** The config file lines one option's setting makes */
 export function configLines(row: OptionRow, setting: OptionSetting | undefined): string[] {
   if (setting === undefined || row.control.kind === "none") return [];
   if (row.control.kind === "lines") return linesFrom(row.control, typedLines(setting));
+  if (row.option.kind === "statement") return statementLines(row, setting);
   const text = optionText(row, setting);
   return text === null ? [] : [`OPTIONS=${text}`];
 }

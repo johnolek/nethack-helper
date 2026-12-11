@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Artifact, Attack, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
+import type { Artifact, Attack, ConfigStatement, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
 
@@ -1416,12 +1416,12 @@ function guidebookEntryName(line: string): string | null {
 // "The possible values are:" at the end of a paragraph, which introduces a table that is not read
 const LEAD_IN_TO_VALUES = /(?<=[.)]) [^.]*:$/;
 
-/** The first paragraph of each option's Guidebook entry. Entries that share one text each get it. */
-function guidebookOptionText(nethackDirectory: string): Map<string, string> {
+/** The first paragraph of each entry in one stretch of the Guidebook. Entries that share one text each get it. */
+function guidebookEntryTexts(nethackDirectory: string, firstLine: string, lineAfter: string): Map<string, string> {
   const guidebook = readSourceFile(nethackDirectory, "doc/Guidebook.mn");
-  const start = guidebook.indexOf("\nCustomization options\n");
-  const end = guidebook.indexOf("\nRegular Expressions\n");
-  if (start < 0 || end < start) throw new Error("the Guidebook's options sections were not found");
+  const start = guidebook.indexOf(`\n${firstLine}\n`);
+  const end = guidebook.indexOf(`\n${lineAfter}\n`, start);
+  if (start < 0 || end < start) throw new Error(`the Guidebook's entries after "${firstLine}" were not found`);
   const texts = new Map<string, string>();
   // The entries the text being read belongs to
   let names: string[] = [];
@@ -1459,7 +1459,7 @@ function guidebookOptionText(nethackDirectory: string): Map<string, string> {
 /** Every option once. An option written once per platform keeps its first entry. */
 function buildOptions(nethackDirectory: string): GameOption[] {
   const code = codeOf(readSourceFile(nethackDirectory, "include/optlist.h"));
-  const texts = guidebookOptionText(nethackDirectory);
+  const texts = guidebookEntryTexts(nethackDirectory, "Customization options", "Regular Expressions");
   const options = new Map<string, GameOption>();
   for (const call of findCalls(code, Object.keys(OPTION_KIND))) {
     const option = readOption(call);
@@ -1468,7 +1468,58 @@ function buildOptions(nethackDirectory: string): GameOption[] {
     if (text) option.guidebook = text;
     options.set(option.name, option);
   }
+  for (const condition of buildConditionOptions(nethackDirectory)) options.set(condition.name, condition);
   return [...options.values()];
+}
+
+/** The first of the three spellings src/botl.c conditions[] gives each status condition, by its bl_ name */
+function conditionStatusWords(code: string): Map<string, string> {
+  const words = new Map<string, string>();
+  const table = tableBody(code, "conditions[] = {");
+  for (const row of table.matchAll(/\{\s*\d+\s*,\s*\w+\s*,\s*(bl_\w+)\s*,\s*\{\s*"([^"]+)"/g)) words.set(row[1], row[2]);
+  return words;
+}
+
+/** The text of a C table from the line that opens it to the "};" that closes it */
+function tableBody(code: string, opening: string): string {
+  const start = code.indexOf(opening);
+  const end = code.indexOf("};", start);
+  if (start < 0 || end < start) throw new Error(`no table starts with ${opening}`);
+  return code.slice(start, end);
+}
+
+/** One on/off option for each row of src/botl.c condtests[], named cond_ and the row's name */
+function buildConditionOptions(nethackDirectory: string): GameOption[] {
+  const code = codeOf(readSourceFile(nethackDirectory, "src/botl.c"));
+  const statusWords = conditionStatusWords(code);
+  const table = tableBody(code, "condtests[CONDITION_COUNT] = {");
+  const rows = [...table.matchAll(/\{\s*(bl_\w+)\s*,\s*"(\w+)"\s*,\s*opt_(?:in|out)\s*,\s*(TRUE|FALSE)/g)];
+  if (rows.length === 0) throw new Error("no status conditions were found");
+  return rows.map((row) => ({
+    name: `cond_${row[2]}`,
+    kind: "boolean",
+    section: "Status",
+    setIn: "game",
+    on: row[3] === "TRUE",
+    negatable: true,
+    statusWord: required(statusWords.get(row[1]), `status word of ${row[1]}`),
+  }));
+}
+
+/** The player's rows of src/cfgfiles.c config_line_stmt[], in the order the game tries them */
+function buildConfigStatements(nethackDirectory: string): ConfigStatement[] {
+  const code = codeOf(readSourceFile(nethackDirectory, "src/cfgfiles.c"));
+  const table = tableBody(code, "config_line_stmt[] = {");
+  const texts = guidebookEntryTexts(nethackDirectory, "Here is a list of allowed directives:", ".hn 2");
+  const statements: ConfigStatement[] = [{ name: "OPTIONS", minLength: Number(required(/"OPTIONS",\s*(\d+)/.exec(table), "OPTIONS row")[1]) }];
+  for (const call of findCalls(table, ["CNFL_N", "CNFL_NA"])) {
+    const statement: ConfigStatement = { name: call.args[0], minLength: Number(call.args[1]) };
+    if (call.macro === "CNFL_NA") statement.sameAs = call.args[2];
+    const text = texts.get(statement.name);
+    if (text) statement.guidebook = text;
+    statements.push(statement);
+  }
+  return statements;
 }
 
 // ------------------------------------------------------------------ files --
@@ -1534,6 +1585,7 @@ writeGeneratedFile("artifacts.json", recordPerLine(artifacts));
 writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
 writeGeneratedFile("options.json", recordPerLine(options));
+writeGeneratedFile("config-statements.json", recordPerLine(buildConfigStatements(nethackDirectory)));
 writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory, roles));
 writeGeneratedFile("quest-levels.json", questLevelsJson(nethackDirectory, roles));
 writeGeneratedFile("dungeons.json", recordPerLine(buildDungeons(nethackDirectory)));
