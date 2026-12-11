@@ -60,8 +60,23 @@ describe("settingsFrom", () => {
     expect(settingsFrom(text)).toEqual({ "autopickup exceptions": [{ choice: ">", text: "*corpse" }] });
   });
 
+  it("reads a shortened message type as the game does", () => {
+    const text = 'MSGTYPE=s "a"\nMSGTYPE=no "b"\nMSGTYPE=more "c"';
+    expect(settingsFrom(text)).toEqual({
+      "message types": [
+        { choice: "show", text: "a" },
+        { choice: "hide", text: "b" },
+        { choice: "stop", text: "c" },
+      ],
+    });
+  });
+
+  it("keeps a value that is only the start of a listed one", () => {
+    expect(keptLinesFrom("OPTIONS=playmode:exp")).toEqual(["OPTIONS=playmode:exp"]);
+  });
+
   it("reads a statement by the start of its name", () => {
-    expect(settingsFrom('MSGTYPE=hid "You swap places*"\nBIND=v:loot')).toEqual({
+    expect(settingsFrom('MSGTYP=hide "You swap places*"\nBIND=v:loot')).toEqual({
       "message types": [{ choice: "hide", text: "You swap places*" }],
       "bind keys": [{ choice: "", text: "v:loot" }],
     });

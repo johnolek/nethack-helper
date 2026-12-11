@@ -40,13 +40,13 @@ function rowNamed(typed: string): OptionRow | undefined {
   return starting.length === 1 ? starting[0] : undefined;
 }
 
-/** The listed value a typed one stands for: itself, its button's label, or the start of either */
+/** The listed value a typed one stands for: itself, or its button's label */
 function listedValue(values: OptionValue[], typed: string): string | undefined {
   const exact = values.find((value) => value.value === typed);
   if (exact) return exact.value;
   const lower = typed.toLowerCase();
-  const starting = values.filter((value) => value.value.toLowerCase().startsWith(lower) || value.label?.toLowerCase().startsWith(lower));
-  return starting.length === 1 ? starting[0].value : undefined;
+  const sameWord = values.find((value) => value.value.toLowerCase() === lower || value.label?.toLowerCase() === lower);
+  return sameWord?.value;
 }
 
 function booleanSetting(negated: boolean, value: string | null): boolean | null {

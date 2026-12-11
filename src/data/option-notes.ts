@@ -146,12 +146,22 @@ const MESSAGE_TYPES: OptionValue[] = [
   { value: "show", tip: "Shown as usual" },
 ];
 
-/** The game takes the start of a type's name for the whole name */
+/** src/options.c msgtype_names[] in its own order: each spelling the game takes, and the type it means */
+const MESSAGE_TYPE_SPELLINGS: [string, string][] = [
+  ["show", "show"],
+  ["hide", "hide"],
+  ["noshow", "hide"],
+  ["stop", "stop"],
+  ["more", "stop"],
+  ["norep", "norep"],
+];
+
+/** The game takes the first spelling that starts with what was typed */
 function messageType(value: string): TypedLine | null {
   const typed = /^(\S+) "([^"]+)"$/.exec(value);
   if (!typed) return null;
-  const type = MESSAGE_TYPES.find((messageType) => messageType.value.startsWith(typed[1].toLowerCase()));
-  return type ? { choice: type.value, text: typed[2] } : null;
+  const spelling = MESSAGE_TYPE_SPELLINGS.find(([spelled]) => spelled.startsWith(typed[1].toLowerCase()));
+  return spelling ? { choice: spelling[1], text: typed[2] } : null;
 }
 
 export const OPTION_NOTES: Record<string, OptionNote> = {
