@@ -7,12 +7,14 @@
   import Tooltip from "./components/Tooltip.svelte";
   import UpdateNotice from "./components/UpdateNotice.svelte";
   import { menuItemForKey } from "./lib/menu";
-  import { CLOSE_MESSAGE, isEmbedded } from "./lib/embedded";
+  import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
+  import { isApplePlatform } from "./lib/platform";
   import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
   import { matchRoute, type RouteMatch } from "./lib/route-match";
   import { router } from "./lib/router.svelte";
+  import { matchesShortcut, type Shortcut } from "./lib/shortcut";
   import { arriveAtSource, renderSourceList, sourceLinkTarget, touchesSourceLine } from "./lib/source-list";
   import Guide from "./routes/Guide.svelte";
   import Home from "./routes/Home.svelte";
@@ -43,7 +45,7 @@
   const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
-  const SEARCH_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "ctrl+K";
+  const SEARCH_KEY = isApplePlatform() ? "⌘K" : "ctrl+K";
 
   const embedded = isEmbedded();
   document.documentElement.classList.toggle("embedded", embedded);
@@ -52,6 +54,8 @@
   let pinnedHeadings: PinnedHeadings;
   let searchBox: SearchBox;
   let menuOpen = $state(false);
+  // The key press that opens search in a frame. The page around the frame posts it.
+  let parentShortcut: Shortcut | null = null;
   // Where each address was scrolled to, so the back button returns there
   const scrollPositions = new Map<string, number>();
 
@@ -61,6 +65,11 @@
     void router.path;
     const shown = route;
     untrack(() => settle(shown));
+  });
+
+  $effect(() => {
+    const hash = `#/${router.path}`;
+    if (embedded) postToParent(addressMessage(hash));
   });
 
   // Svelte adds, removes and rewrites Sources lines when a table is filtered or sorted or a calculator shows a result
@@ -134,13 +143,31 @@
     arriveAtSource(view, target);
   }
 
-  function askParentToClose(): void {
+  function postToParent(message: unknown): void {
     // Any site may frame a page, so the message goes to whichever one did
-    window.parent.postMessage(CLOSE_MESSAGE, "*");
+    window.parent.postMessage(message, "*");
+  }
+
+  function openSearch(): void {
+    // showModal() throws on a dialog that is already open
+    if (!searchBox.isOpen()) searchBox.open();
+  }
+
+  // Any site may frame a page, so a message is taken from whichever one sent it
+  function onParentMessage(event: MessageEvent): void {
+    if (event.data === OPEN_SEARCH_MESSAGE) openSearch();
+    else if (event.data === CLOSE_SEARCH_MESSAGE) searchBox.close();
+    else if (isShortcutMessage(event.data)) parentShortcut = event.data.shortcut;
   }
 
   function onEmbeddedKeydown(event: KeyboardEvent): void {
-    if (event.key === "Escape") askParentToClose();
+    if (event.key === "Escape") {
+      // The search box's menu of kinds prevents the default when Escape closes it
+      if (!event.defaultPrevented) postToParent(CLOSE_MESSAGE);
+    } else if (parentShortcut && matchesShortcut(event, parentShortcut)) {
+      event.preventDefault();
+      openSearch();
+    }
   }
 
   function onkeydown(event: KeyboardEvent): void {
@@ -169,7 +196,7 @@
 </script>
 
 <svelte:document onclick={noteLinkFollowed} onkeydown={embedded ? onEmbeddedKeydown : onkeydown} />
-<svelte:window onscroll={() => scrollPositions.set(location.hash, window.scrollY)} />
+<svelte:window onscroll={() => scrollPositions.set(location.hash, window.scrollY)} onmessage={embedded ? onParentMessage : undefined} />
 
 {#if !embedded}
   <SideMenu bind:open={menuOpen} />

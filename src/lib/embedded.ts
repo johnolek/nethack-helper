@@ -1,7 +1,51 @@
-// In another site's frame a page is shown without the menu, the search bar and the notices
+// In another site's frame a page is shown without the menu, the search bar and the notices.
+// The frame and the page around it talk by posting these messages.
+import type { Shortcut } from "./shortcut";
 
 /** What the framed site posts to the page around it when Escape is pressed */
 export const CLOSE_MESSAGE = "pocket-nethack-close";
+
+/** What the page around the frame posts to have the site open its search box */
+export const OPEN_SEARCH_MESSAGE = "pocket-nethack-open-search";
+
+/** What the page around the frame posts to have the site close its search box */
+export const CLOSE_SEARCH_MESSAGE = "pocket-nethack-close-search";
+
+const ADDRESS = "pocket-nethack-address";
+const SHORTCUT = "pocket-nethack-shortcut";
+
+/** Posted by the framed site once it takes messages, and again each time it changes page */
+export interface AddressMessage {
+  type: typeof ADDRESS;
+  /** The page's address from "#/" on */
+  hash: string;
+}
+
+/** Posted by the page around the frame: the key press that opens search while the frame has the keys */
+export interface ShortcutMessage {
+  type: typeof SHORTCUT;
+  shortcut: Shortcut;
+}
+
+function hasType(data: unknown, type: string): boolean {
+  return typeof data === "object" && data !== null && "type" in data && data.type === type;
+}
+
+export function addressMessage(hash: string): AddressMessage {
+  return { type: ADDRESS, hash };
+}
+
+export function isAddressMessage(data: unknown): data is AddressMessage {
+  return hasType(data, ADDRESS);
+}
+
+export function shortcutMessage(shortcut: Shortcut): ShortcutMessage {
+  return { type: SHORTCUT, shortcut };
+}
+
+export function isShortcutMessage(data: unknown): data is ShortcutMessage {
+  return hasType(data, SHORTCUT);
+}
 
 export function isEmbedded(): boolean {
   return window.self !== window.top;
