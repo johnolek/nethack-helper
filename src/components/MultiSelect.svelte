@@ -107,6 +107,10 @@
     aria-activedescendant={open && offered.length ? `${listId}-${active}` : undefined}
     placeholder={selected.length ? "" : placeholder}
     autocomplete="off"
+    data-bwignore
+    data-1p-ignore
+    data-lpignore="true"
+    data-form-type="other"
     bind:value={typed}
     bind:this={input}
     onfocus={() => (open = true)}
