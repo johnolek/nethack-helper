@@ -74,7 +74,7 @@
 <li><strong>The Wizard&rsquo;s Tower</strong> sits in the middle of three maze levels in a row.
 <ul>
 <li>You cannot walk, dig or teleport into it.</li>
-<li>The way in is a magic portal on a level 3 to 6 levels above the bottom of Gehennom, inside a small moated building. A second level in that range has the same building with no portal.</li>
+<li>The way in is a magic portal on a level 2 to 5 levels above Moloch&rsquo;s Sanctum, inside a small moated building. A second level in that range has the same building with no portal.</li>
 <li>The portal comes out on the tower&rsquo;s bottom floor. Two ladders lead up to the <a href="#/monster/wizard-of-yendor">Wizard</a>, who starts asleep.</li>
 </ul></li>
 <li><strong>The vibrating square</strong> is on the level above the Sanctum. That level has no stairs down. Stepping on the square gives <span class="msg">You feel a strange vibration under your feet.</span></li>
