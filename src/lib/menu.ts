@@ -1,5 +1,6 @@
 // The site menu. It is lettered in order like an in-game menu, and pressing a letter opens that page.
 import { ROLES, roleSlug } from "./roles";
+import { SOKOBAN_TRAINER } from "./tools";
 
 interface MenuEntry {
   title: string;
@@ -21,7 +22,6 @@ export interface MenuSection {
   items: MenuItem[];
 }
 
-const SOKOBAN_URL = "https://nethack-sokoban.inimical.dev/";
 const KEYS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 const SECTIONS: { title: string; items: MenuEntry[] }[] = [
@@ -55,7 +55,8 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
     ],
   },
   { title: "Roles", items: ROLES.map((role) => ({ path: `role/${roleSlug(role)}`, glyph: "@", color: "white", title: role.name })) },
-  { title: "Practice", items: [{ href: SOKOBAN_URL, glyph: "0", color: "white", title: "Sokoban trainer" }] },
+  // A new entry goes last: an entry's letter is its position, and players learn the letters
+  { title: "Tools", items: [SOKOBAN_TRAINER, { path: "tools", glyph: "(", color: "brown", title: "All tools" }] },
 ];
 
 let keyIndex = 0;

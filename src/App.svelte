@@ -29,6 +29,7 @@
     guide: "guide/:id",
     commands: "commands",
     options: "options",
+    tools: "tools",
     role: "role/:slug",
   };
   const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
@@ -150,6 +151,8 @@
       <Guide route="commands" />
     {:else if route.name === "options"}
       <Guide route="options" />
+    {:else if route.name === "tools"}
+      <Guide route="tools" />
     {:else if route.name === "role"}
       <Role slug={route.params.slug} />
     {/if}
