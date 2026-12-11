@@ -54,7 +54,7 @@
 </ul>
 <p class="src">src/eat.c violated_vegetarian() · src/attrib.c exerper()</p>
 
-<h2>Monsters that harm you when you hit them</h2>
+<h2>Monsters dangerous to hit</h2>
 <ul>
 <li>These monsters respond to melee attacks and kicks.</li>
 <li>Paralysis, cold, fire and stunning happen 67% of the time.</li>

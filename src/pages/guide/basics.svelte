@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Basics";
-  export const summary = "What the game is, setup, roles, first keys, the status line";
+  export const summary = "What the game is, setup, roles, basic controls, the status line";
 </script>
 
 <script lang="ts">
@@ -104,7 +104,7 @@
 </ul>
 <p class="src">src/role.c const struct Role roles · src/role.c validrace() · src/role.c validalign()</p>
 
-<h2>First keys</h2>
+<h2>Basic controls</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Key</th><th>What it does</th></tr></thead>

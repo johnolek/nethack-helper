@@ -79,7 +79,7 @@
 </ul>
 <p class="src">include/monsters.h MON(NAM("brown mold") · include/monsters.h MON(NAM("blue jelly") · include/monsters.h MON(NAM("ochre jelly") · include/monsters.h MON(NAM("floating eye") · include/monsters.h MON(NAM("lichen")</p>
 
-<h3>Attacks that happen when you attack a monster</h3>
+<h3>When you hit it</h3>
 <ul>
 <li>Some monsters have an attack that reaches you only when you attack them in melee.</li>
 <li>The fire, cold, shock, stun and paralysis kinds work 67% of the time, whether you hit or miss, as long as the monster survives your attack.</li>

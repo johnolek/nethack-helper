@@ -27,7 +27,7 @@
   const SKILL_GROUPS: { title: string; holds: (skill: string) => boolean }[] = [
     { title: "Weapons", holds: (skill) => !SPELL_SCHOOLS.includes(skill) && !OTHER_SKILLS.includes(skill) },
     { title: "Spell schools", holds: (skill) => SPELL_SCHOOLS.includes(skill) },
-    { title: "Fighting styles and riding", holds: (skill) => OTHER_SKILLS.includes(skill) },
+    { title: "Other skills", holds: (skill) => OTHER_SKILLS.includes(skill) },
   ];
   // The tile shown for a kit item that is a random pick from a class
   const RANDOM_ITEM_TILE = 1;
