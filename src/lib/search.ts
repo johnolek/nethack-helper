@@ -5,8 +5,10 @@ import { MONSTERS, monsterHref, monsterSummary } from "./monsters";
 import { uniqueId } from "./page-dom";
 import { PAGES, type Page } from "./pages";
 import { kindLists } from "./search-kinds";
+import { score, toolScore } from "./search-score";
 import { roleHref, ROLE_SUMMARY, ROLES } from "./roles";
 import { oneLine, shortened, slug } from "./text";
+import { toolHref, TOOLS } from "./tools";
 
 /** A page, one of its sections, or a row of a commands table */
 interface Section {
@@ -67,19 +69,6 @@ export interface SearchResult {
   detail: string;
 }
 
-/** 0 when a word of the query is missing; higher the better the title fits */
-function score(query: string, words: string[], title: string, extra: string): number {
-  const lowerTitle = title.toLowerCase();
-  const all = `${lowerTitle} ${extra.toLowerCase()}`;
-  if (words.some((word) => !all.includes(word))) return 0;
-  let points = 1;
-  if (lowerTitle === query) points += 100;
-  if (lowerTitle.startsWith(query)) points += 40;
-  if (lowerTitle.includes(query)) points += 25;
-  points += 10 * words.filter((word) => lowerTitle.includes(word)).length;
-  return points;
-}
-
 export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult[] {
   const query = rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
   if (query.length < 2) return [];
@@ -123,6 +112,14 @@ export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult
       title: role.name,
       href: roleHref(role),
       detail: ROLE_SUMMARY,
+    });
+  }
+  for (const tool of TOOLS) {
+    add(toolScore(query, words, tool), 8, {
+      kind: "page",
+      title: tool.title,
+      href: toolHref(tool),
+      detail: tool.summary,
     });
   }
   for (const section of sections) {

@@ -90,10 +90,15 @@
     active = event.key === "ArrowDown" ? Math.min(results.length - 1, active + 1) : Math.max(0, active - 1);
   }
 
+  function open(href: string): void {
+    if (href.startsWith("#/")) router.go(href.slice(2));
+    else location.href = href;
+  }
+
   function openActive(event: SubmitEvent): void {
     event.preventDefault();
     const result = results[active];
-    if (result) router.go(result.href.slice(2));
+    if (result) open(result.href);
     onopened?.();
   }
 
