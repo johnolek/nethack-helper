@@ -203,7 +203,7 @@ function quantityNote(wish: Wish): WishNote | null {
   if (!takesQuantity(wish.item)) {
     return { part, outcome: "ignored", text: `${capitalize(name)} does not stack. The number is left out.` };
   }
-  const usualCount = "you get the number the game makes when it creates that item at random.";
+  const usualCount = "you get the number the game makes when it generates that item at random.";
   const most = mostAlwaysGiven(wish.item);
   if (most && quantity <= most) return { part, outcome: "granted", text: `Up to ${most} are given every time.` };
   if (most) return { part, outcome: "capped", text: `A count above ${most} is never given. ${capitalize(usualCount)}` };

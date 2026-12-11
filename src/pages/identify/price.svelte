@@ -37,7 +37,7 @@
 <ul>
 <li>The price starts from the base price.</li>
 <li>An item with base price 0 starts at 5.</li>
-<li><strong>Unidentified surcharge:</strong> 25% of items of an unidentified type cost a third more. Whether an item costs more is settled when the item is created. The same item always gets the same price.</li>
+<li><strong>Unidentified surcharge:</strong> 25% of items of an unidentified type cost a third more. Whether an item costs more is settled when the item is generated. The same item always gets the same price.</li>
 <li><strong>Tourist surcharge:</strong> the price is a third more in any of these cases. Only one counts.
 <ul>
 <li>You are wearing a dunce cap.</li>

@@ -155,7 +155,7 @@
 <li>A kicked loadstone (weight 500) never moves and gives <span class="msg">Thump!</span> A kicked luckstone (weight 10) is knocked away.</li>
 <li>Any stone with a wall or closed door right behind it gives <span class="msg">Thump!</span></li>
 <li>A kick moves only the top object of a pile.</li>
-<li>Every loadstone created at random is cursed. A cursed loadstone cannot be dropped once picked up.</li>
+<li>Every randomly generated loadstone is cursed. A cursed loadstone cannot be dropped once picked up.</li>
 <li>Searching with <kbd>s</kbd> reveals a disguised mimic next to you. It finds each adjacent secret door 14% of the time at Luck 0.</li>
 <li>A count repeats the search: <kbd>n</kbd><kbd>20</kbd><kbd>s</kbd> with <code>number_pad</code> on, <kbd>20s</kbd> without it.</li>
 <li>Touching a mimic sticks you to it.</li>
@@ -365,7 +365,7 @@
 <tr><td class="name">Potion of levitation</td><td>4% of potions. Base 200.</td><td>A blessed potion lasts 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. An uncursed potion lasts 11&ndash;150 turns. After a cursed potion you come down the next turn.</td></tr>
 <tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook. Base 400.</td><td>The spell works like an uncursed potion. When you are Skilled in escape spells it works like a blessed one.</td></tr>
 <tr><td class="name">Ring of levitation</td><td>3.6% of rings. Base 200.</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
-<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of pairs created at random are cursed.</td></tr>
+<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of randomly generated pairs are cursed.</td></tr>
 <tr><td class="name">Water walking boots</td><td>Base 50, like speed and jumping boots</td><td>You walk on the water.</td></tr>
 <tr><td class="name">Amulet of flying</td><td>6% of amulets. New in 5.0.</td><td>You fly over the water.</td></tr>
 <tr><td class="name">Wand of cold, frost horn, cone of cold</td><td>The wand is 4% of wands, base 175. The horn is base 50. The spell is a level 4 attack spell.</td><td>Each ray travels 7 to 13 squares and freezes the water it crosses. A wand or horn starts with 4 to 8 charges. The ice lasts 50 to 2,000 turns. Occasionally it never melts. Without cold resistance you slip on the ice every other step.</td></tr>

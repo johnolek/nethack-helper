@@ -468,7 +468,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'hunger': {
       note: [
         'Burns about 1 extra nutrition every 2 turns.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/eat.c gethungry() · src/mkobj.c mksobj_init()',
     },
@@ -503,7 +503,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Sleeping monsters in line of sight within 10 squares wake up, unless you have stealth.',
         'Pets left behind lose tameness faster.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/monmove.c disturb() · src/dog.c Aggravate_monster || Conflict · src/mkobj.c mksobj_init()',
     },
@@ -594,7 +594,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Teleports you at random on about 1.2% of turns.',
         'With teleport control you choose where each one lands.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/allmain.c Teleportation && !rn2(85) · src/mkobj.c mksobj_init()',
     },
@@ -609,7 +609,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'polymorph': {
       note: [
         'Polymorphs you at random on 1% of turns.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/allmain.c Polymorph && !rn2(100) · src/mkobj.c mksobj_init()',
     },
@@ -982,7 +982,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'gauntlets of fumbling': {
       note: [
         'You trip and drop things while wearing them.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/mkobj.c mksobj_init()',
     },
@@ -1052,14 +1052,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'fumble boots': {
       note: [
         'You trip while wearing them.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
       ],
       src: 'src/mkobj.c mksobj_init()',
     },
     'levitation boots': {
       note: [
         'You float while they are worn.',
-        'Created cursed 90% of the time.',
+        'Generated cursed 90% of the time.',
         'Cursed boots cannot be taken off.',
       ],
       src: 'src/mkobj.c mksobj_init()',

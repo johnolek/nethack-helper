@@ -11,7 +11,7 @@
 <li><kbd>z</kbd> zaps.</li>
 <li>For wands that ask a direction, <kbd>.</kbd> aims at yourself, <kbd>&lt;</kbd> up and <kbd>&gt;</kbd> down.</li>
 <li><kbd>a</kbd> breaks a wand in two. That takes Strength 10, or 5 for a balsa or glass wand.</li>
-<li>2.9% of wands are created cursed and 2.9% blessed.</li>
+<li>2.9% of wands are generated cursed and 2.9% blessed.</li>
 </ul>
 <h3>Charges</h3>
 <ul>

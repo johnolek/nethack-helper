@@ -27,7 +27,7 @@
 <li>Light, secret door detection, create monster, enlightenment and wishing do what they do when zapped.</li>
 <li>Sleep and death both give <span class="msg">The bugs on the floor stop moving!</span></li>
 <li>Death is base 500. Sleep is base 175.</li>
-<li>Death is created a tenth as often as sleep.</li>
+<li>Death is generated a tenth as often as sleep.</li>
 <li>Cancellation, make invisible and teleportation make an existing engraving vanish.</li>
 <li>Make invisible is base 150. Cancellation and teleportation are both base 200.</li>
 <li>A wand of cancellation with charges left, put into a bag of holding, blows the bag up. See <a href="#/identify/tool">Tools</a>.</li>

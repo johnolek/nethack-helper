@@ -19,7 +19,7 @@
 <ul>
 <li>A bag of tricks gives <span class="msg">It develops a huge set of teeth and bites you!</span> It deals 1 to 10 damage and is identified.</li>
 <li>A bag that opens normally is a sack (base 2), an oilskin sack or a bag of holding (both base 100).</li>
-<li>Bags of holding are created four times as often as oilskin sacks.</li>
+<li>Bags of holding are generated four times as often as oilskin sacks.</li>
 </ul>
 <h4>Bag of tricks</h4>
 <ul>

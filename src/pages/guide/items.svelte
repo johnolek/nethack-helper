@@ -64,7 +64,7 @@
 <li>While you levitate it is 1,000.</li>
 <li>Each wounded leg lowers it by 100 unless you are flying.</li>
 <li>Carrying more than your capacity makes you Burdened. Each further half of your capacity is one more step: Stressed, Strained, Overtaxed, Overloaded.</li>
-<li>A loadstone weighs 500. Every loadstone created at random is cursed, and a cursed loadstone cannot be dropped.</li>
+<li>A loadstone weighs 500. Every randomly generated loadstone is cursed, and a cursed loadstone cannot be dropped.</li>
 </ul>
 <h3>Speed lost</h3>
 <p>Being Burdened takes a quarter of your speed, Stressed half, Strained three quarters and Overtaxed seven eighths.</p>
@@ -103,7 +103,7 @@
 </ul>
 <h3>Lamps</h3>
 <ul>
-<li>Of the items called "lamp" that are created at random, 25% are magic lamps and the rest are oil lamps.</li>
+<li>Of the randomly generated items called "lamp", 25% are magic lamps and the rest are oil lamps.</li>
 <li>An oil lamp&rsquo;s base price is 10 and a magic lamp&rsquo;s is 50.</li>
 <li>Rubbing a magic lamp wields it.</li>
 <li>Each rub releases a djinni 33% of the time. The lamp then becomes an oil lamp.</li>
@@ -280,7 +280,7 @@
 <p class="src">Magic marker · include/objects.h TOOL("magic marker"</p>
 <h3>Getting one</h3>
 <ul>
-<li>A marker created at random has 30&ndash;99 charges.</li>
+<li>A randomly generated marker has 30&ndash;99 charges.</li>
 <li>Every Wizard starts with one, as do 25% of Monks, 20% of Priests, 13.5% of Archeologists and about 4.4% of Tourists.</li>
 <li>A starting marker has 19&ndash;22 charges.</li>
 <li>Orcus Town has a magic marker or a magic lamp, with a 50% chance of each.</li>

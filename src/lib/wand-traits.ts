@@ -138,7 +138,7 @@ function startingCharges(item: Item): string {
 function rechargeFact(item: Item): string {
   if (item.name === "wishing") return "A scroll of charging sets it to 1 charge, or adds 1 if it has any. Charged a second time, it explodes.";
   const roll = aimVaries(item) ? "4 to 8 or 11 to 15" : item.direction === "nodir" ? "11 to 15" : "4 to 8";
-  const ownRange = aimVaries(item) ? ", whichever range it was created with" : "";
+  const ownRange = aimVaries(item) ? ", whichever range it was generated with" : "";
   return `A blessed scroll of charging sets it to ${roll} charges${ownRange}. An uncursed scroll sets it to 1 up to that. A wand already holding that many gains 1 charge.`;
 }
 
@@ -165,7 +165,7 @@ function cursedFact(item: Item): string {
 /** What holds for every wand, with this wand's numbers */
 export function wandUseFacts(item: Item): string[] {
   return [
-    `Created with ${startingCharges(item)}.`,
+    `Generated with ${startingCharges(item)}.`,
     rechargeFact(item),
     cursedFact(item),
     "A blessed wand zaps the same as an uncursed one. A cursed scroll of charging does not drain a blessed wand.",

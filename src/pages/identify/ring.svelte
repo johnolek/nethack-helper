@@ -9,7 +9,7 @@
 
 <p class="lead">Ring materials are shuffled every game.</p>
 <ul>
-<li>All 28 rings are equally likely when a ring is created at random.</li>
+<li>All 28 rings are equally likely when a ring is generated at random.</li>
 <li>A cursed ring cannot be taken off.</li>
 </ul>
 
@@ -38,8 +38,8 @@
 <h3>Cursed rings</h3>
 <ul>
 <li>Dropping a ring on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
-<li>Hunger, aggravate monster, teleportation and polymorph are created cursed 90% of the time.</li>
-<li>Other rings without a +/− number are created cursed 10% of the time.</li>
+<li>Hunger, aggravate monster, teleportation and polymorph are generated cursed 90% of the time.</li>
+<li>Other rings without a +/− number are generated cursed 10% of the time.</li>
 <li>A ring with a negative number is cursed at least 80% of the time.</li>
 <li>When a pet moves onto a square that holds a cursed object, the game says <span class="msg">Your kitten steps reluctantly onto</span> and names the top item there.</li>
 </ul>

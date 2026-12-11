@@ -8,7 +8,7 @@
 
 <h2>Every scroll</h2>
 <ul>
-<li>"How common" is the share of scrolls created at random.</li>
+<li>"How common" is the share of randomly generated scrolls.</li>
 <li>Marker ink is the base cost to write the scroll with a magic marker.</li>
 <li>Writing uses a random number of charges, from half the base cost up to one less than it.</li>
 </ul>

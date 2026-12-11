@@ -4,7 +4,7 @@
 
 <p class="lead">Amulet shapes are shuffled every game. Every amulet has base price 150.</p>
 <ul>
-<li>Strangulation and restful sleep together make up 23% of amulets created at random.</li>
+<li>Strangulation and restful sleep together make up 23% of randomly generated amulets.</li>
 </ul>
 
 <h2>Before you use it</h2>
@@ -18,8 +18,8 @@
 <h3>Cursed amulets</h3>
 <ul>
 <li>Dropping an amulet on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
-<li>Strangulation, change and restful sleep are created cursed 90% of the time.</li>
-<li>Other amulets are created cursed 5% of the time.</li>
+<li>Strangulation, change and restful sleep are generated cursed 90% of the time.</li>
+<li>Other amulets are generated cursed 5% of the time.</li>
 </ul>
 <h3>Amulet of change</h3>
 <ul>

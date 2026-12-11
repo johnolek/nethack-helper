@@ -43,7 +43,7 @@
 <li>Cursed armor cannot be taken off.</li>
 <li>Four shuffled pieces are harmful: the helm of opposite alignment, gauntlets of fumbling, fumble boots and levitation boots.</li>
 <li>The cloak group has no harmful piece.</li>
-<li>Those four are created cursed with a negative enchantment 90% of the time.</li>
-<li>Other armor is created cursed about 13% of the time.</li>
+<li>Those four are generated cursed with a negative enchantment 90% of the time.</li>
+<li>Other armor is generated cursed about 13% of the time.</li>
 </ul>
 <p class="src">src/mkobj.c mksobj_init() · src/do_wear.c select_off()</p>

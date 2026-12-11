@@ -13,8 +13,8 @@
 
 <h2>Gem or glass, by color</h2>
 <ul>
-<li>"Chance it is glass" is the share of stones of that color created at random that are worthless glass. It does not take depth into account.</li>
-<li>Near the top of the dungeon, the 9 most valuable gem types are not created at random.</li>
+<li>"Chance it is glass" is the share of randomly generated stones of that color that are worthless glass. It does not take depth into account.</li>
+<li>Near the top of the dungeon, the 9 most valuable gem types are not generated at random.</li>
 <li>One of them returns every 3 levels deeper.</li>
 </ul>
 <GemColors />
@@ -29,7 +29,7 @@
 <tr><td class="name">luckstone</td><td class="num">60</td><td class="num">10</td><td>A luckstone changes how Luck drifts back toward its base value. A blessed one keeps good Luck. An uncursed one keeps good and bad Luck. A cursed one keeps bad Luck. Mines' End has one.</td></tr>
 <tr><td class="name">touchstone</td><td class="num">45</td><td class="num">10</td><td>Rubbing a gem on a touchstone tells a real gem from glass. See <a href="#/identify/gem/touchstone">Touchstone</a>.</td></tr>
 <tr><td class="name">flint</td><td class="num">1</td><td class="num">10</td><td>Flint is sling ammunition that deals 1d6. Other stones deal 1d3.</td></tr>
-<tr><td class="name">loadstone</td><td class="num">1</td><td class="num">500</td><td>A loadstone is always created cursed. A cursed loadstone cannot be dropped.</td></tr>
+<tr><td class="name">loadstone</td><td class="num">1</td><td class="num">500</td><td>A loadstone is always generated cursed. A cursed loadstone cannot be dropped.</td></tr>
 </tbody>
 </table>
 </div>
