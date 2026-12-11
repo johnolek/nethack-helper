@@ -4,6 +4,17 @@
 declare const POCKET_NETHACK_URL: string;
 export const SITE_URL = POCKET_NETHACK_URL;
 
+// The build puts its own version in place of this name
+declare const BUILD_VERSION: string;
+
+/**
+ * Where an API module of the site is. The site's cache keeps a module for hours after a deploy,
+ * and the version makes each build of this script ask for its own copy.
+ */
+export function apiAddress(name: string): string {
+  return `${SITE_URL}/api/${name}.js?v=${BUILD_VERSION}`;
+}
+
 // Every element this script adds to the page carries this class
 export const ADDED = "pocket-nethack";
 

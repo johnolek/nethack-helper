@@ -1,11 +1,11 @@
 // Reads the hero from the game's status panel and inventory sidebar
 import type { Hero, Shopper } from "../api/discoveries";
-import { SITE_URL } from "./shared";
+import { apiAddress } from "./shared";
 
 export type DiscoveriesApi = typeof import("../api/discoveries");
 
 export function discoveriesApi(): Promise<DiscoveriesApi> {
-  return import(`${SITE_URL}/api/discoveries.js`);
+  return import(apiAddress("discoveries"));
 }
 
 /** A number from the status panel, by its label there: "Ch" or "XL" */

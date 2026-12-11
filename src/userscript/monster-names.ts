@@ -1,6 +1,6 @@
 // Underlines the monster names in the message feed. A click on one opens that monster's page over the game.
 import { openPage } from "./page-modal";
-import { ADDED, addStyles, SITE_URL, watchPage } from "./shared";
+import { ADDED, addStyles, apiAddress, watchPage } from "./shared";
 
 type NamesApi = typeof import("../api/names");
 
@@ -76,7 +76,7 @@ export async function startMonsterNames(): Promise<void> {
   if (!("highlights" in CSS)) return;
   let api: NamesApi;
   try {
-    api = await import(`${SITE_URL}/api/names.js`);
+    api = await import(apiAddress("names"));
   } catch (error) {
     console.error(error);
     return;

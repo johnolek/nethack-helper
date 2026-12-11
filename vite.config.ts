@@ -27,6 +27,8 @@ function buildVersion(): string {
   return `${stamp.slice(0, 4)}.${stamp.slice(5, 7)}${stamp.slice(8, 10)}.${stamp.slice(11, 13)}${stamp.slice(14, 16)}`;
 }
 
+const BUILD_VERSION = buildVersion();
+
 function userscriptHeader(): string {
   const address = `${POCKET_NETHACK_URL}/${USERSCRIPT_FILE}`;
   return `// ==UserScript==
@@ -34,7 +36,7 @@ function userscriptHeader(): string {
 // @namespace   ${POCKET_NETHACK_URL}
 // @description On nethack.app, opens a monster's page from the message feed and shows what each unidentified item can be
 // @match       https://nethack.app/*
-// @version     ${buildVersion()}
+// @version     ${BUILD_VERSION}
 // @grant       none
 // @updateURL   ${address}
 // @downloadURL ${address}
@@ -47,7 +49,7 @@ async function bundledUserscript(): Promise<string> {
   const built = await build({
     configFile: false,
     logLevel: "warn",
-    define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL) },
+    define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL), BUILD_VERSION: JSON.stringify(BUILD_VERSION) },
     build: {
       write: false,
       minify: false,
@@ -70,11 +72,42 @@ function userscript(): Plugin {
 }
 
 // Each is published under its own name for other sites to import
-const API_ENTRIES = { "api/discoveries": "src/api/discoveries.ts", "api/names": "src/api/names.ts" };
+const API_SOURCES = { "api/discoveries.js": "src/api/discoveries.ts", "api/names.js": "src/api/names.ts" };
+
+/** One API module and everything it imports as a single file */
+async function bundledApi(source: string): Promise<string> {
+  const built = await build({
+    configFile: false,
+    logLevel: "warn",
+    build: {
+      write: false,
+      lib: { entry: source, formats: ["es"] },
+    },
+  });
+  const [{ output }] = built as Rolldown.RolldownOutput[];
+  return output[0].code;
+}
+
+/**
+ * Publishes the API modules. The site's cache keeps a module for hours after a deploy,
+ * so a module imports no hashed file that the next deploy would remove.
+ */
+function api(): Plugin {
+  return {
+    name: "api",
+    apply: "build",
+    async generateBundle() {
+      for (const [fileName, source] of Object.entries(API_SOURCES)) {
+        this.emitFile({ type: "asset", fileName, source: await bundledApi(source) });
+      }
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     userscript(),
+    api(),
     svelte({ preprocess: { markup: linkNames } }),
     VitePWA({
       // A new version waits until the reader taps the notice or closes every copy of the app
@@ -109,15 +142,6 @@ export default defineConfig({
     },
   },
   build: {
-    rolldownOptions: {
-      input: { index: "index.html", ...API_ENTRIES },
-      // Vite's site build sets this to false, which drops an entry's exports (resolveRolldownOptions() in its build.ts)
-      preserveEntrySignatures: "exports-only",
-      output: {
-        // Other sites import an API module by its address, so it carries no hash
-        entryFileNames: (chunk) => (chunk.name in API_ENTRIES ? "[name].js" : "assets/[name]-[hash].js"),
-      },
-    },
     // The game's data and every page ship in the one bundle
     chunkSizeWarningLimit: 2000,
   },
