@@ -8,12 +8,12 @@ import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL, watchPage } from "./s
 
 const COPY = {
   button: "?",
-  buttonTitle: "What can this be?",
+  buttonTitle: "Analyze item",
   buy: (prices: string) => `buy ${prices}`,
   sell: (prices: string) => `sell ${prices}`,
   noPrice: "No shop price seen",
-  type: "Can be",
-  chance: "Chance",
+  type: "Item",
+  chance: "Odds",
   basePrice: "Base price",
   unknownLine: "Can't tell which line of the discoveries list this is",
 };
