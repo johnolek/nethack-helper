@@ -134,10 +134,10 @@
       <button type="button" aria-pressed={drawnAs === "text"} onclick={() => (drawnAs = "text")}>ASCII</button>
     </span>
     {#if details.flips !== "none"}
-      <button class="btn" type="button" aria-pressed={flippedLeftRight} onclick={() => (flippedLeftRight = !flippedLeftRight)}>Flip left-right</button>
+      <button class="btn" type="button" aria-pressed={flippedLeftRight} onclick={() => (flippedLeftRight = !flippedLeftRight)}>Flip left to right</button>
     {/if}
     {#if !details.flips}
-      <button class="btn" type="button" aria-pressed={flippedTopBottom} onclick={() => (flippedTopBottom = !flippedTopBottom)}>Flip top-bottom</button>
+      <button class="btn" type="button" aria-pressed={flippedTopBottom} onclick={() => (flippedTopBottom = !flippedTopBottom)}>Flip top to bottom</button>
     {/if}
   </div>
   <div class="lm-scroll" bind:this={frame}>

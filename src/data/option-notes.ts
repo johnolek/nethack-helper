@@ -203,15 +203,15 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
         { value: "2", tip: "Digits. 5 works as the g prefix, Alt-5 as G, Alt-0 as I." },
         { value: "3", tip: "Digits laid out like a phone: 1 2 3 on the top row, 7 8 9 on the bottom." },
         { value: "4", tip: "The phone layout of 3 with the 5 key of 2" },
-        { value: "-1", tip: "Letters, with z moving northwest and y zapping wands. For keyboards with y and z swapped." },
+        { value: "-1", tip: "Letters, with z moving northwest and y zapping wands. It is for keyboards with y and z swapped." },
       ],
     },
   },
   color: { tip: "Monsters, items and dungeon features are drawn in color." },
   time: { tip: "The status line shows the turn count." },
   showexp: { tip: "The status line shows your experience points beside your level." },
-  hilite_pet: { tip: "Pets are drawn differently from other monsters. In a terminal that is highlighting, and with tiles a heart." },
-  boulder: { tip: "The character boulders are drawn with. It starts as `. Deprecated: a SYMBOLS=S_boulder:0 line does the same.", control: { kind: "text", placeholder: "0" } },
+  hilite_pet: { tip: "Pets are drawn differently from other monsters. A terminal highlights them, and tiles add a heart." },
+  boulder: { tip: "The character boulders are drawn with. It starts as `. The game calls this option deprecated, and a SYMBOLS=S_boulder:0 line does the same.", control: { kind: "text", placeholder: "0" } },
   menucolors: { tip: "Menu lines are colored by the MENUCOLOR lines in the config file." },
   statushilites: {
     tip: "How many turns a status field stays highlighted after it changes. 0 turns every status highlight off. The rules are hilite_status lines.",
@@ -237,7 +237,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       defaults: ["pray", "swim", "trap"],
       none: "none",
       values: [
-        { value: "Confirm", tip: "Every prompt that wants yes also wants no to refuse. pray and Autoall then want yes or no too." },
+        { value: "Confirm", tip: "A prompt that takes the whole word yes also takes the whole word no to refuse. With this set, pray and Autoall take yes or no too." },
         { value: "quit", tip: "Quitting, or switching to explore mode, takes yes" },
         { value: "die", tip: "Dying in explore or debug mode takes yes" },
         { value: "bones", tip: "Saving a bones file in debug mode takes yes" },
@@ -253,7 +253,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  name: { tip: "Your character's name. Ending it with a dash and a role letter also picks the role: Merlin-W.", control: { kind: "text", placeholder: "Merlin" } },
+  name: { tip: "Your character's name. Ending it with a dash and a role letter also picks the role, as in Merlin-W.", control: { kind: "text", placeholder: "Merlin" } },
   role: {
     tip: "Your role. The first three letters are enough. Without it the game asks.",
     control: { kind: "text", placeholder: "Valkyrie" },
@@ -299,7 +299,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       values: [
         { value: "cat", tip: "A kitten" },
         { value: "dog", tip: "A little dog" },
-        { value: "horse", tip: "A pony. Knights only." },
+        { value: "horse", tip: "A pony, for Knights only." },
         { value: "none", tip: "You start with no pet" },
       ],
     },
@@ -312,7 +312,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
     control: { kind: "text", placeholder: "mango" },
   },
   windowtype: {
-    tip: "The interface to use, when the game was built with more than one: tty, curses, X11, Qt, mswin. The generator writes it first, since it decides which other options exist.",
+    tip: "The interface to use when the game was built with more than one. The interfaces are tty, curses, X11, Qt and mswin. This page puts its line first because the interface decides which other options exist.",
     control: { kind: "text", placeholder: "curses" },
   },
   symset: {
@@ -332,7 +332,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
     },
   },
 
-  hitpointbar: { tip: "Your name on the status line fills with a bar that shrinks as you lose hit points." },
+  hitpointbar: { tip: "Your name on the status line fills with a bar that shrinks as you lose HP." },
   statuslines: {
     tip: "How many lines the status display below the map takes.",
     control: {
@@ -340,7 +340,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       default: "2",
       values: [
         { value: "2", tip: "Two lines" },
-        { value: "3", tip: "Three lines, with status conditions mostly on their own line. Needs a screen of 25 lines." },
+        { value: "3", tip: "Three lines, with status conditions mostly on their own line. It needs a screen of 25 lines." },
       ],
     },
   },
@@ -402,15 +402,15 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       values: [
         { value: "untrap", tip: "Asks whether to check for a trap first, and whether to disarm one it finds" },
         { value: "apply-key", tip: "Asks whether to use a key, lock pick or credit card you carry" },
-        { value: "kick", tip: "Kicks the door. Doors only." },
-        { value: "force", tip: "Forces the lid with your wielded weapon. Boxes only." },
+        { value: "kick", tip: "Kicks the door. It works on doors only." },
+        { value: "force", tip: "Forces the lid with the weapon you are wielding. It works on boxes only." },
       ],
     },
   },
   autodig: { tip: "Walking into a wall or rock digs it while you wield a digging tool." },
   autoquiver: { tip: "Firing with an empty quiver fills it with a weapon the game picks." },
   fireassist: { tip: "Firing with ammunition readied and its launcher not in hand wields the launcher first." },
-  pushweapon: { tip: "Wielding a weapon moves the one you held to your alternate weapon slot." },
+  pushweapon: { tip: "Wielding a weapon moves the one you were wielding to your alternate weapon slot." },
   pickup_thrown: { tip: "With autopickup on, you pick up what you threw whatever its kind." },
   pickup_stolen: { tip: "With autopickup on, you pick up what a monster stole from you whatever its kind." },
   dropped_nopick: { tip: "Autopickup leaves alone what you dropped." },
@@ -462,8 +462,8 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   disclose: {
     tip:
       "What the game shows when it ends. A list of pairs with spaces between: a prefix, then a letter.\n" +
-      "Letters: i inventory, a attributes, v monsters vanquished, g species genocided, c conduct, o dungeon overview.\n" +
-      "Prefixes: y asks, yes if you press Enter. n asks, no if you press Enter. + shows it. - skips it.\n" +
+      "The letters are i for inventory, a for attributes, v for monsters vanquished, g for species genocided, c for conduct and o for the dungeon overview.\n" +
+      "The prefix y asks and takes Enter as yes. The prefix n asks and takes Enter as no. + shows it. - skips it.\n" +
       "It starts as ni na nv ng nc no.",
     control: { kind: "text", placeholder: "yi +a +v +g +c +o" },
   },
@@ -527,7 +527,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       values: [
         { value: "0", tip: "They treat it like any other entry" },
         { value: "1", tip: "They never turn it on, and turn it off when it is on" },
-        { value: "2", tip: "They leave it as it is. Experimental." },
+        { value: "2", tip: "They leave it as it is. The game marks this value experimental." },
       ],
     },
   },
@@ -572,7 +572,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
     control: { kind: "text", placeholder: "5" },
   },
   petattr: {
-    tip: "How a pet is highlighted on the map. tty and curses only.",
+    tip: "How a pet is highlighted on the map, in tty and curses only.",
     control: {
       kind: "choice",
       values: [
@@ -593,7 +593,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       default: "normal",
       values: [
         { value: "normal", tip: "A scored game" },
-        { value: "explore", tip: "Explore mode: you may refuse to die, and the game is not scored" },
+        { value: "explore", tip: "Explore mode, where you may refuse to die and the game is not scored" },
         { value: "debug", tip: "Debug (wizard) mode. Where it is not allowed you get explore mode." },
       ],
     },
@@ -627,7 +627,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   align_message: { control: { kind: "choice", values: SIDES } },
   align_status: { control: { kind: "choice", values: SIDES } },
   windowborders: {
-    tip: "Boxes around the map, status, message and inventory windows. Curses only.",
+    tip: "Boxes around the map, status, message and inventory windows, in curses only.",
     control: {
       kind: "choice",
       default: "2",
@@ -669,7 +669,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  windowsterminal: { tip: "Windows only. Whether the console interface treats its window as Windows Terminal." },
+  windowsterminal: { tip: "Whether the Windows console interface treats its window as Windows Terminal." },
 
   "autopickup exceptions": {
     tip: "Rules for autopickup that go by an item's name, whatever pickup_types says. Each is a pattern matched against the name of one such item. A later rule beats an earlier one.",
@@ -717,11 +717,11 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       read: typedAsWritten,
     },
   },
-  "status highlight rules": { tip: "The hilite_status lines above, as the game's options menu lists them." },
+  "status highlight rules": { tip: "The hilite_status lines, as the game's options menu lists them." },
   "status condition fields": { tip: "Each status condition has an option of its own that starts with cond_, such as cond_blind." },
   cond_: { tip: "The start of every status condition's option. OPTIONS=!cond_blind keeps Blind off the status line." },
-  font: { tip: "The start of the font_ and font_size_ options listed above." },
+  font: { tip: "The start of the font_ and font_size_ options." },
   IBM_: { tip: "The start of option names from old PC versions, kept so their config files still load." },
-  travel_debug: { tip: "Debug mode only. Shows the path travel means to take at each step." },
-  wizmgender: { tip: "Debug mode only. Female monsters are marked in their names, and on the curses map." },
+  travel_debug: { tip: "In debug mode only, it shows the path travel means to take at each step." },
+  wizmgender: { tip: "In debug mode only, female monsters are marked in their names and on the curses map." },
 };

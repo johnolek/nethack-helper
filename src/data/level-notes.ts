@@ -21,7 +21,7 @@ export interface LegendEntry {
   terrain?: keyof typeof TILES;
   glyph?: string;
   rock?: boolean;
-  /** The part carved at random each game */
+  /** The part the game carves anew each game */
   maze?: boolean;
 }
 
@@ -73,8 +73,8 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
       { mark: "spot", label: "C", text: "The wine cellar: 6 potions of booze, a potion of object detection and 2 random potions." },
       { terrain: "fountain", glyph: "{", text: "Fountain." },
       { terrain: "stairsUp", glyph: "<", text: "Up stairs, where you arrive." },
-      { mark: "vary", label: "v w x", text: "Each letter, in half of games: its squares swap, floor to wall and wall to floor. The v that sits in a wall becomes a locked secret door." },
-      { mark: "vary", label: "y z", text: "In a quarter of games the y square is wall. In another quarter the z squares are." },
+      { mark: "vary", label: "v w x", text: "In 50% of games the squares of a letter swap, floor to wall and wall to floor. Each letter is rolled on its own. The v that sits in a wall becomes a locked secret door." },
+      { mark: "vary", label: "y z", text: "In 25% of games the y square is wall. In another 25% the z squares are wall." },
       { rock: true, text: "Solid rock. A and B are dug out of it." },
     ],
   },
@@ -92,7 +92,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
       { mark: "spot", label: "A B C", text: "Luckstone spots. The luckstone is at one, a flint stone at another, the third is empty. Both stones sit on a level teleporter." },
       { terrain: "fountain", glyph: "{", text: "Fountains." },
       { terrain: "stairsUp", glyph: "<", text: "Up stairs, where you arrive. The room around it is the only lit part of the level." },
-      { maze: true, text: "Random maze, carved differently each game. Its walls are not where this map shows them." },
+      { maze: true, text: "A maze the game carves anew each game. Its walls are not where this map shows them." },
       { text: "The room around B and the niches at A and C cannot be dug." },
     ],
   },
@@ -177,7 +177,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
     features: [["fountain", 16, 9], ["fountain", 25, 9], ["altar", 20, 13]],
     cutDoors: [[5, 8], [9, 8], [13, 7], [22, 5], [27, 7], [31, 7], [5, 10], [9, 10], [15, 13], [25, 13], [31, 11]],
     legend: [
-      { terrain: "altar", glyph: "_", text: "The temple's altar, now unaligned. No priest." },
+      { terrain: "altar", glyph: "_", text: "The temple's altar, now unaligned. It has no priest." },
       { terrain: "fountain", glyph: "{", text: "Fountains." },
       { terrain: "door", glyph: "+", text: "Doors, each in a random state: gone, broken, open, closed or locked." },
       { terrain: "bars", glyph: "#", text: "Iron bars, the orcs' barricades." },
@@ -212,7 +212,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
       { mark: "spot", label: "F", text: "Food shop." },
       { terrain: "fountain", glyph: "{", text: "Fountains." },
       { terrain: "tree", glyph: "#", text: "Trees." },
-      { maze: true, text: "Ordinary Mines cave, different each game." },
+      { maze: true, text: "Ordinary Mines cave. It differs each game." },
       { text: "The town sits in the middle of the level. The up stairs are in the cave west of it and the down stairs in the cave east of it." },
     ],
   },
@@ -232,7 +232,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
       { terrain: "throne", glyph: "\\", text: "The throne, in a throne room full of court monsters." },
       { terrain: "water", glyph: "}", text: "The moat, with giant eels and sharks." },
       { text: "The two long rooms west of the throne room are barracks. A maze surrounds the castle, and the up stairs are in its west part." },
-      { text: "The level can be mirrored left to right. It is never turned upside down." },
+      { text: "The level can be flipped left to right. It is never flipped top to bottom." },
     ],
   },
   valley: {
@@ -247,7 +247,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
       { terrain: "altar", glyph: "_", text: "The temple of Moloch, with its priest." },
       { mark: "door", label: "1", text: "Secret doors between the temple and the down stairs." },
       { mark: "spot", label: "m", text: "Three graveyards, each full of undead." },
-      { mark: "vary", label: "v", text: "Squares that may be wall or floor, so the way through changes from game to game." },
+      { mark: "vary", label: "v", text: "Each of these squares is wall in some games and floor in others." },
       { text: "None of the walls can be dug, and magic mapping does not work here." },
     ],
   },
@@ -378,7 +378,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
   },
   "bigrm-1": {
     flips: "none",
-    legend: [{ text: "In 4 games in 5, lines of wall, iron bars, lava, trees or cloud cross the room in one of six patterns." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "In 80% of games, lines of wall, iron bars, lava, trees or cloud cross the room in one of six patterns." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-2": {
     flips: "none",
@@ -386,26 +386,26 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
   },
   "bigrm-3": {
     flips: "none",
-    legend: [{ text: "In 2 games in 3 the inner walls become iron bars, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "In 67% of games the inner walls become iron bars, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-4": {
     flips: "none",
     features: [["fountain", 5, 2], ["fountain", 5, 15], ["fountain", 69, 2], ["fountain", 69, 15]],
-    legend: [{ text: "The lava squares are lava in 1 game in 10. In 4 in 10 they are floor. Otherwise they are pools, wall, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "The lava squares are lava in 10% of games. In 40% they are floor. Otherwise they are pools, wall, trees, walls of water or walls of lava." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-5": {
     flips: "none",
-    legend: [{ text: "In 1 game in 4, patches of ice or of cloud are scattered over the floor." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "In 25% of games, patches of ice or of cloud are scattered over the floor." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-6": {
     flips: "none",
     legend: [{ text: "Nothing in this layout changes apart from where the stairs are." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-7": {
-    legend: [{ text: "The lava squares are lava, trees, fountains or plain floor, each 1 game in 4." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "The lava squares are lava, trees, fountains or plain floor, each in 25% of games." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-8": {
-    legend: [{ text: "In 4 games in 10 the iron bars become lava, water, trees, floor, wall or cloud." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "In 40% of games the iron bars become lava, water, trees, floor, wall or cloud." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-9": {
     flips: "none",
@@ -413,7 +413,7 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
   },
   "bigrm-10": {
     flips: "none",
-    legend: [{ text: "A maze of cloud. In 4 games in 10 most of the cloud becomes lava, water, trees, wall or iron bars." }, { text: "The up and down stairs are placed at random." }],
+    legend: [{ text: "A maze of cloud. In 40% of games most of the cloud becomes lava, water, trees, wall or iron bars." }, { text: "The up and down stairs are placed at random." }],
   },
   "bigrm-12": {
     flips: "leftRight",
