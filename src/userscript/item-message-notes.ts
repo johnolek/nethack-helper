@@ -41,8 +41,13 @@ function labelLine(printings: ItemPrinting[]): NotePart[] {
   return [...separated(links, COPY.betweenNames), COPY.beforeLabel + printings[0].label];
 }
 
+// exerchk() in src/attrib.c prints "You feel tough!" for an ability gained or lost by exercise,
+// the line a potion also prints, and always follows it with one of these
+const EXERCISE_REASON = /^You (must have been|haven't been) /;
+
 /** One line for each way the text is printed, or nothing when no item prints it */
-function noteParts(text: string, api: MessagesApi): NotePart[] {
+function noteParts(text: string, nextText: string, api: MessagesApi): NotePart[] {
+  if (EXERCISE_REASON.test(nextText)) return [];
   const printings = api.itemsPrinting(text);
   const labels = new Set(printings.map((printing) => printing.label));
   const lines = [...labels].map((label) => labelLine(printings.filter((printing) => printing.label === label)));
@@ -67,6 +72,6 @@ export async function startItemMessageNotes(): Promise<void> {
     return;
   }
   addStyles(STYLES);
-  watchMessageNotes(ITEM_NOTE, (text) => noteParts(text, api));
+  watchMessageNotes(ITEM_NOTE, (text, nextText) => noteParts(text, nextText, api));
   document.addEventListener("click", openClickedItem, true);
 }

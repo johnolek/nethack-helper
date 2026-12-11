@@ -40,19 +40,32 @@ function addNote(message: Element, kind: string, parts: (Node | string)[]): void
   if (wasAtEnd) feed.scrollTop = feed.scrollHeight;
 }
 
-/** The game never changes the text of a message it has drawn, so a message that has its note is left alone */
-function tidyMessage(message: Element, kind: string, noteParts: (text: string) => (Node | string)[]): void {
-  if (message.querySelector(`.${kind}`)) return;
-  const parts = noteParts(messageText(message));
-  if (parts.length) addNote(message, kind, parts);
+/** The text of the message the game printed after this one, or "" for the newest */
+function nextMessageText(message: Element): string {
+  const next = message.nextElementSibling;
+  return next?.matches(".message") ? messageText(next) : "";
 }
+
+/** A later message can take a note away, so a message is judged again on every pass */
+function tidyMessage(message: Element, kind: string, noteParts: NoteParts): void {
+  const note = message.querySelector(`.${kind}`);
+  const parts = noteParts(messageText(message), nextMessageText(message));
+  if (!note && parts.length) addNote(message, kind, parts);
+  if (note && !parts.length) note.remove();
+}
+
+/**
+ * The parts of the note for a message. "\n" starts a new line. None for no note.
+ * @param text The message
+ * @param nextText The message printed after it, or "" for the newest
+ */
+export type NoteParts = (text: string, nextText: string) => (Node | string)[];
 
 /**
  * Keeps a note under every message in the feed that `noteParts` has something to say about
  * @param kind The class of this feature's notes. A message carries one note of each kind.
- * @param noteParts The parts of the note for a message with this text. "\n" starts a new line. None for no note.
  */
-export function watchMessageNotes(kind: string, noteParts: (text: string) => (Node | string)[]): void {
+export function watchMessageNotes(kind: string, noteParts: NoteParts): void {
   addStylesOnce();
   watchPage(() => {
     for (const message of document.querySelectorAll(".messages .message")) tidyMessage(message, kind, noteParts);
