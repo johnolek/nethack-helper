@@ -5,6 +5,11 @@ export function leavesCorpse(monster: Monster): boolean {
   return !generatedAs(monster, "nocorpse");
 }
 
+/** How many turns eating the whole corpse takes: eatcorpse() in src/eat.c */
+export function corpseEatingTurns(monster: Monster): number {
+  return 3 + Math.floor(monster.weight / 64);
+}
+
 const PETRIFYING_IDS = ["COCKATRICE", "CHICKATRICE", "MEDUSA"];
 
 export function hasDeadlyCorpse(monster: Monster): boolean {

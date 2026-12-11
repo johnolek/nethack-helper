@@ -7,7 +7,7 @@
   import Sources from "../components/Sources.svelte";
   import Tile from "../components/Tile.svelte";
   import { attackDice, attackEffect, attackEffects, attackKind, damagePerTurn, isActive, isArmed, type MonsterEffect } from "../lib/monster-attacks";
-  import { corpseText } from "../lib/monster-corpse";
+  import { corpseEatingTurns, corpseText, leavesCorpse } from "../lib/monster-corpse";
   import { foodTamingFacts, isTameable, magicTamingFacts, petDietFacts } from "../lib/monster-taming";
   import { alignmentText, frequencyWord, groupsAndPlaces, ignoresElbereth, traitWords } from "../lib/monster-traits";
   import { colorClass, displayName, generatedAs, monsterBySlug, monsterHref, MONSTERS, resistanceName, symbolText, type Attack, type Monster } from "../lib/monsters";
@@ -120,7 +120,15 @@
 
       <h2>Eating it</h2>
       <p>{corpseText(monster)}</p>
-      <Sources refs="Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit()" />
+      {#if leavesCorpse(monster)}
+        <dl class="facts">
+          <dt>Nutrition</dt>
+          <dd>{monster.nutrition}</dd>
+          <dt>Turns to eat</dt>
+          <dd>{corpseEatingTurns(monster)}</dd>
+        </dl>
+      {/if}
+      <Sources refs="Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit() · src/eat.c eatcorpse()" />
 
       <h2>Taming</h2>
       <dl class="facts">
@@ -152,7 +160,7 @@
         <dt>Appears</dt>
         <dd>{appearsText(monster)}</dd>
         <dt>Body</dt>
-        <dd>{capitalize(monster.size)}, weight {monster.weight}, {monster.nutrition} nutrition</dd>
+        <dd>{capitalize(monster.size)}, weight {monster.weight}</dd>
         {#if monster.female && monster.female !== monster.name}
           <dt>Female</dt>
           <dd>{capitalize(monster.female)}</dd>

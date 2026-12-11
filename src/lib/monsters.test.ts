@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { attackEffects, attackText, damagePerTurn, damageText, neverAttacks } from "./monster-attacks";
-import { corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
+import { corpseEatingTurns, corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
 import { cardEffects } from "./monster-card";
@@ -56,6 +56,13 @@ test("the corpse filter offers each lasting gift and finds the monsters that giv
   expect(lastingGiftNames()).not.toContain("acid resistance");
   expect(givesForGood(monster("floating-eye"), "telepathy")).toBe(true);
   expect(givesForGood(monster("newt"), "telepathy")).toBe(false);
+});
+
+test("a newt corpse takes 3 turns to eat and a dragon's 73", () => {
+  expect(monster("newt").weight).toBe(10);
+  expect(corpseEatingTurns(monster("newt"))).toBe(3);
+  expect(monster("red-dragon").weight).toBe(4500);
+  expect(corpseEatingTurns(monster("red-dragon"))).toBe(73);
 });
 
 test("a cockatrice corpse is named for what it does", () => {
