@@ -10,6 +10,7 @@ export type WandIcon =
   | "box"
   | "backpack-off"
   | "writing-sign"
+  | "wand"
   | "ghost-2";
 
 /** A fact about a wand shown as a small label with an icon */
@@ -92,6 +93,45 @@ const WAND_TRAITS: Record<string, WandTraits> = {
   },
 };
 
+interface ZapIdentifying {
+  identifies: "always" | "seen" | "never";
+  tip: string;
+}
+
+const IDENTIFIED_BY_ZAP = "Automatically identifies itself when zapped.";
+const NEVER_IDENTIFIED_BY_ZAP = "Never identifies itself when zapped.";
+
+// Keyed by the wand's name. A wand not listed is always identified by a zap.
+const ZAP_IDENTIFYING: Record<string, ZapIdentifying> = {
+  wishing: { identifies: "always", tip: "Automatically identifies itself when zapped. With Luck below 0 the zap can fail." },
+  probing: { identifies: "seen", tip: "Identifies itself when the beam hits a monster." },
+  "create monster": { identifies: "seen", tip: "Identifies itself if you see it create a monster." },
+  striking: { identifies: "seen", tip: "Identifies itself if you see it hit something." },
+  "slow monster": { identifies: "seen", tip: "Identifies itself if you see it slow a monster." },
+  "speed monster": { identifies: "seen", tip: "Identifies itself if you see the monster speed up." },
+  "undead turning": { identifies: "seen", tip: "Identifies itself if you see it revive a corpse." },
+  polymorph: { identifies: "seen", tip: "Identifies itself if you see it change a monster." },
+  teleportation: { identifies: "seen", tip: "Identifies itself if you can still see the monster after it teleports." },
+  "make invisible": { identifies: "seen", tip: "Identifies itself if you can see invisible and it hits a monster." },
+  opening: { identifies: "seen", tip: "Identifies itself if you see it unlock something." },
+  locking: { identifies: "seen", tip: "Identifies itself if you see it lock something." },
+  cancellation: { identifies: "never", tip: NEVER_IDENTIFIED_BY_ZAP },
+  nothing: { identifies: "never", tip: NEVER_IDENTIFIED_BY_ZAP },
+  stasis: { identifies: "never", tip: NEVER_IDENTIFIED_BY_ZAP },
+};
+
+const ZAP_LABELS: Record<ZapIdentifying["identifies"], string> = {
+  always: "zapping identifies it",
+  seen: "a successful zap identifies it",
+  never: "zapping does not identify it",
+};
+
+function zapBadge(item: Item): WandBadge {
+  const zap = ZAP_IDENTIFYING[item.name] ?? { identifies: "always", tip: IDENTIFIED_BY_ZAP };
+  const identified = zap.identifies !== "never";
+  return { label: ZAP_LABELS[zap.identifies], icon: "wand", color: identified ? "green" : "gray", tip: zap.tip, outlined: !identified };
+}
+
 /** dobuzz() in src/zap.c bounces every ray. Digging goes through zap_dig() in src/dig.c, which has no bounce. */
 function bounces(item: Item): boolean {
   return item.direction === "ray" && item.name !== "digging";
@@ -121,7 +161,8 @@ export function wandBadges(item: Item): WandBadge[] {
   if (traits.blockedBy) badges.push({ label: `${traits.blockedBy.resistance} stops it`, icon: "shield", color: "cyan", tip: traits.blockedBy.tip });
   if (traits.hitsItems) badges.push({ label: "hits floor items", icon: "box", color: "gray", tip: traits.hitsItems });
   if (traits.destroysItems) badges.push({ label: "destroys carried items", icon: "backpack-off", color: "red", tip: traits.destroysItems });
-  if (WAND_ENGRAVE.byName[item.name]?.auto) badges.push({ label: "engraving names it", icon: "writing-sign", color: "green", tip: "The game identifies it when you engrave with it." });
+  if (WAND_ENGRAVE.byName[item.name]?.auto) badges.push({ label: "engraving identifies it", icon: "writing-sign", color: "green", tip: "The game identifies it when you engrave with it." });
+  badges.push(zapBadge(item));
   if (traits.monstersZap) badges.push({ label: "monsters zap it", icon: "ghost-2", color: "magenta", tip: traits.monstersZap });
   return badges;
 }

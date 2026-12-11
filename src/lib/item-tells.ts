@@ -52,8 +52,16 @@ function ringTell(name: string): Tell | null {
   return message ? { msg: message } : null;
 }
 
+/** Whether using the item identifies it, as a sentence, or undefined when that is not recorded */
+export function identifiesItselfSentence(identifiesItself: Tell["identifiesItself"]): string | undefined {
+  if (identifiesItself === undefined) return undefined;
+  if (identifiesItself === true) return "Identifies itself.";
+  if (identifiesItself === false) return "Does not identify itself.";
+  return `Identifies itself ${identifiesItself}.`;
+}
+
 function tellMessages(use: string, tell: Tell): ItemMessage[] {
-  const messages: ItemMessage[] = [{ use, msg: tell.msg, what: tell.what }];
+  const messages: ItemMessage[] = [{ use, msg: tell.msg, what: tell.what, identifiesItself: identifiesItselfSentence(tell.identifiesItself) }];
   if (tell.none) messages.push({ use, when: tell.noneWhen, msg: tell.none });
   return messages;
 }

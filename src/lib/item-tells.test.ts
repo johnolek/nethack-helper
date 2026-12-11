@@ -32,3 +32,22 @@ test("every message is filed under an item that exists", () => {
     expect(names).toEqual(expect.arrayContaining(Object.keys(table.byName)));
   }
 });
+
+test("a scroll or potion's first line says whether using it identifies it", () => {
+  expect(itemMessages(itemNamed("scroll", "genocide"))[0].identifiesItself).toBe("Identifies itself.");
+  expect(itemMessages(itemNamed("scroll", "scare monster"))[0].identifiesItself).toBe("Does not identify itself.");
+  expect(itemMessages(itemNamed("potion", "blindness"))[0].identifiesItself).toBe("Identifies itself unless you're blind.");
+});
+
+test("the line printed when a scroll has nothing to act on says nothing about identifying it", () => {
+  const none = itemMessages(itemNamed("scroll", "enchant armor"))[1];
+  expect(none.msg).toBe("Your skin glows then fades.");
+  expect(none.identifiesItself).toBeUndefined();
+});
+
+test("every scroll and potion records whether using it identifies it", () => {
+  for (const itemClass of ["scroll", "potion"] as const) {
+    const unrecorded = itemsOf(itemClass).filter((item) => itemMessages(item)[0]?.identifiesItself === undefined);
+    expect(unrecorded.map((item) => item.name)).toEqual([]);
+  }
+});

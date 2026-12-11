@@ -8,8 +8,11 @@
 </script>
 
 <h2>Every potion</h2>
+<ul>
+<li>A potion that does nothing stays unidentified.</li>
+</ul>
 <ItemTable itemClass="potion" />
-<p class="src">Potion · include/objects.h #define POTION(</p>
+<p class="src">Potion · src/potion.c dopotion() · include/objects.h #define POTION(</p>
 
 <h2>Mixing potions</h2>
 <PotionMixer />

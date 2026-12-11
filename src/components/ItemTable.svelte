@@ -30,7 +30,7 @@
   const sources = $derived(messageSources(itemClass));
 
   function searchedText(item: Item): string {
-    const messageTexts = itemMessages(item).map((message) => `${message.msg} ${message.what ?? ""}`);
+    const messageTexts = itemMessages(item).map((message) => `${message.msg} ${message.what ?? ""} ${message.identifiesItself ?? ""}`);
     return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${messageTexts.join(" ")} ${badgeText(item)}`.toLowerCase();
   }
 
@@ -65,7 +65,7 @@
       <p class="tell">
         <span class="tell-k"><BucText text="{messageLabel(message)}:" /></span>{#if message.msg}{" "}<span class="msg">{message.msg}</span>{/if}{#if message.what}{" "}<BucText
             text={message.what}
-          />{/if}
+          />{/if}{#if message.identifiesItself}{" "}{message.identifiesItself}{/if}
       </p>
     {/each}
     {#if itemFacts.length}<FactList facts={itemFacts} />{/if}

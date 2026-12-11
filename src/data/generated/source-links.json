@@ -875,6 +875,7 @@
 "src/zap.c destroyable()":5663,
 "src/zap.c dobuzz()":4830,
 "src/zap.c fracture_rock()":5587,
+"src/zap.c learnwand()":125,
 "src/zap.c makewish()":6364,
 "src/zap.c maybe_destroy_item()":5848,
 "src/zap.c poly_obj()":1724,

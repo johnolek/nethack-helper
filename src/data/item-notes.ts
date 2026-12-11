@@ -11,6 +11,8 @@ export interface Tell {
   /** Printed instead when the item has nothing to act on */
   none?: string;
   noneWhen?: string;
+  /** Whether using it identifies it: true, false, or the condition that decides */
+  identifiesItself?: boolean | string;
 }
 
 export interface EngraveTell {
@@ -1529,7 +1531,7 @@ export const OWN_MESSAGE = 'Only this wand prints it.';
 
 // msg is the text printed on an ordinary floor
 export const WAND_ENGRAVE: { src: string; byName: Record<string, EngraveTell> } = {
-  src: 'src/engrave.c doengrave_sfx_item_WAN() · src/zap.c zapnodir() · src/read.c litroom() · include/objects.h WAND("death"',
+  src: 'src/engrave.c doengrave_sfx_item_WAN() · src/zap.c weffects() · src/zap.c zapnodir() · src/zap.c bhitm() · src/zap.c bhito() · src/zap.c learnwand() · src/worn.c mon_adjust_speed() · src/read.c litroom() · include/objects.h WAND("death"',
   byName: {
   'light': { msg: 'A lit field surrounds you!', auto: true, what: 'The area around you lights up.' },
   'secret door detection': { msg: '', auto: true, what: 'The wand is identified as soon as you engrave with it.' },
@@ -1596,63 +1598,63 @@ export const RING_SINK: { src: string; byName: Record<string, string> } = {
 
 // Drunk uncursed, with no resistance to it
 export const POTION_DRINK: { src: string; byName: Record<string, Tell> } = {
-  src: 'src/potion.c peffects() · src/potion.c make_hallucinated() · src/potion.c make_blinded() · src/potion.c self_invis_message() · src/potion.c speed_up() · src/trap.c float_up() · src/attrib.c adjattrib() · src/exper.c pluslvl() · src/detect.c monster_detect() · src/detect.c object_detect()',
+  src: 'src/potion.c dopotion() · src/potion.c peffects() · src/potion.c make_hallucinated() · src/potion.c make_blinded() · src/potion.c self_invis_message() · src/potion.c speed_up() · src/trap.c float_up() · src/attrib.c adjattrib() · src/exper.c pluslvl() · src/detect.c monster_detect() · src/detect.c object_detect()',
   byName: {
-  'water': { msg: 'This tastes like water.' },
-  'healing': { msg: 'You feel better.' },
-  'booze': { msg: 'Ooph! This tastes like liquid fire!' },
-  'fruit juice': { msg: 'This tastes like (your fruit).', what: 'See invisible prints the same.' },
-  'see invisible': { msg: 'This tastes like (your fruit).', what: 'Fruit juice prints the same.' },
-  'sickness': { msg: 'Yecch! This stuff tastes like poison.' },
-  'confusion': { msg: 'Huh, What? Where am I?' },
-  'extra healing': { msg: 'You feel much better.' },
-  'hallucination': { msg: 'Oh wow! Everything looks so cosmic!' },
-  'restore ability': { msg: 'Wow! This makes you feel good!' },
-  'sleeping': { msg: 'You suddenly fall asleep!' },
-  'blindness': { msg: 'A cloud of darkness falls upon you.' },
-  'gain energy': { msg: 'Magical energies course through your body.' },
-  'invisibility': { msg: 'Gee! All of a sudden, you can\'t see yourself.' },
-  'monster detection': { msg: 'You sense the presence of monsters.', what: 'The map shows the monsters on the level.', none: 'You feel threatened.', noneWhen: 'with no monsters on the level' },
-  'object detection': { msg: 'You detect the presence of objects.', what: 'The map shows the objects on the level.', none: 'You feel a lack of something.', noneWhen: 'with no objects on the level' },
-  'enlightenment': { msg: 'You feel self-knowledgeable...' },
-  'full healing': { msg: 'You feel completely healed.' },
-  'levitation': { msg: 'You start to float in the air!' },
-  'polymorph': { msg: 'You feel a little strange.' },
-  'speed': { msg: 'You are suddenly moving much faster.' },
-  'acid': { msg: 'This burns like acid!' },
-  'oil': { msg: 'That was smooth!' },
-  'gain ability': { msg: 'You feel strong!' },
-  'gain level': { msg: 'You feel more experienced.' },
-  'paralysis': { msg: 'Your feet are frozen to the floor!' }
+  'water': { msg: 'This tastes like water.', identifiesItself: 'unless it\'s blessed or cursed' },
+  'healing': { msg: 'You feel better.', identifiesItself: true },
+  'booze': { msg: 'Ooph! This tastes like liquid fire!', identifiesItself: false },
+  'fruit juice': { msg: 'This tastes like (your fruit).', what: 'See invisible prints the same.', identifiesItself: false },
+  'see invisible': { msg: 'This tastes like (your fruit).', what: 'Fruit juice prints the same.', identifiesItself: false },
+  'sickness': { msg: 'Yecch! This stuff tastes like poison.', identifiesItself: true },
+  'confusion': { msg: 'Huh, What? Where am I?', identifiesItself: 'unless you\'re confused' },
+  'extra healing': { msg: 'You feel much better.', identifiesItself: true },
+  'hallucination': { msg: 'Oh wow! Everything looks so cosmic!', identifiesItself: 'unless you\'re hallucinating' },
+  'restore ability': { msg: 'Wow! This makes you feel good!', identifiesItself: false },
+  'sleeping': { msg: 'You suddenly fall asleep!', identifiesItself: true },
+  'blindness': { msg: 'A cloud of darkness falls upon you.', identifiesItself: 'unless you\'re blind' },
+  'gain energy': { msg: 'Magical energies course through your body.', identifiesItself: true },
+  'invisibility': { msg: 'Gee! All of a sudden, you can\'t see yourself.', identifiesItself: 'unless you\'re invisible or blind' },
+  'monster detection': { msg: 'You sense the presence of monsters.', what: 'The map shows the monsters on the level.', none: 'You feel threatened.', noneWhen: 'with no monsters on the level', identifiesItself: true },
+  'object detection': { msg: 'You detect the presence of objects.', what: 'The map shows the objects on the level.', none: 'You feel a lack of something.', noneWhen: 'with no objects on the level', identifiesItself: true },
+  'enlightenment': { msg: 'You feel self-knowledgeable...', identifiesItself: true },
+  'full healing': { msg: 'You feel completely healed.', identifiesItself: true },
+  'levitation': { msg: 'You start to float in the air!', identifiesItself: 'unless you\'re levitating' },
+  'polymorph': { msg: 'You feel a little strange.', identifiesItself: true },
+  'speed': { msg: 'You are suddenly moving much faster.', identifiesItself: 'unless your legs are wounded' },
+  'acid': { msg: 'This burns like acid!', identifiesItself: false },
+  'oil': { msg: 'That was smooth!', identifiesItself: true },
+  'gain ability': { msg: 'You feel strong!', identifiesItself: 'unless you have sustain ability' },
+  'gain level': { msg: 'You feel more experienced.', identifiesItself: true },
+  'paralysis': { msg: 'Your feet are frozen to the floor!', identifiesItself: true }
   }
 };
 
 // Read uncursed and not confused
 export const SCROLL_READ: { src: string; byName: Record<string, Tell> } = {
-  src: 'src/read.c seffects() · src/read.c litroom() · src/wield.c chwepon() · src/read.c punish() · src/detect.c gold_detect() · src/detect.c food_detect() · src/do_wear.c destroy_arm() · src/read.c do_genocide()',
+  src: 'src/read.c doread() · src/read.c seffects() · src/read.c litroom() · src/wield.c chwepon() · src/read.c punish() · src/detect.c gold_detect() · src/detect.c food_detect() · src/do_wear.c destroy_arm() · src/read.c do_genocide()',
   byName: {
-  'identify': { msg: 'This is an identify scroll.' },
-  'light': { msg: 'A lit field surrounds you!' },
-  'enchant weapon': { msg: 'Your (weapon) glows blue for a moment.', none: 'Your hands twitch.', noneWhen: 'with no weapon wielded' },
-  'blank paper': { msg: 'This scroll seems to be blank.' },
-  'enchant armor': { msg: 'Your (armor) glows silver for a moment.', none: 'Your skin glows then fades.', noneWhen: 'with no armor worn' },
-  'remove curse': { msg: 'You feel like someone is helping you.' },
-  'confuse monster': { msg: 'Your hands begin to glow red.' },
-  'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'with no armor worn' },
-  'scare monster': { msg: 'You hear maniacal laughter in the distance.', what: 'With a monster in view it is "close by".' },
-  'create monster': { msg: '', what: 'No message. A monster is created next to you.' },
-  'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'with no monster next to you' },
-  'genocide': { msg: 'You have found a scroll of genocide!' },
-  'charging': { msg: 'This is a charging scroll.' },
-  'amnesia': { msg: 'Thinking of Maud you forget everything else.' },
-  'fire': { msg: 'The scroll erupts in a tower of flame!' },
-  'earth': { msg: 'The ceiling rumbles above you!' },
-  'punishment': { msg: 'You are being punished for your misbehavior!' },
-  'stinking cloud': { msg: 'You have found a scroll of stinking cloud!' },
-  'teleportation': { msg: '', what: 'No message. You are somewhere else on the level.' },
-  'gold detection': { msg: 'You feel very greedy, and sense gold!', none: 'You feel materially poor.', noneWhen: 'with no gold on the level' },
-  'food detection': { msg: 'Your nose tingles and you smell food.', what: 'The map shows the food on the level.', none: 'Your nose twitches.', noneWhen: 'with no food on the level' },
-  'magic mapping': { msg: 'A map coalesces in your mind!' }
+  'identify': { msg: 'This is an identify scroll.', identifiesItself: true },
+  'light': { msg: 'A lit field surrounds you!', identifiesItself: 'unless you\'re blind' },
+  'enchant weapon': { msg: 'Your (weapon) glows blue for a moment.', none: 'Your hands twitch.', noneWhen: 'with no weapon wielded', identifiesItself: 'if you already know the weapon\'s enchantment' },
+  'blank paper': { msg: 'This scroll seems to be blank.', identifiesItself: true },
+  'enchant armor': { msg: 'Your (armor) glows silver for a moment.', none: 'Your skin glows then fades.', noneWhen: 'with no armor worn', identifiesItself: 'if you already know the armor\'s enchantment' },
+  'remove curse': { msg: 'You feel like someone is helping you.', identifiesItself: 'if you see a known curse lifted' },
+  'confuse monster': { msg: 'Your hands begin to glow red.', identifiesItself: false },
+  'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'with no armor worn', identifiesItself: true },
+  'scare monster': { msg: 'You hear maniacal laughter in the distance.', what: 'With a monster in view it is "close by".', identifiesItself: false },
+  'create monster': { msg: '', what: 'No message. A monster is created next to you.', identifiesItself: 'if you see the monster appear' },
+  'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'with no monster next to you', identifiesItself: 'if it tames a monster you can see' },
+  'genocide': { msg: 'You have found a scroll of genocide!', identifiesItself: true },
+  'charging': { msg: 'This is a charging scroll.', identifiesItself: true },
+  'amnesia': { msg: 'Thinking of Maud you forget everything else.', identifiesItself: true },
+  'fire': { msg: 'The scroll erupts in a tower of flame!', identifiesItself: true },
+  'earth': { msg: 'The ceiling rumbles above you!', identifiesItself: true },
+  'punishment': { msg: 'You are being punished for your misbehavior!', identifiesItself: true },
+  'stinking cloud': { msg: 'You have found a scroll of stinking cloud!', identifiesItself: true },
+  'teleportation': { msg: '', what: 'No message. You are somewhere else on the level.', identifiesItself: true },
+  'gold detection': { msg: 'You feel very greedy, and sense gold!', none: 'You feel materially poor.', noneWhen: 'with no gold on the level', identifiesItself: true },
+  'food detection': { msg: 'Your nose tingles and you smell food.', what: 'The map shows the food on the level.', none: 'Your nose twitches.', noneWhen: 'with no food on the level', identifiesItself: true },
+  'magic mapping': { msg: 'A map coalesces in your mind!', identifiesItself: true }
   }
 };
 
@@ -1664,6 +1666,8 @@ export interface ItemMessage {
   when?: string;
   msg: string;
   what?: string;
+  /** Whether this use identifies the item, as a sentence */
+  identifiesItself?: string;
 }
 
 const PECULIAR_FEELING = 'You have a peculiar feeling for a moment, then it passes.';
