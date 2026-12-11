@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts with gold, magic mapping scrolls, an expensive camera and a Hawaiian shirt.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>A Tourist starts with 10 hit points and Armor Class 10. No other role starts with fewer hit points or a worse Armor Class.</li>
+<li>The kit holds no melee weapon. The darts start in the quiver.</li>
+<li>A bare-handed hit has base damage 1d2.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes and dwarves are hostile to a Tourist.</li>
+</ul>
+<p class="src">src/u_init.c Tourist[] · src/u_init.c ini_inv_use_obj() · src/role.c const struct Role roles · src/do_wear.c find_ac() · src/uhitm.c hmon_hitmon_barehands() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Shops</h2>
 <h3>Tourist below experience level 15</h3>

@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts with force bolt, a cloak of magic resistance and random magic items.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>Force bolt costs 5 energy. A human or orcish Wizard starts with 6 to 8 energy and an elven or gnomish one with 7 to 9.</li>
+<li>At experience level 1 a Wizard regains energy every 18 turns: 1 or 2 points, or 1 to 3 when Intelligence plus Wisdom is 30 or more.</li>
+<li>A Wizard starts with Armor Class 9 and 12 hit points as a human, 11 as any other race.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes and dwarves are peaceful to a gnomish Wizard and hostile to a human, elven or orcish one.</li>
+</ul>
+<p class="src">include/spell.h SPELL_LEV_PW · src/exper.c newpw() · src/allmain.c regen_pw() · src/role.c const struct Role roles · src/do_wear.c find_ac() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <script lang="ts">
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";

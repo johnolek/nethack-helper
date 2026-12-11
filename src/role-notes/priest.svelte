@@ -1,6 +1,16 @@
 <script module lang="ts">
   export const summary = "Sees whether every item is blessed, uncursed or cursed.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a human or elven Priest.</li>
+<li>About 4 dwarves in 5 are peaceful to a lawful Priest. Every dwarf is hostile to a neutral or chaotic one.</li>
+</ul>
+<p class="src">src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Abilities</h2>
 <ul>

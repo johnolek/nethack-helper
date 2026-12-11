@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts with healing spells, a stethoscope, a wand of sleep and over 1000 gold.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>The scalpel starts wielded and has base damage 1d3.</li>
+<li>The wand of sleep fires a ray that bounces off walls.</li>
+<li>A ray that hits you puts you to sleep for 6d25 turns unless you resist sleep.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes and dwarves are peaceful to a gnomish Healer and hostile to a human one.</li>
+</ul>
+<p class="src">src/u_init.c Healer[] · src/u_init.c ini_inv_use_obj() · include/objects.h WEAPON("scalpel" · src/zap.c weffects() · src/zap.c dobuzz() · src/zap.c zhitu() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <script lang="ts">
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";

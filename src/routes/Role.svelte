@@ -140,6 +140,8 @@
       <dd>{capitalize(role.spell.special)}</dd>
     </dl>
 
+    {#if notes?.earlyDangers}{@render notes.earlyDangers()}{/if}
+
     <h2>Starting kit</h2>
     {#if role.kits.length > 1}
       <p>One of these two, at random:</p>

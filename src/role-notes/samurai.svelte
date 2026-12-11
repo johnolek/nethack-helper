@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts fast, with a katana, a bow and splint mail.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>The katana starts wielded, the short sword is the alternate weapon and the yumi is in neither hand.</li>
+<li>With the fireassist option on, <kbd>f</kbd> wields the yumi before it fires and the katana becomes the alternate weapon.</li>
+<li>A melee hit with the yumi wielded has base damage 1d2.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Samurai and about 4 dwarves in 5 are peaceful.</li>
+</ul>
+<p class="src">src/u_init.c Samurai[] · src/u_init.c ini_inv_use_obj() · src/dothrow.c dofire() · src/uhitm.c hmon_hitmon_weapon_ranged() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Honor</h2>
 <ul>

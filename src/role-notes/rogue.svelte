@@ -1,6 +1,16 @@
 <script module lang="ts">
   export const summary = "Starts with stealth, a stack of daggers, a lock pick and no gold.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>The short sword starts wielded and the daggers are the alternate weapon. Nothing starts in the quiver.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes and dwarves are hostile to a human or orcish Rogue.</li>
+</ul>
+<p class="src">src/u_init.c Rogue[] · src/u_init.c ini_inv_use_obj() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Daggers and backstabs</h2>
 <ul>

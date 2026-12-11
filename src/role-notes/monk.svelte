@@ -1,6 +1,16 @@
 <script module lang="ts">
   export const summary = "Starts fast, with martial arts, sleep resistance and see invisible.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Monk of any alignment.</li>
+<li>About 4 dwarves in 5 are peaceful to a lawful Monk. Every dwarf is hostile to a neutral or chaotic one.</li>
+</ul>
+<p class="src">src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Bare-handed fighting</h2>
 <ul>

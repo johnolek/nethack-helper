@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts with a pony, a lance and a long sword.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>Mounting the pony at experience level 1 fails 9 times in 20 and costs 10 to 14 of your 16 hit points (<span class="msg">You slip while trying to get on …</span>).</li>
+<li>Mounting fails when your experience level plus the steed's tameness is lower than a roll from 1 to 20. The pony starts at tameness 10 and gains 1, up to 20, each time it eats.</li>
+<li>Confusion, fumbling, slippery fingers, or a cursed or greased saddle makes every mount fail.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Knight and about 4 dwarves in 5 are peaceful.</li>
+</ul>
+<p class="src">src/steed.c mount_steed() · src/dog.c initedog() · src/dogmove.c dog_eat() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <h2>Conduct</h2>
 <ul>

@@ -1,6 +1,18 @@
 <script module lang="ts">
   export const summary = "Starts with a bow, 80 to 98 arrows and a cloak of displacement.";
+  export { earlyDangers };
 </script>
+
+{#snippet earlyDangers()}
+<h2>Early dangers</h2>
+<ul>
+<li>The dagger starts wielded, the bow or crossbow is the alternate weapon and the +2 arrows or bolts are in the quiver.</li>
+<li>With the fireassist option on, <kbd>f</kbd> swaps to the bow or crossbow before it fires.</li>
+<li>An arrow thrown with no bow wielded takes −4 to hit and has base damage 1d2. A melee hit with the bow wielded has the same base damage.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes and dwarves are peaceful to a gnomish Ranger and hostile to a human, elven or orcish one.</li>
+</ul>
+<p class="src">src/u_init.c Ranger[] · src/u_init.c ini_inv_use_obj() · src/dothrow.c dofire() · src/uhitm.c hmon_hitmon_weapon_ranged() · src/dothrow.c thitmonst() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+{/snippet}
 
 <script lang="ts">
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
