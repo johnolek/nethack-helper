@@ -17,33 +17,29 @@
 <ul>
 <li>A <strong>blessed</strong> book never backfires.</li>
 <li>A <strong>cursed</strong> book always backfires.</li>
-<li>An altar shows which is which.</li>
-<li>An <strong>uncursed</strong> book backfires when a d20 roll is higher than Intelligence + 4 + half your experience level − 2 × the book's level.
-<ul>
-<li>Wearing lenses adds 2.</li>
-</ul></li>
-<li>A book with the "dull" cover can put you to sleep when you start reading it.
-<ul>
-<li>Not while you are confused or resist sleep.</li>
-<li>Higher Wisdom makes it less likely.</li>
-</ul></li>
+<li>Dropping a spellbook on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
+<li>An <strong>uncursed</strong> book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
+<li>Wearing lenses adds 2 to that total.</li>
+<li>A book with the "dull" cover can put you to sleep when you start reading it.</li>
+<li>It cannot while you are confused or resist sleep.</li>
+<li>Higher Wisdom makes the sleep less likely.</li>
 </ul>
 <SpellbookOdds />
 <h3>What a backfire does</h3>
 <ul>
-<li>A backfire rolls a number below the book's level and takes that entry from this list:
-<ul>
-<li>Teleports you.</li>
-<li>Aggravates monsters.</li>
-<li>Blinds you for 250 to 349 turns.</li>
-<li>Takes your gold.</li>
-<li>Confuses you for 16 to 22 turns.</li>
-<li>Poisons you through the pages.</li>
-<li>Explodes in your face.</li>
-</ul></li>
+<li>A backfire picks one effect at random from this list. A book of level 3 picks from the first 3.
+<ol>
+<li>It teleports you.</li>
+<li>It aggravates monsters.</li>
+<li>It blinds you for 250 to 349 turns.</li>
+<li>It takes your gold.</li>
+<li>It confuses you for 16 to 22 turns.</li>
+<li>It poisons you through the pages.</li>
+<li>It explodes in your face.</li>
+</ol></li>
 <li>A level 1 book can only teleport you.</li>
 <li>You are then helpless for as long as the reading would have taken.</li>
-<li>The book crumbles to dust 1 time in 3.</li>
+<li>The book crumbles to dust 33% of the time.</li>
 <li>After an explosion it always crumbles.</li>
 </ul>
 <p class="src">src/spell.c study_book() · src/spell.c cursed_book()</p>

@@ -4,46 +4,46 @@
 
 <p class="lead">Amulet shapes are shuffled every game. Every amulet has base price 150.</p>
 <ul>
-<li>Strangulation and restful sleep together make up 23% of randomly generated amulets.</li>
+<li>Strangulation and restful sleep together make up 23% of amulets created at random.</li>
 </ul>
 
 <h2>Before you use it</h2>
 <h3>Amulet of strangulation</h3>
 <ul>
-<li><span class="msg">It constricts your throat!</span></li>
-<li>Kills you 6 turns later.</li>
+<li>Putting it on gives <span class="msg">It constricts your throat!</span></li>
+<li>It kills you 6 turns later.</li>
 <li><kbd>R</kbd> removes it if it is not cursed.</li>
-<li>Counts as major trouble when you pray. A successful prayer removes the amulet.</li>
+<li>Strangulation counts as major trouble when you pray. A successful prayer removes the amulet.</li>
 </ul>
 <h3>Cursed amulets</h3>
 <ul>
-<li>Curses show on an altar.</li>
-<li>Strangulation, change and restful sleep: generated cursed 9 times in 10.</li>
-<li>Other amulets: cursed 1 time in 20.</li>
+<li>Dropping an amulet on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
+<li>Strangulation, change and restful sleep are created cursed 90% of the time.</li>
+<li>Other amulets are created cursed 5% of the time.</li>
 </ul>
 <h3>Amulet of change</h3>
 <ul>
-<li>Change switches your sex and then disintegrates.</li>
+<li>An amulet of change switches your sex when you put it on. The amulet then disintegrates.</li>
 </ul>
 <h3>Amulet of restful sleep</h3>
 <ul>
-<li>Puts you to sleep for 1 to 20 turns at a time, up to 100 turns apart.</li>
+<li>An amulet of restful sleep puts you to sleep for 1 to 20 turns at a time. The sleeps come up to 100 turns apart.</li>
 <li>Sleep resistance prevents it.</li>
 </ul>
 <p class="src">src/mkobj.c mksobj_init() · src/do_wear.c Amulet_on() · src/pray.c fix_worst_trouble()</p>
 
 <h2>Other tests</h2>
 <ul>
-<li>Identified when you put it on: strangulation, change, guarding, and flying if you were not already flying.</li>
-<li>Never identified through their effects: ESP, versus poison, restful sleep.</li>
+<li>Strangulation, change and guarding are identified when you put them on. So is flying if you were not already flying.</li>
+<li>ESP, versus poison and restful sleep are never identified through their effects.</li>
 <li>ESP shows you monsters' minds while you are blind.</li>
 </ul>
 <h3>Identified when it acts</h3>
 <ul>
-<li>Life saving: when it saves you.</li>
-<li>Reflection: when something bounces off it.</li>
-<li>Magical breathing: when you put it on or take it off in poison gas.</li>
-<li>Unchanging: when a polymorph wears off while you wear it.</li>
+<li>Life saving is identified when it saves you.</li>
+<li>Reflection is identified when something bounces off it.</li>
+<li>Magical breathing is identified when you put it on or take it off in poison gas.</li>
+<li>Unchanging is identified when a polymorph wears off while you wear it.</li>
 </ul>
 <h3>Amulet of Yendor</h3>
 <ul>

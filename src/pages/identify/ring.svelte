@@ -9,7 +9,7 @@
 
 <p class="lead">Ring materials are shuffled every game.</p>
 <ul>
-<li>All 28 rings are equally likely when a random ring is made.</li>
+<li>All 28 rings are equally likely when a ring is created at random.</li>
 <li>A cursed ring cannot be taken off.</li>
 </ul>
 
@@ -20,12 +20,12 @@
 <h2>Drop it into a sink</h2>
 <ul>
 <li>Stand on a sink (<span class="g c-gray">#</span> in a room) and drop the ring.</li>
-<li>Most ring types give their own message, listed below.</li>
+<li>Most ring types give their own message.</li>
 <li>While blind you see only some of them.</li>
 <li>The game then offers to name the ring type.</li>
 <li>Searching and slow digestion always come back.</li>
-<li>Any other ring comes back 1 time in 20.</li>
-<li>A ring that does not come back is buried under the sink 1 time in 5. Otherwise it is gone.</li>
+<li>Any other ring comes back 5% of the time.</li>
+<li>A ring that does not come back is buried under the sink 20% of the time. Otherwise it is gone.</li>
 </ul>
 <SinkTable />
 <p class="src">src/do.c dosinkring()</p>
@@ -37,21 +37,20 @@
 </ul>
 <h3>Cursed rings</h3>
 <ul>
-<li>Dropped on an altar, a cursed ring gives a black flash.</li>
-<li>Hunger, aggravate monster, teleportation and polymorph: generated cursed 9 times in 10.</li>
-<li>Other rings without a +/− number: cursed 1 time in 10.</li>
-<li>Ring with a negative number: cursed at least 4 times in 5.</li>
-<li>A pet moving onto a square that holds a cursed object: <span class="msg">Your kitten steps reluctantly onto</span> followed by the top item there.</li>
+<li>Dropping a ring on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
+<li>Hunger, aggravate monster, teleportation and polymorph are created cursed 90% of the time.</li>
+<li>Other rings without a +/− number are created cursed 10% of the time.</li>
+<li>A ring with a negative number is cursed at least 80% of the time.</li>
+<li>When a pet moves onto a square that holds a cursed object, the game says <span class="msg">Your kitten steps reluctantly onto</span> and names the top item there.</li>
 </ul>
 <h3>Dipping into a fountain</h3>
 <ul>
-<li><code>#dip</code>ping a ring into a fountain rolls these.</li>
-<li>4 times in 30: a cursed ring is uncursed. While you can see: <span class="msg">The water glows for a moment.</span></li>
-<li>On the same rolls, a ring that is not cursed: <span class="msg">A feeling of loss comes over you.</span></li>
-<li>1 time in 30: a ring that is not cursed becomes cursed, with no message.</li>
-<li>1 time in 30 each: a water demon, a water nymph, water moccasins.</li>
-<li>A dip that rusts an iron ring skips these rolls half the time.</li>
-<li>After the rolls the fountain dries up 1 time in 3.</li>
+<li><code>#dip</code>ping a cursed ring into a fountain uncurses it 13% of the time. If you can see, the game says <span class="msg">The water glows for a moment.</span></li>
+<li>A ring that is not cursed gives <span class="msg">A feeling of loss comes over you.</span> 13% of the time.</li>
+<li>A ring that is not cursed becomes cursed 3% of the time, with no message.</li>
+<li>A water demon, a water nymph and water moccasins each come 3% of the time.</li>
+<li>A dip that rusts an iron ring skips all of these 50% of the time.</li>
+<li>Afterward the fountain dries up 33% of the time.</li>
 </ul>
 <p class="src">src/do.c doaltarobj() · src/mkobj.c mksobj_init() · src/dogmove.c dog_move() · src/do_wear.c select_off() · src/fountain.c dipfountain()</p>
 
@@ -59,9 +58,9 @@
 <h3>Ring messages</h3>
 <ul>
 <li>A ring gives a message when its number changes. Only the six numbered rings give them.</li>
-<li><span class="msg">Your ring spins clockwise for a moment.</span> The number went up.</li>
-<li><span class="msg">counterclockwise</span> The number went down.</li>
-<li>Scroll of charging: adds 1 (uncursed), 1 to 3 (blessed) or −1 to −2 (cursed).</li>
-<li>The ring explodes instead when its number is above a random roll of 0 to 6, or is −5 or lower.</li>
+<li><span class="msg">Your ring spins clockwise for a moment.</span> means the number went up.</li>
+<li><span class="msg">counterclockwise</span> means the number went down.</li>
+<li>An uncursed scroll of charging adds 1 and a blessed one adds 1 to 3. A cursed one takes away 1 or 2.</li>
+<li>The ring explodes instead when its number is above a roll from 0 to 6, or is −5 or lower.</li>
 </ul>
 <p class="src">src/read.c recharge()</p>
