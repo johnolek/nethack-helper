@@ -55,10 +55,10 @@
 <p class="src">src/weapon.c abon()</p>
 
 <h3>Constitution</h3>
-<p>Added to the hit points you gain at each new experience level.</p>
+<p>Your Constitution adds to the HP you gain at each new experience level.</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Constitution</th><th class="num">Hit points per level</th></tr></thead>
+<thead><tr><th>Constitution</th><th class="num">HP per level</th></tr></thead>
 <tbody>
 <tr><td>3</td><td class="num">&minus;2</td></tr>
 <tr><td>4 to 6</td><td class="num">&minus;1</td></tr>
@@ -75,18 +75,17 @@
 <h3>Intelligence, Wisdom, Charisma</h3>
 <ul>
 <li>Each role casts spells with Intelligence or Wisdom. The role&rsquo;s page says which.</li>
-<li>Half your Wisdom widens the roll for the energy you gain at each new level.</li>
-<li>Charisma changes shop prices. See <a href="#/identify/price">Price identification</a>.</li>
+<li>Each new experience level gives you a random amount of energy. Half your Wisdom is added to the highest amount that roll can give.</li>
+<li>Charisma changes shop prices. See <a href="#/identify/price">Identify by price</a>.</li>
 </ul>
 <p class="src">src/exper.c newpw() · src/spell.c percent_success() · src/shk.c get_cost(</p>
 
 <h2>Exercise</h2>
 <ul>
-<li>Strength, Dexterity, Constitution and Wisdom drift with what you do. Intelligence and Charisma do not.</li>
+<li>Strength, Dexterity, Constitution and Wisdom rise and fall with what you do. Intelligence and Charisma do not.</li>
 <li>Each helpful act may add a point of exercise. The chance falls as the attribute rises and is zero at 18.</li>
-<li>Each harmful act removes a point half the time.</li>
+<li>Each harmful act removes a point 50% of the time.</li>
 <li>Every 800 to 999 turns the game looks at each total. A positive one may raise the attribute by 1 and a negative one may lower it by 1. Then each total is halved.</li>
-<li>Exercise cannot raise an attribute above 18.</li>
 <li>While polymorphed, only Wisdom is exercised.</li>
 </ul>
 <div class="table-wrap">
@@ -108,15 +107,15 @@
 </table>
 </div>
 <ul>
-<li>Many single acts count too: fighting, kicking, searching, praying, casting.</li>
+<li>Single acts such as fighting, kicking, searching, praying and casting count too.</li>
 <li>The change comes with a line such as <span class="msg">You must have been exercising diligently.</span></li>
 </ul>
 <p class="src">Attribute#Exercise · src/attrib.c exercise() · src/attrib.c exerper() · src/attrib.c exerchk() · src/attrib.c exertext</p>
 
 <h2>Other ways an attribute changes</h2>
 <ul>
-<li>Potion of gain ability: uncursed raises one random attribute by 1, blessed raises all six by 1, cursed does nothing.</li>
-<li>These can go past 18, up to the race&rsquo;s limit.</li>
+<li>An uncursed potion of gain ability raises one random attribute by 1. A blessed one raises all six by 1. A cursed one does nothing.</li>
+<li>A potion of gain ability can raise an attribute past 18, up to your race&rsquo;s limit.</li>
 <li>Poison lowers an attribute. Which one depends on where the poison came from.</li>
 <li>A potion or spell of restore ability brings a lowered attribute back to its former high.</li>
 </ul>
@@ -132,13 +131,10 @@
 <PropertySources />
 <ul>
 <li>A role or race with no level beside it has the property from the start.</li>
-<li>A corpse gives most of these when the monster&rsquo;s level beats a roll from 0 to 14, so a level 5 monster gives it 5 times in 15.
-<ul>
-<li>Telepathy: always.</li>
-<li>Teleportitis: a roll from 0 to 9.</li>
-<li>Teleport control: a roll from 0 to 11.</li>
-<li>Poison resistance from a killer bee or scorpion: 1 time in 4 it is certain.</li>
-</ul></li>
+<li>A corpse gives most of these when the monster&rsquo;s level is higher than a roll from 0 to 14. A level 5 monster&rsquo;s corpse gives one 33% of the time.</li>
+<li>A corpse that can give telepathy always gives it.</li>
+<li>Teleportitis uses a roll from 0 to 9, and teleport control a roll from 0 to 11.</li>
+<li>A killer bee or scorpion corpse gives poison resistance for certain 25% of the time. The rest of the time it uses the roll from 0 to 14.</li>
 <li>A corpse that can give several things tries one of them, picked at random. The chances in the table count that.</li>
 <li>Some corpses give acid resistance or stoning resistance for a limited time. Each monster&rsquo;s page says what its corpse can give.</li>
 <li>A quantum mechanic corpse gives speed, or takes it away if you already have it.</li>
@@ -151,13 +147,13 @@
 <h3>Magic resistance and reflection</h3>
 <h4>Magic resistance</h4>
 <ul>
-<li>Stops wands of death, polymorph traps, level teleporters, and monster spells such as destroy armor and touch of death.</li>
-<li>Sources: a cloak of magic resistance, gray dragon scales or scale mail, some quest artifacts.</li>
+<li>Magic resistance stops wands of death, polymorph traps, level teleporters, and monster spells such as destroy armor and touch of death.</li>
+<li>It comes from a cloak of magic resistance, gray dragon scales or scale mail, and some quest artifacts.</li>
 </ul>
 <h4>Reflection</h4>
 <ul>
-<li>Bounces rays, including death rays, and Medusa's gaze.</li>
-<li>Sources: an amulet of reflection (one of the two Sokoban prizes), a shield of reflection, silver dragon scales or scale mail.</li>
+<li>Reflection bounces rays, including death rays, and Medusa's gaze.</li>
+<li>It comes from an amulet of reflection (one of the two Sokoban prizes), a shield of reflection, and silver dragon scales or scale mail.</li>
 </ul>
 <p class="src">Magic resistance · Reflection · src/mcastu.c mcast_destroy_armor() · src/zap.c zhitu()</p>
 
@@ -166,7 +162,7 @@
 <li>Your alignment (lawful, neutral or chaotic) is fixed when the game starts. It decides your god.</li>
 <li>The alignment record is a hidden number for how well you have kept to it. It starts at 10 or at 0, depending on your role.</li>
 <li>It can rise no higher than 10 + turns played &divide; 200. Nothing stops it falling.</li>
-<li>Enlightenment, from a wand or potion, describes it:</li>
+<li>Enlightenment, from a wand or potion, describes it in these words.</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -197,8 +193,8 @@
 <tr><td>Killing an always-hostile monster on the other side</td><td class="num">+ the size of its alignment, at least 5</td></tr>
 <tr><td>Killing an always-hostile monster on your side</td><td class="num">0</td></tr>
 <tr><td>Attacking a peaceful monster</td><td class="num">&minus;1</td></tr>
-<tr><td>Killing a peaceful monster</td><td class="num">&minus;5, then &minus;3 &times; the size of its alignment (at least &minus;9) if it is on your side</td></tr>
-<tr><td>Killing a monster that is always peaceful, while it is peaceful</td><td class="num">&minus;5, then &minus;3 &times; the size of its alignment (at least &minus;15)</td></tr>
+<tr><td>Killing a peaceful monster</td><td class="num">&minus;5. If it is on your side, a further loss of 3 &times; the size of its alignment. The further loss is never less than 9.</td></tr>
+<tr><td>Killing a monster that is always peaceful, while it is peaceful</td><td class="num">&minus;5, and a further loss of 3 &times; the size of its alignment. The further loss is never less than 15.</td></tr>
 <tr><td>Killing your pet</td><td class="num">&minus;15</td></tr>
 <tr><td>Attacking a monster while standing on Elbereth</td><td class="num">&minus;5</td></tr>
 <tr><td>Praying with a record below 2 and no major trouble</td><td class="num">+1</td></tr>
@@ -210,18 +206,18 @@
 </table>
 </div>
 <ul>
-<li>A monster&rsquo;s alignment is on its card: the number after L, N or C.</li>
+<li>A monster&rsquo;s card shows its alignment as the number after L, N or C.</li>
 <li>Several roles have rules of their own. They are on the role&rsquo;s page.</li>
 </ul>
 <p class="src">src/makemon.c set_malign() · src/mon.c xkilled() · src/mon.c setmangry() · src/pray.c pleased()</p>
 
 <h3>What it decides</h3>
 <ul>
-<li>Below 0: prayer fails, and artifacts of your own alignment resist you.</li>
-<li>Below 4: a successful prayer does less. See <a href="#/guide/survival/what-your-god-fixes">What your god fixes</a>.</li>
-<li>Above 8: a guardian angel joins you on the Astral Plane.</li>
-<li>20 or more: your quest leader lets you in, and a prayer can crown you.</li>
-<li>The higher it is, the more often monsters of your alignment are generated peaceful.</li>
+<li>With a record below 0, prayer fails and artifacts of your own alignment resist you.</li>
+<li>With a record below 4, a successful prayer does less. See <a href="#/guide/survival/what-your-god-fixes">What your god fixes</a>.</li>
+<li>With a record above 8, a guardian angel joins you on the Astral Plane.</li>
+<li>With a record of 20 or more, your quest leader lets you in and a prayer can crown you.</li>
+<li>The higher the record, the more often monsters of your alignment are created peaceful.</li>
 </ul>
 <p class="src">src/pray.c can_pray() · src/artifact.c touch_artifact() · src/minion.c gain_guardian_angel() · include/quest.h MIN_QUEST_ALIGN · src/makemon.c peace_minded()</p>
 
@@ -230,10 +226,10 @@
 <li>A prayer made when you are in no trouble, or one that fixed every trouble, can bring a further favor.</li>
 <li>With Luck 10 or more and a record of 20 or more, that favor can be a crowning. It happens once.</li>
 <li>You gain see invisible and resistance to fire, cold, shock, sleep and poison.</li>
-<li>Lawful: <span class="msg">I crown thee... The Hand of Elbereth!</span> A long sword you are wielding becomes Excalibur.</li>
-<li>Neutral: <span class="msg">Thou shalt be my Envoy of Balance!</span> Vorpal Blade appears if it does not exist yet.</li>
-<li>Chaotic: <span class="msg">Thou art chosen to steal souls for My Glory!</span> Stormbringer appears if it does not exist yet.</li>
-<li>From then on each successful prayer adds a further large random amount to your prayer timeout.</li>
+<li>A lawful god says <span class="msg">I crown thee... The Hand of Elbereth!</span> A long sword you are wielding becomes Excalibur.</li>
+<li>A neutral god says <span class="msg">Thou shalt be my Envoy of Balance!</span> Vorpal Blade appears if it does not exist yet.</li>
+<li>A chaotic god says <span class="msg">Thou art chosen to steal souls for My Glory!</span> Stormbringer appears if it does not exist yet.</li>
+<li>From then on each successful prayer adds a further random amount centered on 1,000 to your prayer timeout.</li>
 </ul>
 <p class="src">src/pray.c gcrownu() · src/pray.c pleased() · src/pray.c kick_on_butt</p>
 
@@ -246,38 +242,36 @@
 
 <h3>Which form</h3>
 <ul>
-<li>With polymorph control you type the monster&rsquo;s name. Being stunned or asleep loses the choice.</li>
-<li>Without it the form is random.</li>
-<li>Without it there is first a system shock roll: when a roll of 0 to 19 is higher than your Constitution, <span class="msg">You shudder for a moment.</span> You lose 1 to 30 hit points and do not change.</li>
-<li>Wearing dragon scales or dragon scale mail skips the shock roll. An uncontrolled change turns you into that dragon: <span class="msg">You merge with your scaly armor.</span></li>
+<li>With polymorph control you type the monster&rsquo;s name. You lose the choice while you are stunned or asleep.</li>
+<li>Without polymorph control the form is random, and a system shock roll comes first. When a roll from 0 to 19 is higher than your Constitution, the game prints <span class="msg">You shudder for a moment.</span> You lose 1 to 30 HP and do not change.</li>
+<li>Wearing dragon scales or dragon scale mail skips the system shock roll. An uncontrolled change turns you into that dragon, with the message <span class="msg">You merge with your scaly armor.</span></li>
 <li>A form that is human, your own race or your own role gives no monster form. See <a href="#/guide/character/you-feel-like-a-new-man">You feel like a new man!</a></li>
-<li>Whatever form is picked, 1 polymorph in 5 gives no monster form.</li>
+<li>Whatever form is picked, 20% of polymorphs give no monster form.</li>
 </ul>
 <p class="src">src/polyself.c polyself() · src/polyself.c armor_to_dragon()</p>
 
 <h3>In a monster form</h3>
 <ul>
-<li>The form has hit points of its own: 4 per monster level plus one d4 per level.</li>
+<li>The form has HP of its own. It gets 4 HP plus 1d4 for each monster level.</li>
 <li>It lasts 500 to 999 turns.</li>
-<li>When its hit points run out you return to your own form. With unchanging you die.</li>
-<li>A large form breaks body armor, cloak and shirt: <span class="msg">You break out of your armor!</span></li>
-<li>A very small or bodiless form drops them: <span class="msg">Your armor falls around you!</span></li>
+<li>When its HP runs out you return to your own form. With unchanging you die.</li>
+<li>A large form breaks body armor, cloak and shirt, with the message <span class="msg">You break out of your armor!</span></li>
+<li>A very small or bodiless form drops them, with the message <span class="msg">Your armor falls around you!</span></li>
 <li>A form with no hands, or a very small one, drops gloves, weapon and shield.</li>
 <li>A horned form pushes a helmet off, or pierces a soft hat.</li>
-<li>Only Wisdom is exercised.</li>
 </ul>
 <p class="src">src/polyself.c polymon() · src/polyself.c break_armor() · src/polyself.c rehumanize()</p>
 
 <h3>You feel like a new man!</h3>
 <ul>
-<li>The message names your own race and sex: a new woman, elf, dwarf and so on.</li>
-<li>Your experience level changes by &minus;2 to +2. Below level 1 you die.</li>
+<li>The message names your own race and sex, such as a new woman, a new elf or a new dwarf.</li>
+<li>Your experience level changes by &minus;2 to +2. A new level below 1 kills you.</li>
 <li>A loss lowers your peak level by the same amount. Restore ability and full healing cannot bring those levels back.</li>
 <li>Intrinsics tied to the lost levels go with them, each with its own message.</li>
-<li>Strength, Dexterity, Constitution and Charisma each move &minus;2 to +2, maximum included. Intelligence and Wisdom stay.</li>
-<li>Maximum HP and Pw are rebuilt for the new level. Current HP and Pw keep their proportion.</li>
+<li>The maximums of Strength, Dexterity, Constitution and Charisma each change by &minus;2 to +2, and the current values change in proportion. Intelligence and Wisdom stay.</li>
+<li>Maximum HP and energy are rebuilt for the new level. Current HP and energy keep their proportion of the maximum.</li>
 <li>Nutrition is set to 500 to 999.</li>
-<li>1 time in 10 your sex changes.</li>
+<li>Your sex changes 10% of the time. A character with lycanthropy who polymorphs while in another monster form gets this result with no chance of a sex change.</li>
 </ul>
 <p class="src">src/polyself.c newman() · src/attrib.c redist_attr()</p>
 </GuidePage>
