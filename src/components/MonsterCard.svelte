@@ -132,8 +132,9 @@
 
 <style>
   /* A part with a tooltip is a button that looks like the text around it.
-     The color classes set its color, so this rule leaves color alone. */
-  button:not(.mbadge) { font: inherit; background: none; border: 0; border-radius: 0; padding: 0; text-align: inherit; }
+     The color classes set its color, so this rule leaves color alone.
+     :where() keeps the :not() from outranking the class rules below. */
+  :where(button:not(.mbadge)) { font: inherit; background: none; border: 0; border-radius: 0; padding: 0; text-align: inherit; }
   .mcard {
     display: flex; flex-direction: column; width: 23rem; max-width: 100%;
     border: 1px solid var(--rule-hi); background: var(--bg); color: var(--ink); font-family: var(--mono);
