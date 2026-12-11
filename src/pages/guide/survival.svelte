@@ -8,62 +8,117 @@
 </script>
 
 <GuidePage {title} glyph="_" color="gray">
-<h2>Leaving a level</h2>
+<h2 id="emergencies">Emergencies</h2>
 <ul>
-<li>Taking the stairs brings along a monster next to you if it is:
-<ul>
-<li>your pet,</li>
-<li>your steed, or</li>
-<li>a monster that follows you between levels and is not fleeing.</li>
-</ul></li>
-<li>Every other monster stays on the level.</li>
-<li>A pet next to you stays behind while it is eating or stuck in a trap.</li>
-<li>Teleportation does not work on Sokoban levels.</li>
+<li>A successful prayer fixes major trouble. Every emergency here is major trouble except being held.</li>
+<li><a href="#/guide/survival/prayer">Prayer</a> says when a prayer succeeds.</li>
 </ul>
-<p class="src">src/dog.c keepdogs() · src/mondata.c levl_follower() · dat/soko1-1.lua noteleport</p>
-
-<h2 id="prayer">Prayer</h2>
-<h3>Trouble</h3>
-<h4>Major trouble</h4>
+<h3>Low HP</h3>
 <ul>
-<li>Turning to stone.</li>
-<li>Turning to slime.</li>
-<li>Being strangled.</li>
-<li>Sinking in lava.</li>
-<li>Food poisoning or illness.</li>
-<li>Weak from hunger.</li>
-<li>Standing in a harmful gas cloud.</li>
-<li>Low HP.</li>
-<li>Lycanthropy.</li>
-<li>Overtaxed with Strength more than 3 below its maximum.</li>
-<li>Walled in on all eight sides by rock, walls or boulders.</li>
-<li>Cursed levitation.</li>
-<li>Hands you cannot use: a welded two-handed weapon, or a welded weapon with a cursed shield.</li>
-<li>A cursed blindfold.</li>
+<li>No countdown runs.</li>
+<li>Prayer counts HP as low at 5 or less, or at this share of your maximum HP or less:</li>
 </ul>
-<h4>Low HP</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Experience level</th><th>Low HP</th></tr></thead>
+<tbody>
+<tr><td>1 to 5</td><td>a fifth of your maximum</td></tr>
+<tr><td>6 to 13</td><td>a sixth</td></tr>
+<tr><td>14 to 21</td><td>a seventh</td></tr>
+<tr><td>22 to 29</td><td>an eighth</td></tr>
+<tr><td>30</td><td>a ninth</td></tr>
+</tbody>
+</table>
+</div>
 <ul>
-<li>HP is 5 or less, or</li>
-<li>HP &times; N is at most your maximum HP.</li>
-<li>N by experience level: 5 at 1&ndash;5, 6 at 6&ndash;13, 7 at 14&ndash;21, 8 at 22&ndash;29, 9 at 30.</li>
 <li>A maximum above 15 &times; your level counts as 15 &times; your level.</li>
 <li>Polymorphed: low HP does not count unless you have unchanging.</li>
+<li><strong>Prayer</strong> sets your HP to its maximum.</li>
+<li><strong>Healing potions:</strong> an uncursed potion of healing restores 12 to 24 HP, extra healing 20 to 48, full healing 400.</li>
+<li><strong>Elbereth</strong> engraved under you scares most monsters next to you. See <a href="#/guide/survival/elbereth">Elbereth</a>.</li>
+<li><strong>Stairs:</strong> only a monster next to you can follow. See <a href="#/guide/survival/leaving-a-level">Leaving a level</a>.</li>
 </ul>
-<h4>Minor trouble</h4>
+<p class="src">src/pray.c critically_low_hp() · src/pray.c fix_worst_trouble() · src/potion.c peffect_healing() · src/potion.c peffect_extra_healing() · src/potion.c peffect_full_healing()</p>
+<h3 id="emergency-stoning">Stoning</h3>
 <ul>
-<li>Punished with a ball and chain.</li>
-<li>Cursed gauntlets of fumbling or fumble boots.</li>
-<li>Other cursed worn or wielded items.</li>
-<li>A cursed loadstone or luckstone in your pack.</li>
-<li>A cursed saddle on your steed.</li>
-<li>Temporary blindness or deafness.</li>
-<li>An attribute below its maximum.</li>
-<li>Wounded legs.</li>
-<li>Hungry.</li>
-<li>Stunned, confused or hallucinating.</li>
+<li><span class="msg">You are slowing down.</span> starts a 5-turn countdown. You can act in the first 2 of those turns.</li>
+<li>Standing on a cockatrice or chickatrice corpse, <kbd>e</kbd> asks about the floor first: <span class="msg">There is a chickatrice corpse here; eat it?</span>
+<ul>
+<li><kbd>y</kbd> eats that corpse. It turns you to stone with no countdown.</li>
+<li><kbd>n</kbd> goes on to your pack.</li>
+<li>Blind and without gloves, <kbd>e</kbd> there touches the corpse before the question.</li>
+</ul></li>
+<li><strong>Lizard corpse or acidic corpse:</strong> eating one cures on the first bite.</li>
+<li><strong>Potion of acid:</strong> drinking one cures.</li>
+<li><strong>Stone to flesh</strong> cast at yourself cures.</li>
+<li><strong>Prayer</strong> cures.</li>
+<li><a href="#/guide/survival/stoning">Stoning</a> has the countdown&rsquo;s messages and the ways it starts.</li>
 </ul>
-<p class="src">src/pray.c in_trouble() · src/pray.c critically_low_hp() · src/pray.c worst_cursed_item()</p>
-<h3>Prayer timeout</h3>
+<p class="src">src/timeout.c stoned_dialogue() · src/eat.c floorfood() · src/eat.c fix_petrification() · src/potion.c peffect_acid() · src/zap.c zapyourself() · src/pray.c fix_worst_trouble()</p>
+<h3>Sliming</h3>
+<ul>
+<li>It starts when a green slime hits you or you eat a glob of green slime.</li>
+<li>You have 10 turns. The warnings run from <span class="msg">You are turning a little green.</span> to <span class="msg">You have become green slime.</span></li>
+<li><strong>Fire</strong> that hits you burns the slime away: <span class="msg">The slime that covers you is burned away!</span> A scroll of fire, a fiery explosion and a monster&rsquo;s fire attack all count.</li>
+<li><strong>Prayer</strong> cures.</li>
+<li><strong>The spell of cure sickness</strong> cures.</li>
+<li><strong>Polymorphing</strong> into a fiery form cures: <span class="msg">The slime burns away!</span></li>
+</ul>
+<p class="src">src/timeout.c slime_dialogue() · src/timeout.c burn_away_slime() · src/eat.c make_slimed(10L · src/pray.c The slime disappears. · src/spell.c The slime disappears! · src/polyself.c The slime burns away!</p>
+<h3>Food poisoning</h3>
+<ul>
+<li>A tainted corpse gives it: <span class="msg">Ulch - that meat was tainted!</span> The status line shows FoodPois.</li>
+<li>It kills you 10 to 19 turns later.</li>
+<li>When the turns run out, a roll from 0 to 99 below your Constitution saves you at the cost of 1 Constitution.</li>
+<li><strong>Prayer</strong> cures.</li>
+<li><strong>Unicorn horn:</strong> applying one that is not cursed can cure. See <a href="#/guide/items/unicorn-horn">Unicorn horn</a>.</li>
+<li><strong>Healing potions:</strong> a blessed potion of healing cures. So does a potion of extra healing or full healing that is not cursed.</li>
+<li><strong>Holy water</strong> cures a lawful or neutral character who drinks it.</li>
+<li><strong>Eucalyptus leaf:</strong> eating one that is not cursed cures.</li>
+<li><strong>The spell of cure sickness</strong> cures.</li>
+<li><strong>Vomiting</strong> cures food poisoning. It does not cure illness from a monster&rsquo;s attack. The status line shows that as TermIll.</li>
+</ul>
+<p class="src">src/eat.c eatcorpse() · src/timeout.c have recovered from your illness · src/apply.c use_unicorn_horn() · src/potion.c healup() · src/potion.c peffect_water() · src/eat.c fpostfx() · src/spell.c SPE_CURE_SICKNESS · src/eat.c vomit() · src/botl.c FoodPois</p>
+<h3>Strangulation</h3>
+<ul>
+<li>An amulet of strangulation kills 6 turns after you put it on: <span class="msg">You find it hard to breathe.</span> then <span class="msg">You suffocate.</span></li>
+<li><strong>Taking the amulet off</strong> stops it. A cursed one cannot be taken off.</li>
+<li><strong>Prayer</strong> destroys the amulet: <span class="msg">Your amulet vanishes!</span></li>
+</ul>
+<p class="src">src/do_wear.c Amulet_on() · src/timeout.c choke_dialogue() · src/pray.c fix_worst_trouble()</p>
+<h3>Weak from hunger or Fainting</h3>
+<ul>
+<li>Weak starts at 50 nutrition. Fainting starts at most 50 turns later.</li>
+<li>Each faint leaves you helpless for 10 turns or more.</li>
+<li><strong>Food:</strong> anything you eat adds its nutrition.</li>
+<li><strong>Prayer</strong> cures. Hungry is only minor trouble.</li>
+<li><a href="#/guide/basics/hunger-in-numbers">Hunger in numbers</a> has when you starve.</li>
+</ul>
+<p class="src">src/eat.c newuhs() · src/eat.c gethungry() · src/pray.c in_trouble()</p>
+<h3>Held or drowning</h3>
+<ul>
+<li>A giant eel, electric eel or kraken wraps around you on 1 hit in 10.</li>
+<li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
+<li>Being held is not trouble for prayer.</li>
+<li><strong>Moving away</strong> pulls you free 3 tries in 40.</li>
+<li><strong>Teleporting</strong> frees you.</li>
+<li>Swimming or not needing to breathe prevents the drowning.</li>
+<li>A greased or oilskin cloak makes it slip off. A cursed one fails 1 time in 3.</li>
+<li><a href="#/guide/survival/drowning">Drowning</a> has what happens when you fall into water.</li>
+</ul>
+<p class="src">src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free() · src/hack.c escape_from_sticky_mon() · src/teleport.c teleds() · src/pray.c in_trouble()</p>
+<h3 id="emergency-lycanthropy">Lycanthropy</h3>
+<ul>
+<li><span class="msg">You feel feverish.</span> means you have caught it.</li>
+<li>No countdown runs. You turn into the animal at random times.</li>
+<li><strong>Prayer</strong> cures.</li>
+<li><strong>Sprig of wolfsbane:</strong> eating one cures.</li>
+<li><strong>Holy water:</strong> drinking it cures.</li>
+<li><a href="#/guide/survival/lycanthropy">Lycanthropy (were-creatures)</a> has how you catch it, the change and getting back to human form.</li>
+</ul>
+<p class="src">src/uhitm.c mhitm_ad_were() · src/were.c you_unwere() · src/pray.c fix_worst_trouble() · src/eat.c fpostfx() · src/potion.c peffect_water()</p>
+
+<h2 id="prayer">Prayer</h2>
 <ul>
 <li>The prayer timeout is hidden. It starts at 300 and drops by 1 each turn.</li>
 <li>A prayer is too soon when the timeout is:
@@ -73,6 +128,11 @@
 <li>above 0 with no trouble.</li>
 </ul></li>
 <li>A first prayer for major trouble works from about turn 100.</li>
+<li>Low HP is major trouble. <a href="#/guide/survival/low-hp">Low HP</a> has the HP that counts at each level.</li>
+</ul>
+<p class="src">src/pray.c can_pray() · src/u_init.c u.ublesscnt = 300</p>
+<h3>Prayer timeout</h3>
+<ul>
 <li>A successful prayer sets the timeout to a random value centered on 350:
 <ul>
 <li>350 or less: half the time.</li>
@@ -94,7 +154,39 @@
 <li>your god is already angry.</li>
 </ul></li>
 </ul>
-<p class="src">src/pray.c can_pray() · src/pray.c prayer_done() · src/pray.c pleased() · src/rnd.c rnz()</p>
+<p class="src">src/pray.c prayer_done() · src/pray.c pleased() · src/rnd.c rnz()</p>
+<h3>Trouble</h3>
+<h4>Major trouble</h4>
+<ul>
+<li>Turning to stone.</li>
+<li>Turning to slime.</li>
+<li>Being strangled.</li>
+<li>Sinking in lava.</li>
+<li>Food poisoning or illness.</li>
+<li>Weak from hunger.</li>
+<li>Standing in a harmful gas cloud.</li>
+<li>Low HP.</li>
+<li>Lycanthropy.</li>
+<li>Overtaxed with Strength more than 3 below its maximum.</li>
+<li>Walled in on all eight sides by rock, walls or boulders.</li>
+<li>Cursed levitation.</li>
+<li>Hands you cannot use: a welded two-handed weapon, or a welded weapon with a cursed shield.</li>
+<li>A cursed blindfold.</li>
+</ul>
+<h4>Minor trouble</h4>
+<ul>
+<li>Punished with a ball and chain.</li>
+<li>Cursed gauntlets of fumbling or fumble boots.</li>
+<li>Other cursed worn or wielded items.</li>
+<li>A cursed loadstone or luckstone in your pack.</li>
+<li>A cursed saddle on your steed.</li>
+<li>Temporary blindness or deafness.</li>
+<li>An attribute below its maximum.</li>
+<li>Wounded legs.</li>
+<li>Hungry.</li>
+<li>Stunned, confused or hallucinating.</li>
+</ul>
+<p class="src">src/pray.c in_trouble() · src/pray.c worst_cursed_item()</p>
 <h3>What your god fixes</h3>
 <ul>
 <li>The message shows your alignment. Your god is:
@@ -247,6 +339,20 @@
 <li><kbd>:</kbd> shows what is written on the floor now.</li>
 </ul>
 <p class="src">src/engrave.c wipe_engr_at() · src/engrave.c u_wipe_engr() · src/hack.c maybe_smudge_engr() · src/allmain.c moveloop_core()</p>
+
+<h2>Leaving a level</h2>
+<ul>
+<li>Taking the stairs brings along a monster next to you if it is:
+<ul>
+<li>your pet,</li>
+<li>your steed, or</li>
+<li>a monster that follows you between levels and is not fleeing.</li>
+</ul></li>
+<li>Every other monster stays on the level.</li>
+<li>A pet next to you stays behind while it is eating or stuck in a trap.</li>
+<li>Teleportation does not work on Sokoban levels.</li>
+</ul>
+<p class="src">src/dog.c keepdogs() · src/mondata.c levl_follower() · dat/soko1-1.lua noteleport</p>
 
 <h2>Starting out</h2>
 <h3>Looking around</h3>
@@ -420,9 +526,8 @@
 </ul></li>
 <li>A <span class="g c-gray">e</span> gas spore explodes when it dies, for 4d6 damage on every square next to it.</li>
 <li>A cursed ring, amulet or piece of armor cannot be taken off.</li>
-<li>An amulet of strangulation kills you 6 turns after you put it on unless you remove it.</li>
 </ul>
-<p class="src">src/makemon.c rndmonst_adj() · src/uhitm.c passive() · src/mon.c corpse_chance() · src/do_wear.c Amulet_on()</p>
+<p class="src">src/makemon.c rndmonst_adj() · src/uhitm.c passive() · src/mon.c corpse_chance() · src/do_wear.c cursed()</p>
 <h3>Fountains</h3>
 <p>Each drink from a fountain rolls 1 to 30.</p>
 <div class="table-wrap">
@@ -455,13 +560,12 @@
 <h2 id="eating">Eating</h2>
 <ul>
 <li>A corpse&rsquo;s age counts from when the monster died.</li>
-<li>Weak from hunger is major trouble for prayer. Hungry is minor trouble. See <a href="#prayer">Prayer</a>.</li>
 </ul>
 <h3>Tainted corpses</h3>
 <ul>
 <li>An uncursed corpse can be tainted from 60 turns old, and is always tainted from 174.</li>
 <li>The threshold is 80 turns for a blessed corpse and 40 for a cursed one.</li>
-<li>A tainted corpse gives food poisoning, which kills you 10 to 19 turns later unless it is cured.</li>
+<li>A tainted corpse gives food poisoning. See <a href="#/guide/survival/food-poisoning">Food poisoning</a>.</li>
 <li>Sickness resistance prevents it.</li>
 <li>From 40 turns old (20 if cursed, 60 if blessed), a corpse can instead make you feel sick and lose up to 8 HP.</li>
 <li>Zombie and mummy corpses are more than 100 turns old when they drop.</li>
@@ -627,12 +731,6 @@
 <li>An acidic corpse costs up to 15 HP unless you resist acid.</li>
 <li>Lizard and acid blob corpses never rot. Other acidic corpses do.</li>
 <li>Globs shrink instead of rotting.</li>
-<li>Standing on a cockatrice or chickatrice corpse, <kbd>e</kbd> asks about the floor first: <span class="msg">There is a chickatrice corpse here; eat it?</span>
-<ul>
-<li><kbd>n</kbd> goes on to your pack.</li>
-<li><kbd>y</kbd> is the instant kind.</li>
-<li>Blind and without gloves, <kbd>e</kbd> there touches the corpse before the question.</li>
-</ul></li>
 </ul>
 <h4>Praying</h4>
 <ul>
@@ -640,42 +738,17 @@
 <li>Stoning is major trouble, under the same rule as low HP (see <a href="#prayer">Prayer</a>).</li>
 <li>The countdown pauses while you pray.</li>
 </ul>
-<p class="src">src/eat.c cprefx() · src/eat.c floorfood() · src/potion.c peffect_acid() · src/zap.c zapyourself()</p>
-
-<h2>Sliming</h2>
-<ul>
-<li>It starts when a green slime hits you or you eat a glob of green slime.</li>
-<li>You have 10 turns. The warnings run from <span class="msg">You are turning a little green.</span> to <span class="msg">You have become green slime.</span></li>
-<li>Fire stops it: <span class="msg">The slime burns away!</span> Fire that hits you counts, such as a scroll of fire, a fiery explosion or a monster&rsquo;s fire attack.</li>
-<li>So does a successful prayer, the spell of cure sickness, or polymorphing into a fiery form.</li>
-</ul>
-<p class="src">src/timeout.c slime_dialogue() · src/timeout.c burn_away_slime() · src/eat.c make_slimed(10L · src/pray.c The slime disappears. · src/spell.c The slime disappears! · src/polyself.c The slime burns away!</p>
-
-<h2>Strangulation</h2>
-<ul>
-<li>An amulet of strangulation kills 6 turns after you put it on: <span class="msg">You find it hard to breathe.</span> then <span class="msg">You suffocate.</span></li>
-<li>Taking the amulet off stops it. A cursed one cannot be taken off.</li>
-<li>A successful prayer destroys the amulet: <span class="msg">Your amulet vanishes!</span></li>
-</ul>
-<p class="src">src/do_wear.c Amulet_on() · src/timeout.c choke_dialogue() · src/pray.c fix_worst_trouble()</p>
+<p class="src">src/eat.c cprefx() · src/potion.c peffect_acid() · src/zap.c zapyourself()</p>
 
 <h2>Drowning</h2>
-<h3>Falling into water</h3>
 <ul>
-<li>Everything you carry gets wet. Scrolls can blank, potions can dilute and iron can rust.</li>
+<li>Falling into water wets everything you carry. Scrolls can blank, potions can dilute and iron can rust.</li>
 <li>With teleportitis you may teleport out. It works with teleport control, and otherwise depends on Luck.</li>
 <li>Otherwise you crawl to a dry square next to you. If you carry too much you drop gear to make it: <span class="msg">You dump some of your gear to lose weight...</span></li>
 <li>With no dry square to reach, or if you cannot move, you drown.</li>
 <li>Swimming, or not needing to breathe, keeps you alive in the water.</li>
 </ul>
-<h3>Held by a monster in water (eels, krakens)</h3>
-<ul>
-<li>Each hit has a 1 in 10 chance to wrap around you.</li>
-<li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
-<li>Swimming or not needing to breathe prevents the drowning.</li>
-<li>A greased or oilskin cloak makes it slip off. A cursed one fails 1 time in 3.</li>
-</ul>
-<p class="src">src/trap.c drown() · src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free()</p>
+<p class="src">src/trap.c drown()</p>
 
 <h2>Level drain</h2>
 <ul>
