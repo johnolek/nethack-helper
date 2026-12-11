@@ -60,7 +60,9 @@ function key. The script keeps it in nethack.app's `localStorage` under
 
 Each unidentified item in the inventory sidebar gets a `?` button. Clicking it opens a
 window over the game that lists the types the item can be, most likely first, each with
-its chance, its base price and a line about it, linked to its page here. For each click
+its chance, its base price and a line about it, linked to its page here. Below them,
+crossed off, come the types that fit the item's prices but are another look, each with the
+name of that look. For each click
 the script runs the game's Discoveries command from the Info menu with the menu and the
 list hidden, reads the list and closes it. That takes no game time. The button does
 nothing while the game is waiting for an answer to something else.
@@ -87,9 +89,12 @@ site. That module exports four functions:
 - `isUnidentified(inventoryLine)` returns whether a line of the inventory is an
   unidentified item whose look more than one type can have.
 - `itemOdds(inventoryLine, listText, { charisma, sucker })` returns what that item can
-  be as `{ types, buy, sell, leftOut }`, priced or not. `listText` is the discoveries
-  list, which holds the identified types and the prices. Each of `types` also has `cost`,
-  the base price, and `note`, the first line of the type's note here. `buy` and `sell`
+  be as `{ types, ruledOut, buy, sell, leftOut }`, priced or not. `listText` is the
+  discoveries list, which holds the identified types and the prices. Each of `types` also
+  has `cost`, the base price, and `note`, the first line of the type's note here.
+  `ruledOut` holds the types that fit the item's prices and belong to another line, which
+  is identified or has only that type left. Each is a type without `share`, plus `owner`,
+  the inventory's name for that line's look ("pink potion"). `buy` and `sell`
   are the quoted prices as `{ min, max }`, or `null`. It returns `null` when
   `isUnidentified` is false, and when the hero's own name for the item's type is on no
   line of the list or on more than one.
