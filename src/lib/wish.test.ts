@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { isListedItem, OBJECTS, type Item } from "./objects";
-import { wishNotes, wishText, type Wish } from "./wish";
+import { WISH_PRESET_GROUPS } from "../data/wish-presets";
+import { wishNotes, wishOdds, wishText, type Wish } from "./wish";
 
 function item(id: string): Item {
   return OBJECTS.filter(isListedItem).find((listed) => listed.id === id)!;
@@ -87,4 +88,26 @@ test("a wand's charges are rolled by how it is aimed", () => {
 
 test("a wand of wishing comes with no charges", () => {
   expect(wishNotes(plainWish("WAN_WISHING"))[0].outcome).toBe("capped");
+});
+
+test("a +2 wish comes out as typed 80% of the time and a +3 wish 60%", () => {
+  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 2 })).toBe(80);
+  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 3 })).toBe(60);
+  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 6 })).toBe(0);
+});
+
+test("the count and the enchantment are rolled separately", () => {
+  expect(wishOdds({ ...plainWish("SCR_CHARGING"), quantity: 2 })).toBe(67);
+  expect(wishOdds({ ...plainWish("DAGGER"), quantity: 2, enchantment: 2 })).toBe(53);
+  expect(wishOdds({ ...plainWish("ARROW"), quantity: 20 })).toBe(100);
+});
+
+test("a wish with nothing rolled always comes out as typed", () => {
+  expect(wishOdds({ ...plainWish("BAG_OF_HOLDING"), buc: "blessed", greased: true })).toBe(100);
+});
+
+test("every preset names an item in the data", () => {
+  const presets = WISH_PRESET_GROUPS.flatMap((group) => group.presets);
+  const missing = presets.filter((preset) => !item(preset.itemId));
+  expect(missing).toEqual([]);
 });

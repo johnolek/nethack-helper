@@ -203,6 +203,30 @@ function quantityNote(wish: Wish): WishNote | null {
   };
 }
 
+/** Out of 1, how often the count asked for is given */
+function quantityOdds(wish: Wish): number {
+  const quantity = wish.quantity;
+  if (quantity <= 1 || !takesQuantity(wish.item)) return 1;
+  const most = mostAlwaysGiven(wish.item);
+  if (most) return quantity <= most ? 1 : 0;
+  if (quantity >= QUANTITY_DIE) return 0;
+  return (QUANTITY_DIE - quantity) / QUANTITY_DIE;
+}
+
+/** Out of 1, how often the enchantment asked for survives the roll. An item whose own roll was already that high is not counted. */
+function enchantmentOdds(wish: Wish): number {
+  const enchantment = wish.enchantment;
+  if (enchantment === null || enchantment <= 1 || !takesEnchantment(wish.item)) return 1;
+  if (enchantment > ENCHANTMENT_DIE) return 0;
+  return (ENCHANTMENT_DIE + 1 - enchantment) / ENCHANTMENT_DIE;
+}
+
+/** The percent of the time the wish comes out as typed, with Luck 0 or more */
+export function wishOdds(wish: Wish): number {
+  const odds = quantityOdds(wish) * enchantmentOdds(wish);
+  return Math.round(100 * odds);
+}
+
 function bucNote(wish: Wish): WishNote | null {
   if (!wish.buc) return null;
   if (wish.buc === "cursed") return { part: "cursed", outcome: "granted", text: "Given every time." };
