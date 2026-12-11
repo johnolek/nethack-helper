@@ -2,7 +2,9 @@
 import { startDiscoveriesButton } from "./discoveries-button";
 import { startInventoryOdds } from "./inventory-odds";
 import { startMonsterNames } from "./monster-names";
+import { startSearchShortcut } from "./search-shortcut";
 
+startSearchShortcut();
 startDiscoveriesButton();
 void startInventoryOdds();
 void startMonsterNames();

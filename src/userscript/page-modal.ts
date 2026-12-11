@@ -1,6 +1,7 @@
 // Shows a page of Pocket NetHack in a frame over the game
-import { CLOSE_MESSAGE } from "../lib/embedded";
+import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
 import { closeModal, MODAL, openModal } from "./modal";
+import { savedShortcut } from "./search-shortcut-setting";
 import { addStyles, SITE_URL } from "./shared";
 
 const COPY = {
@@ -17,18 +18,45 @@ iframe.${MODAL}-pane {
 `;
 
 const SITE_ORIGIN = new URL(SITE_URL).origin;
+const HOME = "#/";
 
 interface PagePane {
   siteLink: HTMLAnchorElement;
   frame: HTMLIFrameElement;
+  /** The site in the frame has posted its address, so it takes messages */
+  siteListens: boolean;
+  /** Search was asked for before the site took messages */
+  searchWanted: boolean;
 }
 
 // Built the first time a page is opened, then kept so its frame loads the site once
 let pagePane: PagePane | null = null;
 
-// With the frame focused the keys go to the site, which posts this when Escape is pressed
-function closeWhenSiteAsks(event: MessageEvent): void {
-  if (event.origin === SITE_ORIGIN && event.data === CLOSE_MESSAGE) closeModal();
+function postToSite(frame: HTMLIFrameElement, message: unknown): void {
+  frame.contentWindow?.postMessage(message, SITE_ORIGIN);
+}
+
+function showSearch(pane: PagePane): void {
+  // The site puts the cursor in its search field, and the frame needs the focus for the keys to go there
+  pane.frame.focus();
+  pane.searchWanted = !pane.siteListens;
+  if (pane.siteListens) postToSite(pane.frame, OPEN_SEARCH_MESSAGE);
+}
+
+/** The site posts its address once it takes messages and again each time it changes page */
+function noteSiteAddress(pane: PagePane, hash: string): void {
+  pane.siteLink.href = `${SITE_URL}/${hash}`;
+  if (pane.siteListens) return;
+  pane.siteListens = true;
+  postToSite(pane.frame, shortcutMessage(savedShortcut()));
+  if (pane.searchWanted) showSearch(pane);
+}
+
+function onSiteMessage(event: MessageEvent): void {
+  if (!pagePane || event.origin !== SITE_ORIGIN) return;
+  // With the frame focused the keys go to the site, which posts this when Escape is pressed
+  if (event.data === CLOSE_MESSAGE) closeModal();
+  else if (isAddressMessage(event.data)) noteSiteAddress(pagePane, event.data.hash);
 }
 
 function siteLink(): HTMLAnchorElement {
@@ -40,10 +68,10 @@ function siteLink(): HTMLAnchorElement {
 }
 
 function buildPagePane(): PagePane {
-  const built: PagePane = { siteLink: siteLink(), frame: document.createElement("iframe") };
+  const built: PagePane = { siteLink: siteLink(), frame: document.createElement("iframe"), siteListens: false, searchWanted: false };
   built.frame.title = COPY.frameTitle;
   addStyles(STYLES);
-  window.addEventListener("message", closeWhenSiteAsks);
+  window.addEventListener("message", onSiteMessage);
   return built;
 }
 
@@ -59,6 +87,20 @@ export function openPage(path: string): void {
   pagePane ??= buildPagePane();
   const address = `${SITE_URL}/${path}`;
   pagePane.siteLink.href = address;
+  pagePane.searchWanted = false;
+  // The search box stays open in the frame when the window is closed with the mouse
+  postToSite(pagePane.frame, CLOSE_SEARCH_MESSAGE);
   showInFrame(pagePane.frame, address);
   openModal(pagePane.frame, pagePane.siteLink, COPY.frameTitle);
+}
+
+/** Opens the site's search over the page the frame last showed, or over the site's first page */
+export function openSearch(): void {
+  pagePane ??= buildPagePane();
+  if (!pagePane.frame.src) {
+    pagePane.siteLink.href = `${SITE_URL}/${HOME}`;
+    showInFrame(pagePane.frame, pagePane.siteLink.href);
+  }
+  openModal(pagePane.frame, pagePane.siteLink, COPY.frameTitle);
+  showSearch(pagePane);
 }
