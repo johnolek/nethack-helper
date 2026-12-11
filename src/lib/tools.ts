@@ -77,7 +77,7 @@ export const TOOLS: Tool[] = [
     glyph: "+",
     color: "magenta",
     summary: "Enter your Intelligence and experience level. It shows the chance an uncursed spellbook of each level backfires.",
-    path: "identify/spellbook/can-i-read-it",
+    path: "identify/spellbook/before-you-use-it",
     keywords: ["backfire"],
   },
   SOKOBAN_TRAINER,
