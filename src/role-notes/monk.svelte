@@ -46,11 +46,8 @@
 <h2>Monsters with passive attacks</h2>
 <ul>
 <li>These monsters respond to melee attacks and kicks.</li>
-<li>Paralysis, cold, fire and stunning:
-<ul>
-<li>Happen 2 times in 3.</li>
-<li>Need the monster alive and not cancelled.</li>
-</ul></li>
+<li>Paralysis, cold, fire and stunning happen 2 times in 3.</li>
+<li>They need the monster alive and not cancelled.</li>
 </ul>
 <div class="table-wrap">
 <table>

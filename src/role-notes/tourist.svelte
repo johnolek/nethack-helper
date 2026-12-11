@@ -6,9 +6,8 @@
 <h3>Tourist below experience level 15</h3>
 <ul>
 <li>Shopkeepers charge a third more.</li>
-<li>Shopkeepers buying offer a third of an item's base price instead of half.</li>
-<li>Same prices for anyone whose shirt shows with no body armor or cloak over it.</li>
-<li>Same prices for anyone wearing a dunce cap.</li>
+<li>A shopkeeper who buys from you offers a third of an item's base price instead of half.</li>
+<li>Anyone wearing a dunce cap, or a shirt with no body armor or cloak over it, gets the same prices.</li>
 <li>See <a href="#/identify/price">Identify by price</a>.</li>
 </ul>
 <p class="src">src/shk.c get_cost() · src/shk.c set_cost()</p>

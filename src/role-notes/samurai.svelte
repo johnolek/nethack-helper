@@ -14,7 +14,7 @@
 <ul>
 <li>A Samurai gets +1 to-hit with any bow and +2 with a yumi.</li>
 <li>Ya fired from a yumi do 1 more damage.</li>
-<li>A volley of ya from a yumi can hold 1 more.</li>
+<li>A Samurai's volley maximum with ya fired from a yumi is 1 higher.</li>
 <li>Bare-handed hits use martial arts.</li>
 <li>Bare-handed base damage: 1d4.</li>
 </ul>
@@ -22,13 +22,23 @@
 
 <h2>Japanese names</h2>
 <ul>
-<li>A Samurai sees 13 items under Japanese names, including:
+<li>A Samurai sees 13 items under Japanese names.</li>
+<li>The ones that are not magical start identified.</li>
+</ul>
+<h3>The 13 names</h3>
 <ul>
 <li>Short sword: wakizashi.</li>
-<li>Food ration: gunyoki.</li>
-<li>Lock pick: osaku.</li>
+<li>Broadsword: ninja-to.</li>
+<li>Flail: nunchaku.</li>
+<li>Glaive: naginata.</li>
+<li>Knife: shito.</li>
+<li>Plate mail: tanko.</li>
 <li>Helmet: kabuto.</li>
-</ul></li>
-<li>The ones that are not magical start identified.</li>
+<li>Leather gloves: yugake.</li>
+<li>Lock pick: osaku.</li>
+<li>Wooden harp: koto.</li>
+<li>Magic harp: magic koto.</li>
+<li>Food ration: gunyoki.</li>
+<li>Potion of booze: sake.</li>
 </ul>
 <p class="src">src/objnam.c Japanese_items[] · src/u_init.c switch to Japanese names</p>

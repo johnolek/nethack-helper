@@ -13,13 +13,13 @@
 <li>Firing or throwing from a stack sends a volley.</li>
 <li>Volley size: rolled from 1 up to a maximum.</li>
 <li>Skill raises the maximum.</li>
-<li>Ranger: maximum 1 higher with every missile except daggers.</li>
-<li>Maximum 1 higher by race:
+<li>A Ranger's volley maximum with every missile except daggers is 1 higher.</li>
+</ul>
+<h3>Races whose volley maximum is 1 higher</h3>
 <ul>
 <li>Elves: elven arrows from an elven bow.</li>
 <li>Orcs: orcish arrows from an orcish bow.</li>
 <li>Gnomes: crossbow bolts.</li>
-</ul></li>
 </ul>
 <p class="src">src/dothrow.c throw_obj() · src/dothrow.c multishot_class_bonus()</p>
 

@@ -13,7 +13,7 @@
 <li>Firing or throwing from a stack sends a volley.</li>
 <li>Volley size: rolled from 1 up to a maximum.</li>
 <li>Skill raises the maximum.</li>
-<li>Caveman: maximum 1 higher with sling ammunition and with spears.</li>
+<li>A Caveman's volley maximum with sling ammunition and with spears is 1 higher.</li>
 </ul>
 <p class="src">src/dothrow.c throw_obj() · src/dothrow.c multishot_class_bonus()</p>
 

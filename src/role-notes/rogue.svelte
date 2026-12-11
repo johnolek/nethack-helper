@@ -14,15 +14,22 @@
 
 <h2>Locks, traps and shops</h2>
 <ul>
-<li>Rogues have better odds of disarming traps and trapped boxes and doors.</li>
 <li>Robbing a shop does not change a Rogue's alignment record.</li>
 </ul>
-<h3>Lock pick, percent of turns that open the lock</h3>
+<h3>Disarming traps</h3>
 <ul>
-<li>Door, Rogue: 3 × Dexterity + 30.</li>
-<li>Door, other roles: 3 × Dexterity.</li>
-<li>Box, Rogue: 4 × Dexterity + 25.</li>
-<li>Box, other roles: 4 × Dexterity.</li>
-<li>Credit cards get a bonus of 20.</li>
+<li>Disarming a trap on the floor succeeds 1 time in 3 for most roles.</li>
+<li>A Rogue first rolls a number from 0 to 59. A number below your experience level makes the chance 1 in 2.</li>
+<li>A trapped box is disarmed when a roll from 1 to 75 + half the level's difficulty is no higher than Dexterity + experience level.</li>
+<li>A Rogue's Dexterity + experience level counts double in that roll.</li>
+<li>A trapped door uses the same roll against 15 + experience level, or 15 + 3 × experience level for a Rogue.</li>
 </ul>
-<p class="src">src/lock.c pick_lock() · src/trap.c untrap_prob() · src/trap.c disarm_box() · src/shk.c rob_shop()</p>
+<h3>Chance each turn that a lock pick opens the lock</h3>
+<ul>
+<li>Door, Rogue: (3 × Dexterity + 30)%.</li>
+<li>Door, other roles: (3 × Dexterity)%.</li>
+<li>Box, Rogue: (4 × Dexterity + 25)%.</li>
+<li>Box, other roles: (4 × Dexterity)%.</li>
+<li>A credit card in place of the lock pick: (2 × Dexterity)% on a door and (Dexterity)% on a box, plus 20 for a Rogue.</li>
+</ul>
+<p class="src">src/lock.c pick_lock() · src/lock.c picklock() · src/trap.c untrap_prob() · src/trap.c disarm_box() · src/trap.c untrap() · src/shk.c rob_shop()</p>
