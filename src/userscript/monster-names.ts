@@ -2,7 +2,6 @@
 import { openPage } from "./page-modal";
 import { ADDED, addStyles, gameTexts, namesApi, watchPage, type NamesApi } from "./shared";
 
-
 const HIGHLIGHT = `${ADDED}-monster`;
 const OVER_NAME = `${ADDED}-over-name`;
 
