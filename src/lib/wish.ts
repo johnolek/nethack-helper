@@ -190,8 +190,9 @@ function itemNote(item: Item): WishNote | null {
   return null;
 }
 
-function timesWord(count: number): string {
-  return count === 1 ? "time" : "times";
+/** "60%" for 3 chances in 5 */
+function percentOf(chances: number, rolls: number): string {
+  return `${Math.round((100 * chances) / rolls)}%`;
 }
 
 function quantityNote(wish: Wish): WishNote | null {
@@ -202,7 +203,7 @@ function quantityNote(wish: Wish): WishNote | null {
   if (!takesQuantity(wish.item)) {
     return { part, outcome: "ignored", text: `${capitalize(name)} does not stack. The number is left out.` };
   }
-  const usualCount = "you get as many as the game makes of that item by itself.";
+  const usualCount = "you get the number the game makes when it creates that item at random.";
   const most = mostAlwaysGiven(wish.item);
   if (most && quantity <= most) return { part, outcome: "granted", text: `Up to ${most} are given every time.` };
   if (most) return { part, outcome: "capped", text: `A count above ${most} is never given. ${capitalize(usualCount)}` };
@@ -217,12 +218,12 @@ function quantityNote(wish: Wish): WishNote | null {
   return {
     part,
     outcome: "rolled",
-    text: `The game rolls 1 to ${QUANTITY_DIE} and gives ${quantity} when the roll is higher. That happens ${chances} ${timesWord(chances)} in ${QUANTITY_DIE}. Otherwise ${usualCount}`,
+    text: `The game rolls 1 to ${QUANTITY_DIE} and gives ${quantity} when the roll is higher. That happens ${percentOf(chances, QUANTITY_DIE)} of the time. Otherwise ${usualCount}`,
   };
 }
 
 /** Out of 1, how often the count asked for is given */
-function quantityOdds(wish: Wish): number {
+function quantityChance(wish: Wish): number {
   const quantity = wish.quantity;
   if (quantity <= 1 || !takesQuantity(wish.item)) return 1;
   const most = mostAlwaysGiven(wish.item);
@@ -231,8 +232,8 @@ function quantityOdds(wish: Wish): number {
   return (QUANTITY_DIE - quantity) / QUANTITY_DIE;
 }
 
-/** Out of 1, how often the enchantment asked for survives the roll. An item whose own roll was already that high is not counted. */
-function enchantmentOdds(wish: Wish): number {
+/** Out of 1, how often the enchantment asked for survives the roll. An item the game made that high is not counted. */
+function enchantmentChance(wish: Wish): number {
   const enchantment = wish.enchantment;
   if (enchantment === null || enchantment <= 1 || !takesEnchantment(wish.item)) return 1;
   if (enchantment > ENCHANTMENT_DIE) return 0;
@@ -245,7 +246,7 @@ function refusedRolls(artifactsExisting: number): number {
 }
 
 /** Out of 1, how often a wish for an artifact is not refused */
-function artifactOdds(wish: Wish): number {
+function artifactChance(wish: Wish): number {
   if (!wish.artifact) return 1;
   const rolls = wish.artifactsExisting + 1;
   const refused = refusedRolls(wish.artifactsExisting);
@@ -253,16 +254,16 @@ function artifactOdds(wish: Wish): number {
 }
 
 /** The percent of the time the wish comes out as typed, with Luck 0 or more */
-export function wishOdds(wish: Wish): number {
-  const odds = quantityOdds(wish) * enchantmentOdds(wish) * artifactOdds(wish);
-  return Math.round(100 * odds);
+export function wishChance(wish: Wish): number {
+  const chance = quantityChance(wish) * enchantmentChance(wish) * artifactChance(wish);
+  return Math.round(100 * chance);
 }
 
 // touch_artifact() in src/artifact.c. It also blasts a hero with negative alignment or in a form the artifact is a bane of.
 function touchText(artifact: Artifact): string | null {
   const alignment = artifact.alignment;
   if (!alignment || !hasArtifactFlag(artifact, "restr")) return null;
-  if (!hasArtifactFlag(artifact, "intel")) return `A hero who is not ${alignment} is blasted 1 time in 4 when picking it up.`;
+  if (!hasArtifactFlag(artifact, "intel")) return `A hero who is not ${alignment} is blasted 25% of the time when picking it up.`;
   const role = artifactRole(artifact);
   if (!role) return `A hero who is not ${alignment} is blasted when picking it up.`;
   return `Any role but ${role.name} is blasted when picking it up. A hero who is also not ${alignment} cannot pick it up.`;
@@ -280,10 +281,9 @@ function artifactNote(wish: Wish): WishNote | null {
   const existing = wish.artifactsExisting;
   const rolls = existing + 1;
   const refused = refusedRolls(existing);
-  const times = timesWord(refused);
   const sentences = [
     `The game rolls 0 to ${existing}, the number of artifacts already made, and refuses the wish when the roll is above 1.`,
-    `That happens ${refused} ${times} in ${rolls}.`,
+    `That happens ${percentOf(refused, rolls)} of the time.`,
     questText(artifact),
     `When ${nameInSentence(artifact)} is already in the game, the wish gives an ordinary ${fullName(wish.item)}.`,
     touchText(artifact),
@@ -340,7 +340,7 @@ function enchantmentNote(wish: Wish): WishNote | null {
     };
   }
   if (enchantment === 1) return { part, outcome: "granted", text: "Given every time." };
-  const ownRoll = `An item whose own roll was ${part} or more keeps ${part}.`;
+  const ownRoll = `An item the game made at ${part} or more stays ${part}.`;
   if (enchantment > ENCHANTMENT_DIE) {
     return {
       part,
@@ -349,7 +349,7 @@ function enchantmentNote(wish: Wish): WishNote | null {
     };
   }
   const chances = ENCHANTMENT_DIE + 1 - enchantment;
-  const rolled = `The game rolls 1 to ${ENCHANTMENT_DIE} and gives ${part} when the roll is ${enchantment} or more. That happens ${chances} ${timesWord(chances)} in ${ENCHANTMENT_DIE}. A lower roll gives +0. ${ownRoll}`;
+  const rolled = `The game rolls 1 to ${ENCHANTMENT_DIE} and gives ${part} when the roll is ${enchantment} or more. That happens ${percentOf(chances, ENCHANTMENT_DIE)} of the time. A lower roll gives +0. ${ownRoll}`;
   if (enchantment === 2) return { part, outcome: "rolled", text: rolled };
   return { part, outcome: "rolled", text: `${rolled} With negative Luck a granted ${part} becomes -${enchantment}.` };
 }
@@ -365,7 +365,7 @@ function chargesNote(item: Item): WishNote | null {
     return {
       part: "charges",
       outcome: "capped",
-      text: "It comes with no charges: (1:-1) 9 times in 10, (1:0) otherwise. It counts as recharged once. A wand of wishing explodes when it is recharged a second time.",
+      text: "It comes with no charges. It is (1:-1) 90% of the time and (1:0) otherwise. It counts as recharged once. A wand of wishing explodes when it is recharged a second time.",
     };
   }
   const charges = item.class === "wand" ? wandCharges(item) : TOOL_CHARGES[item.id];

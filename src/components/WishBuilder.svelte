@@ -4,7 +4,7 @@
   import { fullName, isListedItem, OBJECTS, type Item } from "../lib/objects";
   import { WISH_PRESET_GROUPS, type WishPreset } from "../data/wish-presets";
   import { capitalize } from "../lib/text";
-  import { erosionMatters, isPoisonable, proofWord, takesEnchantment, takesQuantity, wishNotes, wishOdds, wishText, type Buc, type Wish } from "../lib/wish";
+  import { erosionMatters, isPoisonable, proofWord, takesEnchantment, takesQuantity, wishChance, wishNotes, wishText, type Buc, type Wish } from "../lib/wish";
   import MultiSelect, { type Option } from "./MultiSelect.svelte";
   import Sources from "./Sources.svelte";
 
@@ -119,7 +119,7 @@
           <label>How many<input type="number" min="1" style="width:4.5rem" aria-label="How many" bind:value={quantity} /></label>
         {/if}
         <select aria-label="Blessed, uncursed or cursed" bind:value={buc}>
-          <option value="">Blessed or cursed: not asked</option>
+          <option value="">Blessed or cursed: leave out</option>
           <option value="blessed">Blessed</option>
           <option value="uncursed">Uncursed</option>
           <option value="cursed">Cursed</option>
@@ -141,7 +141,7 @@
     <div class="out">
       {#if wish}
         <p><code class="wish-text">{wishText(wish)}</code></p>
-        <p>Comes out as typed {wishOdds(wish)}% of the time with Luck 0 or more.</p>
+        <p>Comes out as typed {wishChance(wish)}% of the time with Luck 0 or more.</p>
         {#if preset && presetShown}<p class="mute">{preset.gives}</p>{/if}
         <ul class="wish-notes">
           {#each wishNotes(wish) as note}

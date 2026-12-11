@@ -40,11 +40,11 @@ export const WISH_PRESET_GROUPS: WishPresetGroup[] = [
     presets: [
       armor("GRAY_DRAGON_SCALE_MAIL", "Magic resistance."),
       armor("SILVER_DRAGON_SCALE_MAIL", "Reflection."),
-      armor("SPEED_BOOTS", "Very fast speed."),
+      armor("SPEED_BOOTS", "Very fast while worn."),
       armor("GAUNTLETS_OF_POWER", "Strength 25."),
       armor("HELM_OF_BRILLIANCE", "Raises Intelligence and Wisdom by its enchantment."),
       single("AMULET_OF_LIFE_SAVING", "blessed", "Saves you from one death."),
-      single("BAG_OF_HOLDING", "blessed", "Holds items at a fraction of their weight."),
+      single("BAG_OF_HOLDING", "blessed", "Holds items at a quarter of their weight."),
       single("MAGIC_MARKER", "blessed", "Writes scrolls and spellbooks."),
       { itemId: "SCR_CHARGING", quantity: 2, buc: "blessed", enchantment: null, proofed: false, greased: false, gives: "Recharges a wand of wishing once." },
     ],

@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { artifactByName, baseItem } from "./artifacts";
 import { isListedItem, OBJECTS, type Item } from "./objects";
 import { WISH_PRESET_GROUPS } from "../data/wish-presets";
-import { wishNotes, wishOdds, wishText, type Wish } from "./wish";
+import { wishChance, wishNotes, wishText, type Wish } from "./wish";
 
 function item(id: string): Item {
   return OBJECTS.filter(isListedItem).find((listed) => listed.id === id)!;
@@ -48,13 +48,13 @@ test("a count of 6 or more of an item with no exemption is capped", () => {
 test("a count of 3 is given when a d6 rolls above it", () => {
   const notes = wishNotes({ ...plainWish("SCR_CHARGING"), quantity: 3 });
   expect(notes[0].outcome).toBe("rolled");
-  expect(notes[0].text).toContain("That happens 3 times in 6.");
+  expect(notes[0].text).toContain("That happens 50% of the time.");
 });
 
 test("+3 is given when a d5 rolls 3 or more", () => {
   const notes = wishNotes({ ...plainWish("LONG_SWORD"), enchantment: 3 });
   expect(notes[0].outcome).toBe("rolled");
-  expect(notes[0].text).toContain("That happens 3 times in 5.");
+  expect(notes[0].text).toContain("That happens 60% of the time.");
 });
 
 test("+6 is capped", () => {
@@ -97,19 +97,19 @@ test("a wand of wishing comes with no charges", () => {
 });
 
 test("a +2 wish comes out as typed 80% of the time and a +3 wish 60%", () => {
-  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 2 })).toBe(80);
-  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 3 })).toBe(60);
-  expect(wishOdds({ ...plainWish("LONG_SWORD"), enchantment: 6 })).toBe(0);
+  expect(wishChance({ ...plainWish("LONG_SWORD"), enchantment: 2 })).toBe(80);
+  expect(wishChance({ ...plainWish("LONG_SWORD"), enchantment: 3 })).toBe(60);
+  expect(wishChance({ ...plainWish("LONG_SWORD"), enchantment: 6 })).toBe(0);
 });
 
 test("the count and the enchantment are rolled separately", () => {
-  expect(wishOdds({ ...plainWish("SCR_CHARGING"), quantity: 2 })).toBe(67);
-  expect(wishOdds({ ...plainWish("DAGGER"), quantity: 2, enchantment: 2 })).toBe(53);
-  expect(wishOdds({ ...plainWish("ARROW"), quantity: 20 })).toBe(100);
+  expect(wishChance({ ...plainWish("SCR_CHARGING"), quantity: 2 })).toBe(67);
+  expect(wishChance({ ...plainWish("DAGGER"), quantity: 2, enchantment: 2 })).toBe(53);
+  expect(wishChance({ ...plainWish("ARROW"), quantity: 20 })).toBe(100);
 });
 
 test("a wish with nothing rolled always comes out as typed", () => {
-  expect(wishOdds({ ...plainWish("BAG_OF_HOLDING"), buc: "blessed", greased: true })).toBe(100);
+  expect(wishChance({ ...plainWish("BAG_OF_HOLDING"), buc: "blessed", greased: true })).toBe(100);
 });
 
 test("every preset names an item in the data", () => {
@@ -128,28 +128,28 @@ test("an artifact's name is typed without its The", () => {
 });
 
 test("a wish for an artifact is never refused while the game would hold 2 or fewer", () => {
-  expect(wishOdds(artifactWish("Magicbane", 0))).toBe(100);
-  expect(wishOdds(artifactWish("Magicbane", 1))).toBe(100);
+  expect(wishChance(artifactWish("Magicbane", 0))).toBe(100);
+  expect(wishChance(artifactWish("Magicbane", 1))).toBe(100);
   const notes = wishNotes(artifactWish("Magicbane", 1));
   expect(notes[0].part).toBe("Magicbane");
   expect(notes[0].outcome).toBe("granted");
   expect(notes[0].text).toContain("The game rolls 0 to 1, the number of artifacts already made");
-  expect(notes[0].text).toContain("That happens 0 times in 2.");
+  expect(notes[0].text).toContain("That happens 0% of the time.");
 });
 
-test("a wish for an artifact is refused 1 time in 3 with 2 already made and 3 times in 5 with 4", () => {
-  expect(wishOdds(artifactWish("Magicbane", 2))).toBe(67);
-  expect(wishOdds(artifactWish("Magicbane", 4))).toBe(40);
+test("a wish for an artifact is refused 33% of the time with 2 already made and 60% with 4", () => {
+  expect(wishChance(artifactWish("Magicbane", 2))).toBe(67);
+  expect(wishChance(artifactWish("Magicbane", 4))).toBe(40);
   const withTwo = wishNotes(artifactWish("Magicbane", 2));
   expect(withTwo[0].outcome).toBe("rolled");
-  expect(withTwo[0].text).toContain("That happens 1 time in 3.");
+  expect(withTwo[0].text).toContain("That happens 33% of the time.");
   const withFour = wishNotes(artifactWish("Magicbane", 4));
-  expect(withFour[0].text).toContain("That happens 3 times in 5.");
+  expect(withFour[0].text).toContain("That happens 60% of the time.");
 });
 
 test("the artifact and the enchantment are rolled separately", () => {
-  expect(wishOdds({ ...artifactWish("Magicbane", 2), enchantment: 2 })).toBe(53);
-  expect(wishOdds({ ...artifactWish("Magicbane", 1), enchantment: 3 })).toBe(60);
+  expect(wishChance({ ...artifactWish("Magicbane", 2), enchantment: 2 })).toBe(53);
+  expect(wishChance({ ...artifactWish("Magicbane", 1), enchantment: 3 })).toBe(60);
 });
 
 test("an artifact's note says what the wish gives when the artifact already exists", () => {
@@ -165,7 +165,7 @@ test("a quest artifact's note names its role and the refusal of that role's wish
 });
 
 test("an artifact's note says who is blasted when picking it up", () => {
-  expect(wishNotes(artifactWish("Grayswandir", 0))[0].text).toContain("A hero who is not lawful is blasted 1 time in 4 when picking it up.");
+  expect(wishNotes(artifactWish("Grayswandir", 0))[0].text).toContain("A hero who is not lawful is blasted 25% of the time when picking it up.");
   expect(wishNotes(artifactWish("Stormbringer", 0))[0].text).toContain("A hero who is not chaotic is blasted when picking it up.");
   expect(wishNotes(artifactWish("Excalibur", 0))[0].text).toContain("Any role but Knight is blasted when picking it up.");
   expect(wishNotes(artifactWish("Frost Brand", 0))[0].text).not.toContain("blasted");
