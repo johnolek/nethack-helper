@@ -1,6 +1,6 @@
 // Reads the game's discoveries list (the \ command) and works out what each unidentified line can still be
 import { itemsOf, OBJECTS, type GameObject, type Item } from "./objects";
-import { buyPrice, sellPrice } from "./shop-prices";
+import { buyPrice, CHARISMA_BANDS, sellPrice } from "./shop-prices";
 
 const HEADINGS = [
   "Weapons",
@@ -241,9 +241,9 @@ export interface Candidates {
   leftOut: LeftOut | null;
 }
 
-function narrowByPrice(candidates: Candidates, terms: PriceTerms): void {
+function narrowByPrice(candidates: Candidates, bands: PriceTerms[]): void {
   for (const attempt of ATTEMPTS) {
-    const fitting = candidates.types.filter((item) => fits(item, candidates.line, terms, attempt.used));
+    const fitting = candidates.types.filter((item) => bands.some((terms) => fits(item, candidates.line, terms, attempt.used)));
     if (!fitting.length) continue;
     candidates.types = fitting;
     candidates.leftOut = attempt.leftOut;
@@ -268,16 +268,34 @@ function narrowByEachOther(all: Candidates[]): void {
   }
 }
 
+function everyBand(sucker: boolean): PriceTerms[] {
+  return CHARISMA_BANDS.map((band) => ({ cha: band.value, sucker }));
+}
+
+/** The identified lines whose buy price depends on Charisma alone */
+function charismaEvidence(known: DiscoveryLine[]): DiscoveryLine[] {
+  return known.filter((line) => line.buy && chaAloneSetsBuyPrice(line.known!));
+}
+
+/** One set of terms for each Charisma band that fits every line's buy price */
+export function fittingTerms(evidence: DiscoveryLine[], sucker: boolean): PriceTerms[] {
+  return everyBand(sucker).filter((terms) => evidence.every((line) => fits(line.known!, line, terms, { buy: true })));
+}
+
 export interface Reading {
   /** The unidentified lines that have a price and more than one type behind their look */
   candidates: Candidates[];
   known: DiscoveryLine[];
-  /** Identified lines whose prices do not fit the Charisma given */
+  /** The identified lines the Charisma was worked out from */
+  evidence: DiscoveryLine[];
+  /** The Charisma bands that fit the evidence. Every band when there is no evidence. */
+  fitting: PriceTerms[];
+  /** The evidence, when no Charisma band fits all of it */
   misfits: DiscoveryLine[];
   unread: DiscoveryLine[];
 }
 
-export function readDiscoveries(text: string, terms: PriceTerms): Reading {
+export function readDiscoveries(text: string, sucker: boolean): Reading {
   const lines = text
     .split("\n")
     .map(readLine)
@@ -287,14 +305,24 @@ export function readDiscoveries(text: string, terms: PriceTerms): Reading {
   const all: Candidates[] = lines
     .filter((line) => line.looks)
     .map((line) => ({ line, types: typesBehind(line.looks!).filter((item) => !knownTypes.includes(item)), leftOut: null }));
-  for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, terms);
+  const evidence = charismaEvidence(known);
+  const fitting = fittingTerms(evidence, sucker);
+  const bands = fitting.length ? fitting : everyBand(sucker);
+  for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, bands);
   narrowByEachOther(all);
   return {
     candidates: all.filter(({ line }) => (line.buy || line.sell) && typesBehind(line.looks!).length > 1),
     known,
-    misfits: known.filter((line) => chaAloneSetsBuyPrice(line.known!) && !fits(line.known!, line, terms, { buy: true })),
+    evidence,
+    fitting,
+    misfits: fitting.length ? [] : evidence,
     unread: lines.filter((line) => !line.known && !line.looks),
   };
+}
+
+/** "scroll of identify {buy 20}" */
+export function lineWithQuote(line: DiscoveryLine): string {
+  return `${line.text} {${quoteText(line)}}`;
 }
 
 /** "buy 100-133 sell 50" */

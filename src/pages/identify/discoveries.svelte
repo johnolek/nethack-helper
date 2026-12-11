@@ -22,7 +22,9 @@
 <h2>How a line is narrowed</h2>
 <ul>
 <li>A type the list shows as identified is ruled out for every other line.</li>
-<li>Each price has to fit the type at the Charisma chosen above. Armor is also tried at +1 to +3.</li>
+<li>Charisma is worked out from the buy prices of the identified potions, scrolls, rings, wands, spellbooks and amulets in the list.</li>
+<li>Each price has to fit the type at that Charisma. Armor is also tried at +1 to +3.</li>
+<li>When more than one Charisma fits, a type stays if its prices fit at any of them.</li>
 <li>A line with one answer left rules that answer out for the others.</li>
 <li>Sell prices say nothing about a gem. See <a href="#/identify/gem">Gems</a>.</li>
 <li>Good, neutral and bad say what using the item does to you while you do not know what it is, if it is uncursed. An item that is not magical is neutral.</li>

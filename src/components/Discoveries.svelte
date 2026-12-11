@@ -4,12 +4,13 @@
 </script>
 
 <script lang="ts">
-  import { leanOf, quoteText, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut } from "../lib/discoveries";
+  import { leanOf, lineWithQuote, quoteText, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut } from "../lib/discoveries";
   import { itemHref, itemNoteText } from "../lib/objects";
-  import { priceTerms } from "../lib/price-settings.svelte";
+  import { priceSettings } from "../lib/price-settings.svelte";
+  import { charismaBandText } from "../lib/shop-prices";
   import { percent } from "../lib/text";
-  import PriceSettingsFields from "./PriceSettingsFields.svelte";
   import Sources from "./Sources.svelte";
+  import SuckerField from "./SuckerField.svelte";
 
   const LEANS: { lean: Lean; title: string }[] = [
     { lean: "good", title: "Good" },
@@ -22,7 +23,7 @@
     nothing: "These prices fit none of these, so they were left out.",
   };
 
-  const reading = $derived(pasted.trim() ? readDiscoveries(pasted, priceTerms()) : null);
+  const reading = $derived(pasted.trim() ? readDiscoveries(pasted, priceSettings.sucker) : null);
 </script>
 
 {#snippet leanGroup(candidates: Candidates, lean: Lean, title: string)}
@@ -46,13 +47,21 @@
   <div class="panel calc">
     <h3 class="no-id">What have you discovered?</h3>
     <textarea class="paste" rows="10" spellcheck="false" aria-label="Discoveries list" placeholder="Paste the list from \ here" bind:value={pasted}></textarea>
-    <div class="row"><PriceSettingsFields /></div>
+    <div class="row"><SuckerField /></div>
     <div class="out">
       {#if reading && !reading.candidates.length && !reading.known.length}
         <p>No line here looks like a discovery.</p>
       {:else if reading}
-        {#if reading.misfits.length}
-          <p>These identified items have prices that do not fit this Charisma: {reading.misfits.map((line) => `${line.text} {${quoteText(line)}}`).join(", ")}.</p>
+        {@const evidence = reading.evidence.map(lineWithQuote).join(", ")}
+        {@const bands = reading.fitting.map((terms) => charismaBandText(terms.cha)).join(", ")}
+        {#if !reading.evidence.length}
+          <p>No identified potion, scroll, ring, wand, spellbook or amulet here has a buy price. Every Charisma was tried.</p>
+        {:else if reading.misfits.length}
+          <p>No Charisma fits all of these identified items: {evidence}. Every Charisma was tried.</p>
+        {:else if reading.fitting.length === 1}
+          <p>{bands}, worked out from {evidence}.</p>
+        {:else}
+          <p>More than one Charisma fits {evidence}: {bands}. Each was tried.</p>
         {/if}
         {#if reading.candidates.length}
           <div class="table-wrap">

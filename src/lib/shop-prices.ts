@@ -85,3 +85,10 @@ export function charismaBand(cha: number): number {
   if (cha === 18) return 18;
   return 19;
 }
+
+/** "Charisma 6 to 7" for the band with this value */
+export function charismaBandText(value: number): string {
+  const band = CHARISMA_BANDS.find((candidate) => candidate.value === value)!;
+  const range = band.range.replace("–", " to ");
+  return `Charisma ${range}`;
+}
