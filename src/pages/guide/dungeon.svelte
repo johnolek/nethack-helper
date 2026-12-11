@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import DungeonOverview from "../../components/DungeonOverview.svelte";
   import FilterTable from "../../components/FilterTable.svelte";
   import GuidePage from "../../components/GuidePage.svelte";
   import Tile from "../../components/Tile.svelte";
@@ -12,6 +13,7 @@
 
 <GuidePage {title} glyph="&gt;" color="white">
 <h2>Top to bottom</h2>
+<DungeonOverview />
 <ul>
 <li><strong>Dungeons of Doom:</strong> the main stack, 25 to 29 levels deep.</li>
 <li><strong>Gnomish Mines</strong> (entrance on level 2, 3 or 4): a side branch of open caves. See <a href="#/guide/special-levels/the-gnomish-mines">The Gnomish Mines</a>.</li>

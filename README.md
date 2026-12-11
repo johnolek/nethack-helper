@@ -48,15 +48,16 @@ npm run build    # the published site, in dist/
         item-notes.ts       hand-written item notes and the lines items print
         monster-notes.ts    hand-written monster notes (what it does, its corpse)
         level-notes.ts      the marks and legends of the special level maps
+        dungeon-places.ts   the labels and links of the dungeon picture
         option-notes.ts     the order of the Options page, and the values each option takes
         unlinked-names.ts   names that are also everyday words, which never become links
         starting-kit-extras.ts
                             the chance of each thing a role may start with beyond its kit
         generated/          GENERATED JSON: objects, monsters, roles, options, encyclopedia
-                            text, level maps, and the line behind each Sources link
+                            text, level maps, dungeons, and the line behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
     scripts/                the data tools, run with node
-      build-data.ts         regenerates the item, monster, role, encyclopedia and level map data
+      build-data.ts         regenerates the item, monster, role, encyclopedia, level map and dungeon data
       build-sources.ts      checks every Sources line and writes data/generated/source-links.json
       source-files.ts       what the two share
     nethack-git/            NetHack source (NetHack-5.0 branch), used as the reference

@@ -325,6 +325,8 @@
 "src/dungeon.c Can_dig_down()":1684,
 "src/dungeon.c dooverview()":3329,
 "src/dungeon.c earth_sense()":1583,
+"src/dungeon.c init_dungeon_set_depth()":984,
+"src/dungeon.c level_range()":399,
 "src/eat.c CANNIBAL_ALLOWED":51,
 "src/eat.c adj_victual_nutrition()":338,
 "src/eat.c choke()":245,

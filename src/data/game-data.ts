@@ -174,3 +174,38 @@ export interface GameOption {
   /** The first paragraph of the Guidebook's entry */
   guidebook?: string;
 }
+
+/** Where dat/dungeon.lua puts a special level or the entrance to a branch */
+export interface DungeonPlacement {
+  name: string;
+  /** A level of the dungeon counted from the top, or from the bottom when negative. Added to chainedTo's level when that is set. */
+  base: number;
+  /** How many levels in a row it can land on, starting at base. 0 leaves the one level. */
+  range: number;
+  /** The special level of the same dungeon that base counts from */
+  chainedTo: string | null;
+}
+
+export interface DungeonLevel extends DungeonPlacement {
+  /** The percentage of games that have it */
+  chance: number;
+}
+
+export interface DungeonBranch extends DungeonPlacement {
+  /** The way the entrance leads */
+  direction: "up" | "down";
+  portal: boolean;
+}
+
+/** One entry of dat/dungeon.lua */
+export interface Dungeon {
+  name: string;
+  /** The fewest levels it has */
+  base: number;
+  /** How many level counts it can have, starting at base. 0 leaves the one count. */
+  range: number;
+  /** The level a branch into it arrives on: 0 for the top, negative counted from the bottom */
+  entry: number;
+  levels: DungeonLevel[];
+  branches: DungeonBranch[];
+}

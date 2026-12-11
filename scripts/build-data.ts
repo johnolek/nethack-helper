@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Attack, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
+import type { Attack, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
 
@@ -1209,6 +1209,94 @@ function questLevelsJson(nethackDirectory: string, roles: Role[]): string {
   return linePerEntry(entries);
 }
 
+// --------------------------------------------------------------- dungeons --
+
+type LuaValue = string | number | LuaValue[] | LuaFields;
+interface LuaFields {
+  [key: string]: LuaValue;
+}
+
+function luaTokens(lua: string): string[] {
+  return stripLuaComments(lua).match(/"[^"]*"|-?\d+|\w+|[{}=,]/g) ?? [];
+}
+
+/** Takes one value off the front of the tokens: a string, a whole number or a table */
+function readLuaValue(tokens: string[]): LuaValue {
+  const token = required(tokens.shift(), "Lua value");
+  if (token === "{") return readLuaTable(tokens);
+  if (token.startsWith('"')) return token.slice(1, -1);
+  return wholeNumber(token);
+}
+
+/** A table that lists values is an array. One that names them is an object. */
+function readLuaTable(tokens: string[]): LuaValue[] | LuaFields {
+  const items: LuaValue[] = [];
+  const fields: LuaFields = {};
+  while (tokens[0] !== "}") {
+    if (tokens[1] === "=") {
+      const key = required(tokens.shift(), "Lua key");
+      tokens.shift();
+      fields[key] = readLuaValue(tokens);
+    } else {
+      items.push(readLuaValue(tokens));
+    }
+    if (tokens[0] === ",") tokens.shift();
+  }
+  tokens.shift();
+  return items.length ? items : fields;
+}
+
+function luaNumber(fields: LuaFields, key: string, missing: number): number {
+  const value = fields[key] ?? missing;
+  if (typeof value !== "number") throw new Error(`${key} is not a number`);
+  return value;
+}
+
+function luaText(fields: LuaFields, key: string): string | null {
+  const value = fields[key] ?? null;
+  if (value !== null && typeof value !== "string") throw new Error(`${key} is not a string`);
+  return value;
+}
+
+function luaTables(fields: LuaFields, key: string): LuaFields[] {
+  const value = fields[key] ?? [];
+  if (!Array.isArray(value)) throw new Error(`${key} is not a list`);
+  return value as LuaFields[];
+}
+
+function dungeonPlacement(fields: LuaFields): DungeonPlacement {
+  return {
+    name: required(luaText(fields, "name"), "name"),
+    base: luaNumber(fields, "base", 0),
+    range: luaNumber(fields, "range", 0),
+    chainedTo: luaText(fields, "chainlevel"),
+  };
+}
+
+function dungeonLevel(fields: LuaFields): DungeonLevel {
+  return { ...dungeonPlacement(fields), chance: luaNumber(fields, "chance", 100) };
+}
+
+function dungeonBranch(fields: LuaFields): DungeonBranch {
+  const direction = luaText(fields, "direction") === "up" ? "up" : "down";
+  const portal = luaText(fields, "branchtype") === "portal";
+  return { ...dungeonPlacement(fields), direction, portal };
+}
+
+function buildDungeons(nethackDirectory: string): Dungeon[] {
+  const lua = readSourceFile(nethackDirectory, "dat/dungeon.lua");
+  // inside braces the file's assignments read as one table
+  const file = readLuaValue(luaTokens(`{\n${lua}}`)) as LuaFields;
+  return luaTables(file, "dungeon").map((fields) => ({
+    name: required(luaText(fields, "name"), "name"),
+    base: luaNumber(fields, "base", 0),
+    range: luaNumber(fields, "range", 0),
+    entry: luaNumber(fields, "entry", 0),
+    levels: luaTables(fields, "levels").map(dungeonLevel),
+    branches: luaTables(fields, "branches").map(dungeonBranch),
+  }));
+}
+
 // ---------------------------------------------------------------- options --
 
 const OPTION_SET_IN: Record<string, OptionSetIn> = {
@@ -1387,6 +1475,7 @@ writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
 writeGeneratedFile("options.json", recordPerLine(options));
 writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory, roles));
 writeGeneratedFile("quest-levels.json", questLevelsJson(nethackDirectory, roles));
+writeGeneratedFile("dungeons.json", recordPerLine(buildDungeons(nethackDirectory)));
 console.log("source", source);
 console.log("objects", gameObjects.length, JSON.stringify(objectCountByClass(gameObjects)));
 console.log("monsters", monsters.length, "with encyclopedia text", encyclopedia.size);
