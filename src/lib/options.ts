@@ -2,7 +2,9 @@
 import generatedOptions from "../data/generated/options.json";
 import type { GameOption } from "../data/game-data";
 import { OPTION_NOTES, OPTION_TIERS } from "../data/option-notes";
-import type { ChoiceControl, LinesControl, OptionTier, SetControl, SwitchControl, TextControl } from "../data/option-notes";
+import type { ChoiceControl, LinesControl, OptionTier, SetControl, SwitchControl, TextControl, TypedLine } from "../data/option-notes";
+
+export type { TypedLine };
 
 export const GAME_OPTIONS = generatedOptions as GameOption[];
 
@@ -15,12 +17,6 @@ export interface OptionRow {
   control: OptionControl;
   /** A boolean's value when nothing sets it, where the game has one */
   startsOn?: boolean;
-}
-
-/** One typed config line and the choice made in front of it */
-export interface TypedLine {
-  choice: string;
-  text: string;
 }
 
 /** What the reader chose for one option: on or off, one value, the values picked from a set, or typed lines */
@@ -120,4 +116,12 @@ function windowTypeFirst(rows: OptionRow[]): OptionRow[] {
 export function optionLines(settings: OptionSettings): string[] {
   const rows = windowTypeFirst(TIER_ORDER.flatMap((tier) => OPTION_ROWS[tier]));
   return rows.flatMap((row) => configLines(row, settings[row.option.name]));
+}
+
+const KEPT_LINES_HEADING = "# Kept from your config file";
+
+/** The whole config file: the lines for the settings, then the imported lines the page has no control for */
+export function configFileLines(settings: OptionSettings, keptLines: string[]): string[] {
+  const lines = optionLines(settings);
+  return keptLines.length > 0 ? [...lines, KEPT_LINES_HEADING, ...keptLines] : lines;
 }

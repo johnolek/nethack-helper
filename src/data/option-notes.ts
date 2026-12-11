@@ -40,6 +40,19 @@ export interface SwitchControl {
   kind: "switch";
 }
 
+/** One typed config line and the choice made in front of it */
+export interface TypedLine {
+  choice: string;
+  text: string;
+}
+
+/** A kind of config file line other than OPTIONS */
+export interface ConfigStatement {
+  name: string;
+  /** How many letters of the name the game needs to tell it from the others */
+  minLength: number;
+}
+
 /** Any number of config lines, each typed, with an optional choice in front */
 export interface LinesControl {
   kind: "lines";
@@ -47,6 +60,9 @@ export interface LinesControl {
   placeholder: string;
   /** The config line for what was typed and the choice made. Without choices the choice is "". */
   line: (typed: string, choice: string) => string;
+  statement: ConfigStatement;
+  /** What was typed and chosen, from the text after the statement's "=". null when the row cannot hold it. */
+  read: (value: string) => TypedLine | null;
 }
 
 export interface OptionNote {
@@ -111,6 +127,32 @@ const SIDES: OptionValue[] = [
   { value: "left", tip: "Left of the map" },
   { value: "right", tip: "Right of the map" },
 ];
+
+function typedAsWritten(value: string): TypedLine | null {
+  return value ? { choice: "", text: value } : null;
+}
+
+/** A pattern with no < or > in front is one autopickup leaves */
+function autopickupException(value: string): TypedLine | null {
+  const quoted = /^"([<>]?)([^"]+)"$/.exec(value);
+  if (!quoted) return null;
+  return { choice: quoted[1] || ">", text: quoted[2] };
+}
+
+const MESSAGE_TYPES: OptionValue[] = [
+  { value: "hide", tip: "Never shown" },
+  { value: "stop", tip: "Shown, then waits at --More--" },
+  { value: "norep", tip: "Shown once, and not again until another message comes between" },
+  { value: "show", tip: "Shown as usual" },
+];
+
+/** The game takes the start of a type's name for the whole name */
+function messageType(value: string): TypedLine | null {
+  const typed = /^(\S+) "([^"]+)"$/.exec(value);
+  if (!typed) return null;
+  const type = MESSAGE_TYPES.find((messageType) => messageType.value.startsWith(typed[1].toLowerCase()));
+  return type ? { choice: type.value, text: typed[2] } : null;
+}
 
 export const OPTION_NOTES: Record<string, OptionNote> = {
   autopickup: { tip: "Stepping onto an item picks it up. pickup_types limits which kinds. Before 5.0 this started on." },
@@ -548,7 +590,10 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   },
   hilite_status: {
     tip: "Status highlighting rules, one to a line: a field, a threshold and a color or attribute. statushilites turns them on.",
-    control: { kind: "lines", placeholder: "hitpoints/<50%/red&bold", line: (typed) => `OPTIONS=hilite_status:${typed}` },
+    control: { kind: "lines", placeholder: "hitpoints/<50%/red&bold", line: (typed) => `OPTIONS=hilite_status:${typed}`,
+      statement: { name: "HILITE_STATUS", minLength: 6 },
+      read: typedAsWritten,
+    },
   },
   voices: { tip: "Lets the sound library speak lines that monsters say, where the game was built with one that can." },
   news: { tip: "The game shows its news file when it starts, if there is one. The Guidebook says this starts on. The 5.0 source starts it off." },
@@ -622,6 +667,8 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       kind: "lines",
       placeholder: "*arrow",
       line: (typed, choice) => `AUTOPICKUP_EXCEPTION="${choice}${typed}"`,
+      statement: { name: "AUTOPICKUP_EXCEPTION", minLength: 5 },
+      read: autopickupException,
       choices: [
         { value: "<", label: "always", tip: "Autopickup takes an item that matches" },
         { value: ">", label: "never", tip: "Autopickup leaves an item that matches" },
@@ -630,7 +677,10 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
   },
   "menu colors": {
     tip: "Colors for menu lines that match a pattern, used when menucolors is on. Each is a quoted pattern, =, then a color, with & and an attribute if wanted.",
-    control: { kind: "lines", placeholder: '"* cursed *"=red&underline', line: (typed) => `MENUCOLOR=${typed}` },
+    control: { kind: "lines", placeholder: '"* cursed *"=red&underline', line: (typed) => `MENUCOLOR=${typed}`,
+      statement: { name: "MENUCOLOR", minLength: 9 },
+      read: typedAsWritten,
+    },
   },
   "message types": {
     tip: "How the game shows a message that matches a pattern.",
@@ -638,21 +688,24 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       kind: "lines",
       placeholder: "You displaced *.",
       line: (typed, choice) => `MSGTYPE=${choice} "${typed}"`,
-      choices: [
-        { value: "hide", tip: "Never shown" },
-        { value: "stop", tip: "Shown, then waits at --More--" },
-        { value: "norep", tip: "Shown once, and not again until another message comes between" },
-        { value: "show", tip: "Shown as usual" },
-      ],
+      statement: { name: "MSGTYPE", minLength: 7 },
+      read: messageType,
+      choices: MESSAGE_TYPES,
     },
   },
   "bind keys": {
     tip: "A key and the command it runs, with a colon between.",
-    control: { kind: "lines", placeholder: "v:loot", line: (typed) => `BIND=${typed}` },
+    control: { kind: "lines", placeholder: "v:loot", line: (typed) => `BIND=${typed}`,
+      statement: { name: "BINDINGS", minLength: 4 },
+      read: typedAsWritten,
+    },
   },
   autocompletions: {
     tip: "Which extended commands complete as you type after #. Name a command to turn completion on for it, or put ! before the name to turn it off.",
-    control: { kind: "lines", placeholder: "zap,!annotate", line: (typed) => `AUTOCOMPLETE=${typed}` },
+    control: { kind: "lines", placeholder: "zap,!annotate", line: (typed) => `AUTOCOMPLETE=${typed}`,
+      statement: { name: "AUTOCOMPLETE", minLength: 5 },
+      read: typedAsWritten,
+    },
   },
   "status highlight rules": { tip: "The hilite_status lines above, as the game's options menu lists them." },
   "status condition fields": { tip: "Each status condition has an option of its own that starts with cond_, such as cond_blind." },

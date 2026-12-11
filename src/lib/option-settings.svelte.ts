@@ -1,10 +1,20 @@
 import { loadSaved, saveValue } from "./saved";
 import type { OptionSetting, OptionSettings } from "./options";
+import { keptLinesFrom, settingsFrom } from "./read-config";
 
 const KEY = "nethack-helper.options.v1";
+const KEPT_LINES_KEY = "nethack-helper.kept-config-lines.v1";
 
 /** What the reader has set on the Options page. It outlives a visit to another page and a reload. */
 export const optionSettings: OptionSettings = $state(loadSaved<OptionSettings>(KEY, {}));
+
+/** Lines of an imported config file that no control on the page sets. They go back out as they came in. */
+export const keptLines: string[] = $state(loadSaved<string[]>(KEPT_LINES_KEY, []));
+
+function keepLines(lines: string[]): void {
+  keptLines.splice(0, keptLines.length, ...lines);
+  saveValue(KEPT_LINES_KEY, keptLines);
+}
 
 export function setOption(name: string, setting: OptionSetting): void {
   optionSettings[name] = setting;
@@ -19,4 +29,13 @@ export function unsetOption(name: string): void {
 export function unsetEveryOption(): void {
   for (const name of Object.keys(optionSettings)) delete optionSettings[name];
   saveValue(KEY, optionSettings);
+  keepLines([]);
+}
+
+/** Replaces everything set on the page with what a config file says */
+export function importConfig(text: string): void {
+  unsetEveryOption();
+  Object.assign(optionSettings, settingsFrom(text));
+  saveValue(KEY, optionSettings);
+  keepLines(keptLinesFrom(text));
 }

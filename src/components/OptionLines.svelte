@@ -1,12 +1,13 @@
 <script lang="ts">
-  // The config file lines for what is set on the Options page.
+  // The config file lines for what is set on the Options page, and the box that reads a pasted config file.
   // A roomy screen pins them to its bottom edge. A small one keeps them in a drawer that slides in from the right.
   import { IconFileText, IconX } from "@tabler/icons-svelte-runes";
   import { prefersReducedMotion } from "svelte/motion";
   import { MediaQuery } from "svelte/reactivity";
-  import { fly } from "svelte/transition";
-  import { optionSettings, unsetEveryOption } from "../lib/option-settings.svelte";
-  import { optionLines } from "../lib/options";
+  import { tick } from "svelte";
+  import { fade, fly } from "svelte/transition";
+  import { importConfig, keptLines, optionSettings, unsetEveryOption } from "../lib/option-settings.svelte";
+  import { configFileLines } from "../lib/options";
 
   const MIN_ROWS = 2;
   const MAX_ROWS = 6;
@@ -16,12 +17,27 @@
 
   // narrow like a phone held upright, or short like one held sideways
   const smallScreen = new MediaQuery("(max-width: 820px), (max-height: 32rem)");
-  const lines = $derived(optionLines(optionSettings));
+  const lines = $derived(configFileLines(optionSettings, keptLines));
   const text = $derived(lines.join("\n"));
   /** The text last copied, so the button stops saying Copied once the lines change */
   let copiedText = $state<string | null>(null);
   let drawerOpen = $state(false);
   let box = $state<HTMLTextAreaElement>();
+  let importing = $state(false);
+  let pasted = $state("");
+  let pasteBox = $state<HTMLTextAreaElement>();
+
+  async function startImporting(): Promise<void> {
+    pasted = "";
+    importing = true;
+    await tick();
+    pasteBox?.focus();
+  }
+
+  function importPasted(): void {
+    importConfig(pasted);
+    importing = false;
+  }
 
   async function copy(): Promise<void> {
     try {
@@ -35,6 +51,23 @@
 </script>
 
 {#snippet linesBox(rows: number)}
+  {#if importing}
+    <textarea
+      class="paste"
+      spellcheck="false"
+      autocapitalize="off"
+      rows={Math.max(rows, MAX_ROWS)}
+      aria-label="Config file to import"
+      placeholder="Paste your config file here"
+      bind:value={pasted}
+      bind:this={pasteBox}
+      in:fade={{ duration: prefersReducedMotion.current ? 0 : SLIDE_MS }}
+    ></textarea>
+    <div class="buttons">
+      <button type="button" class="btn" disabled={!pasted.trim()} onclick={importPasted}>Set these</button>
+      <button type="button" class="btn" onclick={() => (importing = false)}>Cancel</button>
+    </div>
+  {:else}
   <textarea
     class="paste"
     readonly
@@ -48,8 +81,10 @@
   ></textarea>
   <div class="buttons">
     <button type="button" class="btn" disabled={lines.length === 0} onclick={copy}>{copiedText === text && lines.length > 0 ? "Copied" : "Copy"}</button>
+    <button type="button" class="btn" onclick={startImporting}>Import</button>
     <button type="button" class="btn danger" disabled={lines.length === 0} onclick={unsetEveryOption}>Clear</button>
   </div>
+  {/if}
 {/snippet}
 
 {#if smallScreen.current}
@@ -69,6 +104,7 @@
 <style>
   textarea { min-height: 0; resize: vertical; }
   .buttons { display: flex; gap: 0.5rem; }
+  .buttons button { white-space: nowrap; }
   button:disabled { color: var(--mute); cursor: default; border-color: var(--rule); }
 
   .pinned-lines {

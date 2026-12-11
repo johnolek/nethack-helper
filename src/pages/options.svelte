@@ -16,6 +16,7 @@
 <li>Hover or focus an option's name, or one of its values, to read what it does.</li>
 <li>A green border marks the value the game starts with.</li>
 <li>Reset leaves the option out of the file, and the game uses the value it starts with.</li>
+<li>Import reads a config file you paste and sets the options it names. A line with no option here to set it is kept and written after the others.</li>
 <li>On Unix, Linux and macOS the config file is <code>.nethackrc</code> in your home directory. On Windows it is <code>.nethackrc</code> in <code>%USERPROFILE%\NetHack</code>.</li>
 <li>The game has no ranking of its options. The order here is this site's judgment of how often config files set each one.</li>
 </ul>
