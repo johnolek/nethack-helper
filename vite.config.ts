@@ -69,7 +69,8 @@ function userscript(): Plugin {
   };
 }
 
-const API_ENTRY = "api/discoveries";
+// Each is published under its own name for other sites to import
+const API_ENTRIES = { "api/discoveries": "src/api/discoveries.ts", "api/names": "src/api/names.ts" };
 
 export default defineConfig({
   plugins: [
@@ -109,12 +110,12 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
-      input: { index: "index.html", [API_ENTRY]: "src/api/discoveries.ts" },
+      input: { index: "index.html", ...API_ENTRIES },
       // Vite's site build sets this to false, which drops an entry's exports (resolveRolldownOptions() in its build.ts)
       preserveEntrySignatures: "exports-only",
       output: {
-        // Other sites import the API by this address, so it carries no hash
-        entryFileNames: (chunk) => (chunk.name === API_ENTRY ? "[name].js" : "assets/[name]-[hash].js"),
+        // Other sites import an API module by its address, so it carries no hash
+        entryFileNames: (chunk) => (chunk.name in API_ENTRIES ? "[name].js" : "assets/[name]-[hash].js"),
       },
     },
     // The game's data and every page ship in the one bundle

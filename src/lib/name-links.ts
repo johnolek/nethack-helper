@@ -58,15 +58,24 @@ function escaped(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Finds any of the names. A name ends at a letter, digit or hyphen boundary, and may carry a plural s or es. */
+export function namesPattern(names: string[]): RegExp {
+  const longestFirst = names.toSorted((a, b) => b.length - a.length);
+  const alternatives = longestFirst.map((name) => escaped(name).replaceAll(" ", "\\s+")).join("|");
+  return new RegExp(`(?<![\\w-])(?:${alternatives})(?:e?s)?(?![\\w-])`, "gi");
+}
+
+/** The lower-case names a written name can stand for: itself, and itself without a plural s or es */
+export function singularForms(written: string): string[] {
+  const lower = oneLine(written).toLowerCase();
+  return [lower, lower.replace(/s$/, ""), lower.replace(/es$/, "")];
+}
+
 const LINKS = nameLinks();
-const LONGEST_FIRST = [...LINKS.keys()].sort((a, b) => b.length - a.length);
-const ALTERNATIVES = LONGEST_FIRST.map((name) => escaped(name).replaceAll(" ", "\\s+")).join("|");
-// A name ends at a letter, digit or hyphen boundary, and may carry a plural s or es
-const NAMES = new RegExp(`(?<![\\w-])(?:${ALTERNATIVES})(?:e?s)?(?![\\w-])`, "gi");
+const NAMES = namesPattern([...LINKS.keys()]);
 
 function linkFor(written: string): NameLink | null {
-  const lower = written.toLowerCase();
-  const singular = [lower, lower.replace(/s$/, ""), lower.replace(/es$/, "")].find((name) => LINKS.has(name));
+  const singular = singularForms(written).find((name) => LINKS.has(name));
   const link = LINKS.get(singular ?? "") ?? null;
   if (link?.exactName && !written.startsWith(link.exactName)) return null;
   return link;
