@@ -153,6 +153,22 @@ export interface Role {
   intrinsics: Intrinsic[];
 }
 
+/** One entry of include/artilist.h */
+export interface Artifact {
+  /** The C name, such as ART_MAGICBANE */
+  id: string;
+  name: string;
+  /** The id of the object it is made from */
+  baseItemId: string;
+  alignment: "lawful" | "neutral" | "chaotic" | null;
+  /** The three-letter code of the role it is tied to */
+  role: string | null;
+  race: string | null;
+  quest: boolean;
+  /** The SPFX_ flags it has while wielded or worn */
+  flags: string[];
+}
+
 export type OptionSection = "General" | "Behavior" | "Map" | "Status" | "Advanced";
 /** Where the game lets an option be set: the system's file, a config file, there or the options menu, debug mode, or nowhere by this name */
 export type OptionSetIn = "sysconf" | "config" | "game" | "wizard" | "hidden";

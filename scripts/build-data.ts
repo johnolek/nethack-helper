@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Attack, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
+import type { Artifact, Attack, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
 // ---------------------------------------------------------------- C text --
 
@@ -879,15 +879,24 @@ function arrayRows(code: string, declaration: string): string[][] {
   return initializer(match[1]) as string[][];
 }
 
-/** The name of each artifact: the A() entries of include/artilist.h */
-function artifactNames(nethackDirectory: string): Map<string, string> {
+/** The A() entries of include/artilist.h that name an artifact */
+function artifactCalls(nethackDirectory: string): MacroCall[] {
   const header = readSourceFile(nethackDirectory, "include/artilist.h");
-  const uncommented = stripComments(header);
+  const code = codeOf(header);
+  const calls = findCalls(code, ["A"]);
+  return calls.filter((call) => !!cString(call.args[0]));
+}
+
+function artifactConstant(call: MacroCall): string {
+  const baseName = call.args[call.args.length - 1];
+  return "ART_" + baseName.trim();
+}
+
+function artifactNames(nethackDirectory: string): Map<string, string> {
   const names = new Map<string, string>();
-  for (const call of findCalls(uncommented, ["A"])) {
-    const name = cString(call.args[0]);
-    const constant = call.args[call.args.length - 1];
-    if (call.args.length > 5 && name) names.set("ART_" + constant.trim(), name);
+  for (const call of artifactCalls(nethackDirectory)) {
+    const name = requiredString(call.args[0], "artifact name");
+    names.set(artifactConstant(call), name);
   }
   return names;
 }
@@ -1037,6 +1046,56 @@ function buildRaceIntrinsics(nethackDirectory: string): Record<string, Intrinsic
   const byRace: Record<string, Intrinsic[]> = {};
   for (const race of races) byRace[race] = intrinsics(intrinsicCode, race.slice(0, 3) + "_abil");
   return byRace;
+}
+
+// -------------------------------------------------------------- artifacts --
+
+// A_NONE and the three alignments of include/align.h
+const ARTIFACT_ALIGNMENT: Record<string, Artifact["alignment"]> = { A_NONE: null, A_CHAOTIC: "chaotic", A_NEUTRAL: "neutral", A_LAWFUL: "lawful" };
+
+/** The three-letter code of each role, keyed by the PM_ constant of its monster */
+function roleCodes(rows: RoleRow[]): Map<string, string> {
+  const codes = new Map<string, string>();
+  for (const row of rows) {
+    const [name, , , , , filecode, , , mnum] = row;
+    const code = requiredString(filecode, `code of ${name[0]}`);
+    codes.set(mnum.trim(), code);
+  }
+  return codes;
+}
+
+/** The ART_ constant of each role's quest artifact */
+function questArtifacts(rows: RoleRow[]): Set<string> {
+  const constants = new Set<string>();
+  for (const row of rows) {
+    const [, , , , , , , , , , , , , , , , , questarti] = row;
+    constants.add(questarti.trim());
+  }
+  return constants;
+}
+
+function buildArtifacts(nethackDirectory: string, monsters: Monster[]): Artifact[] {
+  const rows = roleRows(nethackDirectory);
+  const codes = roleCodes(rows);
+  const quests = questArtifacts(rows);
+  const monstersByConstant = new Map(monsters.map((monster) => ["PM_" + monster.id, monster]));
+  return artifactCalls(nethackDirectory).map((call) => {
+    const [nam, typ, s1, , , , , , , al, cl, rac] = call.args;
+    const id = artifactConstant(call);
+    const name = requiredString(nam, "artifact name");
+    const role = cl.trim();
+    const artifact: Artifact = {
+      id,
+      name,
+      baseItemId: typ.trim(),
+      alignment: ARTIFACT_ALIGNMENT[al.trim()],
+      role: role === "NON_PM" ? null : required(codes.get(role), `role of ${name}`),
+      race: monsterName(monstersByConstant, rac),
+      quest: quests.has(id),
+      flags: flagNames(s1.replace(/[()]/g, ""), "SPFX_"),
+    };
+    return artifact;
+  });
 }
 
 // ----------------------------------------------------------- encyclopedia --
@@ -1466,10 +1525,12 @@ const roles = buildRoles(nethackDirectory, gameObjects, monsters);
 const raceIntrinsics = buildRaceIntrinsics(nethackDirectory);
 const encyclopedia = buildEncyclopedia(nethackDirectory, monsters);
 const options = buildOptions(nethackDirectory);
+const artifacts = buildArtifacts(nethackDirectory, monsters);
 writeGeneratedFile("nethack-source.json", JSON.stringify(source));
 writeGeneratedFile("objects.json", recordPerLine(gameObjects));
 writeGeneratedFile("monsters.json", recordPerLine(monsters));
 writeGeneratedFile("roles.json", recordPerLine(roles));
+writeGeneratedFile("artifacts.json", recordPerLine(artifacts));
 writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
 writeGeneratedFile("options.json", recordPerLine(options));
@@ -1481,3 +1542,4 @@ console.log("objects", gameObjects.length, JSON.stringify(objectCountByClass(gam
 console.log("monsters", monsters.length, "with encyclopedia text", encyclopedia.size);
 console.log("options", options.length, "with Guidebook text", options.filter((option) => option.guidebook).length);
 console.log("roles", roles.length);
+console.log("artifacts", artifacts.length);
