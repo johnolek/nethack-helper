@@ -307,6 +307,15 @@ export interface MonsterEffect {
   passive: boolean;
 }
 
+/** The label of every effect an attack can have beyond damage, most severe first */
+export function attackEffectLabels(): string[] {
+  return ATTACK_EFFECT_LIST.map((effect) => effect.label);
+}
+
+export function hasAttackEffect(monster: Monster, label: string): boolean {
+  return attackEffects(monster).some(({ effect }) => effect.label === label);
+}
+
 /** What its attacks do beyond damage */
 export function attackEffects(monster: Monster): MonsterEffect[] {
   const found: MonsterEffect[] = [];

@@ -3,12 +3,12 @@
   import MonsterCard from "../components/MonsterCard.svelte";
   import MultiSelect, { type Option } from "../components/MultiSelect.svelte";
   import PageTitle from "../components/PageTitle.svelte";
-  import { damagePerTurn } from "../lib/monster-attacks";
+  import { attackEffectLabels, damagePerTurn, hasAttackEffect } from "../lib/monster-attacks";
   import { averageHp, startingHp } from "../lib/monster-hp";
   import { givesForGood, lastingGiftNames } from "../lib/monster-corpse";
   import { isFoodTameable } from "../lib/monster-taming";
   import { isRandomlyGenerated } from "../lib/monster-traits";
-  import { colorClass, generatedAs, MONSTERS, symbolText, type Monster } from "../lib/monsters";
+  import { colorClass, generatedAs, MONSTERS, resistanceName, symbolText, type Monster } from "../lib/monsters";
   import { loadSaved, saveValue } from "../lib/saved";
   import { capitalize } from "../lib/text";
 
@@ -27,6 +27,8 @@
   const SHOWN: Record<string, string> = { all: "Every monster", random: "Can appear at random", food: "Tameable with food", geno: "Can be genocided" };
 
   const GIFT_NAMES = lastingGiftNames();
+  const ATTACK_EFFECT_LABELS = attackEffectLabels();
+  const RESISTANCES = [...new Set(MONSTERS.flatMap((monster) => monster.resists))];
 
   /** The first monster of each map symbol, which gives the symbol its color and its kind's name */
   const symbolLeaders = MONSTERS.filter((monster, index) => MONSTERS.findIndex((other) => other.symbol === monster.symbol) === index);
@@ -44,6 +46,10 @@
     show: string;
     /** The name of something a corpse gives for good, or "" for any monster */
     gift: string;
+    /** The label of something its attacks do beyond damage, or "" for any monster */
+    attack: string;
+    /** A resistance it has, as the data names it, or "" for any monster */
+    resists: string;
     sort: string;
   }
 
@@ -53,6 +59,8 @@
     syms: saved.syms ?? [],
     show: saved.show && SHOWN[saved.show] ? saved.show : "all",
     gift: saved.gift && GIFT_NAMES.includes(saved.gift) ? saved.gift : "",
+    attack: saved.attack && ATTACK_EFFECT_LABELS.includes(saved.attack) ? saved.attack : "",
+    resists: saved.resists && RESISTANCES.includes(saved.resists) ? saved.resists : "",
     sort: saved.sort && SORTS[saved.sort] ? saved.sort : "game",
   });
 
@@ -75,6 +83,8 @@
     if (view.syms.length && !view.syms.includes(monster.symbol)) return false;
     if (wanted && !`${monster.name} ${monster.male ?? ""} ${monster.female ?? ""}`.toLowerCase().includes(wanted)) return false;
     if (view.gift && !givesForGood(monster, view.gift)) return false;
+    if (view.attack && !hasAttackEffect(monster, view.attack)) return false;
+    if (view.resists && !monster.resists.includes(view.resists)) return false;
     if (view.show === "food") return isFoodTameable(monster);
     if (view.show === "random") return isRandomlyGenerated(monster);
     if (view.show === "geno") return generatedAs(monster, "geno");
@@ -113,6 +123,18 @@
     <option value="">Any corpse</option>
     {#each GIFT_NAMES as giftName}
       <option value={giftName}>Corpse gives {giftName}</option>
+    {/each}
+  </select>
+  <select aria-label="What its attacks do" bind:value={view.attack}>
+    <option value="">Any attack</option>
+    {#each ATTACK_EFFECT_LABELS as label}
+      <option value={label}>Attack: {label}</option>
+    {/each}
+  </select>
+  <select aria-label="What it resists" bind:value={view.resists}>
+    <option value="">Any resistance</option>
+    {#each RESISTANCES as resistance}
+      <option value={resistance}>Resists {resistanceName(resistance)}</option>
     {/each}
   </select>
   <select aria-label="Sort by" bind:value={view.sort}>

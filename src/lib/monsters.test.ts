@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { attackEffects, attackText, damagePerTurn, damageText, neverAttacks } from "./monster-attacks";
+import { attackEffectLabels, attackEffects, attackText, damagePerTurn, damageText, hasAttackEffect, neverAttacks } from "./monster-attacks";
 import { corpseEatingTurns, corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
@@ -63,6 +63,12 @@ test("a newt corpse takes 3 turns to eat and a dragon's 73", () => {
   expect(corpseEatingTurns(monster("newt"))).toBe(3);
   expect(monster("red-dragon").weight).toBe(4500);
   expect(corpseEatingTurns(monster("red-dragon"))).toBe(73);
+});
+
+test("the attack filter offers stoning and finds a cockatrice by it", () => {
+  expect(attackEffectLabels()).toContain("stoning");
+  expect(hasAttackEffect(monster("cockatrice"), "stoning")).toBe(true);
+  expect(hasAttackEffect(monster("newt"), "stoning")).toBe(false);
 });
 
 test("a cockatrice corpse is named for what it does", () => {
