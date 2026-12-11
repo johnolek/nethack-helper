@@ -12,41 +12,35 @@
 
 <h2>What NetHack is</h2>
 <ul>
-<li>A turn-based dungeon crawler.</li>
-<li>First version: 1.3d, July 1987.</li>
+<li>NetHack is a turn-based dungeon crawler. Its first version, 1.3d, came out in July 1987.</li>
 <li>Each level is generated at random.</li>
 <li>Nothing on the map moves until you act.</li>
-<li>Death is permanent.
-<ul>
-<li>Restoring a saved game deletes the save file.</li>
-<li>A character that dies cannot be reloaded.</li>
-</ul></li>
+<li>Death is permanent. Restoring a saved game deletes the save file.</li>
 </ul>
 <h3>To win</h3>
-<ul>
-<li>Go down through the Dungeons of Doom (25 to 29 levels) and Gehennom below them (20 to 24 levels).</li>
-<li>Take the Amulet of Yendor.</li>
-<li>Carry it back up past level 1 and through the Elemental Planes.</li>
-<li>Offer it to your god on the Astral Plane.</li>
-<li>The <a href="#/guide/dungeon/top-to-bottom">Dungeon</a> page lists what is on the way.</li>
-</ul>
+<ol>
+<li>You go down through the Dungeons of Doom (25 to 29 levels) and Gehennom below them (20 to 24 levels).</li>
+<li>You take the Amulet of Yendor.</li>
+<li>You carry it back up past level 1 and through the Elemental Planes.</li>
+<li>You offer it to your god on the Astral Plane.</li>
+</ol>
+<p>The <a href="#/guide/dungeon/top-to-bottom">Dungeon</a> page lists what is on the way.</p>
 <p class="src">NetHack · doc/Guidebook.txt once a saved game is restored · dat/dungeon.lua The Dungeons of Doom · doc/Guidebook.txt Offering the Amulet of Yendor to your god</p>
 
 <h2>Versions</h2>
 <ul>
-<li><strong>NetHack 3.6.7</strong>: the previous release, February 16, 2023.</li>
+<li>NetHack 3.6.7, the previous release, came out on February 16, 2023.</li>
 <li>Many NetHack wiki pages still describe 3.6.</li>
-<li>5.0 changes often appear there as notes about NetHack 3.7.0.</li>
+<li>The wiki often lists 5.0 changes as notes about NetHack 3.7.0.</li>
 <li>The item and monster tables on this site are generated from the 5.0 source code.</li>
 </ul>
 <h3>NetHack 5.0.0</h3>
 <ul>
-<li>Released May 2, 2026.</li>
+<li>NetHack 5.0.0 was released on May 2, 2026.</li>
 <li>Development began in 2015 and was shared publicly as it happened, under the label NetHack 3.7.</li>
 <li>The DevTeam skipped 4.0 and numbered it 5.0 so it could not be confused with existing variants.</li>
-<li>Over 3,100 fixes, changes and updated features.</li>
-<li>Among them: themed rooms, reworked Gehennom levels, accessibility improvements, an optional tutorial.</li>
-<li>Added in 5.0: the wand of stasis, amulets of guarding and flying, the helm of caution, shields of shock resistance and drain resistance, the silver mace, the chain lightning spell, gold dragons, displacer beasts and genetic engineers.</li>
+<li>It has over 3,100 fixes, changes and updated features. Among them are themed rooms, reworked Gehennom levels, accessibility improvements and an optional tutorial.</li>
+<li>5.0 adds the wand of stasis, amulets of guarding and flying, the helm of caution, shields of shock resistance and drain resistance, the silver mace, the chain lightning spell, gold dragons, displacer beasts and genetic engineers.</li>
 </ul>
 <p class="src">dat/history NetHack 5.0.0 was released · doc/fixes5-0-0.txt · NetHack 5.0.0 · Forum:Updating the wiki to 5.0.0</p>
 
@@ -63,13 +57,13 @@
 <ul>
 <li>Autopickup is off by default in 5.0. It was on by default before.</li>
 <li><a href="#options">Options</a> shows how to turn it on for chosen kinds of item.</li>
-<li><code>time</code>: shows the turn count on the status line. Off by default.</li>
-<li><code>showexp</code>: shows your experience points. Off by default.</li>
+<li><code>time</code> shows the turn count on the status line. It is off by default.</li>
+<li><code>showexp</code> shows your experience points. It is off by default.</li>
 </ul>
 <h3>Picking up from a pile</h3>
 <ul>
-<li><code>menustyle:full</code> (the default), <code>partial</code> or <code>combination</code>: <kbd>,</kbd> opens a menu of every item there.</li>
-<li><code>menustyle:traditional</code>: <kbd>,</kbd> first asks which kinds of item to consider.</li>
+<li>With <code>menustyle:full</code> (the default), <code>partial</code> or <code>combination</code>, <kbd>,</kbd> opens a menu of every item there.</li>
+<li>With <code>menustyle:traditional</code>, <kbd>,</kbd> first asks which kinds of item to consider.</li>
 <li>The answer can include <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> for blessed, uncursed, cursed and unknown status.</li>
 <li>It then asks about each matching item in turn.</li>
 </ul>
@@ -84,17 +78,17 @@
 <li>A compound option takes its value after a colon.</li>
 <li>A persistent option set in the file applies only to games started afterward.</li>
 <li><kbd>O</kbd> changes options during play.</li>
-<li>The defaults below are 5.0&rsquo;s.</li>
+<li>The defaults in the table are 5.0&rsquo;s.</li>
 </ul>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Option</th><th>What it does, and what it costs</th></tr></thead>
 <tbody>
 <tr><td><code>autopickup,</code><br><code>pickup_types:$?!/="+</code></td><td>Turns autopickup on for gold, scrolls, potions, wands, rings, amulets and spellbooks. Unpaid shop goods are never picked up this way. Things you threw are picked up whatever their kind (<code>pickup_thrown</code>). Things you dropped are not (<code>dropped_nopick</code>). Both options are on by default. Walking over a pile takes everything of the listed kinds. Each spellbook weighs 50.</td></tr>
-<tr><td><code>paranoid_confirmation:</code><br><code>+wand-break</code></td><td>Breaking a wand with <kbd>a</kbd> needs <kbd>yes</kbd> typed out. The <code>+</code> keeps the defaults, <code>pray</code>, <code>trap</code> and <code>swim</code>. A list without <code>+</code> replaces them: <code>paranoid_confirmation:pray wand-break</code> drops the question before stepping onto a known trap and the refusal to walk into water or lava (<code>src/options.c</code>).</td></tr>
-<tr><td><code>autodig</code></td><td>Moving into rock or a wall while wielding a pick-axe or mattock digs. Pressing <kbd>&gt;</kbd> where there are no stairs digs down. Off by default. In Minetown a watchman who sees you dig into a wall or door warns you once. The next time, the Watch turns hostile (<code>src/dig.c</code> <code>watch_dig()</code>).</td></tr>
-<tr><td><code>number_pad:1</code></td><td>Moves with the digit keys (<kbd>8</kbd> north, <kbd>6</kbd> east and so on). <kbd>5</kbd> is the run prefix. <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>u</kbd> become help, jump, kick, loot and untrap. A count needs <kbd>n</kbd> first: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> (<code>src/cmd.c</code> <code>commands_init()</code>).</td></tr>
-<tr><td><code>autounlock</code></td><td>What happens when you walk into a locked door or <code>#loot</code> a locked box: any of <code>untrap</code>, <code>apply-key</code>, <code>kick</code> (doors only) and <code>force</code> (boxes only), joined with <code>+</code>. The default is <code>apply-key</code>. Forcing with a blade can snap it: an uncursed +0 blade survives 50 failed turns about two times in three. A cursed blade never snaps. Forcing with a blunt weapon wakes nearby monsters. One blunt success in three smashes the box. Each potion stack in it then loses one potion. Each other stack loses one item 1 time in 3 (<code>src/lock.c</code>).</td></tr>
+<tr><td><code>paranoid_confirmation:</code><br><code>+wand-break</code></td><td>Breaking a wand with <kbd>a</kbd> needs <kbd>yes</kbd> typed out. The <code>+</code> keeps the defaults, <code>pray</code>, <code>trap</code> and <code>swim</code>. A list without <code>+</code> replaces them. With <code>paranoid_confirmation:pray wand-break</code> the game no longer asks before you step onto a known trap and no longer refuses to walk you into water or lava.</td></tr>
+<tr><td><code>autodig</code></td><td>Moving into rock or a wall while wielding a pick-axe or mattock digs. Pressing <kbd>&gt;</kbd> where there are no stairs digs down. Off by default. In Minetown a watchman who sees you dig into a wall or door warns you once. The next time, the Watch turns hostile.</td></tr>
+<tr><td><code>number_pad:1</code></td><td>Moves with the digit keys, such as <kbd>8</kbd> for north and <kbd>6</kbd> for east. <kbd>5</kbd> is the run prefix. <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>u</kbd> become help, jump, kick, loot and untrap. A count needs <kbd>n</kbd> first, as in <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</td></tr>
+<tr><td><code>autounlock</code></td><td>Sets what happens when you walk into a locked door or <code>#loot</code> a locked box. The value is any of <code>untrap</code>, <code>apply-key</code>, <code>kick</code> (doors only) and <code>force</code> (boxes only), joined with <code>+</code>. The default is <code>apply-key</code>. Forcing with a blade can snap it. An uncursed +0 blade survives 50 failed turns about 70% of the time. A cursed blade never snaps. Forcing with a blunt weapon wakes nearby monsters. A blunt weapon that forces the lock smashes the box 33% of the time. Each potion stack in a smashed box loses one potion. Each other stack loses one item 33% of the time.</td></tr>
 </tbody>
 </table>
 </div>
@@ -105,27 +99,27 @@
 <li>At the start you choose a role, a race, a gender and an alignment.</li>
 <li>Each role allows only some races and alignments.</li>
 <li><a href="#/guide/races">Races</a> says what each race changes.</li>
-<li>The thirteen roles:<a href="#/role/archeologist">Archeologist</a>, <a href="#/role/barbarian">Barbarian</a>, <a href="#/role/caveman">Caveman</a>, <a href="#/role/healer">Healer</a>, <a href="#/role/knight">Knight</a>, <a href="#/role/monk">Monk</a>, <a href="#/role/priest">Priest</a>, <a href="#/role/rogue">Rogue</a>, <a href="#/role/ranger">Ranger</a>, <a href="#/role/samurai">Samurai</a>, <a href="#/role/tourist">Tourist</a>, <a href="#/role/valkyrie">Valkyrie</a> and <a href="#/role/wizard">Wizard</a>.</li>
+<li>The thirteen roles are <a href="#/role/archeologist">Archeologist</a>, <a href="#/role/barbarian">Barbarian</a>, <a href="#/role/caveman">Caveman</a>, <a href="#/role/healer">Healer</a>, <a href="#/role/knight">Knight</a>, <a href="#/role/monk">Monk</a>, <a href="#/role/priest">Priest</a>, <a href="#/role/rogue">Rogue</a>, <a href="#/role/ranger">Ranger</a>, <a href="#/role/samurai">Samurai</a>, <a href="#/role/tourist">Tourist</a>, <a href="#/role/valkyrie">Valkyrie</a> and <a href="#/role/wizard">Wizard</a>.</li>
 <li>Each role&rsquo;s page lists its races, alignments, starting kit, skills and the intrinsics it gains by level.</li>
 </ul>
 <p class="src">src/role.c const struct Role roles · src/role.c validrace() · src/role.c validalign()</p>
 
-<h2>Keys you need first</h2>
+<h2>First keys</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Key</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> <kbd>y</kbd><kbd>u</kbd><kbd>b</kbd><kbd>n</kbd></td><td>Move left, down, up, right and the four diagonals. With <code>number_pad</code> on, the digit keys move instead.</td></tr>
+<tr><td><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> <kbd>y</kbd><kbd>u</kbd><kbd>b</kbd><kbd>n</kbd></td><td>Moves you left, down, up, right and along the four diagonals. With <code>number_pad</code> on, the digit keys move instead.</td></tr>
 <tr><td><kbd>;</kbd></td><td>Describes what is on a square you pick, including whether a monster is peaceful or tame.</td></tr>
-<tr><td><kbd>i</kbd></td><td>Inventory.</td></tr>
-<tr><td><kbd>,</kbd></td><td>Pick up.</td></tr>
+<tr><td><kbd>i</kbd></td><td>Lists what you carry.</td></tr>
+<tr><td><kbd>,</kbd></td><td>Picks up what is on your square.</td></tr>
 <tr><td><kbd>F</kbd> then a direction</td><td>Attacks that square even if you see nothing there.</td></tr>
 <tr><td><kbd>m</kbd> then a direction</td><td>Moves without attacking.</td></tr>
-<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Go up or down stairs.</td></tr>
-<tr><td><kbd>s</kbd></td><td>Search the squares next to you for hidden doors, traps and monsters. Takes one turn.</td></tr>
-<tr><td><kbd>E</kbd></td><td>Engrave.</td></tr>
-<tr><td><kbd>S</kbd></td><td>Save and quit.</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Show previous messages.</td></tr>
+<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Goes up or down stairs.</td></tr>
+<tr><td><kbd>s</kbd></td><td>Searches the squares next to you for hidden doors, traps and monsters. A search takes one turn.</td></tr>
+<tr><td><kbd>E</kbd></td><td>Engraves on the floor.</td></tr>
+<tr><td><kbd>S</kbd></td><td>Saves the game and quits.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Shows previous messages.</td></tr>
 </tbody>
 </table>
 </div>
@@ -136,9 +130,7 @@
 <p class="src">dat/hh farlook · src/pager.c lookat() · src/detect.c dosearch0()</p>
 
 <h2>Starting out</h2>
-<ul>
-<li>5.0 offers a short tutorial when a new game starts.</li>
-</ul>
+<p>5.0 offers a short tutorial when a new game starts.</p>
 <h3>Level layout</h3>
 <ul>
 <li><span class="g c-gray">#</span> is a corridor.</li>
@@ -151,34 +143,27 @@
 <li>A kick can break open a locked door.</li>
 <li>Breaking a shop door makes the shopkeeper demand payment.</li>
 <li>A shopkeeper you cannot pay, or refuse to pay, gets angry.</li>
-<li>A count before <kbd>s</kbd> searches for that many turns: <kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> searches for 20 turns.</li>
-<li>With <code>number_pad</code> on: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</li>
+<li>A count before <kbd>s</kbd> searches for that many turns. <kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> searches for 20 turns.</li>
+<li>With <code>number_pad</code> on, the same search is <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</li>
 </ul>
 <p class="src">src/allmain.c maybe_do_tutorial() · dat/dungeon.lua The Gnomish Mines · src/dokick.c kick_door() · src/shk.c pay_for_damage()</p>
 
 <h2>Reading the status lines</h2>
 <ul>
-<li><strong>HP</strong>: hit points.</li>
-<li><strong>Pw</strong>: spell power.</li>
-<li><strong>AC</strong>: armor class. Lower AC makes you harder to hit. See <a href="#/guide/combat/your-armor-class">Your armor class</a>.</li>
-<li><strong>Xp</strong>: experience level.</li>
-<li><strong>$</strong>: gold carried.</li>
-<li>Your alignment (Lawful, Neutral or Chaotic) is shown.
-<ul>
-<li><kbd>Ctrl</kbd>+<kbd>X</kbd> shows it with your god and other basics.</li>
-<li>Your alignment <em>record</em> is hidden.</li>
-<li>Enlightenment and a stethoscope applied to yourself show the record.</li>
-</ul></li>
-<li><strong>Dlvl</strong>: depth from the top of the dungeon. Side branches count the same way.</li>
-<li>Hungry, Weak and Fainting appear as your nutrition runs low.
-<ul>
-<li>Weak: Strength is 1 lower until you eat.</li>
-<li>Fainting: you pass out now and then.</li>
-<li>Satiated: you are full.</li>
-<li><a href="#/guide/survival/hunger-in-numbers">Hunger in numbers</a> has the nutrition each one starts at.</li>
-</ul></li>
-<li><strong>Burdened</strong>, Stressed, Strained and Overtaxed: see <a href="#/guide/items/weight-and-carrying-capacity">Weight and carrying capacity</a>.</li>
-<li>Overloaded: you cannot move.</li>
+<li><strong>HP</strong> is your hit points.</li>
+<li><strong>Pw</strong> is your energy.</li>
+<li><strong>AC</strong> is your armor class. Lower AC makes you harder to hit. See <a href="#/guide/combat/your-armor-class">Your armor class</a>.</li>
+<li><strong>Xp</strong> is your experience level.</li>
+<li><strong>$</strong> is the gold you carry.</li>
+<li>Your alignment (Lawful, Neutral or Chaotic) is shown. <kbd>Ctrl</kbd>+<kbd>X</kbd> shows it with your god and other basics.</li>
+<li>Your alignment <em>record</em> is hidden. Enlightenment and a stethoscope applied to yourself show the record.</li>
+<li><strong>Dlvl</strong> is your depth from the top of the dungeon. Side branches count the same way.</li>
+<li>Hungry, Weak and Fainting appear as your nutrition runs low. <a href="#/guide/survival/hunger-in-numbers">Hunger in numbers</a> has the nutrition each one starts at.</li>
+<li>While you are Weak your Strength is 1 lower.</li>
+<li>While you are Fainting you pass out now and then.</li>
+<li>Satiated appears when you are full.</li>
+<li>Burdened, Stressed, Strained and Overtaxed appear when you carry more than your capacity. See <a href="#/guide/items/weight-and-carrying-capacity">Weight and carrying capacity</a>.</li>
+<li>While you are Overloaded you cannot move.</li>
 <li>The game shows no item weights. The <a href="#/items">All items</a> table lists them.</li>
 <li>Conf, Stun, Blind, Hallu and similar words are conditions.</li>
 <li>Conditions from a potion, spell or attack wear off after a number of turns.</li>
