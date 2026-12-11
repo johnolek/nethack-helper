@@ -177,7 +177,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'create monster': {
       note: [
         'Creates one monster next to you.',
-        '1% of the time it creates another 1 to 4. A blessed scroll never does.',
+        '1.4% of the time it creates another 1 to 4. A blessed scroll never does.',
         'A cursed scroll, or one read while confused, creates 13 monsters.',
         'Read while confused, it creates acid blobs.',
       ],
@@ -351,7 +351,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'invisibility': {
       note: [
         'Makes you invisible for 6d100+100 turns. A blessed potion lasts 3d100+100 turns and a cursed one 9d100+100.',
-        'A blessed potion makes it permanent 3% of the time.',
+        'A blessed potion makes it permanent 3.3% of the time.',
         'A cursed potion also aggravates monsters and removes permanent invisibility.',
         'A shopkeeper blocks the door to an invisible customer.',
       ],
@@ -592,7 +592,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'teleportation': {
       note: [
-        'Teleports you at random on about 1% of turns.',
+        'Teleports you at random on about 1.2% of turns.',
         'With teleport control you choose where each one lands.',
         'Created cursed 90% of the time.',
       ],
@@ -654,7 +654,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'create monster': {
       note: [
         'Creates one monster.',
-        '4% of the time it creates 2 to 8.',
+        '4.3% of the time it creates 2 to 8.',
         'Broken, it explodes for up to 4 damage per charge and creates 9 monsters around you.',
       ],
       src: 'src/zap.c zapnodir() · src/apply.c do_break_wand()',
@@ -1235,7 +1235,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'horn of plenty': {
       note: [
         'Its base price is 50.',
-        'Applying it produces food, or a potion 8% of the time.',
+        'Applying it produces food, or a potion 7.7% of the time.',
         'Uses a charge.',
       ],
       src: 'src/mkobj.c hornoplenty()',
@@ -1488,7 +1488,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'lump of royal jelly': {
       note: [
         'Eating it raises Strength by 1 and heals 1d20 HP.',
-        'Healing past full HP raises maximum HP by 1, 6% of the time.',
+        'Healing past full HP raises maximum HP by 1, 5.9% of the time.',
         'A lump that is not cursed also heals wounded legs.',
         'A cursed lump lowers Strength by 1 and takes 1d20 HP instead.',
         'The HP loss can kill you.',

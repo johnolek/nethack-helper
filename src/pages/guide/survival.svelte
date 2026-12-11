@@ -102,7 +102,7 @@
 <li>A giant eel, electric eel or kraken wraps around you on 10% of its hits.</li>
 <li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
 <li>Prayer does not count being held as trouble.</li>
-<li><strong>Moving away</strong> pulls you free 8% of the time.</li>
+<li><strong>Moving away</strong> pulls you free 7.5% of the time.</li>
 <li><strong>Teleporting</strong> frees you.</li>
 <li>Swimming or not needing to breathe prevents the drowning.</li>
 <li>A greased or oilskin cloak makes the monster slip off. A cursed one fails 33% of the time.</li>
@@ -137,7 +137,7 @@
 <ul>
 <li>A successful prayer sets the timeout to a random value centered on 350.</li>
 <li>The value is 350 or less 50% of the time.</li>
-<li>It is above 1,200 about 6% of the time. Prayer for major trouble then waits more than 1,000 turns.</li>
+<li>It is above 1,200 about 5.6% of the time. Prayer for major trouble then waits more than 1,000 turns.</li>
 <li>If you are crowned or a demigod, each successful prayer adds a further random amount centered on 1,000.</li>
 </ul>
 <h4>Praying in Gehennom</h4>
@@ -322,7 +322,7 @@
 <li>apply a polearm, grappling hook or pick-axe.</li>
 </ul></li>
 <li>Walking onto or off a dust engraving smudges up to 5 letters.</li>
-<li>Each turn there is a chance that up to 3 letters under you smudge: 2% at Dexterity 6 and 1% at Dexterity 18.</li>
+<li>Each turn there is a chance that up to 3 letters under you smudge: 1.7% at Dexterity 6 and 1.1% at Dexterity 18.</li>
 <li>Being hit by a monster does not smudge the engraving.</li>
 <li>A burned engraving (wand of fire or lightning) smudges from none of these, except on ice.</li>
 <li>Other engravings cut into the floor smudge rarely.</li>
@@ -393,7 +393,7 @@
 </ul>
 <h4>Pet stuck in a web</h4>
 <ul>
-<li>Each move the pet gets free 3% of the time.</li>
+<li>Each move the pet gets free 2.5% of the time.</li>
 <li><code>#untrap</code> toward the pet frees it 14% of the time (<span class="msg">You extract your kitten from the web.</span>).</li>
 <li>On a failure with <span class="msg">Whoops...</span>, the web spreads onto you 33% of the time.</li>
 </ul>
@@ -508,7 +508,7 @@
 </ul>
 <h3>Changing</h3>
 <ul>
-<li>While you are not polymorphed, each turn has a 1% chance of turning you into the animal, or 2% at night.</li>
+<li>While you are not polymorphed, each turn has a 1.3% chance of turning you into the animal, or 1.7% at night.</li>
 <li>The game reads night from your computer&rsquo;s clock.</li>
 <li>The change lasts 500 to 999 turns, less if your experience level is below the animal&rsquo;s level.</li>
 <li>In animal form your armor falls off or bursts, you drop your weapon and you cannot use most items.</li>

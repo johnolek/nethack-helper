@@ -49,11 +49,11 @@ const DEFAULT_GIFT_ROLL = 15;
 /** The percent chance that eating one corpse gives you the gift */
 export function giftChance(monster: Monster, gift: CorpseGift): number {
   const giftCount = corpseGifts(monster).length;
-  if (gift.key === "str") return giftCount === 1 ? 50 : Math.round(100 / giftCount);
+  if (gift.key === "str") return giftCount === 1 ? 50 : 100 / giftCount;
   let chance = Math.min(1, monster.level / (GIFT_ROLL[gift.key] ?? DEFAULT_GIFT_ROLL));
   // a killer bee or scorpion gives poison resistance outright one time in four
   if (gift.key === "poison" && (monster.id === "KILLER_BEE" || monster.id === "SCORPION")) chance = 0.25 + 0.75 * chance;
-  return Math.round((100 * chance) / giftCount);
+  return (100 * chance) / giftCount;
 }
 
 /** The gifts that last and can happen, with their chances */

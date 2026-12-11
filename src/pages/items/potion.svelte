@@ -23,7 +23,7 @@
 <ul>
 <li>A dipped potion that is cursed or acid explodes instead.</li>
 <li>A dipped potion of oil that is lit explodes too.</li>
-<li>Any other dipped potion explodes 10% of the time, or 3% while you wear an alchemy smock.</li>
+<li>Any other dipped potion explodes 10% of the time, or 3.3% while you wear an alchemy smock.</li>
 <li>An explosion destroys the potions being mixed and hurts you.</li>
 <li>The damage is the number of potions being mixed plus 1 to 9.</li>
 </ul>

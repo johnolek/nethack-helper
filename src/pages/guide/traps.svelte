@@ -70,7 +70,7 @@
 <tr><td>{@render trap("Magic portal")}</td><td>It takes you to another branch of the dungeon.</td><td></td></tr>
 <tr><td>{@render trap("Web")}</td><td>It holds you when your Strength is 18/50 or less. That lasts 1 turn at Strength 18 and up to 11 turns at Strength 3.</td><td>Wielding Sting cuts you free at once.</td></tr>
 <tr><td>{@render trap("Statue trap")}</td><td>The statue on the square comes to life.</td><td></td></tr>
-<tr><td>{@render trap("Magic trap")}</td><td>3% of the time it explodes for 1d10, your maximum energy rises by 2, and the trap is gone. Otherwise it has a random effect. 45% of the time the effect is a blinding flash, a deafening roar and 1 to 4 monsters around you.</td><td></td></tr>
+<tr><td>{@render trap("Magic trap")}</td><td>3.3% of the time it explodes for 1d10, your maximum energy rises by 2, and the trap is gone. Otherwise it has a random effect. 45% of the time the effect is a blinding flash, a deafening roar and 1 to 4 monsters around you.</td><td></td></tr>
 <tr><td>{@render trap("Anti-magic field")}</td><td>It drains 2d6 energy. Up to half of that comes off your maximum.</td><td>With magic resistance it deals 1d4 damage or more in place of the drain.</td></tr>
 <tr><td>{@render trap("Polymorph trap")}</td><td>It polymorphs you and is used up.</td><td>Magic resistance blocks it. See <a href="#/guide/traps/polymorph-traps">Polymorph traps</a>.</td></tr>
 </tbody>

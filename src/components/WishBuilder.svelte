@@ -3,7 +3,7 @@
   import { artifactById, artifactByName, ARTIFACTS, baseItem, type Artifact } from "../lib/artifacts";
   import { fullName, isListedItem, OBJECTS, type Item } from "../lib/objects";
   import { WISH_PRESET_GROUPS, type WishPreset } from "../data/wish-presets";
-  import { capitalize } from "../lib/text";
+  import { capitalize, percent } from "../lib/text";
   import { erosionMatters, isPoisonable, proofWord, takesEnchantment, takesQuantity, wishChance, wishNotes, wishText, type Buc, type Wish } from "../lib/wish";
   import MultiSelect, { type Option } from "./MultiSelect.svelte";
   import Sources from "./Sources.svelte";
@@ -141,7 +141,7 @@
     <div class="out">
       {#if wish}
         <p><code class="wish-text">{wishText(wish)}</code></p>
-        <p>Comes out as typed {wishChance(wish)}% of the time with Luck 0 or more.</p>
+        <p>Comes out as typed {percent(wishChance(wish))} of the time with Luck 0 or more.</p>
         {#if preset && presetShown}<p class="mute">{preset.gives}</p>{/if}
         <ul class="wish-notes">
           {#each wishNotes(wish) as note}

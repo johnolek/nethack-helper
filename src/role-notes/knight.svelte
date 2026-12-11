@@ -47,7 +47,7 @@
 <h2>Excalibur</h2>
 <ul>
 <li>Dipping a long sword into a fountain at experience level 5 or higher can raise Excalibur.</li>
-<li>The chance is 17% for a Knight and 3% for other roles.</li>
+<li>The chance is 17% for a Knight and 3.3% for other roles.</li>
 <li>Only a lawful character receives it.</li>
 <li>For anyone else, the sword is cursed and the fountain disappears.</li>
 </ul>

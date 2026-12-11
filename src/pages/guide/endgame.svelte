@@ -199,7 +199,7 @@
 <li>Nasty monsters are summoned.</li>
 <li>The Wizard comes back.</li>
 </ul></li>
-<li>A monster is created at random on 4% of turns. Before, that was 2% of turns below the Castle and 1% above it.</li>
+<li>A monster is created at random on 4% of turns. Before, that was 2% of turns below the Castle and 1.4% above it.</li>
 <li>Prayer timeout is set much higher after each prayer.</li>
 </ul>
 <p class="src">src/wizard.c intervene() · src/wizard.c wizdeadorgone() · src/allmain.c maybe_generate_rnd_mon() · src/pray.c kick_on_butt</p>

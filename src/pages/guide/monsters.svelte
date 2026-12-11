@@ -108,7 +108,7 @@
 <h3>Monsters that hold you</h3>
 <ul>
 <li>Lichens, large and giant mimics, owlbears and other monsters that hug can hold you.</li>
-<li>While you are held, each try to move away frees you 8% of the time.</li>
+<li>While you are held, each try to move away frees you 7.5% of the time.</li>
 <li>When the holder is asleep or paralyzed, each try frees you 38% of the time.</li>
 <li>A hug pins your arms. You cannot reach the floor or engrave.</li>
 <li>A holder lets go when it flees.</li>

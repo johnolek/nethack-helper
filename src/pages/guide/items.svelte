@@ -144,7 +144,7 @@
 <h2>Bag of holding</h2>
 <ul>
 <li>The bag weighs 15.</li>
-<li>Each time you open a cursed bag of holding, each item inside has an 8% chance of vanishing.</li>
+<li>Each time you open a cursed bag of holding, each item inside has a 7.7% chance of vanishing.</li>
 <li>A luckstone affects Luck only in your main inventory.</li>
 <li>Taking an item out of a bag takes a turn.</li>
 <li>Fire and cold destroy potions and scrolls in your main inventory. They do not reach inside a bag.</li>
@@ -159,7 +159,7 @@
 <li>A container holding one of these sets it off too.</li>
 <li>A wand of cancellation or bag of tricks with 0 charges does not.</li>
 <li>The explosion destroys the bag and the item you put in, and deals 6d6 damage to you.</li>
-<li>Each item that was inside has an 8% chance of vanishing. The rest scatter around you.</li>
+<li>Each item that was inside has a 7.7% chance of vanishing. The rest scatter around you.</li>
 </ul>
 <p class="src">src/mkobj.c weight() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion()</p>
 
@@ -231,8 +231,8 @@
 </ul>
 <h3>Smoky and milky potions</h3>
 <ul>
-<li>A potion that looks smoky has an 8% chance of releasing a djinni in place of its own effect.</li>
-<li>Each djinni already created this game lowers the chance. It is 7% after one djinni and 6% after two.</li>
+<li>A potion that looks smoky has a 7.7% chance of releasing a djinni in place of its own effect.</li>
+<li>Each djinni already created this game lowers the chance. It is 6.7% after one djinni and 5.9% after two.</li>
 <li>The djinni grants a wish 80% of the time from a blessed potion, 20% from an uncursed potion and 5% from a cursed potion.</li>
 <li>A potion that looks milky releases a ghost with the same chance, lowered by each ghost already created.</li>
 </ul>

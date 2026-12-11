@@ -131,7 +131,7 @@
 <li>Otherwise you may get a gift.
   <ul>
   <li>A gift takes experience level 3 or more and Luck 0 or more.</li>
-  <li>The chance of a first gift is 17%. After one gift with one artifact in the game it is 13%. After two gifts with two artifacts it is 7%.</li>
+  <li>The chance of a first gift is 17%. After one gift with one artifact in the game it is 13%. After two gifts with two artifacts it is 7.1%.</li>
   <li>A gift resets the prayer timeout.</li>
   </ul></li>
 <li>If you get no gift, your Luck rises.
@@ -165,7 +165,7 @@
 <li>The second dip turns it into uncursed water.</li>
 <li>Cursed potions become uncursed water too.</li>
 <li>When a fountain dip changes the potion, nothing else happens 50% of the time.</li>
-<li>Otherwise there is a 3% chance each of the potion being cursed, a water demon, a water nymph and water moccasins.</li>
+<li>Otherwise there is a 3.3% chance each of the potion being cursed, a water demon, a water nymph and water moccasins.</li>
 <li>After that the fountain dries up 33% of the time.</li>
 <li>The Oracle level has four fountains.</li>
 </ul>
@@ -198,7 +198,7 @@
 <ul>
 <li>An offer from the second number up to just under three times the first buys protection.</li>
 <li>Each 2 &times; base of the offer adds AC: 2 to 4 points the first time you get protection, then 1 point each.</li>
-<li>From 9 points on, each further point comes less often: 11% of the time at 9 points and 5% at 19.</li>
+<li>From 9 points on, each further point comes less often: 11% of the time at 9 points and 5.3% at 19.</li>
 <li>Protection stops at 20 points.</li>
 <li>An offer of three times the first number or more buys no AC.</li>
 </ul>
@@ -339,7 +339,7 @@
 </ul>
 <h4><code>#dip</code>ping a long sword at experience level 5 or more</h4>
 <ul>
-<li>Each dip has a 3% chance of an effect.</li>
+<li>Each dip has a 3.3% chance of an effect.</li>
 <li>A Knight&rsquo;s chance is higher. See <a href="#/role/knight">Knight</a>.</li>
 <li>For a lawful character the sword becomes Excalibur.</li>
 <li>For a character who is not lawful the sword is cursed.</li>
@@ -371,7 +371,7 @@
 <li>Killer bees are fast.</li>
 <li>Without poison resistance, 13% of stings poison you.</li>
 <li>Most poisonings cost 6 to 15 HP or 2 to 4 Strength.</li>
-<li>3% of them do 10 to 34 damage and lower your maximum HP. Such a poisoning kills you if the damage is at least your current HP.</li>
+<li>3.3% of them do 10 to 34 damage and lower your maximum HP. Such a poisoning kills you if the damage is at least your current HP.</li>
 </ul>
 <h4>Eucalyptus leaf</h4>
 <ul>
@@ -394,7 +394,7 @@
 <ul>
 <li><code>#sit</code> on a throne does nothing 67% of the time (<span class="msg">You feel somehow out of place...</span>).</li>
 <li>After every sit, the throne vanishes 33% of the time.</li>
-<li>With Luck 0 or more, the wish comes up in about 3% of sits.</li>
+<li>With Luck 0 or more, the wish comes up in about 2.6% of sits.</li>
 </ul>
 <p>Otherwise the throne has one of 13 equally likely effects:</p>
 <ul>

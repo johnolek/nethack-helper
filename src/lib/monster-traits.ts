@@ -2,7 +2,7 @@ import { attacksFromAfar, neverAttacks, type SpecialAttribute, type MonsterEffec
 import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
 import { isCovetous, isFoodTameable, isTameable } from "./monster-taming";
 import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
-import { capitalize } from "./text";
+import { capitalize, percent } from "./text";
 
 /** onscary() in src/monmove.c. Shopkeepers and guards are @, and the Riders are unique. */
 export function ignoresElbereth(monster: Monster): boolean {
@@ -110,7 +110,7 @@ function corpseBadges(monster: Monster): Badge[] {
   if (hasFlag(monster, "acid")) badges.push({ label: "acidic corpse", tip: "Eating it does a little acid damage. It cures stoning.", color: "white" });
   const gifts = lastingGifts(monster);
   if (gifts.length) {
-    const chances = gifts.map(({ gift, chance }) => `${gift.name} ${chance}%`).join(", ");
+    const chances = gifts.map(({ gift, chance }) => `${gift.name} ${percent(chance)}`).join(", ");
     const names = gifts.map(({ gift }) => gift.shortName).join(", ");
     badges.push({ label: `gives ${names}`, tip: `Chance that eating one corpse gives you: ${chances}.`, color: "bright-cyan" });
   }

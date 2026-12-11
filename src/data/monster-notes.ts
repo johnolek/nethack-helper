@@ -28,7 +28,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
   LICHEN: {
     does: [
       'Its touch does no damage and holds you.',
-      'While held, each try to move away frees you 8% of the time.',
+      'While held, each try to move away frees you 7.5% of the time.',
     ],
     corpse: [
       'Vegetarian, 200 nutrition.',
@@ -97,7 +97,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Two claws of 1d6.',
       'When both claws hit in the same turn it grabs you in a 2d8 hug.',
       'It hugs you every turn after that while it holds you, for up to 28 damage a turn.',
-      'While held, each try to move away frees you 8% of the time.',
+      'While held, each try to move away frees you 7.5% of the time.',
       'Your arms are pinned. You cannot engrave.',
       'It lets go when it flees.',
       'Teleporting frees you.',
@@ -130,7 +130,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'The glob is acidic and does 1d15 damage unless you resist acid.',
       'The glob cures stoning.',
       'The glob is vegetarian.',
-      'Eating it gives fire, cold or poison resistance about 7% of the time each.',
+      'Eating it gives fire, cold or poison resistance about 6.7% of the time each.',
       'Fire resistance comes with "You feel a momentary chill."',
       'Cold resistance comes with "You feel full of hot air."',
     ],
@@ -141,7 +141,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'No attack.',
       'Each move it gets while you are next to it, it shrieks and every monster on the level wakes.',
       '10% of shrieks also create a new monster.',
-      '8% of those monsters are purple worms, or baby purple worms where an adult is too difficult for the level.',
+      '7.7% of those monsters are purple worms, or baby purple worms where an adult is too difficult for the level.',
     ],
     corpse: [
       'Vegetarian.',
@@ -158,7 +158,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Poisonous.',
       'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
       'Makes you hallucinate for 200 turns.',
-      '7% chance of poison resistance.',
+      '6.7% chance of poison resistance.',
     ],
     src: 'src/uhitm.c passive() · src/eat.c eatcorpse() · src/eat.c cpostfx()',
   },
@@ -169,7 +169,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Cold resistance stops the damage.',
       'The cold it deals heals it and can raise its maximum HP until it splits in two.',
     ],
-    corpse: ['Gives cold or poison resistance about 3% of the time each.'],
+    corpse: ['Gives cold or poison resistance about 3.3% of the time each.'],
     src: 'src/uhitm.c passive() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   GREEN_MOLD: {
@@ -192,7 +192,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Each time you attack it in melee and it survives, it does 2d4 fire damage 67% of the time.',
       'Fire resistance stops it.',
     ],
-    corpse: ['Gives fire or poison resistance about 3% of the time each.'],
+    corpse: ['Gives fire or poison resistance about 3.3% of the time each.'],
     src: 'src/uhitm.c passive() · src/eat.c corpse_intrinsic() · src/eat.c should_givit()',
   },
   SPOTTED_JELLY: {
@@ -256,7 +256,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
     corpse: [
       'Poisonous.',
       'Eating it costs 1 to 4 Strength and 1d15 HP 80% of the time, unless you resist poison.',
-      'Gives sleep or poison resistance about 7% of the time each.',
+      'Gives sleep or poison resistance about 6.7% of the time each.',
     ],
     src: 'src/uhitm.c mhitm_ad_slee() · src/eat.c eatcorpse() · src/eat.c corpse_intrinsic()',
   },
@@ -402,7 +402,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'Bite 1d2.',
       'Hides under objects.',
     ],
-    corpse: ['7% chance of poison resistance.'],
+    corpse: ['6.7% chance of poison resistance.'],
     src: 'src/eat.c should_givit()',
   },
   GIANT_SPIDER: {
@@ -626,7 +626,7 @@ export const MONSTER_NOTES: Record<string, MonsterNote> = {
       'The gift buys one step of protection for each time the larger amount, before it was multiplied, fits into it.',
       'The first step ever gives 2 to 4 points of protection.',
       'A later step gives 1 point while you have fewer than 9.',
-      'From 9 to 19 points a step gives 1 point with a chance of 100% divided by your points, which is 11% at 9 and 5% at 19.',
+      'From 9 to 19 points a step gives 1 point with a chance of 100% divided by your points, which is 11% at 9 and 5.3% at 19.',
       'A priest never raises it past 20.',
       'Giving nothing, or giving less than the smaller amount while keeping more than twice the gift, raises the number that priest rolls by 40 from then on.',
     ],

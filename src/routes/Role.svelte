@@ -15,7 +15,7 @@
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
   import { roleNotes } from "../lib/role-notes";
   import { RACE_INTRINSICS, roleBySlug, type KitItem, type Role } from "../lib/roles";
-  import { capitalize, listWithAnd } from "../lib/text";
+  import { capitalize, listWithAnd, percent } from "../lib/text";
 
   let { slug }: { slug: string } = $props();
 
@@ -65,8 +65,9 @@
   function extraText(extra: KitExtra): string {
     const item = capitalize(extra.item);
     if (extra.chance === "always") return `${item}.`;
-    const [chances, rolls] = extra.chance.split(" in ").map(Number);
-    return `${item} in ${Math.round((100 * chances) / rolls)}% of games.`;
+    const about = extra.chance.startsWith("about ") ? "about " : "";
+    const [chances, rolls] = extra.chance.replace("about ", "").split(" in ").map(Number);
+    return `${item} in ${about}${percent((100 * chances) / rolls)} of games.`;
   }
 
   function raceIntrinsicsText(shown: Role): string {

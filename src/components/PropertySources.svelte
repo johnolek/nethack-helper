@@ -4,7 +4,7 @@
   import { fullName, itemHref } from "../lib/objects";
   import { corpsesGiving, crowningGives, INTRINSIC_PROPERTIES, itemsGiving, racesGaining, rolesGaining } from "../lib/property-sources";
   import { roleHref } from "../lib/roles";
-  import { capitalize } from "../lib/text";
+  import { capitalize, percent } from "../lib/text";
 
   interface InnateSource {
     name: string;
@@ -33,7 +33,7 @@
         <tr>
           <td class="name">{capitalize(property)}</td>
           <td class="corpses">
-            {#each corpsesGiving(property) as { monster, chance }, index}{index ? ", " : ""}<a href={monsterHref(monster)}>{monster.name}</a>&nbsp;{chance}%{/each}
+            {#each corpsesGiving(property) as { monster, chance }, index}{index ? ", " : ""}<a href={monsterHref(monster)}>{monster.name}</a>&nbsp;{percent(chance)}{/each}
           </td>
           <td>
             {#each innateSources(property) as { name, href, level }, index}{index ? ", " : ""}{#if href}<a {href}>{name}</a>{:else}{name}{/if}{levelText(level)}{/each}

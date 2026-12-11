@@ -1,6 +1,6 @@
 import { artifactRole, hasArtifactFlag, type Artifact } from "./artifacts";
 import { fullName, type Item } from "./objects";
-import { capitalize } from "./text";
+import { capitalize, percent } from "./text";
 
 export type Buc = "blessed" | "uncursed" | "cursed";
 
@@ -192,7 +192,7 @@ function itemNote(item: Item): WishNote | null {
 
 /** "60%" for 3 chances in 5 */
 function percentOf(chances: number, rolls: number): string {
-  return `${Math.round((100 * chances) / rolls)}%`;
+  return percent((100 * chances) / rolls);
 }
 
 function quantityNote(wish: Wish): WishNote | null {
@@ -256,7 +256,7 @@ function artifactChance(wish: Wish): number {
 /** The percent of the time the wish comes out as typed, with Luck 0 or more */
 export function wishChance(wish: Wish): number {
   const chance = quantityChance(wish) * enchantmentChance(wish) * artifactChance(wish);
-  return Math.round(100 * chance);
+  return 100 * chance;
 }
 
 // touch_artifact() in src/artifact.c. It also blasts a hero with negative alignment or in a form the artifact is a bane of.

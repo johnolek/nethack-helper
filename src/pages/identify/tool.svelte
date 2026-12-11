@@ -24,7 +24,7 @@
 <h4>Bag of tricks</h4>
 <ul>
 <li>A bag of tricks starts with 3 to 20 charges.</li>
-<li>Applying a carried one uses a charge and creates a monster next to you. 4% of the time it creates 2 to 8.</li>
+<li>Applying a carried one uses a charge and creates a monster next to you. 4.3% of the time it creates 2 to 8.</li>
 <li><code>#tip</code>ping it uses up every charge at once and creates one monster per charge.</li>
 <li>With no charges left it gives <span class="msg">Nothing happens.</span></li>
 </ul>
@@ -32,7 +32,7 @@
 <ul>
 <li>A bag of holding blows up when one of these is put into it: a bag of holding, a charged bag of tricks, a charged wand of cancellation.</li>
 <li>The bag and the item put in are destroyed.</li>
-<li>Each item that was inside is lost 8% of the time and otherwise scattered around you.</li>
+<li>Each item that was inside is lost 7.7% of the time and otherwise scattered around you.</li>
 </ul>
 <h4><code>#dip</code>ping a bag into a fountain</h4>
 <ul>
@@ -40,7 +40,7 @@
 <li>A cursed oilskin sack lets the water in 33% of the time.</li>
 <li>Water that gets into a bag gives <span class="msg">Some water gets into your bag!</span> It can blank the scrolls and spellbooks inside and dilute the potions.</li>
 <li>50% of the time the dip then has a fountain effect.</li>
-<li>The fountain effect curses the bag 3% of the time. The fountain then dries up 33% of the time.</li>
+<li>The fountain effect curses the bag 3.3% of the time. The fountain then dries up 33% of the time.</li>
 </ul>
 <p class="src">src/pickup.c do_loot_cont() · src/makemon.c bagotricks() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion() · src/fountain.c dipfountain() · src/trap.c water_damage()</p>
 

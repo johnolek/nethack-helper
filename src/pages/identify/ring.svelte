@@ -47,8 +47,8 @@
 <ul>
 <li><code>#dip</code>ping a cursed ring into a fountain uncurses it 13% of the time. If you can see, the game says <span class="msg">The water glows for a moment.</span></li>
 <li>13% of the time a ring that is not cursed gives <span class="msg">A feeling of loss comes over you.</span></li>
-<li>A ring that is not cursed becomes cursed 3% of the time, with no message.</li>
-<li>A water demon, a water nymph and water moccasins each come 3% of the time.</li>
+<li>A ring that is not cursed becomes cursed 3.3% of the time, with no message.</li>
+<li>A water demon, a water nymph and water moccasins each come 3.3% of the time.</li>
 <li>A dip that rusts an iron ring skips all of these 50% of the time.</li>
 <li>Afterward the fountain dries up 33% of the time.</li>
 </ul>

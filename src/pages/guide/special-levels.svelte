@@ -207,7 +207,7 @@
 </ul>
 <h3>Pets and rolling boulder traps</h3>
 <ul>
-<li>In 5.0.0 pets treat these traps as dangerous. An unleashed pet steps onto one it has seen 3% of the time, and it can get stuck between two of them. A leashed pet steps onto one.</li>
+<li>In 5.0.0 pets treat these traps as dangerous. An unleashed pet steps onto one it has seen 2.5% of the time, and it can get stuck between two of them. A leashed pet steps onto one.</li>
 <li>In 5.0.1 monsters, pets among them, are not scared of these traps.</li>
 </ul>
 <h3>Loot</h3>
@@ -364,7 +364,7 @@
 <tbody>
 <tr><td class="name">Potion of levitation</td><td>4% of potions. Base 200.</td><td>A blessed potion lasts 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. An uncursed potion lasts 11&ndash;150 turns. After a cursed potion you come down the next turn.</td></tr>
 <tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook. Base 400.</td><td>The spell works like an uncursed potion. When you are Skilled in escape spells it works like a blessed one.</td></tr>
-<tr><td class="name">Ring of levitation</td><td>4% of rings. Base 200.</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
+<tr><td class="name">Ring of levitation</td><td>3.6% of rings. Base 200.</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
 <tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of pairs created at random are cursed.</td></tr>
 <tr><td class="name">Water walking boots</td><td>Base 50, like speed and jumping boots</td><td>You walk on the water.</td></tr>
 <tr><td class="name">Amulet of flying</td><td>6% of amulets. New in 5.0.</td><td>You fly over the water.</td></tr>
