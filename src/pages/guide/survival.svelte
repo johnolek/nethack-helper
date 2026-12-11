@@ -12,12 +12,12 @@
 
 <h2 id="emergencies">Emergencies</h2>
 <ul>
-<li>A successful prayer fixes major trouble. Every emergency here is major trouble except being held.</li>
+<li>A successful prayer fixes major trouble. Every emergency in this section except being held is major trouble.</li>
 <li><a href="#/guide/survival/prayer">Prayer</a> says when a prayer succeeds.</li>
 </ul>
 <h3>Low HP</h3>
 <ul>
-<li>No countdown runs.</li>
+<li>Low HP runs no countdown.</li>
 <li>Prayer counts HP as low at 5 or less, or at this share of your maximum HP or less:</li>
 </ul>
 <div class="table-wrap">
@@ -33,25 +33,25 @@
 </table>
 </div>
 <ul>
-<li>A maximum above 15 &times; your level counts as 15 &times; your level.</li>
-<li>Polymorphed: low HP does not count unless you have unchanging.</li>
+<li>A maximum above 15 &times; your experience level counts as 15 &times; your experience level.</li>
+<li>While you are polymorphed, low HP does not count unless you have unchanging.</li>
 <li><strong>Prayer</strong> sets your HP to its maximum.</li>
-<li><strong>Healing potions:</strong> an uncursed potion of healing restores 12 to 24 HP, extra healing 20 to 48, full healing 400.</li>
+<li>An uncursed <strong>potion of healing</strong> restores 12 to 24 HP. Extra healing restores 20 to 48 and full healing restores 400.</li>
 <li><strong>Elbereth</strong> engraved under you scares most monsters next to you. See <a href="#/guide/survival/elbereth">Elbereth</a>.</li>
-<li><strong>Stairs:</strong> only a monster next to you can follow. See <a href="#/guide/survival/leaving-a-level">Leaving a level</a>.</li>
+<li>Only a monster next to you can follow you on the <strong>stairs</strong>. See <a href="#/guide/survival/leaving-a-level">Leaving a level</a>.</li>
 </ul>
 <p class="src">src/pray.c critically_low_hp() · src/pray.c fix_worst_trouble() · src/potion.c peffect_healing() · src/potion.c peffect_extra_healing() · src/potion.c peffect_full_healing()</p>
 <h3 id="emergency-stoning">Stoning</h3>
 <ul>
 <li><span class="msg">You are slowing down.</span> starts a 5-turn countdown. You can act in the first 2 of those turns.</li>
-<li>Standing on a cockatrice or chickatrice corpse, <kbd>e</kbd> asks about the floor first: <span class="msg">There is a chickatrice corpse here; eat it?</span>
+<li>When you stand on a cockatrice or chickatrice corpse, <kbd>e</kbd> asks about the floor first: <span class="msg">There is a chickatrice corpse here; eat it?</span>
 <ul>
 <li><kbd>y</kbd> eats that corpse. It turns you to stone with no countdown.</li>
 <li><kbd>n</kbd> goes on to your pack.</li>
-<li>Blind and without gloves, <kbd>e</kbd> there touches the corpse before the question.</li>
+<li>If you are blind and wear no gloves, <kbd>e</kbd> there touches the corpse before the question.</li>
 </ul></li>
-<li><strong>Lizard corpse or acidic corpse:</strong> eating one cures on the first bite.</li>
-<li><strong>Potion of acid:</strong> drinking one cures.</li>
+<li>Eating a <strong>lizard corpse or an acidic corpse</strong> cures on the first bite.</li>
+<li>Drinking a <strong>potion of acid</strong> cures.</li>
 <li><strong>Stone to flesh</strong> cast at yourself cures.</li>
 <li><strong>Prayer</strong> cures.</li>
 <li><a href="#/guide/survival/stoning">Stoning</a> has the countdown&rsquo;s messages and the ways it starts.</li>
@@ -59,7 +59,7 @@
 <p class="src">src/timeout.c stoned_dialogue() · src/eat.c floorfood() · src/eat.c fix_petrification() · src/potion.c peffect_acid() · src/zap.c zapyourself() · src/pray.c fix_worst_trouble()</p>
 <h3>Sliming</h3>
 <ul>
-<li>It starts when a green slime hits you or you eat a glob of green slime.</li>
+<li>Sliming starts when a green slime hits you or you eat a glob of green slime.</li>
 <li>You have 10 turns. The warnings run from <span class="msg">You are turning a little green.</span> to <span class="msg">You have become green slime.</span></li>
 <li><strong>Fire</strong> that hits you burns the slime away: <span class="msg">The slime that covers you is burned away!</span> A scroll of fire, a fiery explosion and a monster&rsquo;s fire attack all count.</li>
 <li><strong>Prayer</strong> cures.</li>
@@ -69,14 +69,14 @@
 <p class="src">src/timeout.c slime_dialogue() · src/timeout.c burn_away_slime() · src/eat.c make_slimed(10L · src/pray.c The slime disappears. · src/spell.c The slime disappears! · src/polyself.c The slime burns away!</p>
 <h3>Food poisoning</h3>
 <ul>
-<li>A tainted corpse gives it: <span class="msg">Ulch - that meat was tainted!</span> The status line shows FoodPois.</li>
-<li>It kills you 10 to 19 turns later.</li>
+<li>A tainted corpse gives food poisoning: <span class="msg">Ulch - that meat was tainted!</span> The status line shows FoodPois.</li>
+<li>Food poisoning kills you 10 to 19 turns later.</li>
 <li>When the turns run out, a roll from 0 to 99 below your Constitution saves you at the cost of 1 Constitution.</li>
 <li><strong>Prayer</strong> cures.</li>
-<li><strong>Unicorn horn:</strong> applying one that is not cursed can cure. See <a href="#/guide/items/unicorn-horn">Unicorn horn</a>.</li>
-<li><strong>Healing potions:</strong> a blessed potion of healing cures. So does a potion of extra healing or full healing that is not cursed.</li>
+<li>Applying a <strong>unicorn horn</strong> that is not cursed can cure. See <a href="#/guide/items/unicorn-horn">Unicorn horn</a>.</li>
+<li>A blessed <strong>potion of healing</strong> cures. So does a potion of extra healing or full healing that is not cursed.</li>
 <li><strong>Holy water</strong> cures a lawful or neutral character who drinks it.</li>
-<li><strong>Eucalyptus leaf:</strong> eating one that is not cursed cures.</li>
+<li>Eating a <strong>eucalyptus leaf</strong> that is not cursed cures.</li>
 <li><strong>The spell of cure sickness</strong> cures.</li>
 <li><strong>Vomiting</strong> cures food poisoning. It does not cure illness from a monster&rsquo;s attack. The status line shows that as TermIll.</li>
 </ul>
@@ -92,30 +92,30 @@
 <ul>
 <li>Weak starts at 50 nutrition. Fainting starts at most 50 turns later.</li>
 <li>Each faint leaves you helpless for 10 turns or more.</li>
-<li><strong>Food:</strong> anything you eat adds its nutrition.</li>
+<li>Anything you <strong>eat</strong> adds its nutrition.</li>
 <li><strong>Prayer</strong> cures. Hungry is only minor trouble.</li>
 <li><a href="#/guide/survival/hunger-in-numbers">Hunger in numbers</a> has when you starve.</li>
 </ul>
 <p class="src">src/eat.c newuhs() · src/eat.c gethungry() · src/pray.c in_trouble()</p>
 <h3>Held or drowning</h3>
 <ul>
-<li>A giant eel, electric eel or kraken wraps around you on 1 hit in 10.</li>
+<li>A giant eel, electric eel or kraken wraps around you on 10% of its hits.</li>
 <li>Once it holds you, its next hit drowns you at once: <span class="msg">[The monster] drowns you...</span></li>
-<li>Being held is not trouble for prayer.</li>
-<li><strong>Moving away</strong> pulls you free 3 tries in 40.</li>
+<li>Prayer does not count being held as trouble.</li>
+<li><strong>Moving away</strong> pulls you free 8% of the time.</li>
 <li><strong>Teleporting</strong> frees you.</li>
 <li>Swimming or not needing to breathe prevents the drowning.</li>
-<li>A greased or oilskin cloak makes it slip off. A cursed one fails 1 time in 3.</li>
+<li>A greased or oilskin cloak makes the monster slip off. A cursed one fails 33% of the time.</li>
 <li><a href="#/guide/survival/drowning">Drowning</a> has what happens when you fall into water.</li>
 </ul>
 <p class="src">src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free() · src/hack.c escape_from_sticky_mon() · src/teleport.c teleds() · src/pray.c in_trouble()</p>
 <h3 id="emergency-lycanthropy">Lycanthropy</h3>
 <ul>
 <li><span class="msg">You feel feverish.</span> means you have caught it.</li>
-<li>No countdown runs. You turn into the animal at random times.</li>
+<li>Lycanthropy runs no countdown. You turn into the animal at random times.</li>
 <li><strong>Prayer</strong> cures.</li>
-<li><strong>Sprig of wolfsbane:</strong> eating one cures.</li>
-<li><strong>Holy water:</strong> drinking it cures.</li>
+<li>Eating a <strong>sprig of wolfsbane</strong> cures.</li>
+<li>Drinking <strong>holy water</strong> cures.</li>
 <li><a href="#/guide/survival/lycanthropy">Lycanthropy (were-creatures)</a> has how you catch it, the change and getting back to human form.</li>
 </ul>
 <p class="src">src/uhitm.c mhitm_ad_were() · src/were.c you_unwere() · src/pray.c fix_worst_trouble() · src/eat.c fpostfx() · src/potion.c peffect_water()</p>
@@ -135,20 +135,22 @@
 <p class="src">src/pray.c can_pray() · src/u_init.c u.ublesscnt = 300</p>
 <h3>Prayer timeout</h3>
 <ul>
-<li>A successful prayer sets the timeout to a random value centered on 350:
+<li>A successful prayer sets the timeout to a random value centered on 350.</li>
+<li>The value is 350 or less 50% of the time.</li>
+<li>It is above 1,200 about 6% of the time. Prayer for major trouble then waits more than 1,000 turns.</li>
+<li>If you are crowned or a demigod, each successful prayer adds a further random amount centered on 1,000.</li>
+</ul>
+<h4>Praying in Gehennom</h4>
 <ul>
-<li>350 or less: half the time.</li>
-<li>Above 1,200: about 1 time in 18. Prayer for major trouble then waits more than 1,000 turns.</li>
-<li>Crowned or a demigod: each successful prayer adds a further random amount centered on 1,000.</li>
-</ul></li>
 <li>In Gehennom your god cannot help.</li>
-<li>Praying in Gehennom angers your god unless your alignment is above 0 and a roll from 0 to alignment &minus; 1, shifted by Luck, comes up 0.</li>
+<li>With alignment 0 or below, praying there angers your god.</li>
+<li>With alignment above 0, the game rolls from 0 to one less than your alignment and shifts the roll by Luck. Any result except 0 angers your god.</li>
 </ul>
 <h4>Praying too soon</h4>
 <ul>
-<li>Raises the timeout by a random amount centered on 250.</li>
-<li>Costs 3 Luck.</li>
-<li>Angers your god.</li>
+<li>Praying too soon raises the timeout by a random amount centered on 250.</li>
+<li>It costs 3 Luck.</li>
+<li>It angers your god.</li>
 <li>A prayer also fails and angers your god when:
 <ul>
 <li>your Luck is below 0,</li>
@@ -197,46 +199,46 @@
 <li><span class="msg">pleased</span> at 4 to 13,</li>
 <li><span class="msg">satisfied</span> below 4.</li>
 </ul></li>
-<li>Alignment below 4: a successful prayer fixes only your worst major trouble.</li>
-<li>Alignment 0 or below: a coin flip shifted by Luck decides whether it fixes that.</li>
-<li>Alignment 4 or more: the result is a roll from 1 to Luck + 2.
+<li>With alignment below 4, a successful prayer fixes only your worst major trouble.</li>
+<li>With alignment 0 or below, it fixes that trouble 50% of the time, shifted by Luck.</li>
+<li>With alignment 4 or more, the result is a roll from 1 to Luck + 2.
 <ul>
 <li>Away from an altar the roll is capped at 3.</li>
-<li>1: fixes your worst major trouble.</li>
-<li>2: fixes all major troubles.</li>
-<li>3: fixes your worst trouble of either kind, then all major troubles.</li>
+<li>A 1 fixes your worst major trouble.</li>
+<li>A 2 fixes all major troubles.</li>
+<li>A 3 fixes your worst trouble of either kind, then all major troubles.</li>
 </ul></li>
 <li>A minor trouble is fixed only when it is your worst trouble and the roll is 3 or more.
 <ul>
-<li>Away from an altar the chance is L &divide; (L + 2) at Luck L: 1 in 3 at Luck 1, 3 in 5 at Luck 3.</li>
-<li>Luck 0: no chance away from an altar.</li>
+<li>Away from an altar the chance is 33% at Luck 1, 60% at Luck 3 and 83% at Luck 10.</li>
+<li>At Luck 0 there is no chance away from an altar.</li>
 </ul></li>
 <li>Praying with no trouble at alignment 14 or more can bring a boon.</li>
 </ul>
 <h4>On an altar of your own alignment</h4>
 <ul>
-<li>The roll runs from 1 to Luck + 3, or Luck + 4 in a temple, with no cap.</li>
-<li>4: fixes every trouble.</li>
-<li>5 or more: can also bring a boon.</li>
+<li>The roll runs from 1 to Luck + 3, or Luck + 4 in a temple. It has no cap.</li>
+<li>A 4 fixes every trouble.</li>
+<li>A 5 or more can also bring a boon.</li>
 </ul>
 <p class="src">src/pray.c pleased() · src/pray.c fix_worst_trouble()</p>
 
 <h2 id="luck">Luck</h2>
 <ul>
 <li>Luck is hidden.</li>
-<li>Your own Luck: &minus;10 to 10.</li>
-<li>With a luckstone&rsquo;s 3 added or subtracted: &minus;13 to 13.</li>
-<li>Many random rolls go through <code>rnl()</code>. Good Luck shifts them in your favor. Bad Luck shifts them against you.</li>
+<li>Your own Luck runs from &minus;10 to 10.</li>
+<li>A luckstone adds or subtracts 3. With one the range is &minus;13 to 13.</li>
+<li>Luck shifts many random rolls. Good Luck shifts them in your favor. Bad Luck shifts them against you.</li>
 </ul>
 <p class="src">src/attrib.c change_luck() · src/rnd.c rnl()</p>
 <h3>Luck over time</h3>
 <ul>
 <li>Every 600 turns, Luck moves 1 point toward its base value.</li>
-<li>Carrying the Amulet of Yendor, or with your god angry: every 300 turns.</li>
-<li>Base value: 0.
+<li>While you carry the Amulet of Yendor or your god is angry, it moves every 300 turns.</li>
+<li>The base value is 0.
 <ul>
-<li>Full moon: +1.</li>
-<li>Friday the 13th: &minus;1.</li>
+<li>A full moon raises it by 1.</li>
+<li>Friday the 13th lowers it by 1.</li>
 <li>Killing your quest leader lowers it by 4 for the rest of the game.</li>
 <li>An Archeologist wearing a fedora has it 1 higher (see <a href="#/role/archeologist">Archeologist</a>).</li>
 </ul></li>
@@ -244,35 +246,31 @@
 <h4>Luckstones</h4>
 <ul>
 <li>A luckstone changes which Luck wears off.</li>
-<li>Blessed: bad Luck wears off. Good Luck stays.</li>
-<li>Cursed: good Luck wears off. Bad Luck stays.</li>
-<li>Uncursed: neither wears off.</li>
-<li>A luckstone&rsquo;s own Luck:
-<ul>
-<li>Uncursed or blessed: adds 3.</li>
-<li>Cursed: subtracts 3.</li>
-<li>It works only in your main inventory. Inside a bag it does nothing.</li>
+<li>With a blessed luckstone, bad Luck wears off and good Luck stays.</li>
+<li>With a cursed luckstone, good Luck wears off and bad Luck stays.</li>
+<li>With an uncursed luckstone, neither wears off.</li>
+<li>A luckstone that is not cursed adds 3 Luck. A cursed one subtracts 3.</li>
+<li>A luckstone works only in your main inventory. Inside a bag it does nothing.</li>
 <li>Mines&rsquo; End always has one.</li>
-</ul></li>
 </ul>
 <p class="src">src/timeout.c nh_timeout() · src/attrib.c set_moreluck() · src/attrib.c stone_luck() · dat/minend-1.lua luckstone</p>
 <h3>Raising Luck</h3>
 <h4>Gems thrown to a unicorn of your alignment</h4>
 <ul>
-<li>White is lawful, gray neutral, black chaotic.</li>
-<li>Gem whose type you have identified: +5.</li>
-<li>Gem whose type you have named with <kbd>#name</kbd>, or that has its own name: +2.</li>
-<li>Unknown real gem: +1.</li>
-<li>Glass: nothing.</li>
-<li>Unicorn of another alignment: a random &minus;3 to +3 for an identified gem, &minus;1 to +1 for any other real gem.</li>
+<li>A white unicorn is lawful, a gray one neutral and a black one chaotic.</li>
+<li>A gem whose type you have identified gives +5 Luck.</li>
+<li>A gem whose type you have named with <kbd>#name</kbd>, or that has its own name, gives +2.</li>
+<li>An unknown real gem gives +1.</li>
+<li>Glass gives nothing.</li>
+<li>A unicorn of another alignment changes your Luck by a random &minus;3 to +3 for an identified gem and &minus;1 to +1 for any other real gem.</li>
 </ul>
 <h4>Sacrifice (<kbd>#offer</kbd>) at an altar of your alignment</h4>
 <ul>
 <li><a href="#/guide/dungeon/sacrificing-at-a-co-aligned-altar">Sacrificing at a co-aligned altar</a> has what a corpse is worth and what a sacrifice does first.</li>
-<li>Luck gained from a sacrifice: value &times; 10 &divide; 48, rounded down.
+<li>A sacrifice raises Luck by the corpse&rsquo;s value &times; 10 &divide; 48, rounded down.
 <ul>
-<li>+1 for values 5&ndash;9, +2 for 10&ndash;14, +3 for 15&ndash;19, +4 for 20&ndash;23, +5 for 24&ndash;28.</li>
-<li>Value under 5: nothing.</li>
+<li>That is +1 for values 5&ndash;9, +2 for 10&ndash;14, +3 for 15&ndash;19, +4 for 20&ndash;23 and +5 for 24&ndash;28.</li>
+<li>A value under 5 gives nothing.</li>
 <li>A sacrifice cannot raise your Luck above the corpse&rsquo;s value.</li>
 <li>Reaching Luck 10 takes a monster of difficulty 9 or more.</li>
 </ul></li>
@@ -280,16 +278,16 @@
 <p class="src">src/dothrow.c gem_accept() · src/pray.c offer_corpse()</p>
 <h3>Losing Luck</h3>
 <ul>
-<li>Praying too soon: &minus;3.</li>
-<li>Killing a unicorn of your alignment: &minus;5 (<span class="msg">You feel guilty...</span>).</li>
-<li>Killing a peaceful human as a lawful or neutral character: &minus;2 (<span class="msg">You murderer!</span>). You also lose intrinsic telepathy.</li>
-<li>Killing any peaceful monster, a murdered human included: &minus;1 half the time.</li>
-<li>Killing your pet: &minus;1.</li>
-<li>Killing your quest leader: &minus;20.</li>
-<li>Killing one of the leader&rsquo;s guardians: &minus;4.</li>
-<li>Breaking a mirror: &minus;2.</li>
-<li>Each Sokoban cheat (squeezing past a boulder, destroying one, reading a scroll of earth): &minus;1.</li>
-<li>Eating your own race: see <a href="#eating">Eating</a>.</li>
+<li>Praying too soon costs 3 Luck.</li>
+<li>Killing a unicorn of your alignment costs 5 (<span class="msg">You feel guilty...</span>).</li>
+<li>Killing a peaceful human as a lawful or neutral character costs 2 (<span class="msg">You murderer!</span>). You also lose intrinsic telepathy.</li>
+<li>Killing any peaceful monster, a murdered human included, costs 1 Luck 50% of the time.</li>
+<li>Killing your pet costs 1.</li>
+<li>Killing your quest leader costs 20.</li>
+<li>Killing one of the leader&rsquo;s guardians costs 4.</li>
+<li>Breaking a mirror costs 2.</li>
+<li>In Sokoban, squeezing past a boulder, destroying one or reading a scroll of earth costs 1 each time.</li>
+<li>Eating your own race costs Luck. See <a href="#/guide/survival/harmful-for-most-characters">Harmful for most characters</a>.</li>
 </ul>
 <p class="src">src/mon.c xkilled() · src/pray.c prayer_done() · src/dothrow.c breakobj() · src/trap.c sokoban_guilt()</p>
 
@@ -298,23 +296,20 @@
 <li><kbd>E</kbd> then <kbd>-</kbd> writes in the dust with your fingers.</li>
 <li>The engraving must read <code>Elbereth</code> and nothing else.</li>
 <li>Upper and lower case both count.</li>
-<li>While you stand on it, a monster next to you that respects it becomes scared and flees.</li>
+<li>While you stand on it, a monster next to you that Elbereth scares flees and does not attack in melee. One with nowhere to move still attacks.</li>
 <li>An Elbereth that came with the level also scares monsters while objects lie on it.</li>
-<li>A scared monster does not attack you.</li>
-<li>A scared monster with nowhere to move attacks you.</li>
 <li>A monster that is not next to you is not scared. It can shoot, zap, breathe or cast at you.</li>
-<li><strong>Ignored by:</strong> <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
-<li>No effect in Gehennom, on the Elemental Planes or on the Astral Plane.</li>
+<li>Elbereth does not scare <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
+<li>Elbereth has no effect in Gehennom, on the Elemental Planes or on the Astral Plane.</li>
 <li>You cannot engrave while engulfed, levitating, or held by a monster with a hug attack such as an owlbear.</li>
 </ul>
 <h3>Attacking from an Elbereth square</h3>
 <ul>
-<li>These apply when the monster you attack respects Elbereth.</li>
-<li>Erases the engraving, a burned one included (<span class="msg">You feel like a hypocrite.</span>).</li>
-<li>Costs 5 alignment, or 1 to 5 if your alignment is 5 or less.</li>
+<li>Attacking a monster that Elbereth scares while you stand on the engraving erases it, a burned one included (<span class="msg">You feel like a hypocrite.</span>).</li>
+<li>The attack also costs 5 alignment, or 1 to 5 if your alignment is 5 or less.</li>
 <li>Melee, thrown and fired objects, wands and attack spells all count.</li>
 <li>Attacking a peaceful monster from the square does the same.</li>
-<li>Attacking a hostile monster that ignores Elbereth does neither.</li>
+<li>Attacking a hostile monster that Elbereth does not scare does neither.</li>
 </ul>
 <p class="src">src/monmove.c onscary() · src/monmove.c dochug() · src/mon.c setmangry() · src/engrave.c can_reach_floor()</p>
 <h3>Smudging</h3>
@@ -327,8 +322,8 @@
 <li>apply a polearm, grappling hook or pick-axe.</li>
 </ul></li>
 <li>Walking onto or off a dust engraving smudges up to 5 letters.</li>
-<li>Each turn, up to 3 letters under you smudge with chance 1 in (40 + 3 &times; Dexterity).</li>
-<li>Being hit by a monster does not smudge it.</li>
+<li>Each turn there is a chance that up to 3 letters under you smudge: 2% at Dexterity 6 and 1% at Dexterity 18.</li>
+<li>Being hit by a monster does not smudge the engraving.</li>
 <li>A burned engraving (wand of fire or lightning) smudges from none of these, except on ice.</li>
 <li>Other engravings cut into the floor smudge rarely.</li>
 <li><kbd>:</kbd> shows what is written on the floor now.</li>
@@ -361,62 +356,62 @@
 <li>Kills made by pets give you no experience.</li>
 <li>A pet killing a peaceful monster costs you nothing.</li>
 <li>Pets grow as they gain levels: little dog &rarr; dog &rarr; large dog, kitten &rarr; housecat &rarr; large cat.</li>
-<li>A pet takes the stairs with you only if it is next to you when you leave. See <a href="#leaving-a-level">Leaving a level</a>.</li>
+<li>A pet takes the stairs with you only if it is next to you when you leave. See <a href="#/guide/survival/leaving-a-level">Leaving a level</a>.</li>
 <li>A pet steps <span class="msg">reluctantly</span> onto a square that holds a cursed object.</li>
 <li>Walking into a pet swaps places with it.</li>
-<li><span class="msg">You have a sad feeling for a moment, then it passes.</span> Your pet died where you could not see it.</li>
+<li><span class="msg">You have a sad feeling for a moment, then it passes.</span> means your pet died where you could not see it.</li>
 </ul>
 <h4>Hitting your pet</h4>
 <ul>
-<li>Each hit lowers its tameness by 1.</li>
+<li>Each hit lowers the pet&rsquo;s tameness by 1.</li>
 <li>With aggravate monster or Conflict, each hit halves it.</li>
-<li>At tameness 0 it is no longer tame.</li>
-<li>Killing it costs 15 alignment and 1 Luck.</li>
+<li>At tameness 0 the pet is no longer tame.</li>
+<li>Killing your pet costs 15 alignment and 1 Luck.</li>
 </ul>
 <h4>What a pet attacks</h4>
 <ul>
 <li>A pet attacks monsters next to it on its own.</li>
 <li>At full HP it attacks monsters up to 2 levels above its own.</li>
 <li>The lower its HP, the lower the levels it attacks.</li>
-<li>It skips floating eyes 9 times in 10.</li>
+<li>It skips floating eyes 90% of the time.</li>
 <li>It skips cockatrices unless it resists stoning.</li>
-<li>It skips anything whose passive attack could kill it.</li>
+<li>It skips any monster that could kill the pet when the pet hits it.</li>
 </ul>
 <h4>A pet left on another level</h4>
 <ul>
-<li>It is frozen in time until you return. Then it catches up.</li>
-<li>Tameness drops by 1 for every 150 turns you were gone.</li>
-<li>Hungry for more than 750 of those turns: it turns hostile.</li>
+<li>The pet is frozen in time until you return. Then it catches up.</li>
+<li>Its tameness drops by 1 for every 150 turns you were gone.</li>
+<li>A pet that was hungry for more than 750 of those turns turns hostile.</li>
 </ul>
 <p class="src">src/dog.c keepdogs() · src/dog.c abuse_dog() · src/dogmove.c dog_move() · src/dog.c mon_catchup_elapsed_time() · src/mondata.c grownups</p>
 <h3>Using pets</h3>
 <h4>Shop theft</h4>
 <ul>
 <li>An item a pet carries out of a shop and drops outside is yours without paying.</li>
-<li>A pet brings items to you more often after it eats a treat you threw or dropped soon after it dropped something.</li>
-<li>The sooner the treat, the bigger the change.</li>
+<li>A pet brings items to you more often after it drops an item and then eats a treat that you throw or drop.</li>
+<li>The sooner the pet eats the treat after it drops the item, the more often it brings items.</li>
 </ul>
 <h4>Pet stuck in a web</h4>
 <ul>
-<li>Each move it gets free 1 time in 40.</li>
-<li><code>#untrap</code> toward it frees it 1 time in 7 (<span class="msg">You extract your kitten from the web.</span>).</li>
-<li>On a failure with <span class="msg">Whoops...</span>, the web spreads onto you 1 time in 3.</li>
+<li>Each move the pet gets free 3% of the time.</li>
+<li><code>#untrap</code> toward the pet frees it 14% of the time (<span class="msg">You extract your kitten from the web.</span>).</li>
+<li>On a failure with <span class="msg">Whoops...</span>, the web spreads onto you 33% of the time.</li>
 </ul>
 <h4>Polymorphing a pet</h4>
 <ul>
 <li>Polymorphing a pet with a wand of polymorph is permanent and picks a random monster.</li>
-<li>It stays tame.</li>
-<li>Each zap it does not resist kills it 1 time in 25, at the cost of killing a pet.</li>
+<li>The pet stays tame.</li>
+<li>Each zap that the pet does not resist kills it 4% of the time. The death costs 15 alignment and 1 Luck.</li>
 <li>A pet wearing dragon scales or dragon scale mail becomes that dragon.</li>
 </ul>
 <p class="src">src/dogmove.c dog_eat() · src/trap.c untrap_prob() · src/trap.c try_disarm() · src/zap.c bhitm()</p>
 
 <h2>Hazards</h2>
 <ul>
-<li>Meleeing a <span class="g c-blue">e</span> floating eye that survives the attack, hit or miss, paralyzes you 2 times in 3 if you can see it and it can see you.
+<li>Meleeing a <span class="g c-blue">e</span> floating eye that survives the attack, hit or miss, paralyzes you 67% of the time if you can see it and it can see you.
 <ul>
-<li>The paralysis lasts d(level + 1, 70) turns: 3d70 for a level-2 eye.</li>
-<li>With Wisdom 12 or less, 1 time in 4 it lasts 127 turns instead.</li>
+<li>The paralysis lasts 3d70 turns for a level-2 eye. Each level above 2 adds 1d70.</li>
+<li>With Wisdom 12 or less, it lasts 127 turns instead 25% of the time.</li>
 <li>Reflection or free action prevents it.</li>
 </ul></li>
 <li>A <span class="g c-gray">e</span> gas spore explodes when it dies, for 4d6 damage on every square next to it.</li>
@@ -431,20 +426,20 @@
 <h3>Hunger in numbers</h3>
 <ul>
 <li>You start with 900 nutrition.</li>
-<li>It drops by 1 each turn, moving or waiting.</li>
+<li>Nutrition drops by 1 each turn, whether you move or wait.</li>
 <li>Each melee attack costs 1 more.</li>
 <li>Worn rings and amulets, regeneration, Hunger, Conflict and being Stressed or worse cost extra.</li>
 <li>Fainting lasts 10 turns plus 1 per 10 nutrition below 0.</li>
-<li>Below &minus;(100 + 10 &times; Con) you starve.</li>
+<li>You starve below &minus;(100 + 10 &times; Constitution). That is &minus;280 at Constitution 18.</li>
 <li>A food ration is 800 nutrition.</li>
 <li>A prayer that fixes your hunger sets nutrition back to 900.</li>
 </ul>
 <h4>What the status line shows</h4>
 <ul>
-<li>Hungry: 150 or less.</li>
-<li>Weak: 50 or less.</li>
-<li>Fainting: 0 or less.</li>
-<li>Satiated: above 1000.</li>
+<li>Hungry shows at 150 nutrition or less.</li>
+<li>Weak shows at 50 or less.</li>
+<li>Fainting shows at 0 or less.</li>
+<li>Satiated shows above 1,000.</li>
 </ul>
 <p class="src">src/eat.c gethungry() · src/eat.c newuhs() · src/pray.c fix_worst_trouble()</p>
 <h3>Tainted corpses</h3>
@@ -460,13 +455,13 @@
 </ul>
 <h3>Rotten food</h3>
 <ul>
-<li>Any corpse except lichen, lizard and acid blob, however fresh, tastes rotten 1 time in 7.</li>
-<li>That can confuse you, blind you or knock you out for up to 10 turns, or do nothing more.</li>
-<li>Other food can taste rotten the same way:
+<li>Any corpse except lichen, lizard and acid blob, however fresh, tastes rotten 14% of the time.</li>
+<li>Rotten food can confuse you, blind you or knock you out for up to 10 turns, or do nothing more.</li>
+<li>Other food can taste rotten the same way.
 <ul>
-<li>Cursed food: always.</li>
-<li>Lembas wafers and cram rations: never.</li>
-<li>Other food: 1 time in 7 once it is more than 30 turns old, or 50 if blessed.</li>
+<li>Cursed food always does.</li>
+<li>Lembas wafers and cram rations never do.</li>
+<li>Other food does 14% of the time once it is more than 30 turns old, or 50 if blessed.</li>
 </ul></li>
 </ul>
 <h3>Harmful to eat</h3>
@@ -475,12 +470,9 @@
 <li>A were-creature corpse gives lycanthropy.</li>
 <li>Green slime starts turning you into slime.</li>
 <li><a href="#/monster/death">Death</a>, Pestilence and Famine kill you.</li>
-<li><strong>Poisonous corpses</strong> (kobolds, killer bees, rabid rats and others): 4 times in 5 you lose 1&ndash;4 Strength and 1&ndash;15 HP unless you resist poison.</li>
-<li><strong>Acidic corpses</strong> cost 1&ndash;15 HP unless you resist acid.
-<ul>
-<li>They cure stoning. See <a href="#stoning">Stoning</a>.</li>
-</ul></li>
-<li>Touching a cockatrice or its corpse with bare hands, or hitting one bare-handed, turns you to stone. See <a href="#stoning">Stoning</a>.</li>
+<li><strong>Poisonous corpses</strong> (kobolds, killer bees, rabid rats and others) cost 1&ndash;4 Strength and 1&ndash;15 HP 80% of the time unless you resist poison.</li>
+<li><strong>Acidic corpses</strong> cost 1&ndash;15 HP unless you resist acid. They cure stoning. See <a href="#/guide/survival/stoning">Stoning</a>.</li>
+<li>Touching a cockatrice or its corpse with bare hands, or hitting a cockatrice with bare hands, turns you to stone. See <a href="#/guide/survival/stoning">Stoning</a>.</li>
 </ul>
 <h3>Harmful for most characters</h3>
 <ul>
@@ -489,18 +481,18 @@
 </ul>
 <h3>Corpses that give something</h3>
 <ul>
-<li>Floating eye: telepathy, always.</li>
-<li>Blue jelly: sometimes cold resistance.</li>
-<li>Tengu: teleportitis or teleport control.</li>
-<li>Giants: Strength.</li>
-<li>Wraith: an experience level.</li>
-<li>Newt: a little magical energy.</li>
+<li>A floating eye corpse always gives telepathy.</li>
+<li>A blue jelly corpse sometimes gives cold resistance.</li>
+<li>A tengu corpse can give teleportitis or teleport control.</li>
+<li>A giant&rsquo;s corpse gives Strength.</li>
+<li>A wraith corpse gives an experience level.</li>
+<li>A newt corpse gives a little energy.</li>
 <li>The <a href="#/monsters">Monsters</a> table lists what each corpse can give.</li>
 </ul>
 <h3>Choking</h3>
 <ul>
 <li>If you start eating while Satiated and your nutrition reaches 2,000, you choke to death.</li>
-<li>One time in 20 you vomit instead.</li>
+<li>5% of the time you vomit instead.</li>
 <li>A character who does not breathe always vomits instead.</li>
 </ul>
 <p class="src">src/eat.c eatcorpse() · src/eat.c cprefx() · src/eat.c start_eating() · src/eat.c choke()</p>
@@ -508,7 +500,7 @@
 <h2 id="lycanthropy">Lycanthropy (were-creatures)</h2>
 <h3>Catching it</h3>
 <ul>
-<li>A werejackal, wererat or werewolf in animal form passes it on 1 time in 4 with each bite that hits.</li>
+<li>A werejackal, wererat or werewolf in animal form passes it on with 25% of the bites that hit.</li>
 <li>Magic cancellation from armor can stop it.</li>
 <li>Eating a were-creature&rsquo;s corpse also passes it on.</li>
 <li>Only the human form leaves a corpse.</li>
@@ -516,7 +508,7 @@
 </ul>
 <h3>Changing</h3>
 <ul>
-<li>While you are not polymorphed, each turn you turn into the animal 1 time in 80, or 1 in 60 at night.</li>
+<li>While you are not polymorphed, each turn has a 1% chance of turning you into the animal, or 2% at night.</li>
 <li>The game reads night from your computer&rsquo;s clock.</li>
 <li>The change lasts 500 to 999 turns, less if your experience level is below the animal&rsquo;s level.</li>
 <li>In animal form your armor falls off or bursts, you drop your weapon and you cannot use most items.</li>
@@ -524,65 +516,63 @@
 <p class="src">src/uhitm.c mhitm_ad_were() · src/eat.c cpostfx() · src/allmain.c moveloop_core() · src/polyself.c polymon()</p>
 <h3>Curing it for good</h3>
 <ul>
-<li>Killing the were-creature that bit you does nothing.</li>
+<li>Killing the were-creature that bit you does not cure it.</li>
 </ul>
-<h4>Pray</h4>
+<h4>Prayer</h4>
 <ul>
-<li>Lycanthropy is major trouble, under the same rules as low HP. See <a href="#prayer">Prayer</a>.</li>
-<li>You get <span class="msg">You feel purified.</span></li>
+<li>Lycanthropy is major trouble, under the same rules as low HP. See <a href="#/guide/survival/prayer">Prayer</a>.</li>
+<li>The message is <span class="msg">You feel purified.</span></li>
 </ul>
-<h4>Eat a sprig of wolfsbane</h4>
+<h4>A sprig of wolfsbane</h4>
 <ul>
-<li>It always cures.</li>
-<li>Random food is a sprig of wolfsbane 7 times in 1,000.</li>
+<li>Eating a sprig of wolfsbane always cures.</li>
+<li>Random food is a sprig of wolfsbane 0.7% of the time.</li>
 <li>You can eat it in animal form.</li>
 </ul>
-<h4>Drink holy water</h4>
+<h4>Holy water</h4>
 <ul>
-<li>Drink holy water (blessed water).</li>
-<li>It cures you at any alignment.</li>
+<li>Drinking holy water (blessed water) cures you at any alignment.</li>
 <li>A chaotic character also takes 2d6 damage from it.</li>
 <li>Unholy (cursed) water can set off a change.</li>
 </ul>
 <p class="src">src/pray.c fix_worst_trouble() · src/eat.c fpostfx() · src/potion.c peffect_water() · include/objects.h sprig of wolfsbane</p>
 <h3>Getting back to human form right now</h3>
 <ul>
-<li>Every cure above also turns you back, unless a monster is next to you.</li>
+<li>Prayer, a sprig of wolfsbane and holy water also turn you back to human form, unless a monster is next to you.</li>
 <li>If the animal form runs out while a monster is next to you, you stay changed for another 200&ndash;399 turns.</li>
 <li>At 0 HP in animal form you change back to human form with the HP you had before the change.</li>
 <li>With polymorph control you are asked <span class="msg">Do you want to change into a jackal?</span> and can say no.</li>
-<li>In animal form, <kbd>#monster</kbd> spends 10 power to summon up to 5 tame jackals, rats or wolves.</li>
+<li>In animal form, <kbd>#monster</kbd> spends 10 energy to summon up to 5 tame jackals, rats or wolves.</li>
 </ul>
 <p class="src">src/were.c you_unwere() · src/were.c you_were() · src/polyself.c rehumanize() · src/polyself.c dosummon()</p>
 
 <h2 id="stoning">Stoning</h2>
 <ul>
-<li>Cockatrices and chickatrices turn you to stone in two ways.</li>
-<li>One kills on the spot.</li>
-<li>The other starts a five-turn countdown. You can act in the first two of those turns.</li>
+<li>A cockatrice or chickatrice turns you to stone at once or after a five-turn countdown.</li>
+<li>You can act in the first two turns of the countdown.</li>
 </ul>
 <p class="src">src/timeout.c stoned_dialogue()</p>
 <h3>Instant</h3>
-<p>No warning message and no turn in which to cure it:</p>
+<p>These give no warning message and no turn in which to cure the stoning:</p>
 <ul>
 <li>Hitting one in melee with no gloves on and nothing wielded.</li>
 <li>Kicking one without boots.
 <ul>
 <li>Gloves do not cover kicks.</li>
-<li>Kicking a cockatrice corpse barefoot is the same.</li>
+<li>Kicking a cockatrice corpse barefoot does the same.</li>
 </ul></li>
 <li>Picking up or wielding a cockatrice corpse without gloves (<span class="msg">Touching the cockatrice corpse is a fatal mistake.</span>).</li>
 <li>Eating a cockatrice or chickatrice corpse, or Medusa&rsquo;s.</li>
 </ul>
 <ul>
 <li>Stone resistance prevents all of these.</li>
-<li>An amulet of life saving brings you back from one.</li>
+<li>An amulet of life saving brings you back from one of them.</li>
 </ul>
 <p class="src">src/uhitm.c passive() · src/dokick.c really_kick_object() · src/pickup.c fatal_corpse_mistake() · src/eat.c cprefx()</p>
 <h3>Delayed: the countdown</h3>
 <ul>
-<li>A cockatrice&rsquo;s touch attack hisses on about a third of its hits.</li>
-<li>A hiss starts stoning 1 time in 10, or every time during a new moon.</li>
+<li>A cockatrice hisses on 33% of the hits of its touch attack.</li>
+<li>A hiss starts the countdown 10% of the time, or every time during a new moon.</li>
 <li>In 5.0, carrying a lizard corpse no longer protects you at new moon.</li>
 <li>Eating a cockatrice or chickatrice egg also starts the countdown.</li>
 </ul>
@@ -592,7 +582,7 @@
 <thead><tr><th>Message</th><th>What it means</th></tr></thead>
 <tbody>
 <tr><td><span class="msg">You are slowing down.</span></td><td>The countdown has started. You can act this turn. Intrinsic speed is gone from now on. Speed boots and the potion still work. This turn&rsquo;s movement was handed out before the message, so a fast character may get two actions in it.</td></tr>
-<tr><td><span class="msg">Your limbs are stiffening.</span></td><td>Your last turn to act. The source comment calls it &ldquo;just one move left to save oneself&rdquo;.</td></tr>
+<tr><td><span class="msg">Your limbs are stiffening.</span></td><td>This is your last turn to act.</td></tr>
 <tr><td><span class="msg">Your limbs have turned to stone.</span></td><td>Frozen for three moves. At normal speed that is the rest of the countdown.</td></tr>
 <tr><td><span class="msg">You have turned to stone.</span></td><td>Still frozen.</td></tr>
 <tr><td><span class="msg">You are a statue.</span></td><td>Death at the end of this turn.</td></tr>
@@ -601,14 +591,14 @@
 </div>
 <ul>
 <li>Killing the cockatrice does not stop the countdown.</li>
-<li>An attack spent on it uses up one of the two turns you have.</li>
+<li>Attacking the cockatrice uses up one of the two turns you have.</li>
 </ul>
 <p class="src">src/uhitm.c mhitm_ad_ston() · src/eat.c fpostfx() · src/timeout.c stoned_dialogue()</p>
 <h3>What stops it</h3>
-<p>Each works in either of the two turns you can act in:</p>
 <ul>
-<li><strong>Drinking a potion of acid.</strong></li>
-<li><strong>Casting stone to flesh</strong> at yourself.</li>
+<li>Each of these works in either of the two turns in which you can act.</li>
+<li>Drinking a <strong>potion of acid</strong> stops the countdown.</li>
+<li>Casting <strong>stone to flesh</strong> at yourself stops it.</li>
 </ul>
 <h4>Eating a lizard corpse or an acidic corpse</h4>
 <ul>
@@ -620,16 +610,16 @@
 </ul>
 <h4>Praying</h4>
 <ul>
-<li>Praying, if prayer is safe.</li>
-<li>Stoning is major trouble, under the same rule as low HP (see <a href="#prayer">Prayer</a>).</li>
-<li>The countdown pauses while you pray.</li>
+<li>A prayer that succeeds cures stoning.</li>
+<li>Stoning is major trouble, under the same rule as low HP (see <a href="#/guide/survival/prayer">Prayer</a>).</li>
+<li>The countdown pauses during a prayer that succeeds. It keeps running during one that fails.</li>
 </ul>
 <p class="src">src/eat.c cprefx() · src/potion.c peffect_acid() · src/zap.c zapyourself()</p>
 
 <h2>Drowning</h2>
 <ul>
 <li>Falling into water wets everything you carry. Scrolls can blank, potions can dilute and iron can rust.</li>
-<li>With teleportitis you may teleport out. It works with teleport control, and otherwise depends on Luck.</li>
+<li>With teleportitis you may teleport out. The teleport works if you have teleport control. Without teleport control it depends on Luck.</li>
 <li>Otherwise you crawl to a dry square next to you. If you carry too much you drop gear to make it: <span class="msg">You dump some of your gear to lose weight...</span></li>
 <li>With no dry square to reach, or if you cannot move, you drown.</li>
 <li>Swimming, or not needing to breathe, keeps you alive in the water.</li>
@@ -639,8 +629,8 @@
 <h2>Level drain</h2>
 <ul>
 <li>A draining hit takes one experience level: <span class="msg">Goodbye level 8.</span></li>
-<li>You lose the hit points and energy that level gave you, and any intrinsic it gave.</li>
-<li>At level 1 it kills.</li>
+<li>You lose the HP and energy that level gave you, and any intrinsic it gave.</li>
+<li>At experience level 1 a draining hit kills you.</li>
 <li>Drain resistance prevents it.</li>
 <li>A potion of restore ability brings back one lost level, or all of them if blessed. A blessed potion of full healing brings back one.</li>
 </ul>
