@@ -79,7 +79,7 @@ site. That module exports four functions:
   `isUnidentified` is false, and when the hero's own name for the item's type is on no
   line of the list or on more than one.
 
-For the message feed the script imports `api/names.js`, which exports one function:
+For the message feed the script imports `api/names.js`, which exports two functions:
 
 - `monsterNamesIn(text)` takes one line of the game's messages and returns each monster
   named in it as `{ start, end, path }`: where the name sits in the text, and the
@@ -88,6 +88,11 @@ For the message feed the script imports `api/names.js`, which exports one functi
   key") and the hero's role and race. In a line from the `;` command it leaves alone what
   the map symbol can be ("a dog or other canine"). In any line it leaves alone the
   word after "called" or "named", which the player chose.
+- `corpsesIn(text)` returns each corpse named in the line as `{ start, end, path, note }`.
+  `start` and `end` run from the monster's name to "corpse" or "corpses", `path` is the
+  monster's address, and `note` is the sentence its page has about eating the corpse. It
+  finds "2 lichen corpses", "a partly eaten newt corpse" and "Medusa's partly eaten
+  corpse". A monster that leaves no corpse gives nothing.
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The

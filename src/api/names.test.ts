@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { monsterNamesIn } from "./names";
+import { corpsesIn, monsterNamesIn } from "./names";
 
 function written(text: string): string[] {
   return monsterNamesIn(text).map((name) => text.slice(name.start, name.end));
@@ -97,4 +97,34 @@ test("the name the player gave is not a monster", () => {
 test("a monster after the name the player gave is still found", () => {
   expect(written("The potion called foo misses the newt.")).toEqual(["newt"]);
   expect(written("The dagger named Sting misses the jackal.")).toEqual(["jackal"]);
+});
+
+function corpseNotes(text: string): string[] {
+  return corpsesIn(text).map((corpse) => corpse.note);
+}
+
+test("a corpse in a message comes with where it sits, its monster's address and what eating it does", () => {
+  expect(corpsesIn("You see here a newt corpse.")).toEqual([
+    { start: 15, end: 26, path: "#/monster/newt", note: "Sometimes restores energy." },
+  ]);
+});
+
+test("several corpses, a partly eaten one and one in the inventory are corpses", () => {
+  expect(corpseNotes("You see here 2 lichen corpses.")).toEqual(["Never rots."]);
+  expect(corpseNotes("You see here a partly eaten lichen corpse.")).toEqual(["Never rots."]);
+  expect(corpseNotes("j - a floating eye corpse.")).toEqual(["Can give telepathy."]);
+  expect(corpseNotes("This newt corpse tastes okay.")).toEqual(["Sometimes restores energy."]);
+});
+
+test("the corpse of a monster with a name of its own is written as belonging to it", () => {
+  expect(corpsesIn("You see here Medusa's partly eaten corpse.")).toEqual([
+    { start: 13, end: 41, path: "#/monster/medusa", note: "Eating it, or touching it bare-handed, turns you to stone." },
+  ]);
+  expect(corpseNotes("You see here the Oracle's corpse.")).toEqual(["Counts as cannibalism if it is your own race."]);
+});
+
+test("a monster beside a corpse is not one", () => {
+  expect(corpseNotes("Your kitten eats a jackal corpse.")).toEqual(["No effect when eaten fresh."]);
+  expect(corpseNotes("The newt bites!")).toEqual([]);
+  expect(corpseNotes("You see here a tin of newt meat.")).toEqual([]);
 });

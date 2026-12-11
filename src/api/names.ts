@@ -1,4 +1,5 @@
 // Published at api/names.js for pages on other sites to import
+import { corpseText, leavesCorpse } from "../lib/monster-corpse";
 import { MONSTERS, monsterHref, type Monster } from "../lib/monsters";
 import { nameMatches, namesPattern, singularForms, type NameMatch } from "../lib/name-links";
 
@@ -7,6 +8,12 @@ export interface MonsterName {
   end: number;
   /** The monster's address on this site, from "#/" on */
   path: string;
+}
+
+/** Runs from the monster's name to "corpse" or "corpses" */
+export interface CorpseName extends MonsterName {
+  /** The monster page's sentence on eating the corpse */
+  note: string;
 }
 
 // What a message says that is no monster: the hero's race, a spellbook's pages, a room of bees, being close to dying
@@ -82,14 +89,37 @@ function inside(start: number, others: Span[]): boolean {
   return others.some((other) => other.start <= start && start < other.end);
 }
 
-/** The monsters named in a line of the game's messages, in order */
-export function monsterNamesIn(text: string): MonsterName[] {
+interface FoundMonster extends Span {
+  monster: Monster;
+}
+
+function monstersIn(text: string): FoundMonster[] {
   const others = otherSpans(text);
-  const names: MonsterName[] = [];
+  const monsters: FoundMonster[] = [];
   for (const found of text.matchAll(MONSTER_NAMES)) {
     const monster = monsterWritten(found[0]);
     if (!monster || inside(found.index, others)) continue;
-    names.push({ start: found.index, end: found.index + found[0].length, path: monsterHref(monster) });
+    monsters.push({ start: found.index, end: found.index + found[0].length, monster });
   }
-  return names;
+  return monsters;
+}
+
+/** The monsters named in a line of the game's messages, in order */
+export function monsterNamesIn(text: string): MonsterName[] {
+  return monstersIn(text).map(({ start, end, monster }) => ({ start, end, path: monsterHref(monster) }));
+}
+
+// corpse_xname() in src/objnam.c writes "newt corpse", "2 partly eaten newt corpses"
+// and, for a monster with a name of its own, "Medusa's partly eaten corpse"
+const CORPSE_AFTER_NAME = /^(?:'s?(?: [a-z]+){0,4})? corpses?\b/;
+
+/** The corpses named in a line of the game's messages, in order */
+export function corpsesIn(text: string): CorpseName[] {
+  const corpses: CorpseName[] = [];
+  for (const { start, end, monster } of monstersIn(text)) {
+    const corpse = CORPSE_AFTER_NAME.exec(text.slice(end));
+    if (!corpse || !leavesCorpse(monster)) continue;
+    corpses.push({ start, end: end + corpse[0].length, path: monsterHref(monster), note: corpseText(monster) });
+  }
+  return corpses;
 }
