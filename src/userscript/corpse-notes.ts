@@ -1,5 +1,5 @@
 // Under each message in the feed that names a corpse, says what eating that corpse does
-import { watchMessageNotes } from "./message-notes";
+import { messageText, watchMessageNotes } from "./message-notes";
 import { ADDED, namesApi, type NamesApi } from "./shared";
 
 const CORPSE_NOTE = `${ADDED}-corpse-note`;
@@ -19,5 +19,5 @@ export async function startCorpseNotes(): Promise<void> {
     console.error(error);
     return;
   }
-  watchMessageNotes(CORPSE_NOTE, (text) => noteParts(text, api));
+  watchMessageNotes(CORPSE_NOTE, (message) => noteParts(messageText(message), api));
 }

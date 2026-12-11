@@ -39,12 +39,16 @@ A message that names a corpse gets a muted line under it saying what eating that
 does, in the words of the monster's page here: under "You see here a lichen corpse." it
 says "Never rots."
 
-A message that an item prints gets a muted line under it naming the items that print it
-and how: under "You feel self-knowledgeable..." it says "potion of enlightenment · Drink"
-and "wand of enlightenment · Engrave". Items that print it the same way share a line.
-Clicking a name opens that item's page in the frame. The whole message has to be one the
-site lists for an item, with the game's own words where the site's text has a part in
-parentheses.
+A message printed when you drink, read, engrave with, zap, put on, drop or throw an item
+gets a muted line under it naming the items that print it that way: after a drink, under
+"You feel self-knowledgeable..." it says "potion of enlightenment · Drink", and after an
+engraving it says "wand of enlightenment · Engrave". Items that print it the same way
+share a line. Clicking a name opens that item's page in the frame. The script takes the
+use from the game's question ("What do you want to drink?") or from the entry picked in
+an item's menu. The use lasts until the next key or press that arrives with no dialog
+open. A message printed at any other time gets no line. The whole message has to be one
+the site lists for an item, with the game's own words where the site's text has a part
+in parentheses.
 
 Cmd+K on a Mac, or Ctrl+K elsewhere, opens this site's search in the same frame with the
 cursor in the search field. Picking a result shows its page there, and the shortcut opens

@@ -20,7 +20,7 @@ function addStylesOnce(): void {
   addStyles(STYLES);
 }
 
-function messageText(message: Element): string {
+export function messageText(message: Element): string {
   const texts = gameTexts(message);
   return texts.map((text) => text.data).join("");
 }
@@ -41,7 +41,7 @@ function addNote(message: Element, kind: string, parts: (Node | string)[]): void
 }
 
 /** The text of the message the game printed after this one, or "" for the newest */
-function nextMessageText(message: Element): string {
+export function nextMessageText(message: Element): string {
   const next = message.nextElementSibling;
   return next?.matches(".message") ? messageText(next) : "";
 }
@@ -49,17 +49,13 @@ function nextMessageText(message: Element): string {
 /** A later message can take a note away, so a message is judged again on every pass */
 function tidyMessage(message: Element, kind: string, noteParts: NoteParts): void {
   const note = message.querySelector(`.${kind}`);
-  const parts = noteParts(messageText(message), nextMessageText(message));
+  const parts = noteParts(message);
   if (!note && parts.length) addNote(message, kind, parts);
   if (note && !parts.length) note.remove();
 }
 
-/**
- * The parts of the note for a message. "\n" starts a new line. None for no note.
- * @param text The message
- * @param nextText The message printed after it, or "" for the newest
- */
-export type NoteParts = (text: string, nextText: string) => (Node | string)[];
+/** The parts of the note for a message of the feed. "\n" starts a new line. None for no note. */
+export type NoteParts = (message: Element) => (Node | string)[];
 
 /**
  * Keeps a note under every message in the feed that `noteParts` has something to say about

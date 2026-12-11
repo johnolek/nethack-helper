@@ -1,5 +1,6 @@
-// Under each message in the feed that an item prints, names the items that print it and how they do
-import { watchMessageNotes } from "./message-notes";
+// Under each message in the feed that the player's use of an item prints, names the items that print it that way
+import { itemUsesUnderWay, startFollowingItemUses } from "./item-use";
+import { messageText, nextMessageText, watchMessageNotes } from "./message-notes";
 import { openPage } from "./page-modal";
 import { ADDED, addStyles, apiAddress } from "./shared";
 
@@ -41,14 +42,20 @@ function labelLine(printings: ItemPrinting[]): NotePart[] {
   return [...separated(links, COPY.betweenNames), COPY.beforeLabel + printings[0].label];
 }
 
-// exerchk() in src/attrib.c prints "You feel tough!" for an ability gained or lost by exercise,
-// the line a potion also prints, and always follows it with one of these
+// exerchk() in src/attrib.c runs as each turn ends, so its "You feel tough!" for an ability gained or lost
+// by exercise can follow a potion drunk that turn. It is always followed by one of these.
 const EXERCISE_REASON = /^You (must have been|haven't been) /;
 
-/** One line for each way the text is printed, or nothing when no item prints it */
-function noteParts(text: string, nextText: string, api: MessagesApi): NotePart[] {
-  if (EXERCISE_REASON.test(nextText)) return [];
-  const printings = api.itemsPrinting(text);
+// A message keeps the uses that were under way when it was first seen
+const usesWhenPrinted = new WeakMap<Element, string[]>();
+
+/** One line for each way the message's uses print it, or nothing when none does */
+function noteParts(message: Element, api: MessagesApi): NotePart[] {
+  if (!usesWhenPrinted.has(message)) usesWhenPrinted.set(message, itemUsesUnderWay());
+  const uses = usesWhenPrinted.get(message) ?? [];
+  if (EXERCISE_REASON.test(nextMessageText(message))) return [];
+  const text = messageText(message);
+  const printings = api.itemsPrinting(text).filter((printing) => uses.includes(printing.use));
   const labels = new Set(printings.map((printing) => printing.label));
   const lines = [...labels].map((label) => labelLine(printings.filter((printing) => printing.label === label)));
   return separated(lines, "\n");
@@ -64,6 +71,7 @@ function openClickedItem(event: MouseEvent): void {
 }
 
 export async function startItemMessageNotes(): Promise<void> {
+  startFollowingItemUses();
   let api: MessagesApi;
   try {
     api = await import(apiAddress("messages"));
@@ -72,6 +80,6 @@ export async function startItemMessageNotes(): Promise<void> {
     return;
   }
   addStyles(STYLES);
-  watchMessageNotes(ITEM_NOTE, (text, nextText) => noteParts(text, nextText, api));
+  watchMessageNotes(ITEM_NOTE, (message) => noteParts(message, api));
   document.addEventListener("click", openClickedItem, true);
 }
