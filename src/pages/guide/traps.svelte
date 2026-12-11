@@ -24,15 +24,15 @@
 <h2>Rules for all traps</h2>
 <ul>
 <li>A trap is hidden until something sets it off or you find it by searching.</li>
-<li>Stepping on a trap you already know about, you escape it 1 time in 5. Fumbling removes that chance. It never applies to an anti-magic field, a magic portal or the vibrating square.</li>
-<li>Levitating or flying carries you over every trap in the first table.</li>
+<li>When you step on a trap you already know about, you escape it 20% of the time. Fumbling removes that chance. You never escape an anti-magic field, a magic portal or the vibrating square this way.</li>
+<li>Levitating or flying carries you over every trap listed under <a href="#traps-on-the-floor">Traps on the floor</a>.</li>
 <li><code>#untrap</code> tries to disarm one. See <a href="#/commands">Commands</a>.</li>
 </ul>
 <h3>Shallowest level for a trap</h3>
 <ul>
-<li>Level teleporter: level 5.</li>
-<li>Land mine: level 6.</li>
-<li>Polymorph trap: level 8.</li>
+<li>Level teleporters start at dungeon level 5.</li>
+<li>Land mines start at dungeon level 6.</li>
+<li>Polymorph traps start at dungeon level 8.</li>
 </ul>
 <p class="src">src/trap.c dotrap() · src/trap.c floor_trigger() · src/trap.c check_in_air() · src/mklev.c traptype_rnd()</p>
 
@@ -41,18 +41,18 @@
 <table>
 <thead><tr><th>Trap</th><th>What it does to you</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td>{@render trap("Arrow trap")}</td><td>An arrow shoots at you for d6 if it hits.</td><td>The arrow stays on the floor. A known one may run out: <span class="msg">You hear a loud click!</span></td></tr>
-<tr><td>{@render trap("Dart trap")}</td><td>A dart shoots at you for d3 if it hits. 1 dart in 6 is poisoned.</td><td>A known one may run out: <span class="msg">You hear a soft click.</span></td></tr>
+<tr><td>{@render trap("Arrow trap")}</td><td>An arrow shoots at you for 1d6 if it hits.</td><td>The arrow stays on the floor. A known one may run out: <span class="msg">You hear a loud click!</span></td></tr>
+<tr><td>{@render trap("Dart trap")}</td><td>A dart shoots at you for 1d3 if it hits. 17% of the darts are poisoned.</td><td>A known one may run out: <span class="msg">You hear a soft click.</span></td></tr>
 <tr><td>{@render trap("Falling rock trap")}</td><td>A rock falls on your head for 2d6.</td><td>A hard helmet cuts it to 2.</td></tr>
 <tr><td>{@render trap("Squeaky board")}</td><td>The squeak wakes monsters nearby.</td><td></td></tr>
-<tr><td>{@render trap("Bear trap")}</td><td>2d4 damage, a wounded leg for 10 to 19 turns, and you are held for 4 to 7 turns of struggling.</td><td></td></tr>
-<tr><td>{@render trap("Land mine")}</td><td>d16 damage and both legs wounded for 41 to 75 turns. It leaves a pit, and you fall in.</td><td></td></tr>
-<tr><td>{@render trap("Rolling boulder trap")}</td><td>A boulder elsewhere on the level rolls toward you.</td><td>If the boulder is gone: <span class="msg">Fortunately for you, no boulder was released.</span></td></tr>
+<tr><td>{@render trap("Bear trap")}</td><td>It does 2d4 damage and wounds a leg for 10 to 19 turns. It holds you for 4 to 7 turns of struggling.</td><td></td></tr>
+<tr><td>{@render trap("Land mine")}</td><td>It does 1d16 damage and wounds both legs for 41 to 75 turns. It leaves a pit, and you fall in.</td><td></td></tr>
+<tr><td>{@render trap("Rolling boulder trap")}</td><td>A boulder elsewhere on the level rolls toward you.</td><td>If the boulder is gone, the game says <span class="msg">Fortunately for you, no boulder was released.</span></td></tr>
 <tr><td>{@render trap("Sleeping gas trap")}</td><td>You sleep for 1 to 25 turns.</td><td>Sleep resistance, or not needing to breathe, prevents it.</td></tr>
-<tr><td>{@render trap("Rust trap")}</td><td>Water hits one of: your helmet; your shield or off hand and gloves; your weapon; your cloak, or the body armor or shirt under it. Iron rusts.</td><td></td></tr>
-<tr><td>{@render trap("Fire trap")}</td><td>2d4 fire damage, and your maximum hit points drop by up to that amount. It burns armor or destroys scrolls, potions and spellbooks.</td><td>Fire resistance cuts the damage to 0 or 1 and keeps your maximum.</td></tr>
-<tr><td>{@render trap("Pit")}</td><td>d6 damage. Climbing out takes 2 to 7 turns.</td><td></td></tr>
-<tr><td>{@render trap("Spiked pit")}</td><td>d10 damage. 1 time in 6 the spikes are poisoned and can cost Strength. Climbing out takes 2 to 7 turns.</td><td></td></tr>
+<tr><td>{@render trap("Rust trap")}</td><td>Water hits one of four places: your helmet, your shield or off hand and gloves, your weapon, or your outermost body layer (cloak, then body armor, then shirt). Iron rusts.</td><td></td></tr>
+<tr><td>{@render trap("Fire trap")}</td><td>It does 2d4 fire damage, and your maximum HP drops by up to that amount. It burns armor or destroys scrolls, potions and spellbooks.</td><td>Fire resistance cuts the damage to 0 or 1 and keeps your maximum.</td></tr>
+<tr><td>{@render trap("Pit")}</td><td>It does 1d6 damage. Climbing out takes 2 to 7 turns.</td><td></td></tr>
+<tr><td>{@render trap("Spiked pit")}</td><td>It does 1d10 damage. 17% of the time the spikes are poisoned and can cost Strength. Climbing out takes 2 to 7 turns.</td><td></td></tr>
 <tr><td>{@render trap("Hole")}<br />{@render trap("Trap door")}</td><td>You fall to a lower level.</td><td>You do not fall while levitating, flying or held by a monster. In Sokoban you fall regardless.</td></tr>
 </tbody>
 </table>
@@ -65,14 +65,14 @@
 <table>
 <thead><tr><th>Trap</th><th>What it does to you</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td>{@render trap("Teleportation trap")}</td><td>Moves you to a random place on the level.</td><td>Magic resistance blocks it: <span class="msg">You feel a wrenching sensation.</span> Nothing happens on a level that forbids teleporting.</td></tr>
-<tr><td>{@render trap("Level teleporter")}</td><td>Sends you to another level, then disappears.</td><td>Magic resistance blocks it. See <a href="#/guide/traps/level-teleporters">Level teleporters</a>.</td></tr>
-<tr><td>{@render trap("Magic portal")}</td><td>Takes you to another branch of the dungeon.</td><td></td></tr>
-<tr><td>{@render trap("Web")}</td><td>Holds you. Strength 18 or less takes 1 turn or more to break free: up to 11 turns at Strength 3.</td><td>Wielding Sting cuts you free at once.</td></tr>
+<tr><td>{@render trap("Teleportation trap")}</td><td>It moves you to a random place on the level.</td><td>Magic resistance blocks it: <span class="msg">You feel a wrenching sensation.</span> Nothing happens on a level that forbids teleporting.</td></tr>
+<tr><td>{@render trap("Level teleporter")}</td><td>It sends you to another level, then disappears.</td><td>Magic resistance blocks it. See <a href="#/guide/traps/level-teleporters">Level teleporters</a>.</td></tr>
+<tr><td>{@render trap("Magic portal")}</td><td>It takes you to another branch of the dungeon.</td><td></td></tr>
+<tr><td>{@render trap("Web")}</td><td>It holds you when your Strength is 18/50 or less. That lasts 1 turn at Strength 18 and up to 11 turns at Strength 3.</td><td>Wielding Sting cuts you free at once.</td></tr>
 <tr><td>{@render trap("Statue trap")}</td><td>The statue on the square comes to life.</td><td></td></tr>
-<tr><td>{@render trap("Magic trap")}</td><td>1 time in 30: an explosion for d10, your maximum energy rises by 2, and the trap is gone. Otherwise a random effect. About half the time that is a blinding flash, a deafening roar and 1 to 4 monsters around you.</td><td></td></tr>
-<tr><td>{@render trap("Anti-magic field")}</td><td>Drains 2d6 energy. Up to half of that comes off your maximum.</td><td>With magic resistance it deals d4 damage or more in place of the drain.</td></tr>
-<tr><td>{@render trap("Polymorph trap")}</td><td>Polymorphs you and is used up.</td><td>Magic resistance blocks it. See <a href="#/guide/traps/polymorph-traps">Polymorph traps</a>.</td></tr>
+<tr><td>{@render trap("Magic trap")}</td><td>3% of the time it explodes for 1d10, your maximum energy rises by 2, and the trap is gone. Otherwise it has a random effect. 45% of the time the effect is a blinding flash, a deafening roar and 1 to 4 monsters around you.</td><td></td></tr>
+<tr><td>{@render trap("Anti-magic field")}</td><td>It drains 2d6 energy. Up to half of that comes off your maximum.</td><td>With magic resistance it deals 1d4 damage or more in place of the drain.</td></tr>
+<tr><td>{@render trap("Polymorph trap")}</td><td>It polymorphs you and is used up.</td><td>Magic resistance blocks it. See <a href="#/guide/traps/polymorph-traps">Polymorph traps</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -82,15 +82,15 @@
 <ul>
 <li>With magic resistance the trap does nothing to you.</li>
 <li>Without it the trap polymorphs you and is used up. See <a href="#/guide/character/polymorph">Polymorph</a>.</li>
-<li>A monster that steps on one and fails a resistance roll turns into a random monster. The trap stays. The new form is picked from almost every monster, ignoring depth and the Gehennom-only rule, so a level with a polymorph trap can fill up with things like demons and adult dragons.</li>
+<li>A monster that steps on one and fails a resistance roll turns into a random monster. The trap stays. The new form is picked from almost every monster at any depth, including monsters otherwise created only in Gehennom. A level with a polymorph trap can fill up with demons and adult dragons.</li>
 <li>Worn iron shoes become kicking boots and worn kicking boots become iron shoes, whether or not you resist. That uses up the trap.</li>
 </ul>
 <p class="src">src/trap.c trapeffect_poly_trap() · src/mon.c select_newcham_form()</p>
 
 <h2>Level teleporters</h2>
 <ul>
-<li>It is a magic trap: levitating or flying does not carry you over it.</li>
-<li>With magic resistance: you feel <span class="msg">a wrenching sensation</span> and nothing happens. The trap stays.</li>
+<li>Levitating or flying does not carry you over a level teleporter.</li>
+<li>With magic resistance you feel <span class="msg">a wrenching sensation</span> and nothing happens. The trap stays.</li>
 </ul>
 <h3>Moving onto one you have seen</h3>
 <ul>
@@ -101,10 +101,10 @@
 <h3>Without magic resistance</h3>
 <ul>
 <li>The trap is used up.</li>
-<li>One time in 5 you stay where you are.</li>
+<li>20% of the time you stay where you are.</li>
 <li>Otherwise the new level is picked evenly from level 1 to three levels below yours, skipping your own. From level 10: levels 1 to 13.</li>
 <li>With teleport control you choose the level.</li>
-<li>Without teleport control you are confused for 3 more turns afterwards.</li>
+<li>Without teleport control you are confused for 3 more turns afterward.</li>
 </ul>
 <p class="src">Level teleporter · src/teleport.c level_tele_trap() · src/teleport.c random_teleport_level() · src/trap.c floor_trigger()</p>
 </GuidePage>
