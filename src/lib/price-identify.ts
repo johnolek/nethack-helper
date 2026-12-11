@@ -49,7 +49,7 @@ export interface Quote {
 
 export interface PriceMatch {
   group: PriceGroup;
-  /** plain: the formula alone. adjusted: with the markup or the underpayment. A number: armor enchanted that much. */
+  /** plain: the formula alone. adjusted: with the surcharge or the low offer. A number: armor enchanted that much. */
   fit: "plain" | "adjusted" | number;
 }
 

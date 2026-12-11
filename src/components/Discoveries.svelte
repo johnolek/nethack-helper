@@ -18,9 +18,9 @@
     { lean: "bad", title: "Bad" },
   ];
   const LEFT_OUT_TEXT: Record<LeftOut, string> = {
-    lowSell: "The lowest sell price fits none of these, so it was left out.",
-    noSell: "The sell price fits none of these, so it was left out.",
-    nothing: "These prices fit none of these, so they were left out.",
+    lowSell: "The lowest sell price was left out. It fits none of these.",
+    noSell: "The sell price was left out. It fits none of these.",
+    nothing: "These prices were left out. They fit none of these.",
   };
 
   const reading = $derived(pasted.trim() ? readDiscoveries(pasted, priceSettings.sucker) : null);

@@ -31,16 +31,16 @@
   const columns: Column<PriceGroup>[] = $derived([
     { key: "base", label: "Base", numeric: true },
     { key: "buy", label: "Buy", numeric: true, value: (group) => buyPrice(group.base, terms) },
-    { key: "buy2", label: "Buy, marked up", numeric: true, value: (group) => buyPrice(group.base, { ...terms, surcharge: true }) },
+    { key: "buy2", label: "Buy, with surcharge", numeric: true, value: (group) => buyPrice(group.base, { ...terms, surcharge: true }) },
     { key: "sell", label: "Sell", numeric: true, value: (group) => sellPrice(group.base, terms) },
-    { key: "sell2", label: "Sell, underpaid", numeric: true, value: (group) => sellPrice(group.base, { ...terms, lowball: true }) },
+    { key: "sell2", label: "Sell, low offer", numeric: true, value: (group) => sellPrice(group.base, { ...terms, lowball: true }) },
     { key: "items", label: CLASS_TITLES[itemClass], sortable: false },
   ]);
 
   function fitText(match: PriceMatch): string {
     if (typeof match.fit === "number") return `if it is enchanted +${match.fit}`;
-    if (mode === "buy") return match.fit === "plain" ? "at the normal price" : "with the 1-in-4 markup on unidentified items";
-    return match.fit === "plain" ? "at a normal shopkeeper" : "at a shopkeeper who underpays for unidentified items";
+    if (mode === "buy") return match.fit === "plain" ? "at the normal price" : "with the surcharge that 25% of unidentified items carry";
+    return match.fit === "plain" ? "at the normal offer" : "from a shopkeeper who makes low offers for unidentified items";
   }
 </script>
 
@@ -74,8 +74,8 @@
         >
       {/if}
       <select aria-label="Buying or selling" bind:value={mode}>
-        <option value="buy">The shopkeeper wants (buying)</option>
-        <option value="sell">The shopkeeper offers (selling)</option>
+        <option value="buy">I am buying</option>
+        <option value="sell">I am selling</option>
       </select>
       <label>Price<input type="number" min="0" placeholder="price" aria-label="Price" bind:value={price} /></label>
       <label>for a stack of<input type="number" min="1" style="width:4.5rem" aria-label="How many in the stack" bind:value={quantity} /></label>
@@ -96,8 +96,8 @@
         {#if matches.length > 1}
           <p class="mute">
             {mode === "sell"
-              ? "More than one group fits. A shopkeeper either always offers the lower price or never does."
-              : "More than one group fits. The one-third markup is fixed per item. Another item of the same kind can differ."}
+              ? "More than one group fits. A shopkeeper either always makes low offers or never does."
+              : "More than one group fits. The surcharge is fixed for each item. Another item of the same kind can differ."}
           </p>
         {/if}
       {/if}
