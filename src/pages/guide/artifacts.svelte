@@ -54,7 +54,7 @@
 <p class="src">include/artilist.h A("Excalibur" · include/artilist.h A("Sunsword" · src/artifact.c spec_applies() · src/uhitm.c Cleaver attacks three spots · src/hack.c Sting cuts through the web! · src/dothrow.c ART_MJOLLNIR · src/artifact.c invoke_storm_spell() · src/artifact.c invoke_fling_poison() · src/artifact.c invoke_banish() · src/artifact.c invoke_blinding_ray()</p>
 
 <h2>Quest artifacts</h2>
-<p>Each role&rsquo;s quest nemesis guards one. It cannot be wished for or received as a gift.</p>
+<p>Each role&rsquo;s quest nemesis guards one. A wish for your own role&rsquo;s fails. None comes as a gift.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Artifact</th><th>Role</th><th>Item</th><th>Alignment</th><th>Carried</th><th>Wielded or worn</th><th>Invoke</th></tr></thead>
@@ -100,8 +100,8 @@
 
 <h2>Wishing and naming</h2>
 <ul>
-<li>A wish for a quest artifact fails: <span class="msg">For a moment, you feel something in your hands, but it disappears!</span></li>
-<li>A wish for any other artifact fails by the same message depending on how many artifacts exist in the game, counting the new one: never with 1 or 2, 1 time in 3 with 3, 2 in 4 with 4, 3 in 5 with 5.</li>
+<li>A wish for your own role&rsquo;s quest artifact fails: <span class="msg">For a moment, you feel something in your hands, but it disappears!</span></li>
+<li>A wish for any other artifact, another role&rsquo;s quest artifact included, fails by the same message depending on how many artifacts exist in the game, counting the new one: never with 1 or 2, 1 time in 3 with 3, 2 in 4 with 4, 3 in 5 with 5.</li>
 <li>A failed wish still uses the wish.</li>
 <li>Naming an elven dagger Sting, or an elven broadsword Orcrist, turns it into the artifact. No other artifact can be made by naming.</li>
 </ul>

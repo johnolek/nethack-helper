@@ -21,9 +21,11 @@
     rank?: (option: Option, typed: string) => number;
     /** Draws an option in the list and on its chip. Its label unless given. */
     optionContent?: Snippet<[Option]>;
+    /** A pick replaces the one before it and closes the list */
+    single?: boolean;
   }
 
-  let { options, selected = $bindable(), label, placeholder, rank, optionContent }: Props = $props();
+  let { options, selected = $bindable(), label, placeholder, rank, optionContent, single = false }: Props = $props();
 
   const listId = $props.id();
   let input: HTMLInputElement;
@@ -40,9 +42,12 @@
   const chosen = $derived(selected.map((value) => options.find((option) => option.value === value)!));
 
   function toggle(value: string): void {
-    selected = selected.includes(value) ? selected.filter((other) => other !== value) : [...selected, value];
+    const without = selected.filter((other) => other !== value);
+    if (selected.includes(value)) selected = without;
+    else selected = single ? [value] : [...selected, value];
     typed = "";
     active = 0;
+    if (single) open = false;
   }
 
   function onkeydown(event: KeyboardEvent): void {
@@ -105,6 +110,7 @@
     bind:value={typed}
     bind:this={input}
     onfocus={() => (open = true)}
+    onclick={() => (open = true)}
     onblur={() => (open = false)}
     oninput={() => {
       open = true;

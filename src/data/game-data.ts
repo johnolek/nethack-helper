@@ -13,6 +13,8 @@ export interface GameObject {
   look: string | null;
   /** The type is known without identifying it */
   nameKnown?: boolean;
+  /** Several of it merge into one stack */
+  stacks?: boolean;
   magic?: boolean;
   unique?: boolean;
   material?: string;

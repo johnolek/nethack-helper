@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import WishBuilder from "../../components/WishBuilder.svelte";
 </script>
 
 <GuidePage {title} glyph="+" color="magenta">
@@ -82,6 +83,7 @@
 <p class="src">src/spell.c spelleffects_check() · src/spell.c KEEN · src/spell.c spell_backfire()</p>
 
 <h2>Wishes</h2>
+<WishBuilder />
 <h3>Where they come from</h3>
 <ul>
 <li>A wand of wishing. One is in the <a href="#/guide/endgame/the-castle">Castle</a>.</li>
@@ -97,13 +99,16 @@
 <li>You type the item as the game would name it: <code>2 blessed scrolls of charging</code>, <code>blessed +2 gray dragon scale mail</code>.</li>
 <li>Text the game cannot read gets another try, five in all. Typing <code>nothing</code> gives up the wish without using an item.</li>
 <li><strong>Blessed or cursed:</strong> you get what you ask for when Luck is 0 or more. With negative Luck, &ldquo;blessed&rdquo; and &ldquo;uncursed&rdquo; both come out cursed.</li>
-<li><strong>Enchantment</strong> on weapons, armor and charged rings: the game rolls 1 to 5. Asking for more than the roll gives +0. So +2 works 4 times in 5, +3 works 3 in 5, +5 works 1 in 5, and +6 or more never does.</li>
-<li>With negative Luck, asking for +3 or more gives the same number below zero.</li>
+<li><strong>Enchantment</strong> on weapons, armor and charged rings: the game rolls 1 to 5. Asking for more than the roll gives +0. So +2 works 4 times in 5, +3 works 3 in 5 and +5 works 1 in 5.</li>
+<li>The number is kept whatever the roll when the item&rsquo;s own random enchantment was already that high. That is the one way +6 or more is given.</li>
+<li>With negative Luck, a granted +3 or more comes out as the same number below zero.</li>
 <li><strong>Quantity</strong> on items that stack: the game rolls 1 to 6. Asking for fewer than the roll gives that many. Otherwise you get what one item of that kind normally comes as.</li>
 <li>Up to 7 candles, or up to 20 arrows, darts, rocks and other missiles, are always given.</li>
-<li><strong>Rustproof</strong> and <strong>poisoned</strong> are granted when Luck is 0 or more.</li>
+<li><strong>Rustproof</strong> and its like are granted when Luck is 0 or more, on a weapon or armor whose material can rust, burn, corrode or rot.</li>
+<li><strong>Poisoned</strong> is granted when Luck is 0 or more, on arrows, crossbow bolts, darts and shuriken.</li>
+<li>A wished-for wand of wishing has no charges: <code>(1:-1)</code> 9 times in 10, <code>(1:0)</code> otherwise. It counts as recharged once, and a wand of wishing explodes when recharged a second time.</li>
 <li><strong>Artifacts:</strong> see <a href="#/guide/artifacts/wishing-and-naming">Wishing and naming</a>.</li>
 <li>The Amulet of Yendor comes out as a cheap plastic imitation. The Candelabrum comes out as a candle, the Bell of Opening as a plain bell, the Book of the Dead as a blank spellbook and a magic lamp as an oil lamp.</li>
 </ul>
-<p class="src">src/objnam.c readobjnam() · src/objnam.c explicitly asking for 1 might · src/objnam.c d.spe > rnd(5) · src/objnam.c d.typ = FAKE_AMULET_OF_YENDOR · src/zap.c MAXWISHTRY</p>
+<p class="src">src/objnam.c readobjnam() · src/objnam.c explicitly asking for 1 might · src/objnam.c d.spe > rnd(5) · src/objnam.c d.typ = FAKE_AMULET_OF_YENDOR · src/objnam.c case WAN_WISHING: · src/read.c recharge() · src/zap.c MAXWISHTRY</p>
 </GuidePage>

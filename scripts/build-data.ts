@@ -268,13 +268,14 @@ function plainObject(args: string[]): ObjectEntry | null {
   if (classSymbol === "ILLOBJ_CLASS" || (name === null && look === null)) return null;
   const objectClass = SYMBOL_CLASS[classSymbol];
   // BITS(nmkn,mrg,uskn,ctnr,mgc,chrg,uniq,nwsh,big,tuf,dir,sub,mtrl) in include/objects.h
-  const [nameKnown, , , , magic, , unique, , , , , , material] = bits;
+  const [nameKnown, stacks, , , magic, , unique, , , , , , material] = bits;
   return {
     class: required(objectClass, `class for ${classSymbol}`),
     id: id.trim(),
     name,
     look,
     nameKnown: isSet(nameKnown),
+    stacks: isSet(stacks),
     magic: isSet(magic),
     unique: isSet(unique),
     material: plainWords(material),
@@ -330,14 +331,15 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
   switch (macro) {
     case "WEAPON":
       return {
-        look: cString(args.desc), nameKnown: isSet(args.kn), twoHanded: isSet(args.bi), probability: wholeNumber(args.prob),
+        look: cString(args.desc), nameKnown: isSet(args.kn), stacks: isSet(args.mg), twoHanded: isSet(args.bi),
+        probability: wholeNumber(args.prob),
         weight: wholeNumber(args.wt), cost: wholeNumber(args.cost), smallDamage: wholeNumber(args.sdam),
         largeDamage: wholeNumber(args.ldam), toHit: wholeNumber(args.hitbon), skill: skillName(args.sub),
         material: plainWords(args.metal),
       };
     case "PROJECTILE":
       return {
-        look: cString(args.desc), nameKnown: isSet(args.kn), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        look: cString(args.desc), nameKnown: isSet(args.kn), stacks: true, probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
         cost: wholeNumber(args.cost), smallDamage: wholeNumber(args.sdam), largeDamage: wholeNumber(args.ldam),
         toHit: wholeNumber(args.hitbon), skill: skillName(args.sub), material: plainWords(args.metal),
       };
@@ -379,9 +381,9 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
     case "TOOL":
     case "CONTAINER":
       return {
-        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), charged: isSet(args.chg),
-        probability: wholeNumber(args.prob), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost),
-        material: plainWords(args.mat),
+        look: cString(args.desc), nameKnown: isSet(args.kn), stacks: isSet(args.mrg ?? "0"), magic: isSet(args.mgc),
+        charged: isSet(args.chg), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        cost: wholeNumber(args.cost), material: plainWords(args.mat),
       };
     case "EYEWEAR":
       return {
@@ -400,18 +402,18 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
     case "FOOD": {
       const nutrition = wholeNumber(args.nutrition);
       return {
-        look: null, nameKnown: true, probability: wholeNumber(args.prob), delay: wholeNumber(args.delay),
+        look: null, nameKnown: true, stacks: true, probability: wholeNumber(args.prob), delay: wholeNumber(args.delay),
         weight: wholeNumber(args.wt), nutrition, cost: Math.floor(nutrition / 20) + 5, material: plainWords(args.tin),
       };
     }
     case "POTION":
       return {
-        look: cString(args.desc), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 20,
+        look: cString(args.desc), stacks: true, magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 20,
         cost: wholeNumber(args.cost),
       };
     case "SCROLL":
       return {
-        look: cString(args.text), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 5,
+        look: cString(args.text), stacks: true, magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 5,
         cost: wholeNumber(args.cost),
       };
     case "SPELL": {
@@ -430,15 +432,18 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
         extraLabel: cString(args.name) === null,
       };
     case "COIN":
-      return { look: null, nameKnown: true, probability: wholeNumber(args.prob), weight: 1, cost: wholeNumber(args.worth) };
+      return {
+        look: null, nameKnown: true, stacks: true, probability: wholeNumber(args.prob), weight: 1,
+        cost: wholeNumber(args.worth),
+      };
     case "GEM":
       return {
-        look: cString(args.desc), probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
+        look: cString(args.desc), stacks: true, probability: wholeNumber(args.prob), weight: wholeNumber(args.wt),
         cost: wholeNumber(args.gval), hardness: wholeNumber(args.mohs), material: plainWords(args.glass),
       };
     case "ROCK":
       return {
-        look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), probability: wholeNumber(args.prob),
+        look: cString(args.desc), nameKnown: isSet(args.kn), stacks: true, magic: isSet(args.mgc), probability: wholeNumber(args.prob),
         weight: wholeNumber(args.wt), cost: wholeNumber(args.gval), hardness: wholeNumber(args.mohs),
         material: plainWords(args.glass),
       };
@@ -553,6 +558,7 @@ function orderedObject(objectEntry: ObjectEntry, shuffleGroup: string | undefine
     name: objectEntry.name,
     look: objectEntry.look,
     nameKnown: objectEntry.nameKnown || undefined,
+    stacks: objectEntry.stacks || undefined,
     magic: objectEntry.magic || undefined,
     unique: objectEntry.unique || undefined,
     material: objectEntry.material,
