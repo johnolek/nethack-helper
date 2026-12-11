@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
+  import PropertySources from "../../components/PropertySources.svelte";
 </script>
 
 <GuidePage {title} glyph="@" color="yellow">
@@ -126,33 +127,24 @@
 <li><code>#attributes</code> (<kbd>Ctrl</kbd>+<kbd>X</kbd>) lists the ones you know you have.</li>
 <li>Your role and race give some at set experience levels. Each <a href="#/guide/basics/picking-a-role">role&rsquo;s page</a> has its list.</li>
 </ul>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Property</th><th>From eating a corpse that gives it</th><th>From being crowned</th></tr></thead>
-<tbody>
-<tr><td>Fire resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
-<tr><td>Cold resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
-<tr><td>Sleep resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
-<tr><td>Shock resistance</td><td>Monster&rsquo;s level in 15</td><td>Yes</td></tr>
-<tr><td>Poison resistance</td><td>Monster&rsquo;s level in 15. Killer bee or scorpion: 1 time in 4 it is certain.</td><td>Yes</td></tr>
-<tr><td>Disintegration resistance</td><td>Monster&rsquo;s level in 15</td><td></td></tr>
-<tr><td>Telepathy</td><td>Always</td><td></td></tr>
-<tr><td>Teleportitis</td><td>Monster&rsquo;s level in 10</td><td></td></tr>
-<tr><td>Teleport control</td><td>Monster&rsquo;s level in 12</td><td></td></tr>
-<tr><td>Acid resistance</td><td>Monster&rsquo;s level in 3, for a limited time</td><td></td></tr>
-<tr><td>Stoning resistance</td><td>Monster&rsquo;s level in 6, for a limited time</td><td></td></tr>
-<tr><td>See invisible</td><td></td><td>Yes</td></tr>
-</tbody>
-</table>
-</div>
+<PropertySources />
 <ul>
-<li>&ldquo;Level in 15&rdquo; means a level 5 monster gives it 5 times in 15 and a level 15 monster always does.</li>
-<li>Each monster&rsquo;s page says what its corpse can give. A corpse that can give several things gives at most one per meal.</li>
-<li>The item tables list every ring, amulet and piece of armor that gives a property while worn.</li>
+<li>A role or race with no level beside it has the property from the start.</li>
+<li>A corpse gives most of these when the monster&rsquo;s level beats a roll from 0 to 14, so a level 5 monster gives it 5 times in 15.
+<ul>
+<li>Telepathy: always.</li>
+<li>Teleportitis: a roll from 0 to 9.</li>
+<li>Teleport control: a roll from 0 to 11.</li>
+<li>Poison resistance from a killer bee or scorpion: 1 time in 4 it is certain.</li>
+</ul></li>
+<li>A corpse that can give several things tries one of them, picked at random. The chances in the table count that.</li>
+<li>Some corpses give acid resistance or stoning resistance for a limited time. Each monster&rsquo;s page says what its corpse can give.</li>
+<li>A quantum mechanic corpse gives speed, or takes it away if you already have it.</li>
+<li>A stalker corpse eaten while you are invisible gives see invisible and makes the invisibility permanent.</li>
 <li><a href="#/guide/dungeon/magic-resistance-and-reflection">Magic resistance and reflection</a> come only from items.</li>
 <li>A gremlin that hits you at night can take one intrinsic away.</li>
 </ul>
-<p class="src">src/eat.c should_givit() · src/eat.c temp_givit() · src/eat.c intrinsic_possible() · src/eat.c corpse_intrinsic() · src/pray.c gcrownu() · src/sit.c attrcurse()</p>
+<p class="src">src/eat.c should_givit() · src/eat.c temp_givit() · src/eat.c intrinsic_possible() · src/eat.c corpse_intrinsic() · src/eat.c cpostfx() · src/attrib.c arc_abil[] · include/objects.h DRGN_ARMR(name,mgc,power · src/pray.c gcrownu() · src/sit.c attrcurse()</p>
 
 <h2>Alignment record</h2>
 <ul>

@@ -41,6 +41,8 @@ export interface GameObject {
   level?: number;
   /** How a wand or spell is aimed: nodir, immediate or ray */
   direction?: string;
+  /** The property it gives while worn */
+  power?: string;
   /** A spare scroll or wand look with no type behind it */
   extraLabel?: boolean;
   /** The group its look is shuffled within */

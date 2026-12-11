@@ -309,6 +309,23 @@ function armorSlot(macro: string, args: NamedArguments): string {
   return SLOT[subclass] ?? subclass;
 }
 
+const POWER: Record<string, string> = {
+  FIRE_RES: "fire resistance", COLD_RES: "cold resistance", SLEEP_RES: "sleep resistance", SHOCK_RES: "shock resistance",
+  POISON_RES: "poison resistance", ACID_RES: "acid resistance", DISINT_RES: "disintegration resistance", DRAIN_RES: "drain resistance",
+  ANTIMAGIC: "magic resistance", REFLECTING: "reflection", TELEPAT: "telepathy", TELEPORT: "teleportitis", SEE_INVIS: "see invisible",
+  FAST: "speed", DISPLACED: "displacement", INVIS: "invisibility", LIFESAVED: "life saving", FUMBLING: "fumbling",
+  PROT_FROM_SHAPE_CHANGERS: "protection from shape changers",
+  WWALKING: "water walking", FIXED_ABIL: "sustain ability", CLAIRVOYANT: "clairvoyance", ADORNED: "adornment",
+  STRANGLED: "strangulation", SLEEPY: "restful sleep",
+};
+
+/** The property an object gives while worn: the power argument of its macro in include/objects.h */
+function powerName(token: string | undefined): string | undefined {
+  const power = (token ?? "0").trim();
+  if (power === "0") return undefined;
+  return POWER[power] ?? plainWords(power);
+}
+
 function macroFields(macro: string, args: NamedArguments): MacroFields {
   switch (macro) {
     case "WEAPON":
@@ -334,6 +351,7 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
       return {
         look: null, nameKnown: true, magic: isSet(args.mgc), probability: 0, delay: 5, weight: 40,
         cost: wholeNumber(args.cost), ac: armorBonus(args.ac), magicCancellation: 0, slot: "body", material: "dragon hide",
+        power: powerName(args.power),
       };
     case "ARMOR":
     case "HELM":
@@ -345,14 +363,19 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
         look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), probability: wholeNumber(args.prob),
         delay: wholeNumber(args.delay), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost), ac: armorBonus(args.ac),
         magicCancellation: wholeNumber(args.can), slot: armorSlot(macro, args), material: plainWords(args.metal),
+        power: powerName(args.power ?? args.pow),
       };
     case "RING":
       return {
         look: cString(args.stone), magic: isSet(args.mgc), charged: isSet(args.spec), probability: 1, weight: 3,
         cost: wholeNumber(args.cost), hardness: wholeNumber(args.mohs), material: plainWords(args.metal),
+        power: powerName(args.power),
       };
     case "AMULET":
-      return { look: cString(args.desc), magic: true, probability: wholeNumber(args.prob), weight: 20, cost: 150, material: "iron" };
+      return {
+        look: cString(args.desc), magic: true, probability: wholeNumber(args.prob), weight: 20, cost: 150, material: "iron",
+        power: powerName(args.power),
+      };
     case "TOOL":
     case "CONTAINER":
       return {
@@ -552,6 +575,7 @@ function orderedObject(objectEntry: ObjectEntry, shuffleGroup: string | undefine
     school: objectEntry.school,
     level: objectEntry.level,
     direction: objectEntry.direction,
+    power: objectEntry.power,
     extraLabel: objectEntry.extraLabel || undefined,
     shuffleGroup,
     tile,
