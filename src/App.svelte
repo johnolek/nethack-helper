@@ -156,7 +156,7 @@
   {/key}
 </main>
 <button class="search-bar" type="button" onclick={() => searchBox.open()}
-  ><span class="caret" aria-hidden="true">&gt;</span>Search<span class="keys">Press {SEARCH_KEY} or / to bring up the search at any time</span></button
+  ><span class="caret" aria-hidden="true">&gt;</span><span class="mark" aria-hidden="true">?</span><span class="label">Search</span><span class="keys">Press {SEARCH_KEY} or / to bring up the search at any time</span></button
 >
 <SearchBox bind:this={searchBox} />
 <Tooltip />
@@ -180,16 +180,19 @@
     max-width: 34rem; pointer-events: none;
   }
 
-  /* a touch screen has no keys to press */
-  @media (hover: none), (pointer: coarse) {
-    .search-bar .keys { display: none; }
-  }
+  .search-bar .mark { display: none; }
 
-  @media (max-width: 820px) {
-    .search-bar { top: auto; bottom: 0; left: 0; height: auto; padding: 1.3rem 1rem; border-bottom: 0; border-top: 1px solid var(--rule-hi); font-size: 1rem; }
-    .search-bar .keys { display: none; }
-    /* the search bar sits along the bottom edge at this width */
-    .notices { left: 1rem; right: 1rem; bottom: 4.2rem; }
+  @media (max-width: 820px), (pointer: coarse) {
+    .search-bar {
+      top: auto; left: auto; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); justify-content: center;
+      width: 4rem; height: 4rem; padding: 0; border: 0; border-radius: 50%; background: var(--sel-bg); color: var(--sel-ink);
+    }
+    .search-bar:hover { color: var(--sel-ink); }
+    .search-bar .mark { display: inline; font-size: 1.8rem; font-weight: 700; }
+    .search-bar .caret, .search-bar .keys { display: none; }
+    .search-bar .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    /* the search button sits in the bottom right corner */
+    .notices { left: 1rem; right: 1rem; bottom: 6rem; }
   }
 
   @media print {

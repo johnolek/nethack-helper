@@ -212,6 +212,10 @@ dl.facts dd { margin: 0; }
      scrolls inside the wrapper and its headings stick to the wrapper's top */
   .table-wrap { overflow: auto; max-height: 85vh; --pinned-height: 0px; }
 }
+/* a touch screen has a search button in place of the bar */
+@media (pointer: coarse) {
+  :root { --search-bar-height: 0px; }
+}
 /* iOS zooms the page in on a focused field whose text is under 16px
    the zoom stays after the field loses focus */
 @media (pointer: coarse) {
