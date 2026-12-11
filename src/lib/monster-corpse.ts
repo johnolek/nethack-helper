@@ -1,4 +1,4 @@
-import { generatedAs, hasFlag, resistanceName, RIDER_IDS, type Monster } from "./monsters";
+import { generatedAs, hasFlag, MONSTERS, resistanceName, RIDER_IDS, type Monster } from "./monsters";
 import { capitalize } from "./text";
 
 export function leavesCorpse(monster: Monster): boolean {
@@ -53,6 +53,7 @@ export function giftChance(monster: Monster, gift: CorpseGift): number {
 
 /** The gifts that last and can happen, with their chances */
 export function lastingGifts(monster: Monster): { gift: CorpseGift; chance: number }[] {
+  if (!leavesCorpse(monster) || hasDeadlyCorpse(monster)) return [];
   return corpseGifts(monster)
     .filter((gift) => !gift.temporary)
     .map((gift) => ({ gift, chance: giftChance(monster, gift) }))
@@ -102,4 +103,14 @@ export function corpseText(monster: Monster): string {
   if (hallucinogenic) effects.push("causes hallucination");
   if (!effects.length) effects.push("nothing special; safe when fresh");
   return `${capitalize(effects.join("; "))}.`;
+}
+
+/** The name of everything some corpse can give for good, in the order the monsters come */
+export function lastingGiftNames(): string[] {
+  const names = MONSTERS.flatMap((monster) => lastingGifts(monster).map(({ gift }) => gift.name));
+  return [...new Set(names)];
+}
+
+export function givesForGood(monster: Monster, giftName: string): boolean {
+  return lastingGifts(monster).some(({ gift }) => gift.name === giftName);
 }

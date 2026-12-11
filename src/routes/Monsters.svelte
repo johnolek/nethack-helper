@@ -5,6 +5,7 @@
   import PageTitle from "../components/PageTitle.svelte";
   import { damagePerTurn } from "../lib/monster-attacks";
   import { averageHp, startingHp } from "../lib/monster-hp";
+  import { givesForGood, lastingGiftNames } from "../lib/monster-corpse";
   import { isFoodTameable } from "../lib/monster-taming";
   import { isRandomlyGenerated } from "../lib/monster-traits";
   import { colorClass, generatedAs, MONSTERS, symbolText, type Monster } from "../lib/monsters";
@@ -25,6 +26,8 @@
   };
   const SHOWN: Record<string, string> = { all: "Every monster", random: "Can appear at random", food: "Tameable with food", geno: "Can be genocided" };
 
+  const GIFT_NAMES = lastingGiftNames();
+
   /** The first monster of each map symbol, which gives the symbol its color and its kind's name */
   const symbolLeaders = MONSTERS.filter((monster, index) => MONSTERS.findIndex((other) => other.symbol === monster.symbol) === index);
   const symbolOptions: Option[] = symbolLeaders.map((leader) => ({
@@ -39,6 +42,8 @@
     /** The map symbols shown. Every symbol when empty. */
     syms: string[];
     show: string;
+    /** The name of something a corpse gives for good, or "" for any monster */
+    gift: string;
     sort: string;
   }
 
@@ -47,6 +52,7 @@
     q: saved.q ?? "",
     syms: saved.syms ?? [],
     show: saved.show && SHOWN[saved.show] ? saved.show : "all",
+    gift: saved.gift && GIFT_NAMES.includes(saved.gift) ? saved.gift : "",
     sort: saved.sort && SORTS[saved.sort] ? saved.sort : "game",
   });
 
@@ -68,6 +74,7 @@
   function isShown(monster: Monster): boolean {
     if (view.syms.length && !view.syms.includes(monster.symbol)) return false;
     if (wanted && !`${monster.name} ${monster.male ?? ""} ${monster.female ?? ""}`.toLowerCase().includes(wanted)) return false;
+    if (view.gift && !givesForGood(monster, view.gift)) return false;
     if (view.show === "food") return isFoodTameable(monster);
     if (view.show === "random") return isRandomlyGenerated(monster);
     if (view.show === "geno") return generatedAs(monster, "geno");
@@ -100,6 +107,12 @@
   <select aria-label="Which monsters" bind:value={view.show}>
     {#each Object.entries(SHOWN) as [key, label]}
       <option value={key}>{label}</option>
+    {/each}
+  </select>
+  <select aria-label="What the corpse gives" bind:value={view.gift}>
+    <option value="">Any corpse</option>
+    {#each GIFT_NAMES as giftName}
+      <option value={giftName}>Corpse gives {giftName}</option>
     {/each}
   </select>
   <select aria-label="Sort by" bind:value={view.sort}>

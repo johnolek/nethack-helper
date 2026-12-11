@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { attackEffects, attackText, damagePerTurn, damageText, neverAttacks } from "./monster-attacks";
-import { corpseText, giftChance, corpseGifts } from "./monster-corpse";
+import { corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
 import { cardEffects } from "./monster-card";
@@ -48,6 +48,14 @@ test("a floating eye's corpse can give telepathy, and always does", () => {
   const eye = monster("floating-eye");
   expect(corpseText(eye)).toBe("Can give telepathy.");
   expect(giftChance(eye, corpseGifts(eye)[0])).toBe(100);
+});
+
+test("the corpse filter offers each lasting gift and finds the monsters that give it", () => {
+  expect(lastingGiftNames()).toContain("telepathy");
+  expect(lastingGiftNames()).toContain("Strength");
+  expect(lastingGiftNames()).not.toContain("acid resistance");
+  expect(givesForGood(monster("floating-eye"), "telepathy")).toBe(true);
+  expect(givesForGood(monster("newt"), "telepathy")).toBe(false);
 });
 
 test("a cockatrice corpse is named for what it does", () => {
