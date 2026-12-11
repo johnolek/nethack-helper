@@ -7,7 +7,6 @@
   import PotionMixer from "../../components/PotionMixer.svelte";
 </script>
 
-<p class="lead">Telling unknown potions apart is covered under <a href="#/identify/potion">Identify: Potions</a>.</p>
 <h2>Every potion</h2>
 <ItemTable itemClass="potion" />
 <p class="src">Potion · include/objects.h #define POTION(</p>
@@ -24,22 +23,23 @@
 <ul>
 <li>A dipped potion that is cursed or acid explodes instead.</li>
 <li>A dipped potion of oil that is lit explodes too.</li>
-<li>Any other dipped potion explodes 1 in 10 (1 in 30 wearing an alchemy smock).</li>
+<li>Any other dipped potion explodes 10% of the time, or 3% while you wear an alchemy smock.</li>
 <li>An explosion destroys the potions being mixed and hurts you.</li>
 <li>The damage is the number of potions being mixed plus 1 to 9.</li>
 </ul>
-<h3>A large stack mixes only part of itself</h3>
+<h3>How many potions of a dipped stack change</h3>
 <ul>
-<li>Diluted stack: 2.</li>
-<li>Magical result: 3 to 8.</li>
-<li>No recipe, either potion magical: 3 to 8.</li>
-<li>Otherwise: 7 or more.</li>
+<li>A dipped stack larger than these numbers changes only in part.</li>
+<li>2 potions of a diluted stack change.</li>
+<li>3 to 8 potions change when the result is magical.</li>
+<li>3 to 8 potions change when the pair has no recipe and either potion is magical.</li>
+<li>7 or more potions change in any other stack.</li>
 </ul>
 <h3>Pairs with no recipe</h3>
 <ul>
-<li>Any other pair: 4 in 8 it evaporates, 2 in 8 sickness, 1 in 8 water, 1 in 8 a random potion.</li>
-<li>A diluted potion in any other pair always becomes water.</li>
-<li>Enlightenment and levitation are a pair with no recipe 1 time in 3.</li>
+<li>A pair with no recipe evaporates 50% of the time, becomes sickness 25%, water 13% and a random potion 13%.</li>
+<li>A diluted potion in a pair with no recipe always becomes water.</li>
+<li>Enlightenment and levitation are a pair with no recipe 33% of the time.</li>
 </ul>
 <h3>Unicorn horn and amethyst</h3>
 <ul>
@@ -60,20 +60,20 @@
 </ul>
 <h3>Into holy water</h3>
 <ul>
-<li>Cursed item: becomes uncursed.</li>
-<li>Uncursed item: becomes blessed.</li>
+<li>A cursed item becomes uncursed.</li>
+<li>An uncursed item becomes blessed.</li>
 </ul>
 <h3>Into unholy water</h3>
 <ul>
-<li>Blessed item: becomes uncursed.</li>
-<li>Uncursed item: becomes cursed.</li>
+<li>A blessed item becomes uncursed.</li>
+<li>An uncursed item becomes cursed.</li>
 </ul>
 <h3>Into uncursed water</h3>
 <ul>
-<li>Potion: becomes diluted.</li>
-<li>Diluted potion: becomes uncursed water.</li>
-<li>Potion of acid: destroyed.</li>
-<li>Scrolls and spellbooks: go blank.</li>
+<li>A potion becomes diluted.</li>
+<li>A diluted potion becomes uncursed water.</li>
+<li>A potion of acid is destroyed.</li>
+<li>Scrolls and spellbooks go blank.</li>
 <li>A fountain does the same. It may then cause a random fountain effect.</li>
 </ul>
 <h3>Making holy water</h3>

@@ -6,7 +6,6 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Whether you can read an unknown book is covered under <a href="#/identify/spellbook">Identify: Spellbooks</a>.</p>
 <h2>Learning and casting</h2>
 <ul>
 <li>Reading takes more turns the higher the book's level.</li>
@@ -16,28 +15,28 @@
 </ul>
 <h3>Learning</h3>
 <ul>
-<li>Blessed book: always learned.</li>
-<li>Cursed book: always fails.</li>
-<li>Uncursed book: fails when a d20 roll is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
-<li>Wearing lenses adds 2.</li>
-<li>A failed reading has a bad effect. The book then crumbles to dust 1 in 3.</li>
+<li>A blessed book is always learned.</li>
+<li>A cursed book always backfires.</li>
+<li>An uncursed book backfires when a roll from 1 to 20 is higher than Intelligence + 4 + half your experience level − 2 × the book's level.</li>
+<li>Wearing lenses adds 2 to that total.</li>
+<li>A backfire has one of the effects under <a href="#/identify/spellbook/what-a-backfire-does">What a backfire does</a>. The book then crumbles to dust 33% of the time.</li>
 <li>Learning a spell, or reading its book again, sets its memory to 20,000 turns.</li>
 <li>With more than 2,000 turns left, the game asks before you reread.</li>
 </ul>
 <h3>Casting</h3>
 <ul>
 <li><kbd>Z</kbd> casts.</li>
-<li>A spell costs 5 Pw per spell level.</li>
+<li>A spell costs 5 energy (Pw on the status line) per spell level.</li>
 <li>The cast menu shows each spell's failure rate and memory left.</li>
 <li>Each successful cast adds the spell's level to the practice of its school.</li>
 <li>Schools advance with <code>#enhance</code> like weapon skills.</li>
 </ul>
 <h3>What changes the failure rate</h3>
 <ul>
-<li>Raised by metal body armor, a shield, and a metal helmet, gloves or boots.</li>
+<li>Metal body armor, a shield, and a metal helmet, gloves or boots raise it.</li>
 <li>A robe halves the body armor penalty.</li>
 <li>Without metal body armor, a robe lowers the failure rate.</li>
-<li>A wielded quarterstaff lowers it a little.</li>
+<li>Wielding a quarterstaff lowers it a little.</li>
 </ul>
 <p class="src">src/spell.c study_book() · src/spell.c percent_success() · src/spell.c spelleffects() · include/objects.h SPELL("blank paper"</p>
 

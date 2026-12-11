@@ -6,18 +6,17 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Engraving with an unknown wand is covered under <a href="#/identify/wand">Identify: Wands</a>.</p>
 <h2>Using wands</h2>
 <ul>
 <li><kbd>z</kbd> zaps.</li>
 <li>For wands that ask a direction, <kbd>.</kbd> aims at yourself, <kbd>&lt;</kbd> up and <kbd>&gt;</kbd> down.</li>
 <li><kbd>a</kbd> breaks a wand in two. That takes Strength 10, or 5 for a balsa or glass wand.</li>
-<li>1 wand in 34 is generated cursed and 1 in 34 blessed.</li>
+<li>3% of wands are created cursed and 3% blessed.</li>
 </ul>
 <h3>Charges</h3>
 <ul>
-<li>On an identified wand they show as <code>(0:5)</code>: times recharged, then charges left.</li>
-<li>A wand at 0 charges still works 1 in 121.</li>
+<li>An identified wand shows them as <code>(0:5)</code>. The first number is the times it was recharged and the second is the charges left.</li>
+<li>A wand at 0 charges still works 0.8% of the time.</li>
 <li>That zap uses a last wrested charge. The wand then turns to dust.</li>
 </ul>
 <p class="src">src/zap.c zappable() · src/zap.c weffects() · src/apply.c do_break_wand() · src/mkobj.c blessorcurse(otmp, 17)</p>
@@ -26,8 +25,8 @@
 <ul>
 <li>A scroll of charging (base 300, 16 ink to write) asks which item to charge.</li>
 <li>Each wand's entry gives the charges it gets.</li>
-<li>Cursed charging: drains the wand to 0, unless the wand is blessed.</li>
-<li>Each attempt can make the wand explode. The chance depends on times recharged before (the first number in <code>(3:6)</code>).</li>
+<li>A cursed scroll of charging drains the wand to 0 unless the wand is blessed.</li>
+<li>Each attempt can make the wand explode. The chance depends on how many times the wand was recharged before.</li>
 <li>A wand of wishing recharged once before always explodes.</li>
 <li>An exploding wand hurts you.</li>
 </ul>
@@ -48,10 +47,10 @@
 </div>
 <h3>Scroll of charging read while confused</h3>
 <ul>
-<li>Adds to your Pw instead: 6d4 blessed, 4d4 uncursed.</li>
+<li>It adds to your energy (Pw on the status line) instead: 6d4 if blessed and 4d4 if uncursed.</li>
 <li>If that takes you past your maximum, the maximum rises to match.</li>
-<li>Otherwise your Pw is set to its maximum.</li>
-<li>Cursed: drops your Pw to 0.</li>
+<li>Otherwise your energy is set to its maximum.</li>
+<li>A cursed scroll drops your energy to 0.</li>
 </ul>
 <p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe()</p>
 

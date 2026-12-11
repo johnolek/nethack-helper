@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Corpses are on each monster's page.</p>
+<p>Corpses are on each <a href="#/monsters">monster</a>'s page.</p>
 
 <h2>Every food item</h2>
 <ItemTable itemClass="food" sort="nutrition" descending />
