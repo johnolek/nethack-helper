@@ -13,7 +13,7 @@
 <Lookalikes itemClass="tool" />
 <p class="src">include/objects.h CONTAINER("sack"</p>
 
-<h2>Tests without a shop</h2>
+<h2>Other tests</h2>
 <h3>Bags</h3>
 <h4><code>#loot</code> a bag lying on the floor</h4>
 <ul>

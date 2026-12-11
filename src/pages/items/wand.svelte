@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">The engrave test: <a href="#/identify/wand">Identify</a>.</p>
+<p class="lead">Engraving with an unknown wand is covered under <a href="#/identify/wand">Identify: Wands</a>.</p>
 <h2>Using wands</h2>
 <ul>
 <li><kbd>z</kbd> zaps.</li>
@@ -27,9 +27,25 @@
 <li>A scroll of charging (base 300, 16 ink to write) asks which item to charge.</li>
 <li>Each wand's entry gives the charges it gets.</li>
 <li>Cursed charging: drains the wand to 0, unless the wand is blessed.</li>
-<li>Each attempt can make the wand explode. The chance depends on times recharged before (the first number in <code>(3:6)</code>): never 0%, once 0.3%, twice 2.3%, three times 7.9%, four 18.7%, five 36%, six 63%, seven always.</li>
+<li>Each attempt can make the wand explode. The chance depends on times recharged before (the first number in <code>(3:6)</code>).</li>
+<li>A wand of wishing recharged once before always explodes.</li>
 <li>An exploding wand hurts you.</li>
 </ul>
+<div class="table-wrap">
+<table>
+<thead><tr><th class="num">Times recharged</th><th class="num">Chance it explodes</th></tr></thead>
+<tbody>
+<tr><td class="num">0</td><td class="num">0%</td></tr>
+<tr><td class="num">1</td><td class="num">0.3%</td></tr>
+<tr><td class="num">2</td><td class="num">2.3%</td></tr>
+<tr><td class="num">3</td><td class="num">7.9%</td></tr>
+<tr><td class="num">4</td><td class="num">18.7%</td></tr>
+<tr><td class="num">5</td><td class="num">36%</td></tr>
+<tr><td class="num">6</td><td class="num">63%</td></tr>
+<tr><td class="num">7</td><td class="num">100%</td></tr>
+</tbody>
+</table>
+</div>
 <h3>Scroll of charging read while confused</h3>
 <ul>
 <li>Adds to your Pw instead: 6d4 blessed, 4d4 uncursed.</li>

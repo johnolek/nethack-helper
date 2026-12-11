@@ -6,6 +6,6 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<h2>Every one</h2>
+<h2>Every weapon</h2>
 <ItemTable itemClass="weapon" sort="skill" />
 <p class="src">Weapon · include/objects.h #define WEAPON(</p>

@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Shuffled helmets, gloves, cloaks and boots: <a href="#/identify/armor">Identify</a>.</p>
+<p class="lead">Shuffled helmets, gloves, cloaks and boots are covered under <a href="#/identify/armor">Identify: Armor</a>.</p>
 <h2>Armor basics</h2>
 <ul>
 <li><kbd>W</kbd> wears, <kbd>T</kbd> takes off, <kbd>A</kbd> takes off several things.</li>
@@ -35,6 +35,6 @@
 </ul>
 <p class="src">src/do_wear.c find_ac() · src/mhitu.c magic_negation() · src/uhitm.c mhitm_mgc_atk_negated() · src/do_wear.c canwearobj()</p>
 
-<h2>All armor</h2>
+<h2>Every piece of armor</h2>
 <ItemTable itemClass="armor" sort="slot" />
 <p class="src">Armor · include/objects.h #define ARMOR(</p>

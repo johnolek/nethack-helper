@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Telling unknown scrolls apart: <a href="#/identify/scroll">Identify</a>.</p>
+<p class="lead">Telling unknown scrolls apart is covered under <a href="#/identify/scroll">Identify: Scrolls</a>.</p>
 <h2>Every scroll</h2>
 <ul>
 <li>"How common": share of randomly generated scrolls.</li>

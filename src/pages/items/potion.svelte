@@ -7,11 +7,16 @@
   import PotionMixer from "../../components/PotionMixer.svelte";
 </script>
 
-<p class="lead">Telling unknown potions apart: <a href="#/identify/potion">Identify</a>.</p>
-<h2>Dilution and mixing</h2>
+<p class="lead">Telling unknown potions apart is covered under <a href="#/identify/potion">Identify: Potions</a>.</p>
+<h2>Every potion</h2>
+<ItemTable itemClass="potion" />
+<p class="src">Potion · include/objects.h #define POTION(</p>
+
+<h2>Dipping into water</h2>
 <ul>
 <li><code>#dip</code> asks what to dip, then what to dip it into.</li>
 <li>The thing you dip is the one that changes, except with a unicorn horn or an amethyst.</li>
+<li>Holy and unholy water change the whole dipped stack. One potion of water is used up when it changes.</li>
 </ul>
 <h3>Into holy water</h3>
 <ul>
@@ -22,7 +27,6 @@
 <ul>
 <li>Blessed item: becomes uncursed.</li>
 <li>Uncursed item: becomes cursed.</li>
-<li>Holy and unholy water change the whole dipped stack. One potion of water is used up when it changes.</li>
 </ul>
 <h3>Into uncursed water</h3>
 <ul>
@@ -32,7 +36,11 @@
 <li>Scrolls and spellbooks: go blank.</li>
 <li>A fountain does the same. It may then cause a random fountain effect.</li>
 </ul>
-<p class="src">src/potion.c potion_dip() · src/potion.c H2Opotion_dip() · src/trap.c water_damage()</p>
+<h3>Making holy water</h3>
+<ul>
+<li>A successful prayer on an altar of your own alignment turns the potions of water on that altar into holy water.</li>
+</ul>
+<p class="src">src/potion.c potion_dip() · src/potion.c H2Opotion_dip() · src/trap.c water_damage() · src/pray.c water_prayer()</p>
 
 <h2>Mixing potions</h2>
 <PotionMixer />
@@ -73,7 +81,3 @@
 <li>Fruit juice comes out diluted if the potion was diluted.</li>
 </ul>
 <p class="src">src/potion.c potion_dip() · src/potion.c mixtype() · src/potion.c dip_potion_explosion()</p>
-
-<h2>Every potion</h2>
-<ItemTable itemClass="potion" />
-<p class="src">Potion · include/objects.h #define POTION(</p>

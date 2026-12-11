@@ -9,7 +9,11 @@
 
 <p class="lead">Spellbook covers are shuffled every game. A book's base price is always 100 times its spell level.</p>
 
-<h2>Can I read it?</h2>
+<h2>Narrow it down by price</h2>
+<PriceCalculator itemClass="spellbook" />
+<p class="src">include/objects.h #define SPELL(</p>
+
+<h2>Before you use it</h2>
 <ul>
 <li>A <strong>blessed</strong> book never backfires.</li>
 <li>A <strong>cursed</strong> book always backfires.</li>
@@ -25,6 +29,7 @@
 </ul></li>
 </ul>
 <SpellbookOdds />
+<h3>What a backfire does</h3>
 <ul>
 <li>A backfire rolls a number below the book's level and takes that entry from this list:
 <ul>
@@ -42,7 +47,3 @@
 <li>After an explosion it always crumbles.</li>
 </ul>
 <p class="src">src/spell.c study_book() · src/spell.c cursed_book()</p>
-
-<h2>Narrow it down by price</h2>
-<PriceCalculator itemClass="spellbook" />
-<p class="src">include/objects.h #define SPELL(</p>

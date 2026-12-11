@@ -12,7 +12,11 @@
 <PriceCalculator itemClass="potion" />
 <p class="src">include/objects.h POTION("gain ability" · src/o_init.c obj_shuffle_range()</p>
 
-<h2>Drinking an unknown potion</h2>
+<h2>Before you use it</h2>
+<ul>
+<li><strong>Altar:</strong> amber flash for a blessed potion, black flash for a cursed one.</li>
+</ul>
+<h3>Drinking an unknown potion</h3>
 <ul>
 <li>Times are for uncursed potions.</li>
 <li>Sleeping and paralysis: blessed takes 12 turns off, cursed adds 12.</li>
@@ -31,29 +35,15 @@
 </tbody>
 </table>
 </div>
-<p class="src">src/potion.c peffect_sickness() · src/potion.c peffect_sleeping() · src/potion.c peffect_levitation() · src/polyself.c break_armor()</p>
+<p class="src">src/do.c doaltarobj() · src/potion.c peffect_sickness() · src/potion.c peffect_sleeping() · src/potion.c peffect_levitation() · src/polyself.c break_armor()</p>
 
-<h2>Other ways to tell</h2>
-<ul>
-<li><strong>Altar:</strong> amber flash for a blessed potion, black flash for a cursed one.</li>
-</ul>
+<h2>Other tests</h2>
 <h3>Clear potions</h3>
 <ul>
 <li>Clear potions are water.</li>
 <li>Blessed: holy water.</li>
 <li>Cursed: unholy water.</li>
-</ul>
-<h3>Dipping into uncursed water</h3>
-<ul>
-<li>Dipping into uncursed water dilutes a potion.</li>
-<li>Dipping a diluted potion turns it into uncursed water.</li>
-<li>A potion of acid is destroyed.</li>
-</ul>
-<h3>Holy water</h3>
-<ul>
-<li>A successful prayer on an altar of your own alignment turns the potions of water on that altar into holy water.</li>
-<li>Dipping a cursed item into holy water uncurses it.</li>
-<li>Dipping an uncursed item blesses it.</li>
+<li>Dipping into holy, unholy and uncursed water is covered under <a href="#/items/potion/dipping-into-water">Dipping into water</a>.</li>
 </ul>
 <h3>Oil</h3>
 <ul>
@@ -67,4 +57,4 @@
 <li>Invisibility is identified when you see the monster turn invisible.</li>
 <li>Speed is identified when you see the monster speed up.</li>
 </ul>
-<p class="src">src/do.c doaltarobj() · src/potion.c H2Opotion_dip() · src/pray.c water_prayer() · src/apply.c apply_ok() · src/muse.c use_defensive() · src/muse.c use_misc()</p>
+<p class="src">include/objects.h POTION("water" · src/apply.c apply_ok() · src/muse.c use_defensive() · src/muse.c use_misc()</p>

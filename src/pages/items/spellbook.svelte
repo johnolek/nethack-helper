@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Whether you can read an unknown book: <a href="#/identify/spellbook">Identify</a>.</p>
+<p class="lead">Whether you can read an unknown book is covered under <a href="#/identify/spellbook">Identify: Spellbooks</a>.</p>
 <h2>Learning and casting</h2>
 <ul>
 <li>Reading takes more turns the higher the book's level.</li>

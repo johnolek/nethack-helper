@@ -9,7 +9,7 @@
 
 <p class="lead">Wand materials are shuffled every game. Engraving with an unknown wand uses one charge.</p>
 
-<h2>The engrave test</h2>
+<h2>Engrave with it</h2>
 <ol>
 <li>Write in the dust: <kbd>E</kbd>, then <kbd>-</kbd> for your fingers, and write <code>x</code>.
 <ul>
@@ -20,21 +20,6 @@
 <li>After the message, cancel or finish the engraving.</li>
 </ul></li>
 </ol>
-<ul>
-<li>Squares where the test fails. No charge is used.
-<ul>
-<li>Fountain, water or lava: you cannot engrave.</li>
-<li>Your own god's altar: costs Wisdom and alignment.</li>
-<li>Another god's altar: costs Luck.</li>
-<li>Undisturbed grave: raises a ghoul.</li>
-</ul></li>
-<li>Wand with 0 charges: <span class="msg">The wand is too worn out to engrave.</span></li>
-<li>One time in 121 you <span class="msg">wrest one last charge</span> instead.</li>
-<li>A wand at −1 charges <span class="msg">glows violently, then turns to dust.</span></li>
-<li>A cursed wand explodes 1 time in 100.</li>
-</ul>
-<p class="src">src/engrave.c doengrave() · src/engrave.c u_can_engrave() · src/engrave.c doengrave_sfx_item() · src/zap.c zappable()</p>
-
 <h3>What the messages mean</h3>
 <EngraveTable />
 <ul>
@@ -45,14 +30,31 @@
 <li>Death is base 500. Sleep is base 175.</li>
 <li>Death is generated a tenth as often.</li>
 </ul></li>
-<li>Cancellation, make invisible and teleportation make an existing engraving vanish.</li>
+<li>Cancellation, make invisible and teleportation make an existing engraving vanish.
+<ul>
+<li>Make invisible is base 150. Cancellation and teleportation are both base 200.</li>
+</ul></li>
+<li>A wand of cancellation with charges left, put into a bag of holding, blows the bag up. See <a href="#/identify/tool">Tools</a>.</li>
+<li>A wand already inside a bag of holding is not a charged wand of cancellation.</li>
 <li>Polymorph turns an existing engraving into a different one.</li>
 <li>Digging, fire and lightning name themselves.</li>
 <li>Lightning blinds you for 1 to 50 turns unless you resist blinding.</li>
-<li>A wand of cancellation with charges left, put into a bag of holding, blows the bag up. See <a href="#/identify/tool">Tools</a>.</li>
-<li>A wand already inside a bag of holding is not a charged wand of cancellation.</li>
+<li>Wand with 0 charges: <span class="msg">The wand is too worn out to engrave.</span></li>
+<li>One time in 121 you <span class="msg">wrest one last charge</span> instead.</li>
+<li>A wand at −1 charges <span class="msg">glows violently, then turns to dust.</span></li>
+<li>A cursed wand explodes 1 time in 100.</li>
 </ul>
-<p class="src">src/engrave.c doengrave_sfx_item_WAN() · src/zap.c zapnodir() · include/objects.h WAND("sleep" · src/pickup.c mbag_explodes()</p>
+<p class="src">src/engrave.c doengrave_sfx_item_WAN() · src/engrave.c doengrave_sfx_item() · src/zap.c zapnodir() · src/zap.c zappable() · include/objects.h WAND("sleep" · include/objects.h WAND("cancellation" · src/pickup.c mbag_explodes()</p>
+
+<h3>Squares where the test fails</h3>
+<ul>
+<li>No charge is used.</li>
+<li>Fountain, water or lava: you cannot engrave.</li>
+<li>Your own god's altar: costs Wisdom and alignment.</li>
+<li>Another god's altar: costs Luck.</li>
+<li>Undisturbed grave: raises a ghoul.</li>
+</ul>
+<p class="src">src/engrave.c doengrave() · src/engrave.c u_can_engrave()</p>
 
 <h2>Narrow it down by price</h2>
 <PriceCalculator itemClass="wand" />

@@ -6,7 +6,7 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
-<p class="lead">Telling gems from glass: <a href="#/identify/gem">Identify</a>.</p>
+<p class="lead">Telling gems from glass is covered under <a href="#/identify/gem">Identify: Gems and stones</a>.</p>
 <h2>What gems are for</h2>
 <ul>
 <li>Gems and stones are sling ammunition.</li>
@@ -39,6 +39,6 @@
 </ul>
 <p class="src">src/dothrow.c thitmonst() · src/dothrow.c gem_accept() · src/mon.c xkilled() · include/objects.h #define GEM( · src/end.c get_valuables() · src/shk.c set_cost()</p>
 
-<h2>Every one</h2>
+<h2>Every gem and stone</h2>
 <ItemTable itemClass="gem" sort="cost" />
 <p class="src">Gem · include/objects.h #define GEM(</p>

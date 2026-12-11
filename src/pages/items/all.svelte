@@ -6,6 +6,9 @@
   import AllItems from "../../components/AllItems.svelte";
 </script>
 
+<AllItems />
+
+<h2>Weight and carrying capacity</h2>
 <ul>
 <li>Carrying capacity: 25 × (Strength + Constitution) + 50, maximum 1000.</li>
 <li>Levitating: 1000.</li>
@@ -15,4 +18,3 @@
 <li>Gold weighs 1 per 100 coins, rounded to the nearest whole number.</li>
 </ul>
 <p class="src">Encumbrance · src/hack.c weight_cap() · src/hack.c inv_weight() · src/hack.c calc_capacity()</p>
-<AllItems />
