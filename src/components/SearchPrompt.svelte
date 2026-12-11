@@ -158,7 +158,7 @@
         >
       </li>
     {:else}
-      <li class="empty">{kindKey ? `No ${kind.title.toLowerCase()} found` : "Nothing found"} for "{wanted}". One word, or part of a name, finds more.</li>
+      <li class="empty">Nothing matches "{wanted}"{kindKey ? ` in ${kind.title.toLowerCase()}` : ""}. One word, or part of a name, finds more.</li>
     {/each}
   {/if}
 </ul>

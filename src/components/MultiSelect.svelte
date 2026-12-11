@@ -139,7 +139,7 @@
           {@render content(option)}
         </li>
       {:else}
-        <li class="none">Nothing matches</li>
+        <li class="none">Nothing matches.</li>
       {/each}
     {/if}
   </ul>

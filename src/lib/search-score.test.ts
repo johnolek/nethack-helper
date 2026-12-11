@@ -16,13 +16,13 @@ test("an everyday word finds its tool", () => {
   expect(toolsFound("map")).toEqual(["Dungeon map"]);
   expect(toolsFound("price")).toEqual(["Price calculator"]);
   expect(toolsFound("discoveries")).toEqual(["Discoveries"]);
-  expect(toolsFound("backfire")).toEqual(["Spellbook backfire odds"]);
+  expect(toolsFound("backfire")).toEqual(["Spellbook backfire chance"]);
   expect(toolsFound("sokoban")).toEqual(["Sokoban trainer"]);
 });
 
 test("the start of a word finds its tool", () => {
   expect(toolsFound("appe")).toEqual(["Monsters on a level"]);
-  expect(toolsFound("backf")).toEqual(["Spellbook backfire odds"]);
+  expect(toolsFound("backf")).toEqual(["Spellbook backfire chance"]);
 });
 
 test("words from a tool's title and a keyword together find it", () => {

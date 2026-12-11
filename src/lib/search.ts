@@ -116,7 +116,7 @@ export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult
   }
   for (const tool of TOOLS) {
     add(toolScore(query, words, tool), 8, {
-      kind: "page",
+      kind: "site tool",
       title: tool.title,
       href: toolHref(tool),
       detail: tool.summary,

@@ -4,7 +4,7 @@ export interface Tool {
   /** The map symbol shown beside the title, and its color */
   glyph: string;
   color: string;
-  /** What you give the tool and what it tells you */
+  /** The question the tool answers, in the player's words */
   summary: string;
   /** The tool's address after "#/" */
   path?: string;
@@ -18,7 +18,7 @@ export const SOKOBAN_TRAINER: Tool = {
   title: "Sokoban trainer",
   glyph: "0",
   color: "white",
-  summary: "Play the eight Sokoban levels outside a game. It opens another site.",
+  summary: "Where can I practice the Sokoban levels outside a game?",
   href: "https://nethack-sokoban.inimical.dev/",
   keywords: ["practice"],
 };
@@ -28,7 +28,7 @@ export const TOOLS: Tool[] = [
     title: "Price calculator",
     glyph: "$",
     color: "yellow",
-    summary: "Enter an item's class and the price a shopkeeper asks or offers. It lists the items that price fits.",
+    summary: "A shopkeeper named a price. What is the item?",
     path: "identify/price",
     keywords: ["price", "cost"],
   },
@@ -36,7 +36,7 @@ export const TOOLS: Tool[] = [
     title: "Discoveries",
     glyph: "\\",
     color: "yellow",
-    summary: "Paste the discoveries list from \\. It lists what each unidentified item can be.",
+    summary: "What can each unidentified item on my discoveries list be?",
     path: "identify/discoveries",
     keywords: ["discovered", "paste"],
   },
@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
     title: "Wish builder",
     glyph: "/",
     color: "cyan",
-    summary: "Pick the item you want. It shows what to type for the wish.",
+    summary: "What do I type to get the wish I want?",
     path: "guide/magic/wishes",
     keywords: ["wish", "wishes"],
   },
@@ -52,7 +52,7 @@ export const TOOLS: Tool[] = [
     title: "Potion mixer",
     glyph: "!",
     color: "blue",
-    summary: "Pick the potions you have. It lists what dipping one into another makes.",
+    summary: "What can I make from the potions I have?",
     path: "items/potion/mixing-potions",
     keywords: ["mix", "mixing", "alchemy"],
   },
@@ -60,7 +60,7 @@ export const TOOLS: Tool[] = [
     title: "Monsters on a level",
     glyph: "d",
     color: "red",
-    summary: "Enter your experience level and the dungeon level. It lists the odds of each monster the game can create there.",
+    summary: "Which monsters can the game create on this level?",
     path: "guide/monsters/monsters-created-on-a-level",
     keywords: ["spawn", "spawns", "appear", "appears"],
   },
@@ -68,15 +68,15 @@ export const TOOLS: Tool[] = [
     title: "Dungeon map",
     glyph: ">",
     color: "white",
-    summary: "It shows which levels each branch and special level can be on.",
+    summary: "Which levels can each branch and special level be on?",
     path: "guide/dungeon/top-to-bottom",
     keywords: ["map", "branches"],
   },
   {
-    title: "Spellbook backfire odds",
+    title: "Spellbook backfire chance",
     glyph: "+",
     color: "magenta",
-    summary: "Enter your Intelligence and experience level. It shows the chance an uncursed spellbook of each level backfires.",
+    summary: "What is the chance this spellbook backfires when I read it?",
     path: "identify/spellbook/before-you-use-it",
     keywords: ["backfire"],
   },
