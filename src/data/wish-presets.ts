@@ -64,8 +64,8 @@ export const WISH_PRESET_GROUPS: WishPresetGroup[] = [
     title: "Monk",
     presets: [
       armor("CLOAK_OF_MAGIC_RESISTANCE", "Magic resistance without body armor."),
-      artifact("The Orb of Fate", null, false, "Half physical damage, half spell damage and warning while carried."),
-      artifact("The Master Key of Thievery", null, false, "Half physical damage, teleport control and warning while carried."),
+      artifact("The Orb of Fate", null, false, "Neutral. Half physical damage, half spell damage and warning while carried."),
+      artifact("The Master Key of Thievery", null, false, "Chaotic. Half physical damage, teleport control and warning while carried."),
     ],
   },
   {

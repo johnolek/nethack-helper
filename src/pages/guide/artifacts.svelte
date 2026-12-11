@@ -103,9 +103,10 @@
 <li>A wish for your own role&rsquo;s quest artifact fails: <span class="msg">For a moment, you feel something in your hands, but it disappears!</span></li>
 <li>A wish for any other artifact, another role&rsquo;s quest artifact included, fails by the same message depending on how many artifacts exist in the game, counting the new one: never with 1 or 2, 1 time in 3 with 3, 2 in 4 with 4, 3 in 5 with 5.</li>
 <li>A failed wish still uses the wish.</li>
+<li>A wish for an artifact that is already in the game gives an ordinary item of its kind.</li>
 <li>Naming an elven dagger Sting, or an elven broadsword Orcrist, turns it into the artifact. No other artifact can be made by naming.</li>
 </ul>
-<p class="src">src/objnam.c more wishing abuse · src/artifact.c restrict_name() · include/artilist.h A("Sting"</p>
+<p class="src">src/objnam.c more wishing abuse · src/do_name.c oname() · src/artifact.c restrict_name() · include/artilist.h A("Sting"</p>
 
 <h2>Invoking</h2>
 <ul>
