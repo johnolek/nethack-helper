@@ -18,7 +18,6 @@ the back button work.
     #/guide/survival/eating     a guide page, scrolled to a section
     #/options                   every option, and the config file lines for the ones you set
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes
-    #/runs                      your own notes for each character (saved in the browser)
 
 ## Development
 
@@ -36,7 +35,7 @@ npm run build    # the published site, in dist/
     src/
       main.ts App.svelte    start-up; the shell: menu, router, search, keyboard
       app.css               the whole look
-      routes/               one component per kind of address (Monsters, Monster, Role, Runs…)
+      routes/               one component per kind of address (Monsters, Monster, Role…)
       components/           everything a page is made of: tables, the monster card,
                             the price calculator, the level map
       lib/                  logic with no markup: price maths, monster facts, search,
@@ -101,8 +100,6 @@ npm run build    # the published site, in dist/
 - **After pulling a newer NetHack source**: `node scripts/build-data.ts`, then
   `node scripts/build-sources.ts`. Prices, probabilities, weights, monster stats, tiles,
   role tables, encyclopedia text and source links then update everywhere.
-- **Run notes** are not in these files. They live in the browser's local storage;
-  "Back up or move your runs" on the Runs page exports them.
 
 ## Conventions
 

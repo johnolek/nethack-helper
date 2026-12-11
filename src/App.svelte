@@ -18,7 +18,6 @@
   import Monsters from "./routes/Monsters.svelte";
   import NotFound from "./routes/NotFound.svelte";
   import Role from "./routes/Role.svelte";
-  import Runs from "./routes/Runs.svelte";
 
   const ROUTES = {
     home: "",
@@ -30,7 +29,6 @@
     commands: "commands",
     options: "options",
     role: "role/:slug",
-    runs: "runs",
   };
   const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
   const IDENTIFY_TABS = [
@@ -153,8 +151,6 @@
       <Guide route="options" />
     {:else if route.name === "role"}
       <Role slug={route.params.slug} />
-    {:else if route.name === "runs"}
-      <Runs />
     {/if}
   {/key}
 </main>

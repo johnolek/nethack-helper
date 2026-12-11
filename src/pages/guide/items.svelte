@@ -58,7 +58,6 @@
 <ul>
 <li><code>#name</code> labels an unknown type with your guess, such as "sells 150".</li>
 <li><kbd>\</kbd> lists every type you have identified or named.</li>
-<li>The <a href="#/runs">Runs</a> page keeps such notes outside the game, one list per character.</li>
 <li>At death, answering yes to <span class="msg">Do you want your possessions identified?</span> shows what everything was.</li>
 </ul>
 <p class="src">include/objects.h #define SPELL( · src/engrave.c doengrave() · src/apply.c use_stone() · src/do.c dosinkring()</p>
