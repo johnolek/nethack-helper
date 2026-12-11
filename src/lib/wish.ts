@@ -190,6 +190,10 @@ function itemNote(item: Item): WishNote | null {
   return null;
 }
 
+function timesWord(count: number): string {
+  return count === 1 ? "time" : "times";
+}
+
 function quantityNote(wish: Wish): WishNote | null {
   const quantity = wish.quantity;
   if (quantity <= 1) return null;
@@ -213,7 +217,7 @@ function quantityNote(wish: Wish): WishNote | null {
   return {
     part,
     outcome: "rolled",
-    text: `The game rolls 1 to ${QUANTITY_DIE} and gives ${quantity} when the roll is higher. That happens ${chances} times in ${QUANTITY_DIE}. Otherwise ${usualCount}`,
+    text: `The game rolls 1 to ${QUANTITY_DIE} and gives ${quantity} when the roll is higher. That happens ${chances} ${timesWord(chances)} in ${QUANTITY_DIE}. Otherwise ${usualCount}`,
   };
 }
 
@@ -276,7 +280,7 @@ function artifactNote(wish: Wish): WishNote | null {
   const existing = wish.artifactsExisting;
   const rolls = existing + 1;
   const refused = refusedRolls(existing);
-  const times = refused === 1 ? "time" : "times";
+  const times = timesWord(refused);
   const sentences = [
     `The game rolls 0 to ${existing}, the number of artifacts already made, and refuses the wish when the roll is above 1.`,
     `That happens ${refused} ${times} in ${rolls}.`,
@@ -345,7 +349,7 @@ function enchantmentNote(wish: Wish): WishNote | null {
     };
   }
   const chances = ENCHANTMENT_DIE + 1 - enchantment;
-  const rolled = `The game rolls 1 to ${ENCHANTMENT_DIE} and gives ${part} when the roll is ${enchantment} or more. That happens ${chances} times in ${ENCHANTMENT_DIE}. A lower roll gives +0. ${ownRoll}`;
+  const rolled = `The game rolls 1 to ${ENCHANTMENT_DIE} and gives ${part} when the roll is ${enchantment} or more. That happens ${chances} ${timesWord(chances)} in ${ENCHANTMENT_DIE}. A lower roll gives +0. ${ownRoll}`;
   if (enchantment === 2) return { part, outcome: "rolled", text: rolled };
   return { part, outcome: "rolled", text: `${rolled} With negative Luck a granted ${part} becomes -${enchantment}.` };
 }
