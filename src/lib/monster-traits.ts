@@ -221,6 +221,11 @@ const FULL_SPEED = 2 * PLAYER_SPEED;
 // 14 of the 385 monsters are above difficulty 30
 const FULL_DIFFICULTY = 30;
 
+// monmin_difficulty() in include/monst.h leaves out a monster whose difficulty is under the dungeon level ÷ 6, rounded down
+function tooWeakFromDungeonLevel(monster: Monster): number {
+  return 6 * (monster.difficulty + 1);
+}
+
 export function statBars(monster: Monster): StatBar[] {
   // monster AC runs from 10 down to -10
   const acFill = Math.max(0, Math.min(1, (10 - monster.ac) / 20));
@@ -242,7 +247,7 @@ export function statBars(monster: Monster): StatBar[] {
       value: String(monster.ac),
       fill: acFill,
       color: fillColor(acFill),
-      tip: `AC is armor class, ${monster.ac} here. A lower AC is harder to hit. The bar fills as AC drops.`,
+      tip: `AC ${monster.ac}. A lower AC is harder to hit. The bar fills as AC drops.`,
     },
     {
       icon: "sparkles",
@@ -258,7 +263,7 @@ export function statBars(monster: Monster): StatBar[] {
       value: String(monster.difficulty),
       fill: difficultyFill,
       color: fillColor(difficultyFill),
-      tip: `Diff is difficulty, ${monster.difficulty} here. It can be created at random once the average of the dungeon level and your experience level reaches ${monster.difficulty}. The bar is full at ${FULL_DIFFICULTY}.`,
+      tip: `Diff is difficulty, ${monster.difficulty} here. It can be created at random while the average of the dungeon level and your experience level is ${monster.difficulty} or more and the dungeon level is below ${tooWeakFromDungeonLevel(monster)}. The bar is full at ${FULL_DIFFICULTY}.`,
     },
   ];
 }
