@@ -15,7 +15,6 @@
 <h2>Before you use it</h2>
 <ul>
 <li>Dropped on an altar: amber flash for blessed, black flash for cursed.</li>
-<li>Most scrolls do something different when read while confused.</li>
 </ul>
 <h3>Scare monster, when picked up</h3>
 <ul>
@@ -25,6 +24,9 @@
 <li>Scare monster on the floor keeps most monsters off its square.</li>
 </ul>
 <h3>Reading an unknown scroll</h3>
+<ul>
+<li>Most scrolls do something different when read while confused.</li>
+</ul>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Base</th><th>Scrolls</th><th>What reading does</th></tr></thead>
