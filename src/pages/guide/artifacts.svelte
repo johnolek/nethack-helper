@@ -82,9 +82,9 @@
 <li>An artifact with an alignment resists you when your alignment differs from its own or your alignment record is negative.</li>
 <li>An artifact whose damage bonus applies to what you are also resists you.</li>
 <li>An artifact that resists you blasts you for 4d4 25% of the time: <span class="msg">You are blasted by the [artifact]&rsquo;s power!</span> You can still pick it up.</li>
-<li>Another role&rsquo;s quest artifact blasts you every time, for 4d10.</li>
+<li>Excalibur, Stormbringer and every quest artifact blast you every time, for 4d10. They do it when they resist you, and when they belong to a role other than yours. Excalibur belongs to the Knight.</li>
 <li>Magic resistance halves the number of dice.</li>
-<li>You cannot pick up another role&rsquo;s quest artifact that also resists you.</li>
+<li>You cannot pick up one of them that both resists you and belongs to another role.</li>
 </ul>
 <p class="src">src/artifact.c touch_artifact()</p>
 
