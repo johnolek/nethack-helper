@@ -15,6 +15,8 @@ function linkNames({ content, filename = "" }: { content: string; filename?: str
   return undefined;
 }
 
+const API_ENTRY = "api/discoveries";
+
 export default defineConfig({
   plugins: [
     svelte({ preprocess: { markup: linkNames } }),
@@ -51,6 +53,15 @@ export default defineConfig({
     },
   },
   build: {
+    rolldownOptions: {
+      input: { index: "index.html", [API_ENTRY]: "src/api/discoveries.ts" },
+      // Vite's site build sets this to false, which drops an entry's exports (resolveRolldownOptions() in its build.ts)
+      preserveEntrySignatures: "exports-only",
+      output: {
+        // Other sites import the API by this address, so it carries no hash
+        entryFileNames: (chunk) => (chunk.name === API_ENTRY ? "[name].js" : "assets/[name]-[hash].js"),
+      },
+    },
     // The game's data and every page ship in the one bundle
     chunkSizeWarningLimit: 2000,
   },
