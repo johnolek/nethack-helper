@@ -12,7 +12,7 @@
 
 <div class="wide">
   <div class="panel calc">
-    <h3 class="no-id">What spawns here?</h3>
+    <h3 class="no-id">Which monsters are created here?</h3>
     <div class="row">
       <label>Experience level<input type="number" min="1" max="30" aria-label="Experience level" bind:value={experienceLevel} /></label>
       <label>Dungeon level<input type="number" min="1" aria-label="Dungeon level" bind:value={depth} /></label>
@@ -22,7 +22,7 @@
       <div class="table-wrap">
         <table style="max-width:26rem">
           <thead>
-            <tr><th>Monster</th><th class="num">Odds</th><th class="num">Difficulty</th></tr>
+            <tr><th>Monster</th><th class="num">Chance</th><th class="num">Difficulty</th></tr>
           </thead>
           <tbody>
             {#each found as appearance (appearance.monster.id)}

@@ -69,27 +69,28 @@ const PET_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG", "KITTEN", "HOUSECAT", "LARGE_
 const PLAYABLE_RACE_FLAGS = ["human", "elf", "dwarf", "gnome", "orc"];
 
 const SPECIAL_CORPSES: Record<string, string> = {
-  LIZARD: "never rots; cures stoning, shortens stun and confusion",
+  LIZARD: "never rots, cures stoning, shortens stun and confusion",
   LICHEN: "never rots",
-  WRAITH: "gain an experience level",
+  ACID_BLOB: "never rots",
+  WRAITH: "gives an experience level",
   NURSE: "heals you fully",
   STALKER: "makes you invisible, then stunned",
-  NEWT: "sometimes restores spell power",
+  NEWT: "sometimes restores energy",
   BAT: "stuns you",
   GIANT_BAT: "stuns you",
-  QUANTUM_MECHANIC: "toggles intrinsic speed",
+  QUANTUM_MECHANIC: "gives intrinsic speed, or takes it away if you have it",
   CHAMELEON: "polymorphs you",
   DOPPELGANGER: "polymorphs you",
   DISENCHANTER: "removes one of your intrinsics",
-  DISPLACER_BEAST: "displacement for a while",
+  DISPLACER_BEAST: "gives displacement for a while",
   MIND_FLAYER: "may raise Intelligence",
   MASTER_MIND_FLAYER: "may raise Intelligence",
-  SMALL_MIMIC: "you mimic an object for a while",
-  LARGE_MIMIC: "you mimic an object for a while",
-  GIANT_MIMIC: "you mimic an object for a while",
+  SMALL_MIMIC: "makes you mimic an object for a while",
+  LARGE_MIMIC: "makes you mimic an object for a while",
+  GIANT_MIMIC: "makes you mimic an object for a while",
 };
 
-/** What eating the corpse does, as one sentence */
+/** What eating the corpse does, one sentence for each effect */
 export function corpseText(monster: Monster): string {
   if (!leavesCorpse(monster)) return "Leaves no corpse.";
   if (PETRIFYING_IDS.includes(monster.id)) return "Eating it, or touching it bare-handed, turns you to stone.";
@@ -97,17 +98,18 @@ export function corpseText(monster: Monster): string {
   if (RIDER_IDS.includes(monster.id)) return "Eating it kills you.";
   const effects: string[] = [];
   if (hasFlag(monster, "were")) effects.push("gives you lycanthropy");
-  if (PET_IDS.includes(monster.id)) effects.push("permanent aggravate monster unless you are an orc or Caveman");
-  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race))) effects.push("cannibalism if it is your own race");
+  if (PET_IDS.includes(monster.id)) effects.push("aggravates monsters for good unless you are an orc or Caveman");
+  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race))) effects.push("counts as cannibalism if it is your own race");
   if (hasFlag(monster, "pois")) effects.push("poisonous unless you resist poison");
-  if (hasFlag(monster, "acid")) effects.push("acidic: small damage, never dangerous when old, cures stoning");
+  if (hasFlag(monster, "acid")) effects.push("acidic, small damage, cures stoning");
   const gifts = corpseGifts(monster).map((gift) => gift.name + (gift.temporary ? " (for a few turns)" : ""));
   if (gifts.length) effects.push(`can give ${gifts.join(", ")}`);
   if (SPECIAL_CORPSES[monster.id]) effects.push(SPECIAL_CORPSES[monster.id]);
   const hallucinogenic = monster.attacks.some((attack) => attack.effect === "stun" || attack.effect === "halu") || monster.id === "VIOLET_FUNGUS";
   if (hallucinogenic) effects.push("causes hallucination");
-  if (!effects.length) effects.push("nothing special; safe when fresh");
-  return `${capitalize(effects.join("; "))}.`;
+  if (!effects.length) effects.push("no effect when eaten fresh");
+  const sentences = effects.map((effect) => `${capitalize(effect)}.`);
+  return sentences.join(" ");
 }
 
 /** The name of everything some corpse can give for good, in the order the monsters come */

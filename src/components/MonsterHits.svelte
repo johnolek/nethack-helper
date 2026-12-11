@@ -31,7 +31,7 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Attack</th><th class="num">Chance to hit</th><th class="num">HP a hit takes</th></tr>
+          <tr><th>Attack</th><th class="num">Chance to hit</th><th class="num">Damage</th></tr>
         </thead>
         <tbody>
           {#each monster.attacks as attack, index}
@@ -46,9 +46,9 @@
         </tbody>
       </table>
     </div>
-    <p class="per-turn">It takes <b>{damagePerTurn.toFixed(1)} HP</b> a turn on average while it is next to you.</p>
+    <p class="per-turn">It does <b>{damagePerTurn.toFixed(1)} damage</b> a turn on average while it is next to you.</p>
     <ul>
-      <li>Not counted: a weapon it holds, spells, gazes, explosions, the turns after it engulfs you, what happens when you hit it, your resistances, and whether it can see you.</li>
+      <li>The weapon it is wielding, its spells and your resistances are not counted.</li>
       <li>The numbers are for a level {monster.level} {monster.name}.</li>
       {#if monster.attacks.some((attack) => attack.kind === "hugs")}
         <li>A hug happens when the two attacks before it both hit.</li>

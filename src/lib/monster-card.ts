@@ -3,7 +3,7 @@ import { attackEffects, damagePerTurn, damageText, isArmed, rangedAttackTexts, t
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { isRandomlyGenerated, smallCardBadges, traitEffects } from "./monster-traits";
 import { colorWords, displayName, type Monster } from "./monsters";
-import { capitalize } from "./text";
+import { capitalize, listWithAnd } from "./text";
 
 /** The icons at the top of the card: what its attacks do, then its traits */
 export function cardEffects(monster: Monster): MonsterEffect[] {
@@ -17,13 +17,13 @@ export function effectTip({ effect, passive }: MonsterEffect): string {
 export function damageTip(monster: Monster): string {
   const damage = damagePerTurn(monster);
   const armed = isArmed(monster);
-  if (damage.max) return `HP it takes in one turn next to you if every attack hits. Average ${Math.round(damage.average)}.${armed ? " Plus the weapon it holds." : ""}`;
+  if (damage.max) return `The damage (dmg) it does in one turn next to you if every attack hits. The average is ${Math.round(damage.average)}.${armed ? " The weapon it is wielding adds its own damage." : ""}`;
   const ranged = rangedAttackTexts(monster);
-  const fromAfar = ranged.length ? ` Only from a distance: ${ranged.join("; ")}.` : "";
-  return (armed ? "Its damage comes from whatever weapon it holds." : "No attacks that take HP when it is next to you.") + fromAfar;
+  const fromAfar = ranged.length ? ` From a distance it uses ${listWithAnd(ranged)}.` : "";
+  return (armed ? "Its damage (dmg) comes from the weapon it is wielding." : "None of its attacks does damage (dmg) when it is next to you.") + fromAfar;
 }
 
-/** "dmg ≈7", or "dmg" when it takes no HP next to you */
+/** "dmg ≈7", or "dmg" when it does no damage next to you */
 export function damageLabel(monster: Monster): string {
   const damage = damagePerTurn(monster);
   return damage.max ? `dmg ≈${Math.round(damage.average)}` : "dmg";
@@ -31,19 +31,19 @@ export function damageLabel(monster: Monster): string {
 
 export function hpTip(monster: Monster): string {
   const hp = startingHp(monster);
-  if ("fixed" in hp) return `Always ${hp.fixed} hit points.`;
-  return `Hit points when created at level ${monster.level}: ${hp.min} to ${hp.max}, about ${Math.round(hp.average)}.`;
+  if ("fixed" in hp) return `It always has ${hp.fixed} HP.`;
+  return `Created at level ${monster.level}, it has ${hp.min} to ${hp.max} HP. The average is ${Math.round(hp.average)}.`;
 }
 
 export function hpLabel(monster: Monster): string {
   const hp = startingHp(monster);
-  return "fixed" in hp ? "hp" : `hp ≈${Math.round(hp.average)}`;
+  return "fixed" in hp ? "HP" : `HP ≈${Math.round(hp.average)}`;
 }
 
 export function levelTip(monster: Monster): string {
   const [lowest, highest] = levelRange(monster);
   if (lowest === highest) return `Level ${monster.level}.`;
-  return `Level ${monster.level}. Created at level ${lowest} to ${highest}: higher deeper down and when your level is well above its own.`;
+  return `Level ${monster.level}. It is created at level ${lowest} to ${highest}. Its level is higher deeper in the dungeon and when your experience level is well above its own.`;
 }
 
 /** "On the map: d in red." */
@@ -52,8 +52,8 @@ export function symbolTip(monster: Monster): string {
 }
 
 export function frequencyTip(monster: Monster): string {
-  if (!isRandomlyGenerated(monster)) return "Never created as a random monster.";
-  return `Frequency ${monster.frequency} of 5. On the same level, a 4 appears twice as often as a 2.`;
+  if (!isRandomlyGenerated(monster)) return "Never created at random.";
+  return `Frequency ${monster.frequency} of 5. On the same level, a monster of frequency 4 is created twice as often as one of frequency 2.`;
 }
 
 /** Everything on the small card, for a screen reader */
@@ -62,7 +62,7 @@ export function smallCardLabel(monster: Monster): string {
     displayName(monster),
     `level ${monster.level}`,
     `damage ${damageText(monster).replace("+", " plus weapon")}`,
-    `hit points ${hpText(startingHp(monster))}`,
+    `HP ${hpText(startingHp(monster))}`,
     ...cardEffects(monster).map(({ effect }) => effect.label),
     ...smallCardBadges(monster).map((badge) => badge.label),
   ];

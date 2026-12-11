@@ -1,25 +1,26 @@
 // Checked against befriend_with_obj in include/mondata.h, dogfood() and tamedog() in src/dog.c,
 // the thrown-food branch in src/dothrow.c, maybe_tame() in src/read.c and resist() in src/zap.c
 import { hasFlag, type Monster } from "./monsters";
+import { listWithAnd } from "./text";
 
 const DOG_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG"];
 
 /** The facts about taming it with thrown food, or null when food cannot tame it */
 export function foodTamingFacts(monster: Monster): string[] | null {
-  if (monster.id === "MONKEY" || monster.id === "APE") return ["Throw (t) a banana at it.", "Other food does nothing, not even peace."];
+  if (monster.id === "MONKEY" || monster.id === "APE") return ["Throw (t) a banana at it.", "Other food neither tames it nor makes it peaceful."];
   if (!hasFlag(monster, "domestic")) return null;
   if (monster.symbol === "u")
     return [
       "Throw (t) an apple or carrot, its favorites.",
-      "Also works: any other fruit or vegetable, garlic, wolfsbane, a fresh lichen corpse.",
-      "Food rations, lembas, cram and other prepared food: peaceful only.",
-      "Meat: nothing.",
+      "Any other fruit or vegetable, garlic, wolfsbane or a fresh lichen corpse also tames it.",
+      "Food rations, lembas, cram and other prepared food only make it peaceful.",
+      "Meat does nothing.",
     ];
   const facts = [
     "Throw (t) a tripe ration, meatball or meat stick, its favorites.",
-    "Also works: a fresh meat corpse (under 50 turns old, not poisonous or acidic).",
-    "Also works: prepared food such as a food ration.",
-    "Fruit, vegetables and tins: peaceful only.",
+    "A meat corpse also tames it when the corpse is under 50 turns old and neither poisonous nor acidic.",
+    "Prepared food such as a food ration also tames it.",
+    "Fruit, vegetables and tins only make it peaceful.",
   ];
   if (DOG_IDS.includes(monster.id)) facts.push("On a full-moon night a dog usually refuses and only turns peaceful.");
   return facts;
@@ -57,11 +58,11 @@ export function magicTamingFacts(monster: Monster): string[] {
   if (isImmuneToTaming(monster)) return ["No. Taming magic has no effect."];
   const resistChance = tamingResistChance(monster);
   if (resistChance >= 100) return ["No. It always resists taming magic."];
-  let facts = ["Yes: scroll of taming, charm monster spell or magic harp."];
-  if (hasFlag(monster, "minion")) facts = ["Yes if it turned up on its own.", "One sent by a god: peaceful only."];
-  if (hasFlag(monster, "human")) facts = ["No. Humans: peaceful only."];
-  else if (hasFlag(monster, "demon")) facts = ["No. Demons: peaceful only, unless you are polymorphed into a demon."];
-  else if (isCovetous(monster)) facts = ["No. It is after the Amulet or an invocation item: peaceful only."];
+  let facts = ["Yes. A scroll of taming, the charm monster spell or a magic harp tames it."];
+  if (hasFlag(monster, "minion")) facts = ["Yes, if no god sent it.", "One sent by a god only becomes peaceful."];
+  if (hasFlag(monster, "human")) facts = ["No. Taming magic only makes a human peaceful."];
+  else if (hasFlag(monster, "demon")) facts = ["No. Taming magic only makes a demon peaceful, unless you are polymorphed into a demon."];
+  else if (isCovetous(monster)) facts = ["No. It is after the Amulet or an invocation item, and taming magic only makes it peaceful."];
   if (resistChance > 0) facts.push(`Resists a scroll of taming about ${resistChance}% of the time.`);
   return facts;
 }
@@ -76,9 +77,9 @@ export function petDietFacts(monster: Monster): string[] {
   if (eatsMeat) treats.push("tripe rations", "meatballs", "meat sticks");
   if (eatsPlants) treats.push("apples", "carrots");
   if (eatsPlants && monster.symbol === "Y") treats.push("bananas");
-  const facts = [`Favorite treats: ${treats.join(", ")}.`];
+  const facts = [`Its favorite treats are ${listWithAnd(treats)}.`];
   if (eatsMeat && eatsPlants) facts.push("Also eats fresh corpses and most other food.");
-  else if (eatsMeat) facts.push("Also eats fresh meat corpses.", "When hungry: prepared food like food rations.", "Fruit and vegetables: only when starving.");
-  else facts.push("Also eats other fruit, vegetables and lichen corpses.", "Never eats meat.", "Prepared food like food rations: only when starving.");
+  else if (eatsMeat) facts.push("Also eats fresh meat corpses.", "When hungry it also eats prepared food such as food rations.", "It eats fruit and vegetables only when starving.");
+  else facts.push("Also eats other fruit, vegetables and lichen corpses.", "Never eats meat.", "It eats prepared food such as food rations only when starving.");
   return facts;
 }

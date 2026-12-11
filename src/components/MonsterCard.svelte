@@ -116,7 +116,7 @@
     <ul class="mc-attacks" aria-label="Attacks">
       {#each lines as line}
         <li>
-          <b>{attackLineName(line)}</b>
+          <b>{attackLineName(line)}{attackEffect(line.attack) ? ":" : ""}</b>
           {#if attackEffect(line.attack)}<span class={effectColorClass(line.attack)}>{attackEffect(line.attack)}</span>{/if}
           {#each attackNotes(line.attack) as note}<small>{note}</small>{/each}
         </li>

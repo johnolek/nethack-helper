@@ -21,11 +21,11 @@
     level: { label: "Level", compare: (a, b) => a.level - b.level || a.difficulty - b.difficulty },
     diff: { label: "Difficulty", compare: (a, b) => a.difficulty - b.difficulty || a.level - b.level },
     hit: { label: "Damage per turn", compare: (a, b) => damagePerTurn(b).max - damagePerTurn(a).max },
-    hp: { label: "Hit points", compare: (a, b) => averageHp(startingHp(b)) - averageHp(startingHp(a)) },
+    hp: { label: "HP", compare: (a, b) => averageHp(startingHp(b)) - averageHp(startingHp(a)) },
     speed: { label: "Speed", compare: (a, b) => b.speed - a.speed },
     name: { label: "Name", compare: (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) },
   };
-  const SHOWN: Record<string, string> = { all: "Every monster", random: "Can appear at random", food: "Tameable with food", geno: "Can be genocided" };
+  const SHOWN: Record<string, string> = { all: "Every monster", random: "Created at random", food: "Tameable with food", geno: "Can be genocided" };
 
   const GIFT_NAMES = lastingGiftNames();
   const ATTACK_EFFECT_LABELS = attackEffectLabels();
@@ -148,7 +148,7 @@
 <p class="count" role="status">{matching.length === MONSTERS.length ? `All ${MONSTERS.length} monsters` : `${matching.length} of ${MONSTERS.length} monsters`}</p>
 <div class="mcards">
   {#if !matching.length}
-    <p class="empty">No monster matches.</p>
+    <p class="empty">Nothing matches.</p>
   {:else if view.sort === "game"}
     {#each bySymbol as monsters (monsters[0].symbol)}
       <h2 class="mgroup no-id" id={symbolId(monsters[0].symbol)}><span class="g {colorClass(monsters[0].color)}">{symbolText(monsters[0].symbol)}</span>{capitalize(monsters[0].kind)}</h2>

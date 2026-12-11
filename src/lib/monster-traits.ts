@@ -75,8 +75,8 @@ function traitBadges(monster: Monster): Badge[] {
   const add = (applies: boolean, label: string, tip: string) => {
     if (applies) badges.push(gray(label, tip));
   };
-  if (generatedAs(monster, "lgroup")) badges.push(gray("large groups", "Turns up in a group. Two times in three the group is large."));
-  else if (generatedAs(monster, "sgroup")) badges.push(gray("groups", "Half the time it turns up with a small group."));
+  if (generatedAs(monster, "lgroup")) badges.push(gray("large groups", "Created at random, it comes in a group. The group is large 67% of the time."));
+  else if (generatedAs(monster, "sgroup")) badges.push(gray("groups", "Created at random, it comes with a small group 50% of the time."));
   add(hasFlag(monster, "stalk"), "follows on stairs", "Follows you up or down stairs when it is next to you.");
   add(hasFlag(monster, "see_invis"), "sees invisible", "Sees you when you are invisible.");
   add(hasFlag(monster, "swim"), "swims", "Moves through water.");
@@ -90,7 +90,7 @@ function traitBadges(monster: Monster): Badge[] {
   add(hatesSilver(monster), "hates silver", "Silver weapons do extra damage.");
   const resistances = monster.resists.map(resistanceName).join(", ");
   add(monster.resists.length > 0, `resists ${resistances}`, `Not affected by ${resistances}.`);
-  add(hasFlag(monster, "peaceful"), "peaceful", "Always peaceful when it is created.");
+  add(hasFlag(monster, "peaceful"), "peaceful", "It is always peaceful when it is created.");
   return badges;
 }
 
@@ -133,7 +133,7 @@ export function traitEffects(monster: Monster): MonsterEffect[] {
   add(hasFlag(monster, "tport"), grayIcon("teleports", "arrows-random", "Moves around the level by teleporting."));
   add(hasFlag(monster, "wallwalk"), grayIcon("through walls", "wall", "Moves through walls and solid rock."));
   add(hasFlag(monster, "fly"), grayIcon("flies", "feather", "Crosses water and lava."));
-  add(hasFlag(monster, "hide") || hasFlag(monster, "conceal"), grayIcon("hides", "spy", "You don't see it until you come close."));
+  add(hasFlag(monster, "hide") || hasFlag(monster, "conceal"), grayIcon("hides", "spy", "You do not see it until you come close."));
   add(hasFlag(monster, "shapeshifter"), grayIcon("shapeshifter", "transform", "Turns into other monsters."));
   add(hasFlag(monster, "were"), grayIcon("changes form", "paw", "Switches between its human and animal forms."));
   add(hasFlag(monster, "regen"), grayIcon("regenerates", "heart-plus", "Regains 1 HP every turn. Other monsters regain 1 every 20 turns."));
@@ -151,7 +151,7 @@ export function smallCardBadges(monster: Monster): Badge[] {
   return [...elbereth, ...cardBadges(monster)];
 }
 
-const FREQUENCY_WORDS = ["never at random", "very rare", "rare", "uncommon", "common", "very common", "very common", "very common"];
+const FREQUENCY_WORDS = ["never created at random", "very rare", "rare", "uncommon", "common", "very common", "very common", "very common"];
 
 // uncommon() in src/makemon.c leaves lawful monsters out in Gehennom and Gehennom-only monsters out everywhere else
 function isLawfulAndOnlyInGehennom(monster: Monster): boolean {
@@ -165,15 +165,15 @@ export function isRandomlyGenerated(monster: Monster): boolean {
 
 export function frequencyWord(monster: Monster): string {
   if (generatedAs(monster, "uniq")) return "Unique";
-  if (!isRandomlyGenerated(monster)) return "Never at random";
+  if (!isRandomlyGenerated(monster)) return "Never created at random";
   return capitalize(FREQUENCY_WORDS[monster.frequency]);
 }
 
-/** "in small groups", "only in Gehennom" */
+/** "in a group", "only in Gehennom" */
 export function groupsAndPlaces(monster: Monster): string[] {
   const phrases: string[] = [];
-  if (generatedAs(monster, "lgroup")) phrases.push("in large groups");
-  else if (generatedAs(monster, "sgroup")) phrases.push("in small groups");
+  if (generatedAs(monster, "lgroup")) phrases.push("in a group");
+  else if (generatedAs(monster, "sgroup")) phrases.push("50% with a small group");
   if (generatedAs(monster, "hell")) phrases.push("only in Gehennom");
   else if (generatedAs(monster, "nohell")) phrases.push("not in Gehennom");
   return phrases;
@@ -242,7 +242,7 @@ export function statBars(monster: Monster): StatBar[] {
       value: String(monster.ac),
       fill: acFill,
       color: fillColor(acFill),
-      tip: `Armor class ${monster.ac}. Lower is harder to hit. The bar fills as AC drops.`,
+      tip: `AC is armor class, ${monster.ac} here. A lower AC is harder to hit. The bar fills as AC drops.`,
     },
     {
       icon: "sparkles",
@@ -250,7 +250,7 @@ export function statBars(monster: Monster): StatBar[] {
       value: `${monster.magicResistance}%`,
       fill: magicResistanceFill,
       color: fillColor(magicResistanceFill),
-      tip: `Magic resistance ${monster.magicResistance}%: how often it resists wands and spells.`,
+      tip: `MR is magic resistance. It resists wands and spells ${monster.magicResistance}% of the time.`,
     },
     {
       icon: "stairs-down",
@@ -258,7 +258,7 @@ export function statBars(monster: Monster): StatBar[] {
       value: String(monster.difficulty),
       fill: difficultyFill,
       color: fillColor(difficultyFill),
-      tip: `Difficulty ${monster.difficulty}. It can appear at random once (dungeon level + your level) ÷ 2 reaches ${monster.difficulty}. The bar is full at ${FULL_DIFFICULTY}.`,
+      tip: `Diff is difficulty, ${monster.difficulty} here. It can be created at random once the average of the dungeon level and your experience level reaches ${monster.difficulty}. The bar is full at ${FULL_DIFFICULTY}.`,
     },
   ];
 }

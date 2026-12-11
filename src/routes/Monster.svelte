@@ -97,7 +97,7 @@
       </dl>
       <Sources refs="Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()" />
 
-      <h2>Alignment, traits and where it appears</h2>
+      <h2>Alignment, traits and where it is created</h2>
       <dl class="facts">
         <dt>Alignment</dt>
         <dd>{alignmentText(monster.alignment)}</dd>
@@ -105,7 +105,7 @@
           <dt>Traits</dt>
           <dd>{traits}</dd>
         {/if}
-        <dt>Appears</dt>
+        <dt>Created</dt>
         <dd>{appearsText(monster)}</dd>
         <dt>Body</dt>
         <dd>{capitalize(monster.size)}, weight {monster.weight}</dd>

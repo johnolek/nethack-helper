@@ -76,7 +76,7 @@ test("a horned devil is lawful and only in Gehennom, so it is never created at r
   expect(hornedDevil.alignment).toBe(11);
   expect(hornedDevil.generationFlags).toContain("hell");
   expect(isRandomlyGenerated(hornedDevil)).toBe(false);
-  expect(frequencyWord(hornedDevil)).toBe("Never at random");
+  expect(frequencyWord(hornedDevil)).toBe("Never created at random");
   expect(isRandomlyGenerated(monster("pit-fiend"))).toBe(true);
 });
 
@@ -105,7 +105,7 @@ test("a monster with only passive attacks never attacks", () => {
 
 test("a card's icons are its attack effects, then its traits", () => {
   expect(cardEffects(monster("floating-eye")).map((found) => found.effect.label)).toEqual(["paralysis", "doesn't attack", "flies"]);
-  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels", "flies", "shapeshifter", "regenerates"]);
+  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["level drain", "flies", "shapeshifter", "regenerates"]);
 });
 
 test("a minotaur ignores Elbereth", () => {
@@ -146,5 +146,5 @@ test("a cockatrice's touch has no dice and says what it does", () => {
 });
 
 test("a weapon attack says the weapon adds damage", () => {
-  expect(attackNotes(monster("hill-orc").attacks[0])).toEqual(["Adds the damage of the weapon it holds."]);
+  expect(attackNotes(monster("hill-orc").attacks[0])).toEqual(["Adds the damage of the weapon it is wielding."]);
 });

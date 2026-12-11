@@ -20,6 +20,7 @@ const ATTACK_KINDS: Record<string, string> = {
   none: "When you hit it",
 };
 
+// Each effect is a noun, so every attack line reads "Bite 1d6: poison (Str)"
 const ATTACK_EFFECTS: Record<string, string> = {
   phys: "",
   magm: "magic missile",
@@ -30,44 +31,44 @@ const ATTACK_EFFECTS: Record<string, string> = {
   elec: "shock",
   drst: "poison (Str)",
   acid: "acid",
-  blnd: "blinds",
-  stun: "stuns",
-  slow: "slows",
-  plys: "paralyzes",
-  drli: "drains a level",
-  dren: "drains spell power",
-  legs: "wounds legs",
+  blnd: "blindness",
+  stun: "stun",
+  slow: "slowing",
+  plys: "paralysis",
+  drli: "level drain",
+  dren: "energy drain",
+  legs: "leg wound",
   ston: "stoning",
-  stck: "sticks to you",
-  sgld: "steals gold",
-  sitm: "steals an item",
-  sedu: "charms and steals",
-  tlpt: "teleports you",
-  rust: "rusts armor",
-  conf: "confuses",
-  dgst: "digests you",
-  heal: "heals you",
-  wrap: "wraps and drowns",
+  stck: "hold",
+  sgld: "gold theft",
+  sitm: "item theft",
+  sedu: "item theft by charm",
+  tlpt: "teleportation",
+  rust: "rust",
+  conf: "confusion",
+  dgst: "digestion",
+  heal: "healing",
+  wrap: "wrap and drowning",
   were: "lycanthropy",
   drdx: "poison (Dex)",
   drco: "poison (Con)",
-  drin: "eats brain (Int)",
+  drin: "brain eating (Int)",
   dise: "disease",
-  dcay: "rots armor",
-  ssex: "seduces",
+  dcay: "rot",
+  ssex: "seduction",
   halu: "hallucination",
-  deth: "death touch",
-  pest: "pestilence",
-  famn: "famine",
-  slim: "turns you to slime",
-  ench: "disenchants",
-  corr: "corrodes armor",
-  poly: "polymorphs you",
+  deth: "death",
+  pest: "disease",
+  famn: "hunger",
+  slim: "sliming",
+  ench: "disenchantment",
+  corr: "corrosion",
+  poly: "polymorph",
   clrc: "clerical spells",
   spel: "wizard spells",
   rbre: "random breath",
-  samu: "steals the Amulet",
-  curs: "steals an intrinsic",
+  samu: "Amulet theft",
+  curs: "intrinsic theft",
 };
 
 export function attackKind(attack: Attack): string {
@@ -87,13 +88,14 @@ export function attackDice(attack: Attack): string {
   return sides ? `(level+1)d${sides}` : "";
 }
 
-/** One attack as a sentence: "Bite 1d6, poison (Str)" */
+/** One attack as a line: "Bite 1d6: poison (Str)" */
 export function attackText(attack: Attack): string {
   const effect = ATTACK_EFFECTS[attack.effect] ?? (attack.effect === "phys" ? "" : attack.effect);
-  let rest = attackDice(attack);
-  if (effect) rest += (rest ? ", " : "") + effect;
-  if (attack.kind === "weap") rest += (rest ? " " : "") + "plus its weapon";
-  return attackKind(attack) + (rest ? ` ${rest}` : "");
+  const dice = attackDice(attack);
+  let text = attackKind(attack) + (dice ? ` ${dice}` : "");
+  if (effect) text += `: ${effect}`;
+  if (attack.kind === "weap") text += " plus its weapon";
+  return text;
 }
 
 /** An attack it makes on its own turn, by other means than a spell */
@@ -133,12 +135,12 @@ export function damagePerTurn(monster: Monster): Damage {
   return damage;
 }
 
-/** Its weapon attack adds whatever weapon it holds */
+/** Its weapon attack adds the weapon it is wielding */
 export function isArmed(monster: Monster): boolean {
   return monster.attacks.some((attack) => attack.kind === "weap");
 }
 
-/** "2–12", with a "+" when a held weapon adds more */
+/** "2–12", with a "+" when a wielded weapon adds more */
 export function damageText(monster: Monster): string {
   const damage = damagePerTurn(monster);
   const plus = isArmed(monster) ? "+" : "";
@@ -232,32 +234,32 @@ export interface SpecialAttribute {
 // Most severe first
 const ATTACK_EFFECT_LIST: SpecialAttribute[] = [
   { label: "stoning", icon: "mountain", color: "red", effects: ["ston"], tip: "Turns you to stone." },
-  { label: "slime", icon: "biohazard", color: "red", effects: ["slim"], tip: "Turns you into green slime." },
+  { label: "sliming", icon: "biohazard", color: "red", effects: ["slim"], tip: "Turns you into green slime." },
   { label: "death", icon: "skull", color: "red", effects: ["deth"], tip: "Its touch can kill you outright." },
   { label: "disease", icon: "virus", color: "red", effects: ["dise", "pest"], tip: "Makes you ill. The illness kills you unless you cure it." },
-  { label: "digests", icon: "bone", color: "red", effects: ["dgst"], tip: "Swallows you. You die if it finishes digesting you." },
-  { label: "drowns", icon: "ripple", color: "red", effects: ["wrap"], exceptKinds: ["engl"], tip: "Wraps around you. If it is in water, it can drown you." },
+  { label: "digestion", icon: "bone", color: "red", effects: ["dgst"], tip: "Swallows you. You die if it finishes digesting you." },
+  { label: "drowning", icon: "ripple", color: "red", effects: ["wrap"], exceptKinds: ["engl"], tip: "Wraps around you. If it is in water, it can drown you." },
   {
-    label: "disintegrates",
+    label: "disintegration",
     icon: "atom-2",
     color: "red",
     effects: ["disn"],
     tip: "Disintegrates your shield, or your body armor if you have no shield. With neither, it kills you. Disintegration resistance stops it.",
     shortTip: "Destroys your shield or body armor. With neither, it kills you.",
   },
-  { label: "drains levels", icon: "arrow-big-down-lines", color: "magenta", effects: ["drli"], tip: "Takes away experience levels." },
+  { label: "level drain", icon: "arrow-big-down-lines", color: "magenta", effects: ["drli"], tip: "Takes away experience levels." },
   {
-    label: "eats brain",
+    label: "brain eating",
     icon: "brain",
     color: "magenta",
     effects: ["drin"],
     tip: "Lowers Intelligence. It can also make you forget spells and lose weapon skill. At minimum Intelligence, it kills you.",
     shortTip: "Lowers Intelligence. At minimum Intelligence, it kills you.",
   },
-  { label: "disenchants", icon: "diamond-off", color: "magenta", effects: ["ench"], tip: "Lowers the enchantment of your armor or a ring." },
-  { label: "steals intrinsic", icon: "dna", color: "magenta", effects: ["curs"], tip: "At night, can take away an intrinsic such as a resistance." },
+  { label: "disenchantment", icon: "diamond-off", color: "magenta", effects: ["ench"], tip: "Lowers the enchantment of your armor or a ring." },
+  { label: "intrinsic theft", icon: "dna", color: "magenta", effects: ["curs"], tip: "At night, can take away an intrinsic such as a resistance." },
   { label: "lycanthropy", icon: "moon", color: "magenta", effects: ["were"], tip: "Gives you lycanthropy." },
-  { label: "polymorphs", icon: "masks-theater", color: "magenta", effects: ["poly"], tip: "Polymorphs you." },
+  { label: "polymorph", icon: "masks-theater", color: "magenta", effects: ["poly"], tip: "Polymorphs you." },
   {
     label: "poison",
     icon: "flask",
@@ -266,33 +268,33 @@ const ATTACK_EFFECT_LIST: SpecialAttribute[] = [
     tip: "Poison lowers a stat or takes extra HP. Rarely, it kills outright. Poison resistance stops it.",
     shortTip: "Lowers a stat or takes extra HP. Poison resistance stops it.",
   },
-  { label: "paralysis", icon: "clock-pause", color: "yellow", effects: ["plys"], tip: "Paralyzes you." },
+  { label: "paralysis", icon: "clock-pause", color: "yellow", effects: ["plys"], tip: "Paralyzes you. Free action stops it." },
   { label: "sleep", icon: "zzz", color: "yellow", effects: ["slee"], tip: "Puts you to sleep. Sleep resistance stops it." },
-  { label: "engulfs", icon: "pacman", color: "yellow", kinds: ["engl"], tip: "Swallows you. You stay inside until you kill it or it lets you out." },
-  { label: "grabs", icon: "hand-grab", color: "yellow", effects: ["stck"], kinds: ["hugs"], tip: "Holds you. You cannot move away until it lets go." },
-  { label: "stuns", icon: "stars", color: "yellow", effects: ["stun"], tip: "Stuns you. While stunned, you move in random directions." },
-  { label: "confuses", icon: "spiral", color: "yellow", effects: ["conf"], tip: "Confuses you." },
-  { label: "blinds", icon: "eye-off", color: "yellow", effects: ["blnd"], tip: "Blinds you." },
-  { label: "slows", icon: "snail", color: "yellow", effects: ["slow"], tip: "Can take away intrinsic speed." },
+  { label: "engulfing", icon: "pacman", color: "yellow", kinds: ["engl"], tip: "Swallows you. You stay inside until you kill it or it lets you out." },
+  { label: "hold", icon: "hand-grab", color: "yellow", effects: ["stck"], kinds: ["hugs"], tip: "Holds you. You cannot move away until it lets go." },
+  { label: "stun", icon: "stars", color: "yellow", effects: ["stun"], tip: "Stuns you. While stunned, you move in random directions." },
+  { label: "confusion", icon: "spiral", color: "yellow", effects: ["conf"], tip: "Confuses you. A confusing gaze does nothing while you are blind." },
+  { label: "blindness", icon: "eye-off", color: "yellow", effects: ["blnd"], tip: "Blinds you. A blindfold or towel over your eyes stops it." },
+  { label: "slowing", icon: "snail", color: "yellow", effects: ["slow"], tip: "Can take away intrinsic speed." },
   { label: "hallucination", icon: "mood-crazy-happy", color: "yellow", effects: ["halu"], tip: "Makes you hallucinate." },
-  { label: "wounds legs", icon: "shoe-off", color: "yellow", effects: ["legs"], tip: "Wounds your legs. Wounded legs stop you kicking and lower how much you can carry." },
-  { label: "teleports you", icon: "transfer", color: "yellow", effects: ["tlpt"], tip: "Teleports you somewhere else on the level." },
-  { label: "drains power", icon: "bolt-off", color: "yellow", effects: ["dren"], tip: "Drains your spell power." },
+  { label: "leg wound", icon: "shoe-off", color: "yellow", effects: ["legs"], tip: "Wounds your legs. Wounded legs stop you kicking and lower how much you can carry." },
+  { label: "teleportation", icon: "transfer", color: "yellow", effects: ["tlpt"], tip: "Teleports you somewhere else on the level." },
+  { label: "energy drain", icon: "bolt-off", color: "yellow", effects: ["dren"], tip: "Takes away energy, the points your spells use." },
   { label: "hunger", icon: "tools-kitchen-2", color: "yellow", effects: ["famn"], tip: "Makes you much hungrier." },
-  { label: "steals", icon: "backpack-off", color: "cyan", effects: ["sgld", "sitm", "sedu", "samu"], tip: "Steals from you." },
-  { label: "seduces", icon: "shirt-off", color: "cyan", effects: ["ssex"], tip: "Seduces you. It may talk you out of your armor." },
-  { label: "rusts", icon: "droplet-half", color: "cyan", effects: ["rust"], tip: "Rusts your metal armor or weapon." },
-  { label: "corrodes", icon: "droplets", color: "cyan", effects: ["corr"], tip: "Corrodes your armor or weapon." },
-  { label: "rots", icon: "leaf-off", color: "cyan", effects: ["dcay"], tip: "Rots your leather or wooden armor." },
-  { label: "fire", icon: "flame", color: "white", effects: ["fire"], tip: "Fire damage. Can burn scrolls, potions and spellbooks. Fire resistance stops the damage." },
-  { label: "cold", icon: "snowflake", color: "white", effects: ["cold"], tip: "Cold damage. Can freeze and shatter potions. Cold resistance stops the damage." },
-  { label: "shock", icon: "bolt", color: "white", effects: ["elec"], tip: "Shock damage. Can blow up rings and wands. Shock resistance stops the damage." },
-  { label: "acid", icon: "droplet", color: "white", effects: ["acid"], tip: "Acid damage on about 1 hit in 3. Acid resistance stops it." },
-  { label: "magic missile", icon: "meteor", color: "white", effects: ["magm"], tip: "Magic missile damage. Magic resistance stops it." },
+  { label: "theft", icon: "backpack-off", color: "cyan", effects: ["sgld", "sitm", "sedu", "samu"], tip: "Steals from you." },
+  { label: "seduction", icon: "shirt-off", color: "cyan", effects: ["ssex"], tip: "Seduces you. It may talk you out of your armor." },
+  { label: "rust", icon: "droplet-half", color: "cyan", effects: ["rust"], tip: "Rusts your metal armor or weapon." },
+  { label: "corrosion", icon: "droplets", color: "cyan", effects: ["corr"], tip: "Corrodes your armor or weapon." },
+  { label: "rot", icon: "leaf-off", color: "cyan", effects: ["dcay"], tip: "Rots your leather or wooden armor." },
+  { label: "fire", icon: "flame", color: "white", effects: ["fire"], tip: "Does fire damage and can burn scrolls, potions and spellbooks. Fire resistance stops the damage." },
+  { label: "cold", icon: "snowflake", color: "white", effects: ["cold"], tip: "Does cold damage and can freeze and shatter potions. Cold resistance stops the damage." },
+  { label: "shock", icon: "bolt", color: "white", effects: ["elec"], tip: "Does shock damage and can blow up rings and wands. Shock resistance stops the damage." },
+  { label: "acid", icon: "droplet", color: "white", effects: ["acid"], tip: "Does acid damage on 33% of hits. Acid resistance stops it." },
+  { label: "magic missile", icon: "meteor", color: "white", effects: ["magm"], tip: "Does magic missile damage. Magic resistance stops it." },
   { label: "breath", icon: "wind", color: "white", effects: ["rbre"], tip: "Breathes a random kind of dragon breath." },
-  { label: "explodes", icon: "bomb", color: "white", kinds: ["boom"], tip: "Explodes when it dies. The blast hurts everything next to it." },
+  { label: "explosion", icon: "bomb", color: "white", kinds: ["boom"], tip: "Explodes when it dies. The blast hurts everything next to it." },
   { label: "spells", icon: "wand", color: "blue", effects: ["clrc", "spel"], tip: "Casts spells." },
-  { label: "heals you", icon: "lifebuoy", color: "bright-green", effects: ["heal"], tip: "Heals you while you wield no weapon and wear no armor." },
+  { label: "healing", icon: "lifebuoy", color: "bright-green", effects: ["heal"], tip: "Heals you while you wield no weapon and wear no armor." },
 ];
 
 function earns(attack: Attack, effect: SpecialAttribute): boolean {
@@ -349,7 +351,7 @@ export function attackLineName({ attack, times }: AttackLine): string {
 /** What the attack does beyond its dice, as sentences */
 export function attackNotes(attack: Attack): string[] {
   const notes = ATTACK_EFFECT_LIST.filter((effect) => earns(attack, effect)).map((effect) => effect.shortTip ?? effect.tip);
-  if (attack.kind === "weap") notes.push("Adds the damage of the weapon it holds.");
+  if (attack.kind === "weap") notes.push("Adds the damage of the weapon it is wielding.");
   return notes;
 }
 
