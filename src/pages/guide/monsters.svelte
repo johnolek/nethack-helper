@@ -114,7 +114,7 @@
 <li>A holder lets go when it flees.</li>
 <li>Teleporting frees you.</li>
 </ul>
-<p class="src">src/hack.c escape_from_sticky_mon() · src/engrave.c can_reach_floor() · src/monmove.c release_hero() · src/teleport.c teleds()</p>
+<p class="src">src/hack.c escape_from_sticky_mon() · src/mhitm.c paralyze_monst() · src/mhitm.c sleep_monst() · src/engrave.c can_reach_floor() · src/monmove.c release_hero() · src/teleport.c teleds()</p>
 
 <h3>Mimics</h3>
 <ul>

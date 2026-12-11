@@ -33,7 +33,7 @@
 <ul>
 <li>A Wizard regains energy once every (38 − experience level) ÷ 2 turns, rounded down. That is every 18 turns at experience level 1, every 9 at level 20 and every 4 at level 30.</li>
 <li>Other roles take (38 − experience level) × 2 ÷ 3 turns.</li>
-<li>No role regains energy while Stressed or worse.</li>
+<li>Without energy regeneration, no role regains energy while Stressed or worse.</li>
 <li>A cornuthaum gives a Wizard clairvoyance and +1 Charisma.</li>
 <li>On anyone else a cornuthaum blocks clairvoyance and costs 1 Charisma.</li>
 <li>Wielding a quarterstaff takes 3 off the spellcasting penalty for any role.</li>

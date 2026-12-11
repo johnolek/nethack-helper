@@ -203,7 +203,7 @@ function quantityNote(wish: Wish): WishNote | null {
   if (!takesQuantity(wish.item)) {
     return { part, outcome: "ignored", text: `${capitalize(name)} does not stack. The number is left out.` };
   }
-  const usualCount = "you get the number the game makes when it generates that item at random.";
+  const usualCount = "you get the number the item is randomly generated with.";
   const most = mostAlwaysGiven(wish.item);
   if (most && quantity <= most) return { part, outcome: "granted", text: `Up to ${most} are given every time.` };
   if (most) return { part, outcome: "capped", text: `A count above ${most} is never given. ${capitalize(usualCount)}` };
@@ -232,7 +232,7 @@ function quantityChance(wish: Wish): number {
   return (QUANTITY_DIE - quantity) / QUANTITY_DIE;
 }
 
-/** Out of 1, how often the enchantment asked for survives the roll. An item the game made that high is not counted. */
+/** Out of 1, how often the enchantment asked for survives the roll. An item generated that high is not counted. */
 function enchantmentChance(wish: Wish): number {
   const enchantment = wish.enchantment;
   if (enchantment === null || enchantment <= 1 || !takesEnchantment(wish.item)) return 1;
@@ -340,7 +340,7 @@ function enchantmentNote(wish: Wish): WishNote | null {
     };
   }
   if (enchantment === 1) return { part, outcome: "granted", text: "Given every time." };
-  const ownRoll = `An item the game made at ${part} or more stays ${part}.`;
+  const ownRoll = `An item generated at ${part} or more stays ${part}.`;
   if (enchantment > ENCHANTMENT_DIE) {
     return {
       part,

@@ -447,6 +447,8 @@
 "src/mcastu.c mcast_destroy_armor()":450,
 "src/mcastu.c mcast_paralyze()":746,
 "src/mhitm.c mdamagem()":1016,
+"src/mhitm.c paralyze_monst()":1210,
+"src/mhitm.c sleep_monst()":1223,
 "src/mhitu.c Work out the armor class differential":708,
 "src/mhitu.c gazemu()":1674,
 "src/mhitu.c gulpmu()":1289,

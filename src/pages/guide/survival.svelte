@@ -299,7 +299,7 @@
 <li>While you stand on it, a monster next to you that Elbereth scares flees and does not attack in melee. One with nowhere to move still attacks.</li>
 <li>An Elbereth that came with the level also scares monsters while objects lie on it.</li>
 <li>A monster that is not next to you is not scared. It can shoot, zap, breathe or cast at you.</li>
-<li>Elbereth does not scare <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, a priest in their own temple, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
+<li>Elbereth does not scare <span class="g c-white">@</span> humans and elves, minotaurs, shopkeepers, vault guards, priests in their own temples, blind monsters, peaceful monsters, unique monsters, the Riders, Angels and lawful minions.</li>
 <li>Elbereth has no effect in Gehennom, on the Elemental Planes or on the Astral Plane.</li>
 <li>You cannot engrave while engulfed, levitating, or held by a monster with a hug attack such as an owlbear.</li>
 </ul>
