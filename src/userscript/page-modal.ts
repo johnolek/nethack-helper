@@ -3,7 +3,7 @@ import { CLOSE_MESSAGE } from "../lib/embedded";
 import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL } from "./shared";
 
 const COPY = {
-  openInSite: "Open in Pocket NetHack",
+  openInSite: "Open in a new tab",
   close: "Close",
   frameTitle: "Pocket NetHack",
 };
