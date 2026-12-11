@@ -65,6 +65,10 @@ a.namelink:hover, a.namelink:focus-visible { color: var(--link); text-decoration
 :focus-visible { outline: 2px solid var(--cursor); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* In another site's frame the page stands alone */
+:root.embedded { --search-bar-height: 0px; }
+:root.embedded body { display: block; }
+
 /* ---------------------------------------------------------------- page */
 main { padding: calc(1.6rem + var(--search-bar-height)) var(--gutter) 5rem; min-width: 0; }
 main:has(> .pinned > h2.shown) { --pinned-height: var(--pinned-h2-height); }

@@ -7,6 +7,7 @@
   import Tooltip from "./components/Tooltip.svelte";
   import UpdateNotice from "./components/UpdateNotice.svelte";
   import { menuItemForKey } from "./lib/menu";
+  import { CLOSE_MESSAGE, isEmbedded } from "./lib/embedded";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
   import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
@@ -43,6 +44,9 @@
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
   const SEARCH_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "ctrl+K";
+
+  const embedded = isEmbedded();
+  document.documentElement.classList.toggle("embedded", embedded);
 
   let view: HTMLElement;
   let pinnedHeadings: PinnedHeadings;
@@ -130,6 +134,15 @@
     arriveAtSource(view, target);
   }
 
+  function askParentToClose(): void {
+    // Any site may frame a page, so the message goes to whichever one did
+    window.parent.postMessage(CLOSE_MESSAGE, "*");
+  }
+
+  function onEmbeddedKeydown(event: KeyboardEvent): void {
+    if (event.key === "Escape") askParentToClose();
+  }
+
   function onkeydown(event: KeyboardEvent): void {
     if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
@@ -155,10 +168,12 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
 
-<svelte:document onclick={noteLinkFollowed} {onkeydown} />
+<svelte:document onclick={noteLinkFollowed} onkeydown={embedded ? onEmbeddedKeydown : onkeydown} />
 <svelte:window onscroll={() => scrollPositions.set(location.hash, window.scrollY)} />
 
-<SideMenu bind:open={menuOpen} />
+{#if !embedded}
+  <SideMenu bind:open={menuOpen} />
+{/if}
 <main id="view" tabindex="-1" bind:this={view}>
   <PinnedHeadings bind:this={pinnedHeadings} />
   {#key route?.base}
@@ -187,15 +202,19 @@
     {/if}
   {/key}
 </main>
-<button class="search-bar" type="button" onclick={() => searchBox.open()}
-  ><span class="caret" aria-hidden="true">&gt;</span><span class="mark" aria-hidden="true">?</span><span class="label">Search</span><span class="keys">Press {SEARCH_KEY} or / to bring up the search at any time</span></button
->
+{#if !embedded}
+  <button class="search-bar" type="button" onclick={() => searchBox.open()}
+    ><span class="caret" aria-hidden="true">&gt;</span><span class="mark" aria-hidden="true">?</span><span class="label">Search</span><span class="keys">Press {SEARCH_KEY} or / to bring up the search at any time</span></button
+  >
+{/if}
 <SearchBox bind:this={searchBox} />
 <Tooltip />
-<div class="notices">
-  <UpdateNotice />
-  <InstallNotice />
-</div>
+{#if !embedded}
+  <div class="notices">
+    <UpdateNotice />
+    <InstallNotice />
+  </div>
+{/if}
 
 <style>
   .search-bar {
