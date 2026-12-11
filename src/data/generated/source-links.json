@@ -539,6 +539,7 @@
 "src/polyself.c rehumanize()":1445,
 "src/polyself.c u.uconduct.polyselfs":790,
 "src/potion.c H2Opotion_dip()":1502,
+"src/potion.c dip_potion_explosion()":2422,
 "src/potion.c djinni_from_bottle()":2825,
 "src/potion.c dodrink()":526,
 "src/potion.c dopotion()":618,

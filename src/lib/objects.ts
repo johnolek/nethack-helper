@@ -61,6 +61,10 @@ export function itemByName(name: string): Item | null {
   return OBJECTS.filter(isListedItem).find((item) => item.name === name) ?? null;
 }
 
+export function itemById(id: string): Item | null {
+  return OBJECTS.filter(isListedItem).find((item) => item.id === id) ?? null;
+}
+
 export function itemsOf(objectClass: ObjectClass): Item[] {
   return OBJECTS.filter((object): object is Item => object.class === objectClass && isListedItem(object));
 }
