@@ -15,10 +15,8 @@
 <h2>Daggers and backstabs</h2>
 <ul>
 <li>A Rogue's volley maximum with thrown daggers is 1 higher.</li>
-<li>A melee weapon hit on a fleeing or helpless monster you can see adds 1d(experience level) damage (<span class="msg">You strike … from behind!</span>).
-<ul>
-<li>Exempt: blobs, floating eyes and spheres, fungi, and amorphous, noncorporeal or whirling monsters.</li>
-</ul></li>
+<li>A melee weapon hit on a fleeing or helpless monster you can see adds a roll from 1 to your experience level in damage (<span class="msg">You strike … from behind!</span>).</li>
+<li>Blobs, floating eyes and spheres, fungi, and amorphous, noncorporeal or whirling monsters take no extra damage.</li>
 </ul>
 <p class="src">src/dothrow.c multishot_class_bonus() · src/uhitm.c backstabbable() · src/uhitm.c hmon_hitmon_weapon_melee()</p>
 
@@ -28,18 +26,16 @@
 </ul>
 <h3>Disarming traps</h3>
 <ul>
-<li>Disarming a trap on the floor other than a web succeeds 1 time in 3 for most roles.</li>
-<li>A Rogue first rolls a number from 0 to 59. A number below your experience level makes the chance 1 in 2.</li>
+<li>Disarming a trap on the floor other than a web succeeds 33% of the time for most roles.</li>
+<li>A Rogue first gets a roll from 0 to 59. A roll below your experience level makes the chance 50%.</li>
 <li>A trapped box is disarmed when a roll from 1 to 75 + half the level's difficulty is no higher than Dexterity + experience level.</li>
 <li>A Rogue's Dexterity + experience level counts double in that roll.</li>
 <li>A trapped door uses the same roll against 15 + experience level, or 15 + 3 × experience level for a Rogue.</li>
 </ul>
 <h3>Chance each turn that a lock pick opens the lock</h3>
 <ul>
-<li>Door, Rogue: (3 × Dexterity + 30)%.</li>
-<li>Door, other roles: (3 × Dexterity)%.</li>
-<li>Box, Rogue: (4 × Dexterity + 25)%.</li>
-<li>Box, other roles: (4 × Dexterity)%.</li>
-<li>A credit card in place of the lock pick: (2 × Dexterity)% on a door and (Dexterity)% on a box, plus 20 for a Rogue.</li>
+<li>On a door the chance is 3 × Dexterity percent. A Rogue adds 30.</li>
+<li>On a box the chance is 4 × Dexterity percent. A Rogue adds 25.</li>
+<li>A credit card in place of the lock pick has 2 × Dexterity percent on a door and 1 × Dexterity percent on a box. A Rogue adds 20.</li>
 </ul>
 <p class="src">src/lock.c pick_lock() · src/lock.c picklock() · src/trap.c untrap_prob() · src/trap.c disarm_box() · src/trap.c untrap() · src/shk.c rob_shop()</p>

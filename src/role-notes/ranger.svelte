@@ -23,24 +23,24 @@
 <h2>Missiles</h2>
 <ul>
 <li>Firing or throwing from a stack sends a volley.</li>
-<li>Volley size: rolled from 1 up to a maximum.</li>
+<li>The size of a volley is a roll from 1 up to a maximum.</li>
 <li>Skill raises the maximum.</li>
 <li>A Ranger's volley maximum with every missile except daggers is 1 higher.</li>
 </ul>
 <h3>Races whose volley maximum is 1 higher</h3>
 <ul>
-<li>Elves: elven arrows from an elven bow.</li>
-<li>Orcs: orcish arrows from an orcish bow.</li>
-<li>Gnomes: crossbow bolts.</li>
+<li>An elf's volley maximum is 1 higher with elven arrows fired from an elven bow.</li>
+<li>An orc's is 1 higher with orcish arrows fired from an orcish bow.</li>
+<li>A gnome's is 1 higher with crossbow bolts.</li>
 </ul>
 <p class="src">src/dothrow.c throw_obj() · src/dothrow.c multishot_class_bonus()</p>
 
 <h2>Racial kit</h2>
 <ul>
-<li>Elven Ranger: elven bow, elven arrows, elven dagger, lembas wafers.</li>
-<li>Elven Ranger: an elven cloak replaces the cloak of displacement.</li>
-<li>Orcish Ranger: orcish bow, orcish arrows, orcish dagger, tripe rations.</li>
-<li>Gnomish Ranger: crossbow, crossbow bolts.</li>
+<li>An elven Ranger starts with an elven bow, elven arrows, an elven dagger and lembas wafers.</li>
+<li>An elven cloak replaces an elven Ranger's cloak of displacement.</li>
+<li>An orcish Ranger starts with an orcish bow, orcish arrows, an orcish dagger and tripe rations.</li>
+<li>A gnomish Ranger starts with a crossbow and crossbow bolts.</li>
 </ul>
 <p class="src">src/u_init.c inv_subs[]</p>
 

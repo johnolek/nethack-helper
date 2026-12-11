@@ -6,12 +6,13 @@
 {#snippet earlyDangers()}
 <h2>Early dangers</h2>
 <ul>
-<li>Mounting the pony at experience level 1 fails 9 times in 20 and costs 10 to 14 of your 16 hit points (<span class="msg">You slip while trying to get on …</span>).</li>
+<li>Mounting the pony at experience level 1 fails 45% of the time (<span class="msg">You slip while trying to get on …</span>). A failed mount costs 10 to 14 of your 16 HP.</li>
 <li>Mounting fails when your experience level plus the steed's tameness is lower than a roll from 1 to 20. The pony starts at tameness 10 and gains 1, up to 20, each time it eats.</li>
 <li>Confusion, fumbling, slippery fingers, or a cursed or greased saddle makes every mount fail.</li>
-<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Knight and about 4 dwarves in 5 are peaceful.</li>
+<li>Attacking a fleeing or helpless monster costs a lawful Knight 1 alignment point. See <a href="#/role/knight/conduct">Conduct</a>.</li>
+<li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Knight and about 80% of dwarves are peaceful.</li>
 </ul>
-<p class="src">src/steed.c mount_steed() · src/dog.c initedog() · src/dogmove.c dog_eat() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
+<p class="src">src/steed.c mount_steed() · src/dog.c initedog() · src/dogmove.c dog_eat() · src/uhitm.c check_caitiff() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
 {/snippet}
 
 <h2>Conduct</h2>
@@ -34,11 +35,11 @@
 <li>A Knight's steed loses no tameness.</li>
 <li>A melee hit with a wielded lance while riding can be a joust.
 <ul>
-<li>Chance per hit: Unskilled 20%, Basic 40%, Skilled 60%, Expert 80%.</li>
+<li>The chance per hit is 20% at Unskilled, 40% at Basic, 60% at Skilled and 80% at Expert.</li>
 <li>A joust adds 2d10 damage.</li>
 <li>It pushes the monster back a square.</li>
 </ul></li>
-<li>At Luck 0, about 1 hit in 250 with a lance while riding shatters it.</li>
+<li>At Luck 0, about 0.4% of hits with a lance while riding shatter it.</li>
 <li>A shopkeeper will not let you in while you are riding.</li>
 </ul>
 <p class="src">src/steed.c mount_steed() · src/uhitm.c joust() · src/uhitm.c hmon_hitmon_jousting() · src/shk.c u_entered_shop()</p>
@@ -46,9 +47,9 @@
 <h2>Excalibur</h2>
 <ul>
 <li>Dipping a long sword into a fountain at experience level 5 or higher can raise Excalibur.</li>
-<li>Chance: 1 in 6 for a Knight, 1 in 30 for other roles.</li>
+<li>The chance is 17% for a Knight and 3% for other roles.</li>
 <li>Only a lawful character receives it.</li>
-<li>Anyone else: the sword is cursed and the fountain disappears.</li>
+<li>For anyone else, the sword is cursed and the fountain disappears.</li>
 </ul>
 <p class="src">src/fountain.c dipfountain() · Excalibur</p>
 

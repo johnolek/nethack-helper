@@ -9,7 +9,7 @@
 <li>The +1 club starts wielded, the +2 sling is the alternate weapon and the flint stones are in the quiver.</li>
 <li>With the fireassist option on, <kbd>f</kbd> swaps to the sling before it fires. A melee hit with the sling wielded has base damage 1d2.</li>
 <li>In the Gnomish Mines outside Minetown, gnomes and dwarves are peaceful to a dwarvish or gnomish Caveman.</li>
-<li>To a lawful human Caveman, gnomes are hostile and about 4 dwarves in 5 are peaceful. To a neutral human, both are hostile.</li>
+<li>To a lawful human Caveman, gnomes are hostile and about 80% of dwarves are peaceful. To a neutral human, both are hostile.</li>
 </ul>
 <p class="src">src/u_init.c Cave_man[] · src/u_init.c ini_inv_use_obj() · src/dothrow.c dofire() · src/uhitm.c hmon_hitmon_weapon_ranged() · src/makemon.c peace_minded() · src/role.c const struct Race races</p>
 {/snippet}
@@ -23,7 +23,7 @@
 <h2>Missiles</h2>
 <ul>
 <li>Firing or throwing from a stack sends a volley.</li>
-<li>Volley size: rolled from 1 up to a maximum.</li>
+<li>The size of a volley is a roll from 1 up to a maximum.</li>
 <li>Skill raises the maximum.</li>
 <li>A Caveman's volley maximum with sling ammunition and with spears is 1 higher.</li>
 </ul>
@@ -36,7 +36,7 @@
 <tbody>
 <tr><td>Own race</td><td>No penalty</td><td>Aggravate monster, lose 2 to 5 Luck (<span class="msg">You cannibal! You will regret this!</span>)</td></tr>
 <tr><td>Dog or cat</td><td>No penalty</td><td>Aggravate monster</td></tr>
-<tr><td>Tripe ration</td><td>No vomiting</td><td>Vomit half the time</td></tr>
+<tr><td>Tripe ration</td><td>No vomiting</td><td>Vomit 50% of the time</td></tr>
 </tbody>
 </table>
 </div>
