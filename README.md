@@ -27,6 +27,10 @@ discoveries list (the `\` command) when the list has an unidentified line with a
 price. Pressing it writes under each such line the types it can still be, most likely
 first, each linked to its page here.
 
+It also underlines each monster's name in the message feed. Clicking a name opens that
+monster's page from this site in a frame over the game. Escape, the Close button or a
+click outside the frame closes it, and the game gets no keys while it is open.
+
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
 the script a higher `@version`, taken from the build's time.
@@ -46,6 +50,18 @@ site. That module exports two functions:
   names the prices that fit no type and were set aside: `lowSell` kept only `sell.max`,
   `noSell` kept the buy price, `nothing` kept no price. A `charisma` of `null` works the
   Charisma out from the identified lines.
+
+For the message feed the script imports `api/names.js`, which exports one function:
+
+- `monsterNamesIn(text)` takes one line of the game's messages and returns each monster
+  named in it as `{ start, end, path }`: where the name sits in the text, and the
+  monster's address here from `#/` on. It knows the names the game gives each sex
+  ("gnome lord", "priestess") and leaves alone a name inside an item's name ("skeleton
+  key") and the hero's role and race.
+
+Inside a frame the site shows a page without its menu, search bar and notices, and posts
+the message `pocket-nethack-close` to the page around it when Escape is pressed. The
+script closes the frame on that message when it comes from this site.
 
 `POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
 of the site served from that address.

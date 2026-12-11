@@ -7,6 +7,10 @@ export const SITE_URL = POCKET_NETHACK_URL;
 // Every element this script adds to the page carries this class
 export const ADDED = "pocket-nethack";
 
+// An element that appears in answer to something fades in with this animation
+export const FADE = `${ADDED}-fade`;
+export const FADE_KEYFRAMES = `@keyframes ${FADE} { from { opacity: 0; } }`;
+
 export function addStyles(styles: string): void {
   const style = document.createElement("style");
   style.textContent = styles;

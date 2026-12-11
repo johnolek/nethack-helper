@@ -1,7 +1,7 @@
 // The discoveries list (the \ command) gets a button when it has an unidentified line with a price.
 // The button writes under each such line what it can still be.
 import type { Hero, LineOdds, PossibleType, Shopper } from "../api/discoveries";
-import { ADDED, addStyles, SITE_URL, watchPage } from "./shared";
+import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL, watchPage } from "./shared";
 
 type DiscoveriesApi = typeof import("../api/discoveries");
 
@@ -26,9 +26,9 @@ a.${ADDED}-row:hover { text-decoration: underline; }
 .${ADDED}-row.left-out { color: var(--muted, #9a9a9a); }
 .${ADDED}-error { align-self: center; color: var(--danger, #e5534b); }
 @media (prefers-reduced-motion: no-preference) {
-  .${ADDED}-row, .${ADDED}-error, button.${IN_DIALOG} { animation: ${ADDED}-fade 0.2s ease-out; }
+  .${ADDED}-row, .${ADDED}-error, button.${IN_DIALOG} { animation: ${FADE} 0.2s ease-out; }
 }
-@keyframes ${ADDED}-fade { from { opacity: 0; } }
+${FADE_KEYFRAMES}
 `;
 
 /** Every NetHack text window is a .text-dialog. The discoveries list is told apart by its first line. */

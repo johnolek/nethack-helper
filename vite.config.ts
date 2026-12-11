@@ -32,7 +32,7 @@ function userscriptHeader(): string {
   return `// ==UserScript==
 // @name        Pocket NetHack
 // @namespace   ${POCKET_NETHACK_URL}
-// @description On nethack.app, shows what each priced line of the discoveries list can be
+// @description On nethack.app, opens a monster's page from the message feed and shows what each priced line of the discoveries list can be
 // @match       https://nethack.app/*
 // @version     ${buildVersion()}
 // @grant       none
