@@ -34,7 +34,7 @@ function userscriptHeader(): string {
   return `// ==UserScript==
 // @name        Pocket NetHack
 // @namespace   ${POCKET_NETHACK_URL}
-// @description On nethack.app, opens a monster's page from the message feed and shows what each unidentified item can be
+// @description On nethack.app, opens a monster's page from the message feed, shows what each unidentified item can be and opens the search with Cmd+K or Ctrl+K
 // @match       https://nethack.app/*
 // @version     ${BUILD_VERSION}
 // @grant       none

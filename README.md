@@ -31,6 +31,14 @@ It also underlines each monster's name in the message feed. Clicking a name open
 monster's page from this site in a frame over the game. Escape, the Close button or a
 click outside the frame closes it, and the game gets no keys while it is open.
 
+Cmd+K on a Mac, or Ctrl+K elsewhere, opens this site's search in the same frame with the
+cursor in the search field. Picking a result shows its page there, and the shortcut opens
+the search again from any page. The frame's "Open in a new tab" link follows the page it
+shows. The button beside that link shows the shortcut. Clicking it and pressing another
+combination changes the shortcut. The combination has Ctrl, Alt or Cmd in it, or is a
+function key. The script keeps it in nethack.app's `localStorage` under
+`pocket-nethack-search-shortcut`.
+
 Each unidentified item in the inventory sidebar gets a `?` button. Clicking it opens a
 window over the game that lists the types the item can be, most likely first, each with
 its chance, its base price and a line about it, linked to its page here. For each click

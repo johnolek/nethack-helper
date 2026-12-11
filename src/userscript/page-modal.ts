@@ -2,6 +2,7 @@
 import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
 import { closeModal, MODAL, openModal } from "./modal";
 import { savedShortcut } from "./search-shortcut-setting";
+import { shortcutButton } from "./shortcut-button";
 import { addStyles, SITE_URL } from "./shared";
 
 const COPY = {
@@ -15,12 +16,15 @@ iframe.${MODAL}-pane {
   width: min(900px, 94vw); max-width: 100%; height: 86vh; min-height: 0;
   border: 1px solid var(--border, #3a3a3a); border-radius: 6px; background: #000;
 }
+.${MODAL}-page-bar { display: flex; align-items: center; gap: 16px; }
 `;
 
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 const HOME = "#/";
 
 interface PagePane {
+  /** The link and the shortcut button, shown beside the Close button */
+  bar: HTMLElement;
   siteLink: HTMLAnchorElement;
   frame: HTMLIFrameElement;
   /** The site in the frame has posted its address, so it takes messages */
@@ -48,7 +52,8 @@ function noteSiteAddress(pane: PagePane, hash: string): void {
   pane.siteLink.href = `${SITE_URL}/${hash}`;
   if (pane.siteListens) return;
   pane.siteListens = true;
-  postToSite(pane.frame, shortcutMessage(savedShortcut()));
+  const shortcut = savedShortcut();
+  postToSite(pane.frame, shortcutMessage(shortcut));
   if (pane.searchWanted) showSearch(pane);
 }
 
@@ -68,7 +73,16 @@ function siteLink(): HTMLAnchorElement {
 }
 
 function buildPagePane(): PagePane {
-  const built: PagePane = { siteLink: siteLink(), frame: document.createElement("iframe"), siteListens: false, searchWanted: false };
+  const built: PagePane = {
+    bar: document.createElement("div"),
+    siteLink: siteLink(),
+    frame: document.createElement("iframe"),
+    siteListens: false,
+    searchWanted: false,
+  };
+  built.bar.className = `${MODAL}-page-bar`;
+  const button = shortcutButton((shortcut) => postToSite(built.frame, shortcutMessage(shortcut)));
+  built.bar.append(built.siteLink, button);
   built.frame.title = COPY.frameTitle;
   addStyles(STYLES);
   window.addEventListener("message", onSiteMessage);
@@ -91,7 +105,7 @@ export function openPage(path: string): void {
   // The search box stays open in the frame when the window is closed with the mouse
   postToSite(pagePane.frame, CLOSE_SEARCH_MESSAGE);
   showInFrame(pagePane.frame, address);
-  openModal(pagePane.frame, pagePane.siteLink, COPY.frameTitle);
+  openModal(pagePane.frame, pagePane.bar, COPY.frameTitle);
 }
 
 /** Opens the site's search over the page the frame last showed, or over the site's first page */
@@ -101,6 +115,6 @@ export function openSearch(): void {
     pagePane.siteLink.href = `${SITE_URL}/${HOME}`;
     showInFrame(pagePane.frame, pagePane.siteLink.href);
   }
-  openModal(pagePane.frame, pagePane.siteLink, COPY.frameTitle);
+  openModal(pagePane.frame, pagePane.bar, COPY.frameTitle);
   showSearch(pagePane);
 }
