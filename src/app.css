@@ -133,8 +133,25 @@ ul.facts { margin: 0; padding-left: 1.1rem; }
 ul.facts li { margin: 0.1rem 0; }
 .empty { color: var(--mute); padding: 1rem 0; }
 
-.src { margin: 0.3rem 0 0; color: var(--mute); font-size: 0.8rem; }
-.src code { font-size: 0.95em; }
+/* a Sources line shows only its number; its links are in the list at the foot of the page */
+.src { margin: 0.3rem 0 0; font: 0.72rem/1.2 var(--mono); }
+.src > .src-links { display: none; }
+/* Two lines in a row share one line. A top margin would collapse for only one of them. */
+.src:has(+ .src) { float: left; margin: 0 1rem 0 0; padding-top: 0.3rem; }
+.src + .src { margin-top: 0; padding-top: 0.3rem; }
+/* the padding makes a finger-sized target without moving the text */
+.src-mark, .src-back { padding: 0.6rem 0.4rem; margin: -0.6rem -0.4rem; color: var(--mute); text-decoration: none; }
+.src-mark:hover, .src-back:hover { color: var(--hi); }
+.sources { margin-top: 2.5rem; border-top: 1px solid var(--rule-hi); }
+.sources ol { margin: 0; padding-left: 2.2rem; color: var(--mute); font: 0.8rem/1.5 var(--mono); }
+.sources li { margin: 0.25rem 0; padding: 0 0.3rem; overflow-wrap: anywhere; }
+.sources .src-back { margin-right: 0.1rem; font-weight: 700; }
+.sources code { font-size: 1em; }
+.cited, .sources li.hit { background: var(--sel-bg); color: var(--sel-ink); }
+.sources li.hit { outline: 0; }
+/* the mark covers the number and leaves its padding clear */
+.src-mark.cited { background-clip: content-box; }
+.sources li.cited :is(a, code), .sources li.hit :is(a, code) { color: var(--sel-ink); }
 
 /* a fact as a small label; --b is its color */
 .mbadge { --b: var(--ink); padding: 0 0.35rem; border: 1px solid var(--b); border-radius: 0; background: var(--b); color: var(--bg); font: 700 0.74rem/1.45 var(--mono); }

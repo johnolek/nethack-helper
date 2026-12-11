@@ -9,9 +9,10 @@
   import { menuItemForKey } from "./lib/menu";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
-  import { assignHeadingIds, contentsEntries, linkSources, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
+  import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
   import { matchRoute, type RouteMatch } from "./lib/route-match";
   import { router } from "./lib/router.svelte";
+  import { arriveAtSource, renderSourceList, sourceLinkTarget, touchesSourceLine } from "./lib/source-list";
   import Guide from "./routes/Guide.svelte";
   import Home from "./routes/Home.svelte";
   import ItemClasses from "./routes/ItemClasses.svelte";
@@ -58,16 +59,32 @@
     untrack(() => settle(shown));
   });
 
+  // Svelte adds, removes and rewrites Sources lines when a table is filtered or sorted or a calculator shows a result
+  const sourceLineObserver = new MutationObserver((records) => {
+    if (records.some(touchesSourceLine)) numberSources();
+  });
+
+  $effect(() => {
+    sourceLineObserver.observe(view, { subtree: true, childList: true, characterData: true, attributeFilter: ["href"] });
+    return () => sourceLineObserver.disconnect();
+  });
+
+  function numberSources(): void {
+    renderSourceList(view, route?.base ?? "");
+    // the observer must not see the changes made by drawing the list
+    sourceLineObserver.takeRecords();
+  }
+
   /** Finishes the page Svelte has just drawn, then scrolls to where the address points */
   async function settle(shown: RouteMatch | null): Promise<void> {
     menuOpen = false;
     if (shown) {
       assignHeadingIds(view);
-      linkSources(view);
       resolveSectionLinks(view, shown.base);
       pageContents.base = shown.base;
       pageContents.entries = contentsEntries(view);
     }
+    numberSources();
     // the list of the page's sections is drawn above its text, which moves everything below it
     await tick();
     const target = shown?.section ? document.getElementById(shown.section) : null;
@@ -97,8 +114,20 @@
   function noteLinkFollowed(event: MouseEvent): void {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#/"]') : null;
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    if (link.getAttribute("href") === location.hash) event.preventDefault();
+    if (link.matches(".src-mark, .src-back")) {
+      event.preventDefault();
+      showSource(link);
+    } else if (link.getAttribute("href") === location.hash) event.preventDefault();
     else router.followedLink = true;
+  }
+
+  // A Sources number and its list entry scroll to each other. The address stays as it is.
+  function showSource(link: Element): void {
+    const target = sourceLinkTarget(link);
+    if (!target) return;
+    const pinnedHeight = pinnedHeadings.heightAbove(target);
+    window.scrollTo(0, scrollTopFor(target, pinnedHeight));
+    arriveAtSource(view, target);
   }
 
   function onkeydown(event: KeyboardEvent): void {

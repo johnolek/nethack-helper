@@ -1,6 +1,5 @@
 // What a page needs once it is on screen and Svelte cannot know while rendering:
-// ids for its headings, links for the Sources lines written as text, and full addresses for in-page links
-import { sourceLinks } from "./sources";
+// ids for its headings and full addresses for in-page links
 import { slug } from "./text";
 
 /** The first of base, base-2, base-3… not yet taken. Takes it. */
@@ -24,31 +23,16 @@ export function assignHeadingIds(view: HTMLElement): void {
   }
 }
 
-/** Turns each <p class="src"> holding plain references into links */
-export function linkSources(view: HTMLElement): void {
-  for (const paragraph of view.querySelectorAll("p.src")) {
-    if (paragraph.firstElementChild) continue;
-    const links = sourceLinks(paragraph.textContent);
-    paragraph.textContent = "Sources: ";
-    links.forEach((link, index) => {
-      if (index) paragraph.append(" · ");
-      const anchor = document.createElement("a");
-      anchor.href = link.href;
-      anchor.target = "_blank";
-      anchor.rel = "noopener";
-      const label = link.code ? document.createElement("code") : anchor;
-      label.textContent = link.label;
-      if (link.code) anchor.append(label);
-      paragraph.append(anchor);
-    });
-  }
+/** The address of a section of the page at base */
+export function sectionAddress(base: string, id: string): string {
+  return `#/${base ? `${base}/` : ""}${id}`;
 }
 
 /** A page links to its own sections as href="#section"; the address needs the page in it */
 export function resolveSectionLinks(view: HTMLElement, base: string): void {
   for (const anchor of view.querySelectorAll('a[href^="#"]')) {
     const href = anchor.getAttribute("href")!;
-    if (href.charAt(1) !== "/" && href.length > 1) anchor.setAttribute("href", `#/${base ? `${base}/` : ""}${href.slice(1)}`);
+    if (href.charAt(1) !== "/" && href.length > 1) anchor.setAttribute("href", sectionAddress(base, href.slice(1)));
   }
 }
 

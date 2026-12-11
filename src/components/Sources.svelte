@@ -14,7 +14,9 @@
 </script>
 
 <p class="src">
-  {"Sources: "}{#each shown as link, index}{#if index}{" · "}{/if}<a href={link.href} target="_blank" rel="noopener"
-      >{#if link.code}<code>{link.label}</code>{:else}{link.label}{/if}</a
-    >{/each}
+  <span class="src-links"
+    >{#each shown as link, index}{#if index}{" · "}{/if}<a href={link.href} target="_blank" rel="noopener"
+        >{#if link.code}<code>{link.label}</code>{:else}{link.label}{/if}</a
+      >{/each}</span
+  >
 </p>
