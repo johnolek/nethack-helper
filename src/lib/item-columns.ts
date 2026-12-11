@@ -45,7 +45,7 @@ export function itemColumns(itemClass: ItemClass, items: Item[]): Column<Item>[]
     case "ring":
       return [nameColumn("Ring"), BASE, { key: "charged", label: "Has +/−", value: (item) => (item.charged ? "yes" : "") }];
     case "wand":
-      return [nameColumn("Wand"), BASE, chance, { key: "direction", label: "Zap type", value: zapType }];
+      return [nameColumn("Wand"), BASE, chance];
     case "spellbook":
       return [
         nameColumn("Spell"),

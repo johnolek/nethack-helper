@@ -133,7 +133,7 @@
 <style>
   /* A part with a tooltip is a button that looks like the text around it.
      The color classes set its color, so this rule leaves color alone. */
-  button { font: inherit; background: none; border: 0; border-radius: 0; padding: 0; text-align: inherit; }
+  button:not(.mbadge) { font: inherit; background: none; border: 0; border-radius: 0; padding: 0; text-align: inherit; }
   .mcard {
     display: flex; flex-direction: column; width: 23rem; max-width: 100%;
     border: 1px solid var(--rule-hi); background: var(--bg); color: var(--ink); font-family: var(--mono);
@@ -184,11 +184,6 @@
 
   /* badges on monster cards */
   .mc-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
-  .mbadge { --b: var(--ink); padding: 0 0.35rem; border: 1px solid var(--b); background: var(--b); color: var(--bg); font: 700 0.74rem/1.45 var(--mono); }
-  .mbadge.passive { background: none; color: var(--b); }
-  .b-red { --b: var(--c-red); } .b-magenta { --b: var(--c-magenta); } .b-green { --b: var(--c-green); } .b-yellow { --b: var(--c-yellow); }
-  .b-cyan { --b: var(--c-cyan); } .b-white { --b: var(--c-white); } .b-blue { --b: var(--c-blue); } .b-gray { --b: var(--c-gray); }
-  .b-bright-green { --b: var(--c-bright-green); } .b-bright-cyan { --b: var(--c-bright-cyan); }
 
   /* the small card in the grid */
   a.mcard.mini { width: auto; text-decoration: none; container-type: inline-size; }

@@ -3,12 +3,14 @@
   import { itemMessages, messageLabel, messageSources } from "../lib/item-tells";
   import { CLASS_TITLES, itemNote, itemNoteText, itemsOf, type Item, type ItemClass } from "../lib/objects";
   import { slug } from "../lib/text";
+  import { wandBadges, wandUseFacts } from "../lib/wand-traits";
   import BucText from "./BucText.svelte";
   import DataTable from "./DataTable.svelte";
   import FactList from "./FactList.svelte";
   import ItemCell from "./ItemCell.svelte";
   import ItemSources from "./ItemSources.svelte";
   import Sources from "./Sources.svelte";
+  import WandBadges from "./WandBadges.svelte";
 
   interface Props {
     itemClass: ItemClass;
@@ -29,7 +31,19 @@
 
   function searchedText(item: Item): string {
     const messageTexts = itemMessages(item).map((message) => `${message.msg} ${message.what ?? ""}`);
-    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${messageTexts.join(" ")}`.toLowerCase();
+    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${messageTexts.join(" ")} ${badgeText(item)}`.toLowerCase();
+  }
+
+  function badgeText(item: Item): string {
+    if (item.class !== "wand") return "";
+    return wandBadges(item)
+      .map((badge) => `${badge.label} ${badge.tip}`)
+      .join(" ");
+  }
+
+  function facts(item: Item): string[] {
+    const noted = itemNote(item)?.note ?? [];
+    return item.class === "wand" ? [...noted, ...wandUseFacts(item)] : noted;
   }
 
   // Weapons show only their numbers
@@ -44,8 +58,9 @@
 
 <!-- What the item does and where that comes from -->
 {#snippet below(item: Item)}
-  {@const note = itemNote(item)}
+  {@const itemFacts = facts(item)}
   <div>
+    {#if item.class === "wand"}<WandBadges badges={wandBadges(item)} />{/if}
     {#each itemMessages(item) as message}
       <p class="tell">
         <span class="tell-k"><BucText text="{messageLabel(message)}:" /></span>{#if message.msg}{" "}<span class="msg">{message.msg}</span>{/if}{#if message.what}{" "}<BucText
@@ -53,7 +68,7 @@
           />{/if}
       </p>
     {/each}
-    {#if note}<FactList facts={note.note} />{/if}
+    {#if itemFacts.length}<FactList facts={itemFacts} />{/if}
     <ItemSources {item} />
   </div>
 {/snippet}

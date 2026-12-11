@@ -11,13 +11,8 @@
 <ul>
 <li><kbd>z</kbd> zaps.</li>
 <li>For wands that ask a direction, <kbd>.</kbd> aims at yourself, <kbd>&lt;</kbd> up and <kbd>&gt;</kbd> down.</li>
-<li>A wand of cancellation with charges left, put into a bag of holding, makes the bag explode.</li>
-</ul>
-<h3>Rays (fire, cold, sleep, death, lightning, magic missile)</h3>
-<ul>
-<li>Travel in a line and <strong>bounce off walls</strong>.</li>
-<li>A ray fired at a nearby wall can come back through your square.</li>
-<li>Digging does not bounce. It digs through walls and rock.</li>
+<li><kbd>a</kbd> breaks a wand in two. That takes Strength 10, or 5 for a balsa or glass wand.</li>
+<li>1 wand in 34 is generated cursed and 1 in 34 blessed.</li>
 </ul>
 <h3>Charges</h3>
 <ul>
@@ -25,12 +20,7 @@
 <li>A wand at 0 charges still works 1 in 121.</li>
 <li>That zap uses a last wrested charge. The wand then turns to dust.</li>
 </ul>
-<h3>Monsters zap wands they carry</h3>
-<ul>
-<li>At you: striking, sleep, fire, cold, lightning, magic missile, death, teleportation.</li>
-<li>To escape: digging, teleportation, create monster.</li>
-</ul>
-<p class="src">src/zap.c zappable() · src/zap.c weffects() · src/muse.c find_offensive() · src/pickup.c mbag_explodes()</p>
+<p class="src">src/zap.c zappable() · src/zap.c weffects() · src/apply.c do_break_wand() · src/mkobj.c blessorcurse(otmp, 17)</p>
 
 <h2>Recharging</h2>
 <ul>
@@ -66,4 +56,4 @@
 
 <h2>Every wand</h2>
 <ItemTable itemClass="wand" />
-<p class="src">include/objects.h #define WAND(</p>
+<p class="src">include/objects.h #define WAND( · src/zap.c backfire() · src/zap.c dobuzz() · src/zap.c bhit() · src/zap.c bhito() · src/zap.c destroyable() · src/zap.c maybe_destroy_item() · src/dig.c zap_dig() · src/read.c wand_explode() · src/read.c recharge() · src/read.c stripspe() · src/mkobj.c WAND_CLASS · src/o_init.c WAN_NOTHING · src/muse.c find_offensive() · src/muse.c find_defensive() · src/muse.c find_misc()</p>

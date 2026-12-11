@@ -136,6 +136,12 @@ ul.facts li { margin: 0.1rem 0; }
 .src { margin: 0.3rem 0 0; color: var(--mute); font-size: 0.8rem; }
 .src code { font-size: 0.95em; }
 
+/* a fact as a small label; --b is its color */
+.mbadge { --b: var(--ink); padding: 0 0.35rem; border: 1px solid var(--b); border-radius: 0; background: var(--b); color: var(--bg); font: 700 0.74rem/1.45 var(--mono); }
+.mbadge.passive { background: none; color: var(--b); }
+.b-red { --b: var(--c-red); } .b-magenta { --b: var(--c-magenta); } .b-green { --b: var(--c-green); } .b-yellow { --b: var(--c-yellow); }
+.b-cyan { --b: var(--c-cyan); } .b-white { --b: var(--c-white); } .b-blue { --b: var(--c-blue); } .b-gray { --b: var(--c-gray); }
+.b-bright-green { --b: var(--c-bright-green); } .b-bright-cyan { --b: var(--c-bright-cyan); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .chip { font: 0.8rem/1.5 var(--mono); padding: 0 0.4rem; border: 1px solid var(--rule-hi); white-space: nowrap; color: var(--ink); }
 .chip small { margin-left: 0.4em; }

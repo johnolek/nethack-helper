@@ -624,27 +624,40 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
 
   wand: {
     'light': {
-      note: ['Lights the area around you.'],
-      src: 'src/zap.c zapnodir() · src/read.c litroom()',
+      note: [
+        'Lights the area around you.',
+        'Broken: explodes for up to 4 damage per charge, lights the area and can blind you.',
+      ],
+      src: 'src/zap.c zapnodir() · src/read.c litroom() · src/apply.c do_break_wand()',
     },
     'nothing': {
-      note: ['Does nothing.'],
-      src: 'src/zap.c zapyourself()',
+      note: [
+        'Does nothing.',
+        'Broken: nothing else happens.',
+      ],
+      src: 'src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'secret door detection': {
-      note: ['Reveals secret doors, secret corridors and traps near you.'],
-      src: 'src/zap.c zapnodir() · src/detect.c findit()',
+      note: [
+        'Reveals secret doors, secret corridors and traps near you.',
+        'Broken: nothing else happens.',
+      ],
+      src: 'src/zap.c zapnodir() · src/detect.c findit() · src/apply.c do_break_wand()',
     },
     'enlightenment': {
-      note: ['Shows your intrinsics, Luck and alignment standing.'],
-      src: 'src/zap.c zapnodir()',
+      note: [
+        'Shows your intrinsics, Luck and alignment standing.',
+        'Broken: nothing else happens.',
+      ],
+      src: 'src/zap.c zapnodir() · src/apply.c do_break_wand()',
     },
     'create monster': {
       note: [
         'Makes one monster.',
         '1 in 23: makes 2 to 8.',
+        'Broken: explodes for up to 4 damage per charge and makes 9 monsters around you.',
       ],
-      src: 'src/zap.c zapnodir()',
+      src: 'src/zap.c zapnodir() · src/apply.c do_break_wand()',
     },
     'stasis': {
       note: [
@@ -652,8 +665,9 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'For 10 to 30 turns nobody on the level, you or monsters, can teleport.',
         'Magic whistles do not work for those turns.',
         'Zapping it gives no message.',
+        'Broken: nothing else happens.',
       ],
-      src: 'src/zap.c zapnodir() · src/teleport.c noteleport_level()',
+      src: 'src/zap.c zapnodir() · src/teleport.c noteleport_level() · src/apply.c do_break_wand()',
     },
     'striking': {
       note: [
@@ -661,104 +675,121 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Magic-resistant monsters take none.',
         'Breaks boulders and statues.',
         'Breaking a boulder in Sokoban costs 1 Luck.',
+        'Zapped up: 2 times in 3 a rock falls on your head.',
+        'Broken: a wall of force hits you for 1d6 per charge plus 1d6, and hits everything next to you.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c bhito() · src/zap.c fracture_rock() · src/trap.c sokoban_guilt()',
+      src: 'src/zap.c bhitm() · src/zap.c bhito() · src/zap.c fracture_rock() · src/trap.c sokoban_guilt() · src/zap.c zap_updown() · src/apply.c do_break_wand()',
     },
     'make invisible': {
       note: [
         'Makes a monster invisible for good.',
         'Zapped at yourself: invisible for 31 to 45 turns.',
         'A shopkeeper blocks the door to an invisible customer.',
+        'Broken: explodes for up to 4 damage per charge, then makes you and every monster next to you invisible.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/shk.c u_entered_shop()',
+      src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/shk.c u_entered_shop() · src/apply.c do_break_wand()',
     },
     'slow monster': {
       note: [
         'Slows a monster that fails a resistance roll.',
         'Zapped at yourself: takes away your speed.',
+        'Broken: explodes for up to 4 damage per charge, then slows you and every monster next to you.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c zapyourself()',
+      src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'speed monster': {
       note: [
         'Speeds up a monster that fails a resistance roll.',
         'Zapped at yourself: very fast for 50 to 74 turns.',
         'Does not give intrinsic speed.',
+        'Broken: explodes for up to 4 damage per charge, then speeds up you and every monster next to you.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c zapyourself()',
+      src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'undead turning': {
       note: [
         '1d8 damage to undead.',
         'Undead flee unless they resist.',
         'Revives corpses it hits.',
+        'Broken: explodes for up to 4 damage per charge, then hits every monster and corpse next to you.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c bhito()',
+      src: 'src/zap.c bhitm() · src/zap.c bhito() · src/apply.c do_break_wand()',
     },
     'opening': {
       note: [
         'Unlocks doors and boxes.',
         'Zapped at yourself: frees you from a monster holding you, a ball and chain and holding traps.',
+        'Broken: frees you from a monster holding you. Nothing else happens.',
       ],
-      src: 'src/lock.c doorlock() · src/zap.c zapyourself()',
+      src: 'src/lock.c doorlock() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'locking': {
       note: [
         'Locks doors and boxes.',
         'Zapped down: turns a hole into a trapdoor.',
+        'Broken: nothing else happens.',
       ],
-      src: 'src/lock.c doorlock() · src/zap.c zap_updown()',
+      src: 'src/lock.c doorlock() · src/zap.c zap_updown() · src/apply.c do_break_wand()',
     },
     'probing': {
       note: [
         'Shows a monster\'s inventory and status.',
         'Shows what is inside a box without opening it.',
+        'Broken: nothing else happens.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c bhito()',
+      src: 'src/zap.c bhitm() · src/zap.c bhito() · src/apply.c do_break_wand()',
     },
     'digging': {
       note: [
         'Zapped down (>): digs a hole you fall through to the next level, where the floor can be dug.',
         'Zapped sideways: digs through walls and rock.',
+        'Broken: explodes for up to 4 damage per charge and digs a pit or a hole under you and on every square next to you.',
       ],
-      src: 'src/dig.c zap_dig() · src/dungeon.c Can_dig_down()',
+      src: 'src/dig.c zap_dig() · src/dungeon.c Can_dig_down() · src/apply.c do_break_wand()',
     },
     'magic missile': {
       note: [
         'Ray, 2d6 damage.',
-        'Rays bounce off walls.',
+        'Zapped at yourself: 4d6 damage.',
+        'Broken: explodes for 4 damage per charge.',
       ],
-      src: 'src/zap.c weffects() · src/zap.c zhitm()',
+      src: 'src/zap.c weffects() · src/zap.c zhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'fire': {
       note: [
         'Ray, 6d6 fire damage.',
         'Engraving with it burns the text into the floor.',
         'Burned text does not smudge, except on ice.',
+        'Zapped at yourself: 12d6 damage, and it burns your armor and pack.',
+        'Broken: a fiery explosion for 8 damage per charge.',
       ],
-      src: 'src/zap.c zhitm() · src/engrave.c wipe_engr_at()',
+      src: 'src/zap.c zhitm() · src/engrave.c wipe_engr_at() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'cold': {
       note: [
         'Ray, 6d6 cold damage.',
         'Freezes water it crosses.',
+        'Zapped at yourself: 12d6 damage.',
+        'Broken: a frosty explosion for 8 damage per charge.',
       ],
-      src: 'src/zap.c zhitm() · src/zap.c zap_over_floor()',
+      src: 'src/zap.c zhitm() · src/zap.c zap_over_floor() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'sleep': {
       note: [
         'Ray. Monsters sleep for 6d25 turns unless they resist.',
-        'Rays bounce off walls.',
         'If it hits you, you sleep for 1 to 50 turns unless you resist sleep.',
+        'Broken: explodes for up to 4 damage per charge, then puts you and every monster next to you to sleep.',
       ],
-      src: 'src/zap.c zhitm() · src/zap.c zapyourself()',
+      src: 'src/zap.c zhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'lightning': {
       note: [
         'Ray, 6d6 shock damage.',
         'A lightning ray that reaches your square blinds you, hit or miss.',
+        'Zapped at yourself: 12d6 damage, and the flash blinds you.',
+        'Broken: explodes for 16 damage per charge.',
       ],
-      src: 'src/zap.c zhitm() · src/zap.c dobuzz()',
+      src: 'src/zap.c zhitm() · src/zap.c dobuzz() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'polymorph': {
       note: [
@@ -766,37 +797,45 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Turns objects into random objects of the same class.',
         'Magic-resistant monsters are unaffected.',
         'Polymorphing a boulder in Sokoban costs 1 Luck.',
+        'Zapped at yourself: polymorphs you.',
+        'Broken: explodes for up to 4 damage per charge, then polymorphs you, every monster next to you and the items under them.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c poly_obj()',
+      src: 'src/zap.c bhitm() · src/zap.c poly_obj() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'cancellation': {
       note: [
         'Cancels a monster, which removes its special attacks.',
         'A charged wand of cancellation put into a bag of holding makes the bag explode.',
+        'Zapped at yourself: cancels everything you carry.',
+        'Broken: explodes for up to 4 damage per charge, then cancels you, every monster next to you and the items under them.',
       ],
-      src: 'src/zap.c cancel_monst() · src/pickup.c mbag_explodes()',
+      src: 'src/zap.c cancel_monst() · src/pickup.c mbag_explodes() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'teleportation': {
       note: [
         'Zapped at a monster: teleports it elsewhere on the level.',
         'Zapped at yourself: teleports you.',
+        'Broken: explodes for up to 4 damage per charge, then teleports you, every monster next to you and the items under them.',
       ],
-      src: 'src/zap.c bhitm() · src/zap.c zapyourself()',
+      src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'death': {
       note: [
         'Death ray.',
-        'Rays bounce off walls and can come back to hit you.',
+        'Kills what it hits outright.',
+        'Zapped at yourself: you die.',
+        'Broken: explodes for 16 damage per charge.',
       ],
-      src: 'src/zap.c zhitm() · src/zap.c dobuzz()',
+      src: 'src/zap.c zhitm() · src/zap.c dobuzz() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'wishing': {
       note: [
         'Grants a wish per charge.',
         'With negative Luck a wish can fail.',
         'The Castle has one in a chest in one of its four towers.',
+        'Broken: nothing else happens.',
       ],
-      src: 'src/zap.c zapnodir() · dat/castle.lua THE WAND OF WISHING',
+      src: 'src/zap.c zapnodir() · dat/castle.lua THE WAND OF WISHING · src/apply.c do_break_wand()',
     }
   },
 

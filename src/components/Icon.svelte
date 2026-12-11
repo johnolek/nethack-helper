@@ -1,6 +1,9 @@
 <script lang="ts" module>
   import {
     IconArrowBigDownLines,
+    IconArrowBigRightLines,
+    IconArrowBounce,
+    IconArrowNarrowRight,
     IconArrowsRandom,
     IconAtom2,
     IconBackpackOff,
@@ -9,6 +12,7 @@
     IconBoltOff,
     IconBomb,
     IconBone,
+    IconBox,
     IconBrain,
     IconClockPause,
     IconDiamondOff,
@@ -20,6 +24,8 @@
     IconFeather,
     IconFlame,
     IconFlask,
+    IconFocus2,
+    IconGhost2,
     IconHandGrab,
     IconHeart,
     IconHeartPlus,
@@ -63,6 +69,9 @@
   // Keyed by Tabler's own name for the icon, so data can name an icon
   const ICONS = {
     "arrow-big-down-lines": IconArrowBigDownLines,
+    "arrow-big-right-lines": IconArrowBigRightLines,
+    "arrow-bounce": IconArrowBounce,
+    "arrow-narrow-right": IconArrowNarrowRight,
     "arrows-random": IconArrowsRandom,
     "atom-2": IconAtom2,
     "backpack-off": IconBackpackOff,
@@ -71,6 +80,7 @@
     "bolt-off": IconBoltOff,
     bomb: IconBomb,
     bone: IconBone,
+    box: IconBox,
     brain: IconBrain,
     "clock-pause": IconClockPause,
     "diamond-off": IconDiamondOff,
@@ -82,6 +92,8 @@
     feather: IconFeather,
     flame: IconFlame,
     flask: IconFlask,
+    "focus-2": IconFocus2,
+    "ghost-2": IconGhost2,
     "hand-grab": IconHandGrab,
     heart: IconHeart,
     "heart-plus": IconHeartPlus,
