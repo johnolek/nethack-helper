@@ -28,7 +28,7 @@
 </ul>
 <h3>Disarming traps</h3>
 <ul>
-<li>Disarming a trap on the floor succeeds 1 time in 3 for most roles.</li>
+<li>Disarming a trap on the floor other than a web succeeds 1 time in 3 for most roles.</li>
 <li>A Rogue first rolls a number from 0 to 59. A number below your experience level makes the chance 1 in 2.</li>
 <li>A trapped box is disarmed when a roll from 1 to 75 + half the level's difficulty is no higher than Dexterity + experience level.</li>
 <li>A Rogue's Dexterity + experience level counts double in that roll.</li>
