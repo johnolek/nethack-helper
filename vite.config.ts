@@ -72,7 +72,11 @@ function userscript(): Plugin {
 }
 
 // Each is published under its own name for other sites to import
-const API_SOURCES = { "api/discoveries.js": "src/api/discoveries.ts", "api/names.js": "src/api/names.ts" };
+const API_SOURCES = {
+  "api/discoveries.js": "src/api/discoveries.ts",
+  "api/messages.js": "src/api/messages.ts",
+  "api/names.js": "src/api/names.ts",
+};
 
 /** One API module and everything it imports as a single file */
 async function bundledApi(source: string): Promise<string> {
