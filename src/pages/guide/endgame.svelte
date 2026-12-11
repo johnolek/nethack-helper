@@ -32,7 +32,7 @@
 <h2>The Quest</h2>
 <ul>
 <li>A magic portal on a level 6 or 7 below the Oracle leads to your role&rsquo;s quest. Arriving on that level brings a message from your quest leader.</li>
-<li>The quest has 5 to 6 levels: the home level with your leader, then filler levels, a marked level partway down, and the nemesis&rsquo;s lair at the bottom.</li>
+<li>The quest has 5 or 6 levels. The first is the home level with your leader, the third is the locate level, and the last is the goal level with your nemesis.</li>
 <li>The leader lets you further in when you <code>#chat</code> and pass three checks.
 <ul>
 <li>Your experience level is 14 or more.</li>

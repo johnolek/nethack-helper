@@ -109,7 +109,7 @@
 <ul>
 <li>Lichens, large and giant mimics, owlbears and other monsters that hug can hold you.</li>
 <li>While you are held, each try to move away frees you 7.5% of the time.</li>
-<li>When the holder is asleep or paralyzed, each try frees you 38% of the time.</li>
+<li>When the holder cannot move, each try frees you 38% of the time. Paralysis stops it from moving. So does sleep from a wand, a spell, a potion, a trap or a magic flute.</li>
 <li>A hug pins your arms. You cannot reach the floor or engrave.</li>
 <li>A holder lets go when it flees.</li>
 <li>Teleporting frees you.</li>

@@ -874,7 +874,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: ['Poison resistance while worn.'],
     },
     'amulet of change': {
-      note: ['Changes your sex, then disintegrates.'],
+      note: ['Changes your sex when you put it on. The amulet then disintegrates.'],
       src: 'src/do_wear.c Amulet_on()',
     },
     'amulet of unchanging': {
