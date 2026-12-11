@@ -375,12 +375,34 @@
 
 <h2>Fixtures</h2>
 <h3><Tile tile={TILES.fountain} size={32} /> Fountains <span class="g c-blue">&#123;</span></h3>
+<p>Each drink from a fountain rolls 1 to 30.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Roll</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1&ndash;9</td><td>The water refreshes you slightly.</td></tr>
+<tr><td>10&ndash;18</td><td>Nothing.</td></tr>
+<tr><td>19</td><td>Self-knowledge.</td></tr>
+<tr><td>20</td><td>Foul water. You vomit.</td></tr>
+<tr><td>21</td><td>Contaminated water. Costs Strength and HP unless you resist poison.</td></tr>
+<tr><td>22</td><td>Water moccasins.</td></tr>
+<tr><td>23</td><td>A water demon.</td></tr>
+<tr><td>24</td><td>Each uncursed item in your pack is cursed with chance 1 in 5.</td></tr>
+<tr><td>25</td><td>See invisible.</td></tr>
+<tr><td>26</td><td>Monster detection.</td></tr>
+<tr><td>27</td><td>A gem, or a water nymph if the fountain has already given its gem.</td></tr>
+<tr><td>28</td><td>A water nymph.</td></tr>
+<tr><td>29</td><td>Nearby monsters flee.</td></tr>
+<tr><td>30</td><td>Water gushes out around you.</td></tr>
+</tbody>
+</table>
+</div>
 <ul>
-<li>One drink in 30 summons a water demon.
+<li>The water demon grants a wish with chance (20 &minus; level difficulty) in 100: 19 in 100 on dungeon level 1, none from level 20 down.
 <ul>
-<li>It grants a wish with a chance of 20% minus 1% per level of difficulty: 15% on level 5, zero from level 20 down.</li>
 <li>Otherwise it attacks.</li>
 </ul></li>
+<li>A magic fountain, on a roll of 10 or more with Luck 0 or more, restores your attributes and raises one.</li>
 <li>Dipping a scroll blanks it.</li>
 <li>Drying up a fountain in Minetown: a warning the first time, an angry Watch after that.</li>
 </ul>

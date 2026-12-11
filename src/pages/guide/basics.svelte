@@ -160,6 +160,8 @@
 <tr><td><kbd>;</kbd></td><td>Describes what is on a square you pick, including whether a monster is peaceful or tame.</td></tr>
 <tr><td><kbd>i</kbd></td><td>Inventory.</td></tr>
 <tr><td><kbd>,</kbd></td><td>Pick up.</td></tr>
+<tr><td><kbd>F</kbd> then a direction</td><td>Attacks that square even if you see nothing there.</td></tr>
+<tr><td><kbd>m</kbd> then a direction</td><td>Moves without attacking.</td></tr>
 <tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Go up or down stairs.</td></tr>
 <tr><td><kbd>s</kbd></td><td>Search the squares next to you for hidden doors, traps and monsters. Takes one turn.</td></tr>
 <tr><td><kbd>E</kbd></td><td>Engrave.</td></tr>
@@ -173,6 +175,31 @@
 <li><a href="#/commands/getting-around-quickly">Getting around quickly</a> compares running and travel.</li>
 </ul>
 <p class="src">dat/hh farlook · src/pager.c lookat() · src/detect.c dosearch0()</p>
+
+<h2>Starting out</h2>
+<h3>Looking around</h3>
+<ul>
+<li><kbd>i</kbd> lists your inventory.</li>
+<li><kbd>;</kbd> then a map position names what is shown there and whether a monster is peaceful or tame.</li>
+<li>5.0 offers a short tutorial when a new game starts.</li>
+</ul>
+<p class="src">src/pager.c doquickwhatis() · src/allmain.c maybe_do_tutorial()</p>
+<h3>Level layout</h3>
+<ul>
+<li><span class="g c-gray">#</span> is a corridor.</li>
+<li><span class="g c-brown">+</span> is a door or a spellbook.</li>
+<li><span class="g c-white">&gt;</span> is a staircase down.</li>
+<li>An object lying on the stairs hides the <span class="g c-white">&gt;</span>.</li>
+<li>Secret doors and secret corridors look like wall or rock until searching finds them.</li>
+<li>The Gnomish Mines branch off from dungeon level 2, 3 or 4. That level has a second staircase down.</li>
+<li><kbd>Ctrl</kbd>+<kbd>D</kbd> kicks.</li>
+<li>A kick can break open a locked door.</li>
+<li>Breaking a shop door makes the shopkeeper demand payment.</li>
+<li>A shopkeeper you cannot pay, or refuse to pay, gets angry.</li>
+<li>A count before <kbd>s</kbd> searches for that many turns: <kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> searches for 20 turns.</li>
+<li>With <code>number_pad</code> on: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</li>
+</ul>
+<p class="src">dat/dungeon.lua The Gnomish Mines · src/dokick.c kick_door() · src/shk.c pay_for_damage()</p>
 
 <h2>Reading the status lines</h2>
 <ul>

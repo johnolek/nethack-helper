@@ -73,8 +73,9 @@
 <ul>
 <li>A weapon attack adds the damage of the weapon the monster wields to the attack's own dice.</li>
 <li>An Uruk-hai hits for 1d8, plus 1d5 with an orcish short sword: up to 13 in one blow.</li>
+<li>A monster with a launcher can fire several missiles in one turn.</li>
 </ul>
-<p class="src">src/uhitm.c mhitm_ad_phys() · include/objects.h WEAPON("orcish short sword"</p>
+<p class="src">src/uhitm.c mhitm_ad_phys() · include/objects.h WEAPON("orcish short sword" · src/mthrowu.c monmulti()</p>
 
 <h3>Breath attacks</h3>
 <ul>
@@ -104,6 +105,26 @@
 <li>Searching (<kbd>s</kbd>) next to a disguised mimic always reveals it.</li>
 </ul>
 <p class="src">src/makemon.c set_mimic_sym() · src/detect.c mfind0()</p>
+
+<h3>Waking sleeping monsters (zoos, Sokoban treasure room)</h3>
+<ul>
+<li>Hitting a sleeping monster wakes it.</li>
+<li>A sleeping monster woken by your attack cries out (hisses, growls, roars, screams) unless it is silent.
+<ul>
+<li>The noise wakes monsters within &radic;(its level &times; 18) squares of it.</li>
+<li>About 4 squares for a level-1 monster, about 9 for level 5.</li>
+</ul></li>
+<li><strong>Stealth</strong> (elven boots or cloak, a ring, or intrinsic): sleeping monsters other than ettins do not wake because you are nearby.</li>
+<li><strong>Kicking is loud.</strong> Any <kbd>#kick</kbd> wakes everything within about &radic;(XL &times; 20) squares of you: about 13 squares at XL9.</li>
+</ul>
+<h4>Without Stealth</h4>
+<ul>
+<li>A sleeping monster in line of sight within 10 squares wakes 1 time in 7 each time it gets a move.</li>
+<li>Dogs and <span class="g c-white">@</span> humans and elves always wake.</li>
+<li>Nymphs, leprechauns and jabberwocks wake 1 time in 50 of that.</li>
+<li>Aggravate monster wakes them all.</li>
+</ul>
+<p class="src">src/monmove.c disturb() · src/sounds.c growl() · src/mon.c wakeup() · src/mon.c wake_nearby()</p>
 
 <h3>Elbereth</h3>
 <ul>

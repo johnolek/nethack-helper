@@ -350,34 +350,8 @@
 </ul></li>
 <li>Every other monster stays on the level.</li>
 <li>A pet next to you stays behind while it is eating or stuck in a trap.</li>
-<li>Teleportation does not work on Sokoban levels.</li>
 </ul>
-<p class="src">src/dog.c keepdogs() · src/mondata.c levl_follower() · dat/soko1-1.lua noteleport</p>
-
-<h2>Starting out</h2>
-<h3>Looking around</h3>
-<ul>
-<li><kbd>i</kbd> lists your inventory.</li>
-<li><kbd>;</kbd> then a map position names what is shown there and whether a monster is peaceful or tame.</li>
-<li>5.0 offers a short tutorial when a new game starts.</li>
-</ul>
-<p class="src">src/pager.c doquickwhatis() · src/allmain.c maybe_do_tutorial()</p>
-<h3>Level layout</h3>
-<ul>
-<li><span class="g c-gray">#</span> is a corridor.</li>
-<li><span class="g c-brown">+</span> is a door or a spellbook.</li>
-<li><span class="g c-white">&gt;</span> is a staircase down.</li>
-<li>An object lying on the stairs hides the <span class="g c-white">&gt;</span>.</li>
-<li>Secret doors and secret corridors look like wall or rock until searching finds them.</li>
-<li>The Gnomish Mines branch off from dungeon level 2, 3 or 4. That level has a second staircase down.</li>
-<li><kbd>Ctrl</kbd>+<kbd>D</kbd> kicks.</li>
-<li>A kick can break open a locked door.</li>
-<li>Breaking a shop door makes the shopkeeper demand payment.</li>
-<li>A shopkeeper you cannot pay, or refuse to pay, gets angry.</li>
-<li>A count before <kbd>s</kbd> searches for that many turns: <kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> searches for 20 turns.</li>
-<li>With <code>number_pad</code> on: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</li>
-</ul>
-<p class="src">dat/dungeon.lua The Gnomish Mines · src/dokick.c kick_door() · src/shk.c pay_for_damage()</p>
+<p class="src">src/dog.c keepdogs() · src/mondata.c levl_follower()</p>
 
 <h2>Pets</h2>
 <h3>Your pet</h3>
@@ -465,59 +439,8 @@
 </ul>
 <p class="src">src/dogmove.c dog_eat() · src/trap.c untrap_prob() · src/trap.c try_disarm() · src/zap.c bhitm()</p>
 
-<h2>Fighting</h2>
-<ul>
-<li><kbd>F</kbd> plus a direction attacks that square even if you see nothing there.</li>
-<li><kbd>m</kbd> plus a direction moves without attacking.</li>
-<li>A monster attacking with a wielded weapon adds the weapon&rsquo;s damage to its attack.</li>
-<li>A monster with a launcher can fire several missiles in one turn.</li>
-<li>A monster with a hug attack, such as an owlbear, holds you.
-<ul>
-<li>While held you cannot engrave.</li>
-<li>Each try to move away frees you 3 times in 40.</li>
-</ul></li>
-<li>A <strong>stethoscope</strong> shows an adjacent monster&rsquo;s HP and AC.
-<ul>
-<li>The first use on each of your moves takes no time.</li>
-</ul></li>
-</ul>
-<h3>Slow monsters</h3>
-<ul>
-<li>Speed 0, never move: molds, blue jellies, spotted jellies.</li>
-<li>Speed 1: lichens, floating eyes.</li>
-<li>Speed 3: ochre jellies.</li>
-</ul>
-<h3>Carrying weight cuts your speed</h3>
-<ul>
-<li>Burdened: by a quarter.</li>
-<li>Stressed: by half.</li>
-<li>Strained: by three quarters.</li>
-<li>Overtaxed: by seven eighths.</li>
-</ul>
-<p class="src">src/apply.c use_stethoscope() · src/mthrowu.c monmulti() · src/allmain.c u_calc_moveamt() · src/uhitm.c mhitm_ad_phys()</p>
-<h3>Waking sleeping monsters (zoos, Sokoban treasure room)</h3>
-<ul>
-<li>Hitting a sleeping monster wakes it.</li>
-<li>A sleeping monster woken by your attack cries out (hisses, growls, roars, screams) unless it is silent.
-<ul>
-<li>The noise wakes monsters within &radic;(its level &times; 18) squares of it.</li>
-<li>About 4 squares for a level-1 monster, about 9 for level 5.</li>
-</ul></li>
-<li><strong>Stealth</strong> (elven boots or cloak, a ring, or intrinsic): sleeping monsters other than ettins do not wake because you are nearby.</li>
-<li><strong>Kicking is loud.</strong> Any <kbd>#kick</kbd> wakes everything within about &radic;(XL &times; 20) squares of you: about 13 squares at XL9.</li>
-</ul>
-<h4>Without Stealth</h4>
-<ul>
-<li>A sleeping monster in line of sight within 10 squares wakes 1 time in 7 each time it gets a move.</li>
-<li>Dogs and <span class="g c-white">@</span> humans and elves always wake.</li>
-<li>Nymphs, leprechauns and jabberwocks wake 1 time in 50 of that.</li>
-<li>Aggravate monster wakes them all.</li>
-</ul>
-<p class="src">src/monmove.c disturb() · src/sounds.c growl() · src/mon.c wakeup() · src/mon.c wake_nearby()</p>
-
 <h2>Hazards</h2>
 <ul>
-<li>A randomly generated monster has a difficulty between the level&rsquo;s depth &divide; 6 and (depth + your experience level) &divide; 2.</li>
 <li>Meleeing a <span class="g c-blue">e</span> floating eye that survives the attack, hit or miss, paralyzes you 2 times in 3 if you can see it and it can see you.
 <ul>
 <li>The paralysis lasts d(level + 1, 70) turns: 3d70 for a level-2 eye.</li>
@@ -527,35 +450,7 @@
 <li>A <span class="g c-gray">e</span> gas spore explodes when it dies, for 4d6 damage on every square next to it.</li>
 <li>A cursed ring, amulet or piece of armor cannot be taken off.</li>
 </ul>
-<p class="src">src/makemon.c rndmonst_adj() · src/uhitm.c passive() · src/mon.c corpse_chance() · src/do_wear.c cursed()</p>
-<h3>Fountains</h3>
-<p>Each drink from a fountain rolls 1 to 30.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Roll</th><th>Result</th></tr></thead>
-<tbody>
-<tr><td>1&ndash;9</td><td>The water refreshes you slightly.</td></tr>
-<tr><td>10&ndash;18</td><td>Nothing.</td></tr>
-<tr><td>19</td><td>Self-knowledge.</td></tr>
-<tr><td>20</td><td>Foul water. You vomit.</td></tr>
-<tr><td>21</td><td>Contaminated water. Costs Strength and HP unless you resist poison.</td></tr>
-<tr><td>22</td><td>Water moccasins.</td></tr>
-<tr><td>23</td><td>A water demon.</td></tr>
-<tr><td>24</td><td>Each uncursed item in your pack is cursed with chance 1 in 5.</td></tr>
-<tr><td>25</td><td>See invisible.</td></tr>
-<tr><td>26</td><td>Monster detection.</td></tr>
-<tr><td>27</td><td>A gem, or a water nymph if the fountain has already given its gem.</td></tr>
-<tr><td>28</td><td>A water nymph.</td></tr>
-<tr><td>29</td><td>Nearby monsters flee.</td></tr>
-<tr><td>30</td><td>Water gushes out around you.</td></tr>
-</tbody>
-</table>
-</div>
-<ul>
-<li>The water demon grants a wish with chance (20 &minus; level difficulty) in 100: 19 in 100 on dungeon level 1, none from level 20 down.</li>
-<li>A magic fountain, on a roll of 10 or more with Luck 0 or more, restores your attributes and raises one.</li>
-</ul>
-<p class="src">src/fountain.c drinkfountain() · src/fountain.c dowaterdemon()</p>
+<p class="src">src/uhitm.c passive() · src/mon.c corpse_chance() · src/do_wear.c cursed()</p>
 
 <h2 id="eating">Eating</h2>
 <ul>

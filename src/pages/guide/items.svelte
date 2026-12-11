@@ -136,7 +136,7 @@
 <ul>
 <li>Applied at a monster: shows its level, hit points and Armor Class.</li>
 <li>Applied at a wall: finds a secret door or corridor there.</li>
-<li>The first use each turn takes no time.</li>
+<li>The first use on each of your moves takes no time.</li>
 <li>It does not show what a monster carries.</li>
 </ul>
 <h3>Unicorn horn</h3>
