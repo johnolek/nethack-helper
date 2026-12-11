@@ -540,7 +540,6 @@
 "src/options.c paranoia[]":128,
 "src/options.c parseoptions()":494,
 "src/pager.c do_look()":1684,
-"src/pager.c doquickwhatis()":2340,
 "src/pager.c lookat()":657,
 "src/pickup.c autopick_testobj()":946,
 "src/pickup.c do_boh_explosion()":2545,

@@ -122,13 +122,13 @@
 
 <h2 id="prayer">Prayer</h2>
 <ul>
-<li>The prayer timeout is hidden. It starts at 300 and drops by 1 each turn.</li>
 <li>A prayer is too soon when the timeout is:
 <ul>
 <li>above 200 with major trouble,</li>
 <li>above 100 with only minor trouble,</li>
 <li>above 0 with no trouble.</li>
 </ul></li>
+<li>The prayer timeout is hidden. It starts at 300 and drops by 1 each turn.</li>
 <li>A first prayer for major trouble works from about turn 100.</li>
 <li>Low HP is major trouble. <a href="#/guide/survival/low-hp">Low HP</a> has the HP that counts at each level.</li>
 </ul>

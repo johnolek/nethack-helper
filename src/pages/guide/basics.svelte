@@ -136,13 +136,9 @@
 <p class="src">dat/hh farlook · src/pager.c lookat() · src/detect.c dosearch0()</p>
 
 <h2>Starting out</h2>
-<h3>Looking around</h3>
 <ul>
-<li><kbd>i</kbd> lists your inventory.</li>
-<li><kbd>;</kbd> then a map position names what is shown there and whether a monster is peaceful or tame.</li>
 <li>5.0 offers a short tutorial when a new game starts.</li>
 </ul>
-<p class="src">src/pager.c doquickwhatis() · src/allmain.c maybe_do_tutorial()</p>
 <h3>Level layout</h3>
 <ul>
 <li><span class="g c-gray">#</span> is a corridor.</li>
@@ -158,7 +154,7 @@
 <li>A count before <kbd>s</kbd> searches for that many turns: <kbd>2</kbd><kbd>0</kbd><kbd>s</kbd> searches for 20 turns.</li>
 <li>With <code>number_pad</code> on: <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</li>
 </ul>
-<p class="src">dat/dungeon.lua The Gnomish Mines · src/dokick.c kick_door() · src/shk.c pay_for_damage()</p>
+<p class="src">src/allmain.c maybe_do_tutorial() · dat/dungeon.lua The Gnomish Mines · src/dokick.c kick_door() · src/shk.c pay_for_damage()</p>
 
 <h2>Reading the status lines</h2>
 <ul>

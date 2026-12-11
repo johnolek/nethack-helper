@@ -251,6 +251,7 @@
 <li>Without it there is first a system shock roll: when a roll of 0 to 19 is higher than your Constitution, <span class="msg">You shudder for a moment.</span> You lose 1 to 30 hit points and do not change.</li>
 <li>Wearing dragon scales or dragon scale mail skips the shock roll. An uncontrolled change turns you into that dragon: <span class="msg">You merge with your scaly armor.</span></li>
 <li>A form that is human, your own race or your own role gives no monster form. See <a href="#/guide/character/you-feel-like-a-new-man">You feel like a new man!</a></li>
+<li>Whatever form is picked, 1 polymorph in 5 gives no monster form.</li>
 </ul>
 <p class="src">src/polyself.c polyself() · src/polyself.c armor_to_dragon()</p>
 
