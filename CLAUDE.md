@@ -31,6 +31,7 @@ A local NetHack 5.0 reference site; see README.md for the layout.
 - Describe what the game does and what each choice costs. Avoid prescriptive tips
   ("never", "always", "do X") that make one way of playing sound like the only way.
 - Reference pages assume no particular role. Anything role-specific goes on that role's
-  page (`#/role/<name>`), and on the Runs page through the role's reminders.
-- No personal play history (past characters, deaths) outside the Runs page.
-- No character data entry outside the Runs page's notes.
+  page (`#/role/<name>`).
+- No personal play history (past characters, deaths).
+- No saved character data. A calculator may ask for the numbers it needs (Charisma,
+  Intelligence, experience level).
