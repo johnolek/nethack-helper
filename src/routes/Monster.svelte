@@ -3,9 +3,11 @@
   import { MONSTER_NOTES } from "../data/monster-notes";
   import FactList from "../components/FactList.svelte";
   import MonsterCard from "../components/MonsterCard.svelte";
+  import MonsterHits from "../components/MonsterHits.svelte";
   import PageTitle from "../components/PageTitle.svelte";
   import Sources from "../components/Sources.svelte";
   import Tile from "../components/Tile.svelte";
+  import { dependsOnAc } from "../lib/monster-hits";
   import { corpseEatingTurns, corpseText, leavesCorpse } from "../lib/monster-corpse";
   import { foodTamingFacts, isTameable, magicTamingFacts, petDietFacts } from "../lib/monster-taming";
   import { alignmentText, elberethText, frequencyWord, groupsAndPlaces, traitWords } from "../lib/monster-traits";
@@ -58,6 +60,11 @@
         <dd>{resistances ? capitalize(resistances) : "Nothing"}</dd>
       </dl>
       <Sources refs="Elbereth · src/monmove.c onscary()" />
+
+      {#if monster.attacks.some(dependsOnAc)}
+        <h2>Damage at your AC</h2>
+        <MonsterHits {monster} />
+      {/if}
 
       {#if note?.does.length}
         <h2>Notes</h2>
