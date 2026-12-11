@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { artifactByName, baseItem } from "./artifacts";
 import { isListedItem, OBJECTS, type Item } from "./objects";
 import { WISH_PRESET_GROUPS } from "../data/wish-presets";
 import { wishNotes, wishOdds, wishText, type Wish } from "./wish";
@@ -8,7 +9,12 @@ function item(id: string): Item {
 }
 
 function plainWish(id: string): Wish {
-  return { item: item(id), quantity: 1, buc: null, enchantment: null, proofed: false, greased: false, poisoned: false };
+  return { item: item(id), artifact: null, artifactsExisting: 0, quantity: 1, buc: null, enchantment: null, proofed: false, greased: false, poisoned: false };
+}
+
+function artifactWish(name: string, artifactsExisting: number): Wish {
+  const artifact = artifactByName(name)!;
+  return { item: baseItem(artifact), artifact, artifactsExisting, quantity: 1, buc: null, enchantment: null, proofed: false, greased: false, poisoned: false };
 }
 
 test("a wish with nothing chosen is the item's full name", () => {
@@ -17,7 +23,7 @@ test("a wish with nothing chosen is the item's full name", () => {
 });
 
 test("the words come in the order the game prints them", () => {
-  const wish: Wish = { item: item("ARROW"), quantity: 15, buc: "blessed", enchantment: 2, proofed: true, greased: true, poisoned: true };
+  const wish: Wish = { item: item("ARROW"), artifact: null, artifactsExisting: 0, quantity: 15, buc: "blessed", enchantment: 2, proofed: true, greased: true, poisoned: true };
   expect(wishText(wish)).toBe("15 blessed greased poisoned rustproof +2 arrow");
   expect(wishNotes(wish).map((note) => note.part)).toEqual(["15", "blessed", "greased", "poisoned", "rustproof", "+2"]);
 });
@@ -109,5 +115,67 @@ test("a wish with nothing rolled always comes out as typed", () => {
 test("every preset names an item in the data", () => {
   const presets = WISH_PRESET_GROUPS.flatMap((group) => group.presets);
   const missing = presets.filter((preset) => !item(preset.itemId));
+  expect(missing).toEqual([]);
+});
+
+test("a wish for an artifact names it where the item's name goes", () => {
+  const wish: Wish = { ...artifactWish("Magicbane", 1), buc: "blessed", enchantment: 2, proofed: true };
+  expect(wishText(wish)).toBe("blessed rustproof +2 Magicbane");
+});
+
+test("an artifact's name is typed without its The", () => {
+  expect(wishText({ ...artifactWish("The Orb of Fate", 0), buc: "blessed" })).toBe("blessed Orb of Fate");
+});
+
+test("a wish for an artifact is never refused while the game would hold 2 or fewer", () => {
+  expect(wishOdds(artifactWish("Magicbane", 0))).toBe(100);
+  expect(wishOdds(artifactWish("Magicbane", 1))).toBe(100);
+  const notes = wishNotes(artifactWish("Magicbane", 1));
+  expect(notes[0].part).toBe("Magicbane");
+  expect(notes[0].outcome).toBe("granted");
+  expect(notes[0].text).toContain("The game rolls 0 to 1, the number of artifacts already made");
+  expect(notes[0].text).toContain("That happens 0 times in 2.");
+});
+
+test("a wish for an artifact is refused 1 time in 3 with 2 already made and 3 times in 5 with 4", () => {
+  expect(wishOdds(artifactWish("Magicbane", 2))).toBe(67);
+  expect(wishOdds(artifactWish("Magicbane", 4))).toBe(40);
+  const withTwo = wishNotes(artifactWish("Magicbane", 2));
+  expect(withTwo[0].outcome).toBe("rolled");
+  expect(withTwo[0].text).toContain("That happens 1 time in 3.");
+  const withFour = wishNotes(artifactWish("Magicbane", 4));
+  expect(withFour[0].text).toContain("That happens 3 times in 5.");
+});
+
+test("the artifact and the enchantment are rolled separately", () => {
+  expect(wishOdds({ ...artifactWish("Magicbane", 2), enchantment: 2 })).toBe(53);
+  expect(wishOdds({ ...artifactWish("Magicbane", 1), enchantment: 3 })).toBe(60);
+});
+
+test("an artifact's note says what the wish gives when the artifact already exists", () => {
+  const notes = wishNotes(artifactWish("The Orb of Fate", 0));
+  expect(notes[0].text).toContain("When the Orb of Fate is already in the game, the wish gives an ordinary crystal ball.");
+});
+
+test("a quest artifact's note names its role and the refusal of that role's wish", () => {
+  const notes = wishNotes(artifactWish("The Orb of Fate", 0));
+  expect(notes[0].text).toContain("This is the Valkyrie quest artifact. A wish for your own role's quest artifact is always refused.");
+  expect(notes[0].text).toContain("Any role but Valkyrie is blasted when picking it up. A hero who is also not neutral cannot pick it up.");
+  expect(wishNotes(artifactWish("Magicbane", 0))[0].text).not.toContain("quest artifact");
+});
+
+test("an artifact's note says who is blasted when picking it up", () => {
+  expect(wishNotes(artifactWish("Grayswandir", 0))[0].text).toContain("A hero who is not lawful is blasted 1 time in 4 when picking it up.");
+  expect(wishNotes(artifactWish("Stormbringer", 0))[0].text).toContain("A hero who is not chaotic is blasted when picking it up.");
+  expect(wishNotes(artifactWish("Excalibur", 0))[0].text).toContain("Any role but Knight is blasted when picking it up.");
+  expect(wishNotes(artifactWish("Frost Brand", 0))[0].text).not.toContain("blasted");
+  expect(wishNotes(artifactWish("Sting", 0))[0].text).not.toContain("blasted");
+});
+
+test("every preset's artifact is in the data and is made from the preset's item", () => {
+  const presets = WISH_PRESET_GROUPS.flatMap((group) => group.presets);
+  const named = presets.filter((preset) => preset.artifactName);
+  expect(named.map((preset) => preset.artifactName)).toEqual(["Grayswandir", "Magicbane", "The Eye of the Aethiopica", "The Orb of Fate", "The Master Key of Thievery"]);
+  const missing = named.filter((preset) => artifactByName(preset.artifactName!)?.baseItemId !== preset.itemId);
   expect(missing).toEqual([]);
 });

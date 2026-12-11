@@ -1,10 +1,15 @@
+import { artifactRole, hasArtifactFlag, type Artifact } from "./artifacts";
 import { fullName, type Item } from "./objects";
 import { capitalize } from "./text";
 
 export type Buc = "blessed" | "uncursed" | "cursed";
 
 export interface Wish {
+  /** The item wished for, or the item the artifact is made from */
   item: Item;
+  artifact: Artifact | null;
+  /** How many artifacts the game has made so far, not counting the one wished for */
+  artifactsExisting: number;
   quantity: number;
   buc: Buc | null;
   /** 0 or more, or null to leave the number out */
@@ -165,8 +170,17 @@ export function wishText(wish: Wish): string {
   const proof = proofWordInText(wish);
   if (proof) words.push(proof);
   if (enchantmentInText(wish)) words.push(`+${wish.enchantment}`);
-  words.push(fullName(wish.item));
+  words.push(wish.artifact ? typedName(wish.artifact) : fullName(wish.item));
   return words.join(" ");
+}
+
+// readobjnam_preparse() in src/objnam.c drops "the" wherever it comes among the words before the name
+function typedName(artifact: Artifact): string {
+  return artifact.name.replace(/^The /, "");
+}
+
+function nameInSentence(artifact: Artifact): string {
+  return artifact.name.replace(/^The /, "the ");
 }
 
 function itemNote(item: Item): WishNote | null {
@@ -221,10 +235,57 @@ function enchantmentOdds(wish: Wish): number {
   return (ENCHANTMENT_DIE + 1 - enchantment) / ENCHANTMENT_DIE;
 }
 
+// readobjnam() in src/objnam.c refuses when rn2(nartifact_exist()) is above 1. oname() has counted the new artifact by then.
+function refusedRolls(artifactsExisting: number): number {
+  return Math.max(0, artifactsExisting - 1);
+}
+
+/** Out of 1, how often a wish for an artifact is not refused */
+function artifactOdds(wish: Wish): number {
+  if (!wish.artifact) return 1;
+  const rolls = wish.artifactsExisting + 1;
+  const refused = refusedRolls(wish.artifactsExisting);
+  return (rolls - refused) / rolls;
+}
+
 /** The percent of the time the wish comes out as typed, with Luck 0 or more */
 export function wishOdds(wish: Wish): number {
-  const odds = quantityOdds(wish) * enchantmentOdds(wish);
+  const odds = quantityOdds(wish) * enchantmentOdds(wish) * artifactOdds(wish);
   return Math.round(100 * odds);
+}
+
+// touch_artifact() in src/artifact.c. It also blasts a hero with negative alignment or in a form the artifact is a bane of.
+function touchText(artifact: Artifact): string | null {
+  const alignment = artifact.alignment;
+  if (!alignment || !hasArtifactFlag(artifact, "restr")) return null;
+  if (!hasArtifactFlag(artifact, "intel")) return `A hero who is not ${alignment} is blasted 1 time in 4 when picking it up.`;
+  const role = artifactRole(artifact);
+  if (!role) return `A hero who is not ${alignment} is blasted when picking it up.`;
+  return `Any role but ${role.name} is blasted when picking it up. A hero who is also not ${alignment} cannot pick it up.`;
+}
+
+function questText(artifact: Artifact): string | null {
+  if (!artifact.quest) return null;
+  const role = artifactRole(artifact)!;
+  return `This is the ${role.name} quest artifact. A wish for your own role's quest artifact is always refused.`;
+}
+
+function artifactNote(wish: Wish): WishNote | null {
+  const artifact = wish.artifact;
+  if (!artifact) return null;
+  const existing = wish.artifactsExisting;
+  const rolls = existing + 1;
+  const refused = refusedRolls(existing);
+  const times = refused === 1 ? "time" : "times";
+  const sentences = [
+    `The game rolls 0 to ${existing}, the number of artifacts already made, and refuses the wish when the roll is above 1.`,
+    `That happens ${refused} ${times} in ${rolls}.`,
+    questText(artifact),
+    `When ${nameInSentence(artifact)} is already in the game, the wish gives an ordinary ${fullName(wish.item)}.`,
+    touchText(artifact),
+  ];
+  const text = sentences.filter((sentence) => sentence !== null).join(" ");
+  return { part: typedName(artifact), outcome: refused ? "rolled" : "granted", text };
 }
 
 function bucNote(wish: Wish): WishNote | null {
@@ -320,6 +381,7 @@ export function wishNotes(wish: Wish): WishNote[] {
     poisonedNote(wish),
     proofNote(wish),
     enchantmentNote(wish),
+    artifactNote(wish),
     itemNote(wish.item),
     chargesNote(wish.item),
   ];
