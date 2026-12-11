@@ -48,7 +48,7 @@
                   <td>{@render itemName(mix.into)}</td>
                   <td
                     >{@render itemName(mix.result)}{#if mix.chanceInThree}
-                      <small>{mix.chanceInThree} in 3</small>{/if}</td
+                      <small>{Math.round((100 * mix.chanceInThree) / 3)}%</small>{/if}</td
                   >
                 </tr>
               {/each}

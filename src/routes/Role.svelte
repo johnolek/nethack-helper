@@ -10,7 +10,7 @@
   import Tabs from "../components/Tabs.svelte";
   import Tile from "../components/Tile.svelte";
   import { LEVEL_NOTES } from "../data/level-notes";
-  import { STARTING_KIT_EXTRAS } from "../data/starting-kit-extras";
+  import { STARTING_KIT_EXTRAS, type KitExtra } from "../data/starting-kit-extras";
   import { monsterByName, monsterHref } from "../lib/monsters";
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
   import { roleNotes } from "../lib/role-notes";
@@ -61,12 +61,22 @@
       .sort((a, b) => SKILL_LEVELS.indexOf(b.highest) - SKILL_LEVELS.indexOf(a.highest) || (a.skill < b.skill ? -1 : 1));
   }
 
+  /** "Oil lamp in 23% of games." for an extra whose chance is "9 in 40" */
+  function extraText(extra: KitExtra): string {
+    const item = capitalize(extra.item);
+    if (extra.chance === "always") return `${item}.`;
+    const [chances, rolls] = extra.chance.split(" in ").map(Number);
+    return `${item} in ${Math.round((100 * chances) / rolls)}% of games.`;
+  }
+
   function raceIntrinsicsText(shown: Role): string {
     return shown.races
       .map((race) => {
         const intrinsics = RACE_INTRINSICS[race] ?? [];
-        const gained = intrinsics.map((intrinsic) => intrinsic.what + (intrinsic.level > 1 ? ` at XL${intrinsic.level}` : "")).join(", ");
-        return intrinsics.length ? `${capitalize(race)}: ${gained}` : null;
+        const fromTheStart = intrinsics.filter((intrinsic) => intrinsic.level <= 1).map((intrinsic) => intrinsic.what);
+        const gainedLater = intrinsics.filter((intrinsic) => intrinsic.level > 1).map((intrinsic) => `${intrinsic.what} at experience level ${intrinsic.level}`);
+        const later = gainedLater.length ? ` and gain ${listWithAnd(gainedLater)}` : "";
+        return intrinsics.length ? `${capitalize(race)} characters have ${listWithAnd(fromTheStart)}${later}` : null;
       })
       .filter(Boolean)
       .join(". ");
@@ -150,7 +160,7 @@
     {#if extras.length}
       <ul>
         {#each extras as extra}
-          <li>{extra.chance === "always" ? `${capitalize(extra.item)}.` : `${capitalize(extra.item)}: ${extra.chance} games.`}</li>
+          <li>{extraText(extra)}</li>
         {/each}
       </ul>
     {/if}

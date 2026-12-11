@@ -30,7 +30,7 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Color</th><th>Real gems of that color</th><th class="num">Chance it is glass</th></tr>
+        <tr><th>Color</th><th>Real gems of that color, with base price in zorkmids (zm)</th><th class="num">Chance it is glass</th></tr>
       </thead>
       <tbody>
         {#each colors() as { color, gems, glassChance }}

@@ -15,7 +15,7 @@
     { key: "look", label: "Unidentified look", cellClass: "app", value: unidentifiedLook },
     { key: "weight", label: "Weight", numeric: true },
     { key: "cost", label: "Base", numeric: true },
-    { key: "stats", label: "Stats (small / large damage for weapons)", sortable: false, value: stats },
+    { key: "stats", label: "Stats", sortable: false, value: stats },
     { key: "material", label: "Made of" },
   ];
 
@@ -33,7 +33,7 @@
   function stats(item: Item): string {
     if (item.class === "weapon" || item.weaponTool) {
       const toHit = item.toHit ? `, to-hit ${item.toHit > 0 ? "+" : ""}${item.toHit}` : "";
-      return `d${item.smallDamage} / d${item.largeDamage}${toHit}${item.twoHanded ? ", two-handed" : ""}${item.skill ? ` — ${item.skill}` : ""}`;
+      return `d${item.smallDamage} small / d${item.largeDamage} large${toHit}${item.twoHanded ? ", two-handed" : ""}${item.skill ? `, ${item.skill} skill` : ""}`;
     }
     if (item.class === "armor") return `${item.slot}, AC ${item.ac}${item.magicCancellation ? `, MC ${item.magicCancellation}` : ""}`;
     if (item.class === "food") return `${item.nutrition} nutrition${item.delay! > 1 ? `, ${item.delay} turns to eat` : ""}`;
