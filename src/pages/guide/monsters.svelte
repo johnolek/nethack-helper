@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Monsters and pets";
-  export const summary = "Reading a monster card, rules for most monsters, taming";
+  export const summary = "Reading a monster card, what spawns on a level, rules for most monsters, mid-game threats, taming";
 </script>
 
 <script lang="ts">
@@ -9,6 +9,8 @@
 </script>
 
 <GuidePage {title} glyph="d" color="red">
+  {#snippet lead()}What a monster&rsquo;s card tells you, which monsters a level can make, and how monsters and pets behave.{/snippet}
+
 <h2>Reading a monster card</h2>
 <p>Every monster has a card on the <a href="#/monsters">Monsters</a> page. Its own page adds each attack, eating it and taming it.</p>
 <ul>

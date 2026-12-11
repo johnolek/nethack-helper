@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Basics";
-  export const summary = "What the game is, setup, roles, the status line";
+  export const summary = "What the game is, setup, roles, first keys, the status line";
 </script>
 
 <script lang="ts">
@@ -8,6 +8,8 @@
 </script>
 
 <GuidePage {title} glyph="@" color="white">
+  {#snippet lead()}What the game is, how to set it up, and how to read the screen on your first turns.{/snippet}
+
 <h2>What NetHack is</h2>
 <ul>
 <li>A turn-based dungeon crawler.</li>

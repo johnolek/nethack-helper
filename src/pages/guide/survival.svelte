@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Survival";
-  export const summary = "Prayer, Luck, Elbereth, pets, eating, stoning";
+  export const summary = "Emergencies, prayer, Luck, Elbereth, pets, eating, stoning";
 </script>
 
 <script lang="ts">
@@ -8,6 +8,8 @@
 </script>
 
 <GuidePage {title} glyph="_" color="gray">
+  {#snippet lead()}What to do when something is about to kill you, and how prayer, Luck, Elbereth, pets and food work.{/snippet}
+
 <h2 id="emergencies">Emergencies</h2>
 <ul>
 <li>A successful prayer fixes major trouble. Every emergency here is major trouble except being held.</li>

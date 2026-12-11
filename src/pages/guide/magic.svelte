@@ -9,6 +9,8 @@
 </script>
 
 <GuidePage {title} glyph="+" color="magenta">
+  {#snippet lead()}How casting a spell works, and what a wish can give you.{/snippet}
+
 <h2>Spellcasting</h2>
 <ul>
 <li>Learning a spell from its book is covered under <a href="#/items/spellbook/learning-and-casting">Learning and casting</a>.</li>

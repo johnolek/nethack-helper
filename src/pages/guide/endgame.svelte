@@ -12,6 +12,8 @@
 </script>
 
 <GuidePage {title} glyph="&quot;" color="magenta">
+  {#snippet lead()}What stands between the Quest and offering the Amulet, in the order you meet it.{/snippet}
+
 <h2>What you need</h2>
 <div class="table-wrap">
 <table>

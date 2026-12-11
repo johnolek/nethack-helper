@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "The dungeon";
-  export const summary = "Branches, altars, special rooms, themed rooms";
+  export const summary = "Branches, altars, buying protection, special rooms, themed rooms, fixtures";
 </script>
 
 <script lang="ts">
@@ -12,6 +12,8 @@
 </script>
 
 <GuidePage {title} glyph="&gt;" color="white">
+  {#snippet lead()}Where each branch and special level is, and what the rooms, altars and fixtures on a level do.{/snippet}
+
 <h2>Top to bottom</h2>
 <DungeonOverview />
 <ul>

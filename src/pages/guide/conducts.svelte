@@ -8,6 +8,8 @@
 </script>
 
 <GuidePage {title} glyph="#" color="yellow">
+  {#snippet lead()}The challenges players set themselves, and exactly what breaks each one.{/snippet}
+
 <h2>What a conduct is</h2>
 <ul>
 <li>A conduct is a restriction you choose to play under. The game counts what you do. It does not stop you.</li>

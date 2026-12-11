@@ -11,6 +11,8 @@
 </script>
 
 <GuidePage {title} glyph="^" color="magenta">
+  {#snippet lead()}What is on each special level from the Gnomish Mines down to Medusa, and the rules each one has.{/snippet}
+
 <h2>The Gnomish Mines</h2>
 <ul>
 <li>Entrance: a second down staircase on level 2, 3 or 4.</li>

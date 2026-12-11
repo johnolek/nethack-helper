@@ -8,6 +8,8 @@
 </script>
 
 <GuidePage {title} glyph=")" color="cyan">
+  {#snippet lead()}How the game decides whether a blow lands and how much it hurts, for you and for the monster.{/snippet}
+
 <h2>Whether you hit</h2>
 <p>The game adds up a number and rolls a 20-sided die. You hit when the number is higher than the roll.</p>
 <div class="table-wrap">

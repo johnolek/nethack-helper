@@ -8,6 +8,8 @@
 </script>
 
 <GuidePage {title} glyph="(" color="cyan">
+  {#snippet lead()}How curses, weight, containers and shops work, and what the things you find early do.{/snippet}
+
 <h2>Blessed, uncursed, cursed</h2>
 <ul>
 <li>Every item is blessed, uncursed or cursed.</li>

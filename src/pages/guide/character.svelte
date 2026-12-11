@@ -1,6 +1,6 @@
 <script module lang="ts">
   export const title = "Your character";
-  export const summary = "Attributes, exercise, intrinsics, alignment record, crowning, polymorph";
+  export const summary = "Attributes, exercise, intrinsics, magic resistance, alignment record, crowning, polymorph";
 </script>
 
 <script lang="ts">
@@ -9,6 +9,8 @@
 </script>
 
 <GuidePage {title} glyph="@" color="yellow">
+  {#snippet lead()}What your attributes, intrinsics and alignment record do, what changes them, and what polymorph does to you.{/snippet}
+
 <h2>Attributes</h2>
 <p>Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma run from 3 up to a limit set by your <a href="#/guide/races/attribute-limits">race</a>. Strength above 18 is written 18/01 to 18/100.</p>
 

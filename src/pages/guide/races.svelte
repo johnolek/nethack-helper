@@ -16,6 +16,8 @@
 {/snippet}
 
 <GuidePage {title} glyph="h" color="red">
+  {#snippet lead()}What choosing a human, elf, dwarf, gnome or orc changes for the rest of the game.{/snippet}
+
 <h2>The five races</h2>
 <div class="table-wrap">
 <table>
