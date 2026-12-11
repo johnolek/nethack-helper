@@ -7,7 +7,7 @@
 <h2>Early dangers</h2>
 <ul>
 <li>Force bolt costs 5 energy. A human or orcish Wizard starts with 6 to 8 energy and an elven or gnomish one with 7 to 9.</li>
-<li>At experience level 1 a Wizard regains energy every 18 turns: 1 or 2 points, or 1 to 3 when Intelligence plus Wisdom is 30 or more.</li>
+<li>At experience level 1 a Wizard regains energy every 18 turns. Each time it is 1 or 2 points, or 1 to 3 when Intelligence plus Wisdom is 30 or more.</li>
 <li>A human Wizard starts with AC 9 and 12 HP. A Wizard of any other race starts with AC 9 and 11 HP.</li>
 <li>In the Gnomish Mines outside Minetown, gnomes and dwarves are peaceful to a gnomish Wizard and hostile to a human, elven or orcish one.</li>
 </ul>
@@ -31,8 +31,9 @@
 
 <h2>Energy and gear</h2>
 <ul>
-<li>A Wizard below Stressed regains energy about every (38 − experience level) ÷ 2 turns.</li>
+<li>A Wizard regains energy once every (38 − experience level) ÷ 2 turns, rounded down. That is every 18 turns at experience level 1, every 9 at level 20 and every 4 at level 30.</li>
 <li>Other roles take (38 − experience level) × 2 ÷ 3 turns.</li>
+<li>No role regains energy while Stressed or worse.</li>
 <li>A cornuthaum gives a Wizard clairvoyance and +1 Charisma.</li>
 <li>On anyone else a cornuthaum blocks clairvoyance and costs 1 Charisma.</li>
 <li>Wielding a quarterstaff takes 3 off the spellcasting penalty for any role.</li>

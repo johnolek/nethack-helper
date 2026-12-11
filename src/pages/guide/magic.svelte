@@ -62,8 +62,8 @@
 
 <h3>Getting energy back</h3>
 <ul>
-<li>You regain energy once every 24 turns at experience level 1, every 12 at level 20 and every 5 at level 30. The gap is (38 &minus; experience level) &times; 2 &divide; 3 turns.</li>
-<li>A Wizard&rsquo;s gap is (38 &minus; experience level) &divide; 2 turns.</li>
+<li>A character who is not a Wizard regains energy once every 24 turns at experience level 1, every 12 at level 20 and every 5 at level 30. The gap is (38 &minus; experience level) &times; 2 &divide; 3 turns, rounded down.</li>
+<li>A <a href="#/role/wizard">Wizard</a> regains energy more often.</li>
 <li>Each time you gain a roll from 1 to (Wisdom + Intelligence) &divide; 15 + 1.</li>
 <li>Nothing comes back while you are Stressed or worse.</li>
 <li>Energy regeneration gives that amount every turn.</li>
