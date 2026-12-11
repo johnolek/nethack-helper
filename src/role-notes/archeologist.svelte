@@ -40,7 +40,7 @@
 <li>An unlabeled scroll is not identified that way.</li>
 <li>Rubbing a gem on a touchstone identifies the gem.</li>
 <li>An Archeologist or a gnome of any role needs a touchstone that is not cursed.</li>
-<li>Anyone else needs a blessed one.</li>
+<li>Anyone else needs a <span class="blessed">blessed</span> one.</li>
 <li>Putting on a fedora adds 1 to an Archeologist's Luck.</li>
 <li>While it is worn, Luck drifts back to 1 instead of 0.</li>
 </ul>

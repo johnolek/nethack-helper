@@ -8,7 +8,7 @@
 <ul>
 <li>Mounting the pony at experience level 1 fails 45% of the time (<span class="msg">You slip while trying to get on …</span>). A failed mount costs 10 to 14 of your 16 HP.</li>
 <li>Mounting fails when your experience level plus the steed's tameness is lower than a roll from 1 to 20. The pony starts at tameness 10 and gains 1, up to 20, each time it eats.</li>
-<li>Confusion, fumbling, slippery fingers, or a cursed or greased saddle makes every mount fail.</li>
+<li>Confusion, fumbling, slippery fingers, or a <span class="cursed">cursed</span> or greased saddle makes every mount fail.</li>
 <li>Attacking a fleeing or helpless monster costs a lawful Knight 1 alignment point. See <a href="#/role/knight/conduct">Conduct</a>.</li>
 <li>In the Gnomish Mines outside Minetown, gnomes are hostile to a Knight and about 80% of dwarves are peaceful.</li>
 </ul>
@@ -49,7 +49,7 @@
 <li>Dipping a long sword into a fountain at experience level 5 or higher can raise Excalibur.</li>
 <li>The chance is 17% for a Knight and 3.3% for other roles.</li>
 <li>Only a lawful character receives it.</li>
-<li>For anyone else, the sword is cursed and the fountain disappears.</li>
+<li>For anyone else, the sword is <span class="cursed">cursed</span> and the fountain disappears.</li>
 </ul>
 <p class="src">src/fountain.c dipfountain() · Excalibur</p>
 

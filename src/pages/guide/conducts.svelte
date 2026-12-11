@@ -26,7 +26,7 @@
 <tr><td>Foodless</td><td><span class="msg">You have gone without food.</span></td><td>Eating anything, including chewing through something in a polymorphed form. Drinking does not count.</td></tr>
 <tr><td>Vegan</td><td><span class="msg">You have followed a strict vegan diet.</span></td><td>Eating anything from an animal, such as meat, eggs, milk products or leather.</td></tr>
 <tr><td>Vegetarian</td><td><span class="msg">You have been vegetarian.</span></td><td>Eating meat.</td></tr>
-<tr><td>Atheist</td><td><span class="msg">You have been an atheist.</span></td><td>Praying, sacrificing, <code>#turn</code>, chatting with a priest, or dropping an item on an altar to see whether it is cursed.</td></tr>
+<tr><td>Atheist</td><td><span class="msg">You have been an atheist.</span></td><td>Praying, sacrificing, <code>#turn</code>, chatting with a priest, or dropping an item on an altar to see whether it is <span class="cursed">cursed</span>.</td></tr>
 <tr><td>Weaponless</td><td><span class="msg">You have never hit with a wielded weapon.</span></td><td>Hitting with a wielded weapon or weapon-tool, or with an applied polearm. Throwing and firing do not count.</td></tr>
 <tr><td>Pacifist</td><td><span class="msg">You have been a pacifist.</span></td><td>Killing a monster yourself. Kills by a pet do not count.</td></tr>
 <tr><td>Illiterate</td><td><span class="msg">You have been illiterate.</span></td><td>Reading a scroll, spellbook, shirt, fortune cookie, candy wrapper, coin or dunce cap. Engraving anything but a single <code>x</code>. Writing with a magic marker. Naming an item into an artifact. Blank scrolls and blank spellbooks do not count.</td></tr>
@@ -60,7 +60,7 @@
 <h2>Staying fed without eating</h2>
 <ul>
 <li>A successful prayer while Weak or worse sets nutrition back to 900. Prayer breaks atheist conduct.</li>
-<li>Drinking a potion adds nutrition and does not count as food. Fruit juice gives 20, or 30 when blessed and 10 when cursed. Booze gives the same amounts. Uncursed water gives 1 to 10. Diluted fruit juice gives half.</li>
+<li>Drinking a potion adds nutrition and does not count as food. Fruit juice gives 20, or 30 when <span class="blessed">blessed</span> and 10 when <span class="cursed">cursed</span>. Booze gives the same amounts. Uncursed water gives 1 to 10. Diluted fruit juice gives half.</li>
 <li>Slow digestion stops the 1 nutrition you otherwise use each turn. Rings, amulets and some intrinsics still use their own.</li>
 </ul>
 <p class="src">src/pray.c fix_worst_trouble() · src/eat.c init_uhunger() · src/potion.c otmp->otyp == POT_FRUIT_JUICE · src/potion.c peffect_booze() · src/potion.c peffect_water() · src/eat.c gethungry()</p>

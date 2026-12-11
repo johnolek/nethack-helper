@@ -26,7 +26,7 @@
 <tr><td>Your skill with the weapon</td><td class="num">&minus;4 unskilled, 0 basic, +2 skilled, +3 expert</td></tr>
 <tr><td>The monster is stunned, fleeing or asleep</td><td class="num">+2 each</td></tr>
 <tr><td>The monster cannot move</td><td class="num">+4</td></tr>
-<tr><td>Blessed weapon against a monster that hates blessings</td><td class="num">+2</td></tr>
+<tr><td><span class="blessed">Blessed</span> weapon against a monster that hates blessings</td><td class="num">+2</td></tr>
 <tr><td>Spear against a xorn, dragon, jabberwock, naga or giant (any <span class="g">X</span>, <span class="g">D</span>, <span class="g">J</span>, <span class="g">N</span> or <span class="g">H</span>)</td><td class="num">+2</td></tr>
 <tr><td>You are Burdened, Stressed, Strained or Overtaxed</td><td class="num">&minus;1, &minus;3, &minus;5, &minus;7</td></tr>
 <tr><td>You are caught in a trap</td><td class="num">&minus;3</td></tr>
@@ -53,7 +53,7 @@
 <tr><td>Ammunition fired from a launcher</td><td class="num">no Strength bonus</td></tr>
 <tr><td>Rings of increase damage</td><td class="num">+ their enchantment</td></tr>
 <tr><td>Your skill with the weapon</td><td class="num">&minus;2 unskilled, 0 basic, +1 skilled, +2 expert</td></tr>
-<tr><td>Blessed weapon against a monster that hates blessings</td><td class="num">+1d4</td></tr>
+<tr><td><span class="blessed">Blessed</span> weapon against a monster that hates blessings</td><td class="num">+1d4</td></tr>
 <tr><td>Axe against a wooden monster</td><td class="num">+1d4</td></tr>
 <tr><td>Silver against a monster that hates silver</td><td class="num">+1d20</td></tr>
 <tr><td>Each level of rust or corrosion, whichever is worse</td><td class="num">&minus;1</td></tr>

@@ -64,7 +64,7 @@
 <ul>
 <li>With <code>menustyle:full</code> (the default), <code>partial</code> or <code>combination</code>, <kbd>,</kbd> opens a menu of every item there.</li>
 <li>With <code>menustyle:traditional</code>, <kbd>,</kbd> first asks which kinds of item to consider.</li>
-<li>The answer can include <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> for blessed, uncursed, cursed and unknown status.</li>
+<li>The answer can include <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> for <span class="blessed">blessed</span>, uncursed, <span class="cursed">cursed</span> and unknown status.</li>
 <li>It then asks about each matching item in turn.</li>
 </ul>
 <p class="src">doc/fixes5-0-0.txt change default value of autopickup · include/optlist.h NHOPTB(time · src/pickup.c pickup() · src/pickup.c query_classes()</p>
@@ -88,7 +88,7 @@
 <tr><td><code>paranoid_confirmation:</code><br><code>+wand-break</code></td><td>Breaking a wand with <kbd>a</kbd> needs <kbd>yes</kbd> typed out. The <code>+</code> keeps the defaults, <code>pray</code>, <code>trap</code> and <code>swim</code>. A list without <code>+</code> replaces them. With <code>paranoid_confirmation:pray wand-break</code> the game no longer asks before you step onto a known trap and no longer refuses to walk you into water or lava.</td></tr>
 <tr><td><code>autodig</code></td><td>Moving into rock or a wall while wielding a pick-axe or mattock digs. Pressing <kbd>&gt;</kbd> where there are no stairs digs down. Off by default. In Minetown a watchman who sees you dig into a wall or door warns you once. The next time, the Watch turns hostile.</td></tr>
 <tr><td><code>number_pad:1</code></td><td>Moves with the digit keys, such as <kbd>8</kbd> for north and <kbd>6</kbd> for east. <kbd>5</kbd> is the run prefix. <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>u</kbd> become help, jump, kick, loot and untrap. A count needs <kbd>n</kbd> first, as in <kbd>n</kbd><kbd>2</kbd><kbd>0</kbd><kbd>s</kbd>.</td></tr>
-<tr><td><code>autounlock</code></td><td>Sets what happens when you walk into a locked door or <code>#loot</code> a locked box. The value is any of <code>untrap</code>, <code>apply-key</code>, <code>kick</code> (doors only) and <code>force</code> (boxes only), joined with <code>+</code>. The default is <code>apply-key</code>. Forcing with a blade can snap it. An uncursed +0 blade survives 50 failed turns about 70% of the time. A cursed blade never snaps. Forcing with a blunt weapon wakes nearby monsters. A blunt weapon that forces the lock smashes the box 33% of the time. Each potion stack in a smashed box loses one potion. Each other stack loses one item 33% of the time.</td></tr>
+<tr><td><code>autounlock</code></td><td>Sets what happens when you walk into a locked door or <code>#loot</code> a locked box. The value is any of <code>untrap</code>, <code>apply-key</code>, <code>kick</code> (doors only) and <code>force</code> (boxes only), joined with <code>+</code>. The default is <code>apply-key</code>. Forcing with a blade can snap it. An uncursed +0 blade survives 50 failed turns about 70% of the time. A <span class="cursed">cursed</span> blade never snaps. Forcing with a blunt weapon wakes nearby monsters. A blunt weapon that forces the lock smashes the box 33% of the time. Each potion stack in a smashed box loses one potion. Each other stack loses one item 33% of the time.</td></tr>
 </tbody>
 </table>
 </div>

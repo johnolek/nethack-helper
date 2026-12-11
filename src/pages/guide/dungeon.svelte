@@ -66,9 +66,9 @@
 </ul>
 <h3>Any altar, any alignment</h3>
 <ul>
-<li>Items dropped on an altar show whether they are cursed.</li>
-<li><span class="msg">There is a black flash</span> means cursed.</li>
-<li><span class="msg">an amber flash</span> means blessed.</li>
+<li>Items dropped on an altar show whether they are <span class="cursed">cursed</span>.</li>
+<li><span class="msg">There is a black flash</span> means <span class="cursed">cursed</span>.</li>
+<li><span class="msg">an amber flash</span> means <span class="blessed">blessed</span>.</li>
 <li>No flash means uncursed.</li>
 <li>You must be able to see the flash.</li>
 </ul>
@@ -144,7 +144,7 @@
 
 <h3>Making holy water</h3>
 <ul>
-<li>A successful prayer on a co-aligned altar blesses every potion of water on the altar, cursed ones included.</li>
+<li>A successful prayer on a co-aligned altar blesses every potion of water on the altar, <span class="cursed">cursed</span> ones included.</li>
 <li>A prayer succeeds when all of these hold:
 <ul>
 <li>Your prayer timeout is low enough. With no trouble it must be 0.</li>
@@ -156,16 +156,16 @@
 <h4>Dipping a stack into one holy water</h4>
 <ul>
 <li>An uncursed stack of water becomes holy water. The one holy water is used up.</li>
-<li>Any other uncursed stack, such as blank scrolls, becomes blessed.</li>
-<li>A cursed stack becomes uncursed.</li>
+<li>Any other uncursed stack, such as blank scrolls, becomes <span class="blessed">blessed</span>.</li>
+<li>A <span class="cursed">cursed</span> stack becomes uncursed.</li>
 </ul>
 <h4>Plain water from a fountain</h4>
 <ul>
 <li>The first dip of a potion into a fountain dilutes it.</li>
 <li>The second dip turns it into uncursed water.</li>
-<li>Cursed potions become uncursed water too.</li>
+<li><span class="cursed">Cursed</span> potions become uncursed water too.</li>
 <li>When a fountain dip changes the potion, nothing else happens 50% of the time.</li>
-<li>Otherwise there is a 3.3% chance each of the potion being cursed, a water demon, a water nymph and water moccasins.</li>
+<li>Otherwise there is a 3.3% chance each of the potion being <span class="cursed">cursed</span>, a water demon, a water nymph and water moccasins.</li>
 <li>After that the fountain dries up 33% of the time.</li>
 <li>The Oracle level has four fountains.</li>
 </ul>
@@ -265,7 +265,7 @@
 <tr><td class="name">Buried treasure</td><td>A chest with 3 to 12 random items buried under the floor. Somewhere on the level a burned engraving gives directions, such as <span class="msg">Dig 12 east 3 south</span>.</td></tr>
 <tr><td class="name">Buried zombies</td><td>Corpses buried under half the room's area. They rise as zombies after about 1,000 turns.</td></tr>
 <tr><td class="name">Massacre</td><td>5 to 25 corpses of adventurers (valkyries, wizards, monks and so on), mostly of one kind.</td></tr>
-<tr><td class="name">Ghost of an adventurer</td><td>A sleeping ghost on a pile of a dead adventurer's things: often a dagger, a weapon and armor, sometimes a bow and arrows, a ring or a scroll. Nothing in the pile is blessed.</td></tr>
+<tr><td class="name">Ghost of an adventurer</td><td>A sleeping ghost on a pile of a dead adventurer's things: often a dagger, a weapon and armor, sometimes a bow and arrows, a ring or a scroll. Nothing in the pile is <span class="blessed">blessed</span>.</td></tr>
 <tr><td class="name">Statuary</td><td>5 to 25 statues and one to three statue traps. A statue trap's statue comes to life when you step onto it, find it by searching or kick it.</td></tr>
 <tr><td class="name">Light source</td><td>A dark room with a lit oil lamp on the floor.</td></tr>
 <tr><td class="name">Meat</td><td>Meatballs, enormous meatballs, meat sticks and meat rings on the floor. On level 9 and deeper, usually a flesh golem too.</td></tr>
@@ -321,7 +321,7 @@
 <tr><td>21</td><td>Contaminated water. Costs Strength and HP unless you resist poison.</td></tr>
 <tr><td>22</td><td>Water moccasins.</td></tr>
 <tr><td>23</td><td>A water demon.</td></tr>
-<tr><td>24</td><td>Each uncursed item in your pack has a 20% chance of being cursed.</td></tr>
+<tr><td>24</td><td>Each uncursed item in your pack has a 20% chance of being <span class="cursed">cursed</span>.</td></tr>
 <tr><td>25</td><td>See invisible.</td></tr>
 <tr><td>26</td><td>Monster detection.</td></tr>
 <tr><td>27</td><td>A gem, or a water nymph if the fountain has already given its gem.</td></tr>
@@ -342,7 +342,7 @@
 <li>Each dip has a 3.3% chance of an effect.</li>
 <li>A Knight&rsquo;s chance is higher. See <a href="#/role/knight">Knight</a>.</li>
 <li>For a lawful character the sword becomes Excalibur.</li>
-<li>For a character who is not lawful the sword is cursed.</li>
+<li>For a character who is not lawful the sword is <span class="cursed">cursed</span>.</li>
 <li>Either way the fountain disappears.</li>
 </ul>
 <p class="src">Fountain · src/fountain.c drinkfountain() · src/fountain.c dowaterdemon() · src/fountain.c dryup()</p>
@@ -376,7 +376,7 @@
 <h4>Eucalyptus leaf</h4>
 <ul>
 <li>Eating one that is not cursed cures illness and vomiting.</li>
-<li>Applying one works as a tin whistle, or as a magic whistle if the leaf is blessed.</li>
+<li>Applying one works as a tin whistle, or as a magic whistle if the leaf is <span class="blessed">blessed</span>.</li>
 </ul>
 <h4>Cutting down a tree</h4>
 <ul>
@@ -409,7 +409,7 @@
 <li>A random attribute drops by 3 to 6, plus up to 10 damage.</li>
 <li>All the gold you carry disappears.</li>
 <li>Up to ten throne room monsters are created around you.</li>
-<li>A curse: with positive Luck, long blindness and lost Luck. Otherwise some of your items are cursed.</li>
+<li>A curse: with positive Luck, long blindness and lost Luck. Otherwise some of your items are <span class="cursed">cursed</span>.</li>
 <li>Confusion.</li>
 </ul>
 <p class="src">Throne · src/sit.c throne_sit_effect()</p>

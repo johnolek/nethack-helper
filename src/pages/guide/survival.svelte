@@ -74,7 +74,7 @@
 <li>When the turns run out, a roll from 0 to 99 below your Constitution saves you at the cost of 1 Constitution.</li>
 <li><strong>Prayer</strong> cures.</li>
 <li>Applying a <strong>unicorn horn</strong> that is not cursed can cure. See <a href="#/guide/items/unicorn-horn">Unicorn horn</a>.</li>
-<li>A blessed <strong>potion of healing</strong> cures. So does a potion of extra healing or full healing that is not cursed.</li>
+<li>A <span class="blessed">blessed</span> <strong>potion of healing</strong> cures. So does a potion of extra healing or full healing that is not cursed.</li>
 <li><strong>Holy water</strong> cures a lawful or neutral character who drinks it.</li>
 <li>Eating a <strong>eucalyptus leaf</strong> that is not cursed cures.</li>
 <li><strong>The spell of cure sickness</strong> cures.</li>
@@ -84,7 +84,7 @@
 <h3>Strangulation</h3>
 <ul>
 <li>An amulet of strangulation kills 6 turns after you put it on: <span class="msg">You find it hard to breathe.</span> then <span class="msg">You suffocate.</span></li>
-<li><strong>Taking the amulet off</strong> stops it. A cursed one cannot be taken off.</li>
+<li><strong>Taking the amulet off</strong> stops it. A <span class="cursed">cursed</span> one cannot be taken off.</li>
 <li><strong>Prayer</strong> destroys the amulet: <span class="msg">Your amulet vanishes!</span></li>
 </ul>
 <p class="src">src/do_wear.c Amulet_on() · src/timeout.c choke_dialogue() · src/pray.c fix_worst_trouble()</p>
@@ -105,7 +105,7 @@
 <li><strong>Moving away</strong> pulls you free 7.5% of the time.</li>
 <li><strong>Teleporting</strong> frees you.</li>
 <li>Swimming or not needing to breathe prevents the drowning.</li>
-<li>A greased or oilskin cloak makes the monster slip off. A cursed one fails 33% of the time.</li>
+<li>A greased or oilskin cloak makes the monster slip off. A <span class="cursed">cursed</span> one fails 33% of the time.</li>
 <li><a href="#/guide/survival/drowning">Drowning</a> has what happens when you fall into water.</li>
 </ul>
 <p class="src">src/uhitm.c mhitm_ad_wrap() · src/mhitu.c u_slip_free() · src/hack.c escape_from_sticky_mon() · src/teleport.c teleds() · src/pray.c in_trouble()</p>
@@ -173,17 +173,17 @@
 <li>Lycanthropy.</li>
 <li>Overtaxed with Strength more than 3 below its maximum.</li>
 <li>Walled in on all eight sides by rock, walls or boulders.</li>
-<li>Cursed levitation.</li>
-<li>Hands you cannot use: a welded two-handed weapon, or a welded weapon with a cursed shield.</li>
-<li>A cursed blindfold.</li>
+<li><span class="cursed">Cursed</span> levitation.</li>
+<li>Hands you cannot use: a welded two-handed weapon, or a welded weapon with a <span class="cursed">cursed</span> shield.</li>
+<li>A <span class="cursed">cursed</span> blindfold.</li>
 </ul>
 <h4>Minor trouble</h4>
 <ul>
 <li>Punished with a ball and chain.</li>
-<li>Cursed gauntlets of fumbling or fumble boots.</li>
-<li>Other cursed worn or wielded items.</li>
-<li>A cursed loadstone or luckstone in your pack.</li>
-<li>A cursed saddle on your steed.</li>
+<li><span class="cursed">Cursed</span> gauntlets of fumbling or fumble boots.</li>
+<li>Other <span class="cursed">cursed</span> worn or wielded items.</li>
+<li>A <span class="cursed">cursed</span> loadstone or luckstone in your pack.</li>
+<li>A <span class="cursed">cursed</span> saddle on your steed.</li>
 <li>Temporary blindness or deafness.</li>
 <li>An attribute below its maximum.</li>
 <li>Wounded legs.</li>
@@ -246,10 +246,10 @@
 <h4>Luckstones</h4>
 <ul>
 <li>A luckstone changes which Luck wears off.</li>
-<li>With a blessed luckstone, bad Luck wears off and good Luck stays.</li>
-<li>With a cursed luckstone, good Luck wears off and bad Luck stays.</li>
+<li>With a <span class="blessed">blessed</span> luckstone, bad Luck wears off and good Luck stays.</li>
+<li>With a <span class="cursed">cursed</span> luckstone, good Luck wears off and bad Luck stays.</li>
 <li>With an uncursed luckstone, neither wears off.</li>
-<li>A luckstone that is not cursed adds 3 Luck. A cursed one subtracts 3.</li>
+<li>A luckstone that is not cursed adds 3 Luck. A <span class="cursed">cursed</span> one subtracts 3.</li>
 <li>A luckstone works only in your main inventory. Inside a bag it does nothing.</li>
 <li>Mines&rsquo; End always has one.</li>
 </ul>
@@ -357,7 +357,7 @@
 <li>A pet killing a peaceful monster costs you nothing.</li>
 <li>Pets grow as they gain levels: little dog &rarr; dog &rarr; large dog, kitten &rarr; housecat &rarr; large cat.</li>
 <li>A pet takes the stairs with you only if it is next to you when you leave. See <a href="#/guide/survival/leaving-a-level">Leaving a level</a>.</li>
-<li>A pet steps <span class="msg">reluctantly</span> onto a square that holds a cursed object.</li>
+<li>A pet steps <span class="msg">reluctantly</span> onto a square that holds a <span class="cursed">cursed</span> object.</li>
 <li>Walking into a pet swaps places with it.</li>
 <li><span class="msg">You have a sad feeling for a moment, then it passes.</span> means your pet died where you could not see it.</li>
 </ul>
@@ -415,7 +415,7 @@
 <li>Reflection or free action prevents it.</li>
 </ul></li>
 <li>A <span class="g c-gray">e</span> gas spore explodes when it dies, for 4d6 damage on every square next to it.</li>
-<li>A cursed ring, amulet or piece of armor cannot be taken off.</li>
+<li>A <span class="cursed">cursed</span> ring, amulet or piece of armor cannot be taken off.</li>
 </ul>
 <p class="src">src/uhitm.c passive() · src/mon.c corpse_chance() · src/do_wear.c cursed()</p>
 
@@ -445,10 +445,10 @@
 <h3>Tainted corpses</h3>
 <ul>
 <li>An uncursed corpse can be tainted from 60 turns old, and is always tainted from 174.</li>
-<li>The threshold is 80 turns for a blessed corpse and 40 for a cursed one.</li>
+<li>The threshold is 80 turns for a <span class="blessed">blessed</span> corpse and 40 for a <span class="cursed">cursed</span> one.</li>
 <li>A tainted corpse gives food poisoning. See <a href="#/guide/survival/food-poisoning">Food poisoning</a>.</li>
 <li>Sickness resistance prevents it.</li>
-<li>From 40 turns old (20 if cursed, 60 if blessed), a corpse can instead make you feel sick and lose up to 8 HP.</li>
+<li>From 40 turns old (20 if <span class="cursed">cursed</span>, 60 if <span class="blessed">blessed</span>), a corpse can instead make you feel sick and lose up to 8 HP.</li>
 <li>Zombie and mummy corpses are more than 100 turns old when they drop.</li>
 <li>A corpse you did not see die can be any age.</li>
 <li>Lichen, lizard and acid blob corpses never rot.</li>
@@ -459,9 +459,9 @@
 <li>Rotten food can confuse you, blind you or knock you out for up to 10 turns, or do nothing more.</li>
 <li>Other food can taste rotten the same way.
 <ul>
-<li>Cursed food always does.</li>
+<li><span class="cursed">Cursed</span> food always does.</li>
 <li>Lembas wafers and cram rations never do.</li>
-<li>Other food does 14% of the time once it is more than 30 turns old, or 50 if blessed.</li>
+<li>Other food does 14% of the time once it is more than 30 turns old, or 50 if <span class="blessed">blessed</span>.</li>
 </ul></li>
 </ul>
 <h3>Harmful to eat</h3>
@@ -531,9 +531,9 @@
 </ul>
 <h4>Holy water</h4>
 <ul>
-<li>Drinking holy water (blessed water) cures you at any alignment.</li>
+<li>Drinking holy water (<span class="blessed">blessed</span> water) cures you at any alignment.</li>
 <li>A chaotic character also takes 2d6 damage from it.</li>
-<li>Unholy (cursed) water can set off a change.</li>
+<li>Unholy (<span class="cursed">cursed</span>) water can set off a change.</li>
 </ul>
 <p class="src">src/pray.c fix_worst_trouble() · src/eat.c fpostfx() · src/potion.c peffect_water() · include/objects.h sprig of wolfsbane</p>
 <h3>Getting back to human form right now</h3>
@@ -632,7 +632,7 @@
 <li>You lose the HP and energy that level gave you, and any intrinsic it gave.</li>
 <li>At experience level 1 a draining hit kills you.</li>
 <li>Drain resistance prevents it.</li>
-<li>A potion of restore ability brings back one lost level, or all of them if blessed. A blessed potion of full healing brings back one.</li>
+<li>A potion of restore ability brings back one lost level, or all of them if <span class="blessed">blessed</span>. A <span class="blessed">blessed</span> potion of full healing brings back one.</li>
 </ul>
 <p class="src">src/exper.c losexp() · src/potion.c peffect_restore_ability() · src/potion.c peffect_full_healing()</p>
 

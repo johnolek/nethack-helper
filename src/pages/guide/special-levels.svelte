@@ -44,7 +44,7 @@
 <li>Minetown is the third or fourth level of the Mines, on dungeon level 5 to 8.</li>
 <li>It has one of 7 layouts. Six have shops and a temple with a priest. The seventh is Orcish Town.</li>
 <li>The temple priest sells protection. See <a href="#/guide/dungeon/buying-protection">Buying protection</a>.</li>
-<li>Items dropped on the temple altar show whether they are cursed. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
+<li>Items dropped on the temple altar show whether they are <span class="cursed">cursed</span>. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 </ul>
 <h3>Bustling Town</h3>
 <ul>
@@ -155,7 +155,7 @@
 <li>A kicked loadstone (weight 500) never moves and gives <span class="msg">Thump!</span> A kicked luckstone (weight 10) is knocked away.</li>
 <li>Any stone with a wall or closed door right behind it gives <span class="msg">Thump!</span></li>
 <li>A kick moves only the top object of a pile.</li>
-<li>Every randomly generated loadstone is cursed. A cursed loadstone cannot be dropped once picked up.</li>
+<li>Every randomly generated loadstone is <span class="cursed">cursed</span>. A <span class="cursed">cursed</span> loadstone cannot be dropped once picked up.</li>
 <li>Searching with <kbd>s</kbd> reveals a disguised mimic next to you. It finds each adjacent secret door 14% of the time at Luck 0.</li>
 <li>A count repeats the search: <kbd>n</kbd><kbd>20</kbd><kbd>s</kbd> with <code>number_pad</code> on, <kbd>20s</kbd> without it.</li>
 <li>Touching a mimic sticks you to it.</li>
@@ -362,14 +362,14 @@
 <table>
 <thead><tr><th>Way across</th><th>How common</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td class="name">Potion of levitation</td><td>4% of potions. Base 200.</td><td>A blessed potion lasts 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. An uncursed potion lasts 11&ndash;150 turns. After a cursed potion you come down the next turn.</td></tr>
-<tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook. Base 400.</td><td>The spell works like an uncursed potion. When you are Skilled in escape spells it works like a blessed one.</td></tr>
-<tr><td class="name">Ring of levitation</td><td>3.6% of rings. Base 200.</td><td>You float while you wear it. A cursed one will not come off.</td></tr>
-<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of randomly generated pairs are cursed.</td></tr>
+<tr><td class="name">Potion of levitation</td><td>4% of potions. Base 200.</td><td>A <span class="blessed">blessed</span> potion lasts 251&ndash;300 turns, and <kbd>&gt;</kbd> lands you early. An uncursed potion lasts 11&ndash;150 turns. After a <span class="cursed">cursed</span> potion you come down the next turn.</td></tr>
+<tr><td class="name">Spell of levitation</td><td>Level 4 escape spellbook. Base 400.</td><td>The spell works like an uncursed potion. When you are Skilled in escape spells it works like a <span class="blessed">blessed</span> one.</td></tr>
+<tr><td class="name">Ring of levitation</td><td>3.6% of rings. Base 200.</td><td>You float while you wear it. A <span class="cursed">cursed</span> one will not come off.</td></tr>
+<tr><td class="name">Levitation boots</td><td>Base 30, like fumble boots</td><td>They work like the ring. 90% of randomly generated pairs are <span class="cursed">cursed</span>.</td></tr>
 <tr><td class="name">Water walking boots</td><td>Base 50, like speed and jumping boots</td><td>You walk on the water.</td></tr>
 <tr><td class="name">Amulet of flying</td><td>6% of amulets. New in 5.0.</td><td>You fly over the water.</td></tr>
 <tr><td class="name">Wand of cold, frost horn, cone of cold</td><td>The wand is 4% of wands, base 175. The horn is base 50. The spell is a level 4 attack spell.</td><td>Each ray travels 7 to 13 squares and freezes the water it crosses. A wand or horn starts with 4 to 8 charges. The ice lasts 50 to 2,000 turns. Occasionally it never melts. Without cold resistance you slip on the ice every other step.</td></tr>
-<tr><td class="name">Amulet of magical breathing</td><td>7.5% of amulets</td><td>You walk along the bottom. Eels cannot drown you. Your pack gets wet when you go in and on 20% of your steps after that. Scrolls blank, potions dilute and spellbooks fade. Only an oilskin sack, ice box, large box or chest keeps its contents dry. A cursed one leaks 33% of the time.</td></tr>
+<tr><td class="name">Amulet of magical breathing</td><td>7.5% of amulets</td><td>You walk along the bottom. Eels cannot drown you. Your pack gets wet when you go in and on 20% of your steps after that. Scrolls blank, potions dilute and spellbooks fade. Only an oilskin sack, ice box, large box or chest keeps its contents dry. A <span class="cursed">cursed</span> one leaks 33% of the time.</td></tr>
 <tr><td class="name">Boulders</td><td>Boulders on the level. Scrolls of earth.</td><td>A boulder pushed into water fills that square 90% of the time.</td></tr>
 </tbody>
 </table>
@@ -383,7 +383,7 @@
 <li>Once one is wrapped around you, its next hit drowns you.</li>
 <li>Levitation, flying, water walking and ice do not stop this.</li>
 <li>Magical breathing stops the drowning.</li>
-<li>An oilskin cloak, or a greased cloak or body armor if it is your outermost layer, makes them slip off. A cursed one works 67% of the time.</li>
+<li>An oilskin cloak, or a greased cloak or body armor if it is your outermost layer, makes them slip off. A <span class="cursed">cursed</span> one works 67% of the time.</li>
 </ul>
 <p class="src">src/potion.c peffect_levitation() · src/zap.c start_melt_ice_timeout() · src/trap.c water_damage() · src/mhitu.c u_slip_free()</p>
 
@@ -421,9 +421,9 @@
 <li>Dwarves carry pick-axes and mattocks. See <a href="#/guide/special-levels/what-dwarves-carry">What dwarves carry</a>.</li>
 <li><a href="#/identify/wand">Wands</a> has the engraving messages of a wand of digging and a wand of cold.</li>
 <li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Identify by price</a>.</li>
-<li>An altar shows whether boots or a ring are cursed. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
+<li>An altar shows whether boots or a ring are <span class="cursed">cursed</span>. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 <li>While levitating you cannot go downstairs or pick anything up.</li>
-<li>Cursed levitation boots or a cursed ring of levitation will not come off.</li>
+<li><span class="cursed">Cursed</span> levitation boots or a <span class="cursed">cursed</span> ring of levitation will not come off.</li>
 <li>Prayer counts them as major trouble.</li>
 </ul>
 <p class="src">dat/medusa-2.lua levitation boots · src/pray.c TROUBLE_CURSED_LEVITATION</p>

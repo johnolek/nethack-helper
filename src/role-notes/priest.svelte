@@ -14,7 +14,7 @@
 
 <h2>Abilities</h2>
 <ul>
-<li>A Priest sees whether every item is blessed, uncursed or cursed.</li>
+<li>A Priest sees whether every item is <span class="blessed">blessed</span>, uncursed or <span class="cursed">cursed</span>.</li>
 <li>Potions of water start identified.</li>
 <li>Holy and unholy water show by name.</li>
 <li>Priests can <code>#turn</code> undead.</li>

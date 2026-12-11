@@ -83,7 +83,7 @@
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><kbd>,</kbd></td><td>Pick up.</td></tr>
-<tr><td><kbd>d</kbd> / <kbd>D</kbd></td><td>Drop one item / drop several. <kbd>D</kbd> can pick by class and by known blessed, uncursed, cursed or unknown (B, U, C, X).</td></tr>
+<tr><td><kbd>d</kbd> / <kbd>D</kbd></td><td>Drop one item / drop several. <kbd>D</kbd> can pick by class and by known <span class="blessed">blessed</span>, uncursed, <span class="cursed">cursed</span> or unknown (B, U, C, X).</td></tr>
 <tr><td><kbd>@</kbd></td><td>Turn autopickup on or off.</td></tr>
 <tr><td><kbd>e</kbd></td><td>Eat.</td></tr>
 <tr><td><kbd>q</kbd></td><td>Quaff (drink) a potion.</td></tr>
@@ -216,8 +216,8 @@
 <h4>Potion of speed</h4>
 <ul>
 <li>A potion that is not cursed gives permanent intrinsic speed (<span class="msg">Your quickness feels very natural.</span>).</li>
-<li>It also makes you very fast for 100&ndash;109 turns, or 160&ndash;169 if blessed.</li>
-<li>A cursed potion makes you very fast for 40&ndash;49 turns and gives nothing permanent.</li>
+<li>It also makes you very fast for 100&ndash;109 turns, or 160&ndash;169 if <span class="blessed">blessed</span>.</li>
+<li>A <span class="cursed">cursed</span> potion makes you very fast for 40&ndash;49 turns and gives nothing permanent.</li>
 <li>With wounded legs, a potion that is not cursed only heals them, unless you are riding.</li>
 </ul>
 <p class="src">src/potion.c peffect_speed() · src/zap.c zapyourself() · src/spell.c spelleffects() · src/eat.c cpostfx()</p>
@@ -270,7 +270,7 @@
 </ul>
 <h3>Scroll of amnesia</h3>
 <ul>
-<li>A scroll of amnesia lowers 1 to 5 of your advanced skills by one level each, or 1 to 3 if blessed.</li>
+<li>A scroll of amnesia lowers 1 to 5 of your advanced skills by one level each, or 1 to 3 if <span class="blessed">blessed</span>.</li>
 <li>Their slots come back.</li>
 <li>Each one's practice drops to fit its new level.</li>
 </ul>

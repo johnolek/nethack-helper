@@ -114,7 +114,7 @@
 
 <h2>Other ways an attribute changes</h2>
 <ul>
-<li>An uncursed potion of gain ability raises one random attribute by 1. A blessed one raises all six by 1. A cursed one does nothing.</li>
+<li>An uncursed potion of gain ability raises one random attribute by 1. A <span class="blessed">blessed</span> one raises all six by 1. A <span class="cursed">cursed</span> one does nothing.</li>
 <li>A potion of gain ability can raise an attribute past 18, up to your race&rsquo;s limit.</li>
 <li>Poison lowers an attribute. Which one depends on where the poison came from.</li>
 <li>A potion or spell of restore ability brings a lowered attribute back to its former high.</li>

@@ -133,7 +133,7 @@
 <ul>
 <li>A gnome's volley maximum with crossbow bolts is 1 higher.</li>
 <li>A gnome's crossbow volley is cut down below Strength 16. Other races need Strength 18.</li>
-<li>An uncursed touchstone identifies gems for a gnome, as it does for an Archeologist. Other characters need a blessed one.</li>
+<li>An uncursed touchstone identifies gems for a gnome, as it does for an Archeologist. Other characters need a <span class="blessed">blessed</span> one.</li>
 </ul>
 <h3>Orc</h3>
 <ul>

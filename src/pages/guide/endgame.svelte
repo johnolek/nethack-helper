@@ -162,7 +162,7 @@
 <li>You ring the Bell of Opening. It needs at least one charge.</li>
 <li>You read the Book of the Dead within 5 turns of ringing the Bell.</li>
 <li>The game says <span class="msg">The floor shakes violently under you!</span> and the square becomes stairs down to the Sanctum.</li>
-<li>If the Bell, the Candelabrum or the Book is cursed, the game says <span class="msg">The invocation fails!</span></li>
+<li>If the Bell, the Candelabrum or the Book is <span class="cursed">cursed</span>, the game says <span class="msg">The invocation fails!</span></li>
 <li>Lighting the Candelabrum anywhere else costs its candles half their remaining life.</li>
 </ul>
 <p class="src">src/spell.c deadbook() · src/apply.c use_bell() · src/apply.c use_candelabrum() · src/mklev.c mkinvokearea()</p>
@@ -194,7 +194,7 @@
 <li>Every 50 to 249 turns one of these happens.
 <ul>
 <li>You get <span class="msg">You feel vaguely nervous.</span> and nothing else. This one comes up 33% of the time.</li>
-<li>Your items are cursed.</li>
+<li>Your items are <span class="cursed">cursed</span>.</li>
 <li>Monsters are woken and drawn to you.</li>
 <li>Nasty monsters are summoned.</li>
 <li>The Wizard comes back.</li>

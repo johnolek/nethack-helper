@@ -101,7 +101,7 @@
 <ul>
 <li>You type the item as the game would name it: <code>2 blessed scrolls of charging</code>, <code>blessed +2 gray dragon scale mail</code>.</li>
 <li>The game gives you five tries to type something it can read. Typing <code>nothing</code> gives up the wish without using an item.</li>
-<li><strong>Blessed or cursed:</strong> you get what you ask for when Luck is 0 or more. With negative Luck, &ldquo;blessed&rdquo; and &ldquo;uncursed&rdquo; both come out cursed.</li>
+<li><strong>Blessed or cursed:</strong> you get what you ask for when Luck is 0 or more. With negative Luck, &ldquo;blessed&rdquo; and &ldquo;uncursed&rdquo; both come out <span class="cursed">cursed</span>.</li>
 <li>For an <strong>enchantment</strong> on a weapon, armor or a charged ring the game makes a roll from 1 to 5. Asking for more than the roll gives +0. A wish for +2 works 80% of the time, +3 works 60% and +5 works 20%.</li>
 <li>The item keeps the number you asked for, whatever the roll, when its own random enchantment was already that high. A +6 or higher is given only that way.</li>
 <li>With negative Luck, a granted +3 or more comes out as the same number below zero.</li>
