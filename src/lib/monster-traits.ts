@@ -149,7 +149,13 @@ export function smallCardBadges(monster: Monster): Badge[] {
 
 const FREQUENCY_WORDS = ["never at random", "very rare", "rare", "uncommon", "common", "very common", "very common", "very common"];
 
+// uncommon() in src/makemon.c leaves lawful monsters out in Gehennom and Gehennom-only monsters out everywhere else
+function isLawfulAndOnlyInGehennom(monster: Monster): boolean {
+  return generatedAs(monster, "hell") && monster.alignment !== "unaligned" && monster.alignment > 0;
+}
+
 export function isRandomlyGenerated(monster: Monster): boolean {
+  if (isLawfulAndOnlyInGehennom(monster)) return false;
   return monster.frequency > 0 && !generatedAs(monster, "nogen") && !generatedAs(monster, "uniq");
 }
 

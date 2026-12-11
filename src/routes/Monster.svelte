@@ -6,7 +6,7 @@
   import PageTitle from "../components/PageTitle.svelte";
   import Sources from "../components/Sources.svelte";
   import Tile from "../components/Tile.svelte";
-  import { attackDice, attackEffect, attackEffects, attackKind, damagePerTurn, isActive, isArmed, type MonsterEffect } from "../lib/monster-attacks";
+  import { attackDice, attackEffect, attackEffectColor, attackEffects, attackKind, damagePerTurn, isActive, isArmed, type MonsterEffect } from "../lib/monster-attacks";
   import { corpseEatingTurns, corpseText, leavesCorpse } from "../lib/monster-corpse";
   import { foodTamingFacts, isTameable, magicTamingFacts, petDietFacts } from "../lib/monster-taming";
   import { alignmentText, frequencyWord, groupsAndPlaces, ignoresElbereth, traitWords } from "../lib/monster-traits";
@@ -20,6 +20,11 @@
 
   function mostDamage(attack: Attack): string {
     return attack.dice && isActive(attack) ? String(attack.dice * attack.sides) : "–";
+  }
+
+  function effectColorClass(attack: Attack): string {
+    const color = attackEffectColor(attack);
+    return color ? `c-${color}` : "";
   }
 
   function effectText(attack: Attack): string {
@@ -105,7 +110,7 @@
                   <td>{attackKind(attack)}</td>
                   <td class="num">{attackDice(attack) || "–"}</td>
                   <td class="num">{mostDamage(attack)}</td>
-                  <td>{effectText(attack)}</td>
+                  <td class={effectColorClass(attack)}>{effectText(attack)}</td>
                 </tr>
               {/each}
             </tbody>

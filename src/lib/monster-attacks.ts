@@ -316,6 +316,12 @@ export function hasAttackEffect(monster: Monster, label: string): boolean {
   return attackEffects(monster).some(({ effect }) => effect.label === label);
 }
 
+/** The card's color for what the attack does beyond damage, or null for plain damage */
+export function attackEffectColor(attack: Attack): string | null {
+  const effect = ATTACK_EFFECT_LIST.find((listed) => earns(attack, listed));
+  return effect ? effect.color : null;
+}
+
 /** What its attacks do beyond damage */
 export function attackEffects(monster: Monster): MonsterEffect[] {
   const found: MonsterEffect[] = [];

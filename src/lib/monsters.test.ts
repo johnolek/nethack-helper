@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
-import { attackEffectLabels, attackEffects, attackText, damagePerTurn, damageText, hasAttackEffect, neverAttacks } from "./monster-attacks";
+import { attackEffectColor, attackEffectLabels, attackEffects, attackText, damagePerTurn, damageText, hasAttackEffect, neverAttacks } from "./monster-attacks";
 import { corpseEatingTurns, corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
 import { cardEffects } from "./monster-card";
-import { fillColor, ignoresElbereth, speedColor } from "./monster-traits";
+import { fillColor, frequencyWord, ignoresElbereth, isRandomlyGenerated, speedColor } from "./monster-traits";
 import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
 
 function monster(slug: string) {
@@ -69,6 +69,21 @@ test("the attack filter offers stoning and finds a cockatrice by it", () => {
   expect(attackEffectLabels()).toContain("stoning");
   expect(hasAttackEffect(monster("cockatrice"), "stoning")).toBe(true);
   expect(hasAttackEffect(monster("newt"), "stoning")).toBe(false);
+});
+
+test("a horned devil is lawful and only in Gehennom, so it is never created at random", () => {
+  const hornedDevil = monster("horned-devil");
+  expect(hornedDevil.alignment).toBe(11);
+  expect(hornedDevil.generationFlags).toContain("hell");
+  expect(isRandomlyGenerated(hornedDevil)).toBe(false);
+  expect(frequencyWord(hornedDevil)).toBe("Never at random");
+  expect(isRandomlyGenerated(monster("pit-fiend"))).toBe(true);
+});
+
+test("a cockatrice's stoning touch is colored red and a newt's bite has no color", () => {
+  const stoningTouch = monster("cockatrice").attacks.find((attack) => attack.effect === "ston")!;
+  expect(attackEffectColor(stoningTouch)).toBe("red");
+  expect(attackEffectColor(monster("newt").attacks[0])).toBeNull();
 });
 
 test("a cockatrice corpse is named for what it does", () => {
