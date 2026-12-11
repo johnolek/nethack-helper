@@ -27,7 +27,7 @@
 <h3>Sell offer</h3>
 <ul>
 <li>Drop your own item on a shop square. The shopkeeper makes an offer.</li>
-<li>No offer on the square just inside the door, where the shopkeeper stands.</li>
+<li>The shopkeeper makes no offer on the square just inside the door, where the shopkeeper stands.</li>
 <li><kbd>n</kbd> keeps the item.</li>
 </ul>
 <p class="src">src/objnam.c "for sale" · src/shk.c costly_spot() · src/shknam.c saleable() · src/shk.c getprice()</p>
@@ -35,24 +35,19 @@
 <h2>How the price is worked out</h2>
 <h3>When you buy</h3>
 <ul>
-<li>Start with the base price.</li>
-<li>Base price 0 starts at 5.</li>
-<li><strong>Unidentified surcharge:</strong>
+<li>The price starts from the base price.</li>
+<li>An item with base price 0 starts at 5.</li>
+<li><strong>Unidentified surcharge:</strong> 25% of items of an unidentified type cost a third more. Whether an item costs more is settled when the item is created. The same item always gets the same price.</li>
+<li><strong>Tourist surcharge:</strong> the price is a third more in any of these cases. Only one counts.
 <ul>
-<li>A third more for an item of an unidentified type whose object number is a multiple of 4.</li>
-<li>One item in four.</li>
-<li>The number is fixed when the item is created. The same item always gets the same price.</li>
+<li>You are wearing a dunce cap.</li>
+<li>You are a Tourist below experience level 15.</li>
+<li>You are wearing a shirt with no body armor or cloak over it.</li>
 </ul></li>
-<li><strong>Tourist surcharge:</strong> a third more for any of these. Only one counts.
-<ul>
-<li>Wearing a dunce cap.</li>
-<li>Tourist below experience level 15.</li>
-<li>Wearing a shirt with no body armor or cloak over it.</li>
-</ul></li>
-<li><strong>Charisma:</strong> see the table below.</li>
+<li><strong>Charisma:</strong> a Charisma below 11 raises the price and a Charisma above 15 lowers it.</li>
 <li>The adjustments multiply together.</li>
-<li>The result is rounded to the nearest whole number once, at the end.</li>
-<li>One surcharge: bases 20, 50, 80 and 200 come to 27, 67, 107 and 267.</li>
+<li>The result is rounded to the nearest whole number once, after every adjustment.</li>
+<li>With one surcharge, bases 20, 50, 80 and 200 come to 27, 67, 107 and 267.</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -72,24 +67,23 @@
 <h3>When you sell</h3>
 <ul>
 <li>The offer is <strong>half</strong> the base price.</li>
-<li>A dunce cap or the tourist condition above: a third.</li>
-<li>Charisma does not change it.</li>
-<li>Shopkeeper has less gold than the offer: you are offered all their gold, with the word "only".</li>
-<li>Shopkeeper has no gold: 90% of the price as store credit.</li>
+<li>The offer is a third to a Tourist below experience level 15, and to anyone wearing a dunce cap or a shirt with no body armor or cloak over it.</li>
+<li>Charisma does not change the offer.</li>
+<li>A shopkeeper with too little gold for the offer offers all the gold they have, with the word "only".</li>
+<li>A shopkeeper with no gold offers 90% of the price as store credit.</li>
 </ul>
 <h4>Low offers for items of an unidentified type</h4>
 <ul>
-<li>A shopkeeper whose monster number is a multiple of 4 pays a quarter less.</li>
-<li>One shopkeeper in four.</li>
-<li>The offer is <strong>three eighths</strong> of base: 38 for a base-100 item.</li>
-<li>The number belongs to the shopkeeper. Dropping the item again gives the same offer.</li>
-<li>A different shopkeeper may give the other offer.</li>
+<li>25% of shopkeepers make low offers and pay a quarter less.</li>
+<li>The low offer is <strong>three eighths</strong> of the base price. A base-100 item gets 38.</li>
+<li>Whether a shopkeeper makes low offers is settled when the shopkeeper is created. Dropping the item again gives the same offer.</li>
+<li>Another shopkeeper may make the usual offer.</li>
 </ul>
 <p class="src">src/shk.c set_cost() · src/shk.c sellobj()</p>
 
 <h2>Special cases</h2>
 <ul>
-<li><strong>A wand at −1 charges</strong> (cancelled, or after its last charge was wrested) has base price 0. It is priced as uncursed water is.</li>
+<li><strong>A wand at −1 charges</strong> (cancelled, or after its last charge was wrested) has base price 0. It is priced like <a href="#/identify/price/uncursed-water">uncursed water</a>.</li>
 <li><strong>Artifacts</strong> cost four times their artifact price.</li>
 <li>An angry shopkeeper adds another third, rounded up.</li>
 </ul>
@@ -101,20 +95,20 @@
 <h3>Uncursed water</h3>
 <ul>
 <li>Uncursed water has base price 0.</li>
-<li>A shopkeeper charges 5 before the adjustments above.</li>
+<li>A shopkeeper charges 5 before the buying adjustments.</li>
 <li>Shopkeepers will not buy it.</li>
 <li>Holy and unholy water are base 100.</li>
 </ul>
 <h3>Food price by hunger status</h3>
 <ul>
-<li>Hungry: twice as much.</li>
-<li>Weak: three times.</li>
-<li>Fainting: four times.</li>
+<li>While you are Hungry, food costs twice as much.</li>
+<li>While you are Weak, food costs three times as much.</li>
+<li>While you are Fainting, food costs four times as much.</li>
 <li>Partly eaten food has base price 0.</li>
 </ul>
 <h3>Gems</h3>
 <ul>
-<li>See <a href="#/identify/gem">Gems</a>.</li>
+<li><a href="#/identify/gem">Gems</a> has the ways to tell a gem from glass.</li>
 <li>Unidentified worthless glass is priced as one of two valuable gems of the same color, picked once per game.</li>
 <li>Shopkeepers offer 3 to 8 zorkmids for any unidentified gem.</li>
 </ul>
