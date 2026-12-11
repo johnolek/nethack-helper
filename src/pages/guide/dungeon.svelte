@@ -367,7 +367,7 @@
 <p class="src">Fountain · src/fountain.c drinkfountain() · src/fountain.c dowaterdemon() · src/fountain.c dryup()</p>
 <h3><Tile tile={TILES.sink} size={32} /> Sinks <span class="g c-gray">#</span></h3>
 <ul>
-<li>A ring dropped into a sink gives a message that depends on its type; see <a href="#/identify/ring/the-sink-test">the sink test</a>.</li>
+<li>A ring dropped into a sink gives a message that depends on its type; see <a href="#/identify/ring/drop-it-into-a-sink">the sink test</a>.</li>
 <li>Kicking a sink can bring up, once each:
 <ul>
 <li>A black pudding.</li>
