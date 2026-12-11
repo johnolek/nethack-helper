@@ -6,6 +6,8 @@
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
 </script>
 
+<GnomishCharacters />
+
 <h2>Missiles</h2>
 <ul>
 <li>Firing or throwing from a stack sends a volley.</li>
@@ -33,5 +35,3 @@
 <h2>Trees</h2>
 <p>Cutting down a tree costs a Ranger or an elf of any role 1 alignment point.</p>
 <p class="src">src/dig.c dig()</p>
-
-<GnomishCharacters />

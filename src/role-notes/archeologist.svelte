@@ -6,6 +6,8 @@
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
 </script>
 
+<GnomishCharacters />
+
 <h2>Digging</h2>
 <ul>
 <li>Pick-axe applied sideways: digs through rock and most walls.</li>
@@ -48,5 +50,3 @@
 <li>Breaking one costs 1 alignment point (<span class="msg">You feel guilty about damaging such a historic statue.</span>).</li>
 </ul>
 <p class="src">src/dig.c dig_up_grave() · src/zap.c break_statue()</p>
-
-<GnomishCharacters />

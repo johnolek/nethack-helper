@@ -6,6 +6,8 @@
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
 </script>
 
+<GnomishCharacters />
+
 <h2>Spellbooks</h2>
 <ul>
 <li>A Wizard knows level 1 spellbooks of every school from the start.</li>
@@ -24,5 +26,3 @@
 <li>Wielding a quarterstaff takes 3 off the spellcasting penalty for any role.</li>
 </ul>
 <p class="src">src/allmain.c regen_pw() · src/do_wear.c Helmet_on() · src/worn.c CORNUTHAUM · src/spell.c percent_success()</p>
-
-<GnomishCharacters />

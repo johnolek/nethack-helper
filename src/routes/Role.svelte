@@ -140,8 +140,6 @@
       <dd>{capitalize(role.spell.special)}</dd>
     </dl>
 
-    {#if notes}<notes.component />{/if}
-
     <h2>Starting kit</h2>
     {#if role.kits.length > 1}
       <p>One of these two, at random:</p>
@@ -206,6 +204,8 @@
       {/each}
     </div>
     <Sources refs="Skill · src/weapon.c skill_init()" />
+
+    {#if notes}<notes.component />{/if}
 
     <h2>Spellcasting</h2>
     <p>Each of these numbers adds to the chance that a spell fails.</p>

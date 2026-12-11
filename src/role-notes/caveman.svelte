@@ -6,6 +6,8 @@
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
 </script>
 
+<GnomishCharacters />
+
 <h2>Missiles</h2>
 <ul>
 <li>Firing or throwing from a stack sends a volley.</li>
@@ -27,5 +29,3 @@
 </table>
 </div>
 <p class="src">src/eat.c maybe_cannibal() · src/eat.c cprefx() · src/eat.c fprefx()</p>
-
-<GnomishCharacters />

@@ -6,6 +6,8 @@
   import GnomishCharacters from "./shared/GnomishCharacters.svelte";
 </script>
 
+<GnomishCharacters />
+
 <h2>Healing others</h2>
 <ul>
 <li>The healing spells can be cast at a monster.</li>
@@ -23,5 +25,3 @@
 <li>A Healer's melee hits with a knife or scalpel do 1 more damage for every 6 monsters of that kind that have died this game, up to 3.</li>
 </ul>
 <p class="src">src/apply.c use_stethoscope() · src/potion.c peffect_sickness() · src/uhitm.c hmon_hitmon_weapon_melee()</p>
-
-<GnomishCharacters />
