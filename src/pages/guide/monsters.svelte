@@ -49,6 +49,16 @@
 </ul>
 <AppearsHere />
 <p class="src">src/makemon.c rndmonst_adj() · src/makemon.c uncommon() · src/makemon.c temperature_shift() · src/mklev.c fill_ordinary_room() · src/allmain.c maybe_generate_rnd_mon()</p>
+<h3>How fast it gets harder</h3>
+<ul>
+<li>Each level descended and each level gained raises the maximum difficulty by half a point.</li>
+</ul>
+<h4>Experience levels</h4>
+<ul>
+<li>XL11 needs 10,000 points.</li>
+<li>Each level after that needs twice as many as the one before. XL14 needs 80,000.</li>
+</ul>
+<p class="src">include/monst.h monmax_difficulty · src/exper.c newuexp()</p>
 
 <h2>Rules that cover most monsters</h2>
 
@@ -154,6 +164,24 @@
 <li>Each monster's page says what eating it does.</li>
 </ul>
 <p class="src">src/eat.c eatcorpse() · src/eat.c define nonrotting_corpse</p>
+
+<h2>Mid-game threats</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Threat</th><th>Difficulty</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Soldier ant</td><td>7</td><td>Speed 18. Each turn: bite 2d4, sting 3d4 with poison.</td></tr>
+<tr><td>Cockatrice, chickatrice</td><td>8, 7</td><td>Hitting one bare-handed: stoned at once. Its touch hits: it hisses 1 time in 3. A hiss starts slow stoning 1 time in 10 (every time at new moon). Cure for slow stoning: eating a lizard corpse or an acidic corpse. A lizard corpse never rots.</td></tr>
+<tr><td>Mind flayer</td><td>13</td><td>Three tentacle attacks that lower Intelligence. A tentacle hit at minimum Intelligence kills you. A worn helmet blocks each tentacle hit 7 times in 8. Master mind flayer (difficulty 19): five tentacles.</td></tr>
+<tr><td>Soldiers</td><td>8&ndash;14</td><td>Soldiers and sergeants come in groups. They are human: Elbereth does not scare them.</td></tr>
+<tr><td>Energy vortex</td><td>9</td><td>Engulfs you. Inside: shocks you half the time unless you resist shock, drains magic energy 3 times in 4. Hitting it shocks you.</td></tr>
+<tr><td>Nymphs</td><td>5</td><td>Steal one item and teleport away.</td></tr>
+<tr><td>Wands</td><td>&ndash;</td><td>A hostile monster with hands that is neither an animal nor mindless can pick up and zap wands. It zaps only along a straight line to you. A death ray kills you unless you have magic resistance. Reflection bounces any ray.</td></tr>
+<tr><td>Medusa</td><td>25</td><td>Her gaze turns you to stone. See <a href="#/guide/special-levels/medusa">Medusa</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">src/uhitm.c mhitm_ad_ston() · src/uhitm.c mhitm_ad_drin() · src/mhitu.c gulpmu() · src/muse.c find_offensive()</p>
 
 <h2>Taming a pet</h2>
 <p>Each monster's page says whether it can be tamed and what it likes to eat.</p>

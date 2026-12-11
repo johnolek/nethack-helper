@@ -138,7 +138,7 @@
 </ul></li>
 <li>The luckstone and the flint look alike (gray stones) and both weigh 10, so the kick test can&rsquo;t tell them apart. A shopkeeper can: a luckstone&rsquo;s base price is 60, a flint&rsquo;s is 1. The game gives no message when you pick up the luckstone.</li>
 <li>The level&rsquo;s random gems can also include gray stones, a loadstone among them.</li>
-<li>7 random traps. At this depth one can be a polymorph trap (see Polymorph traps under How fast it gets harder).</li>
+<li>7 random traps. At this depth one can be a polymorph trap. See <a href="#/guide/traps/polymorph-traps">Polymorph traps</a>.</li>
 </ul>
 <p class="src">Catacombs · dat/minend-3.lua · src/sp_lev.c sel_set_door() · src/teleport.c level_tele_trap() · src/teleport.c random_teleport_level() · include/objects.h ROCK("luckstone"</p>
 </TabPanel>

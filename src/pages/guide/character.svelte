@@ -141,10 +141,23 @@
 <li>Some corpses give acid resistance or stoning resistance for a limited time. Each monster&rsquo;s page says what its corpse can give.</li>
 <li>A quantum mechanic corpse gives speed, or takes it away if you already have it.</li>
 <li>A stalker corpse eaten while you are invisible gives see invisible and makes the invisibility permanent.</li>
-<li><a href="#/guide/dungeon/magic-resistance-and-reflection">Magic resistance and reflection</a> come only from items.</li>
+<li><a href="#/guide/character/magic-resistance-and-reflection">Magic resistance and reflection</a> come only from items.</li>
 <li>A gremlin that hits you at night can take one intrinsic away.</li>
 </ul>
 <p class="src">src/eat.c should_givit() · src/eat.c temp_givit() · src/eat.c intrinsic_possible() · src/eat.c corpse_intrinsic() · src/eat.c cpostfx() · src/attrib.c arc_abil[] · include/objects.h DRGN_ARMR(name,mgc,power · src/pray.c gcrownu() · src/sit.c attrcurse()</p>
+
+<h3>Magic resistance and reflection</h3>
+<h4>Magic resistance</h4>
+<ul>
+<li>Stops wands of death, polymorph traps, level teleporters, and monster spells such as destroy armor and touch of death.</li>
+<li>Sources: a cloak of magic resistance, gray dragon scales or scale mail, some quest artifacts.</li>
+</ul>
+<h4>Reflection</h4>
+<ul>
+<li>Bounces rays, including death rays, and Medusa's gaze.</li>
+<li>Sources: an amulet of reflection (one of the two Sokoban prizes), a shield of reflection, silver dragon scales or scale mail.</li>
+</ul>
+<p class="src">Magic resistance · Reflection · src/mcastu.c mcast_destroy_armor() · src/zap.c zhitu()</p>
 
 <h2>Alignment record</h2>
 <ul>
