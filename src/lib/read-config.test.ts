@@ -110,7 +110,7 @@ describe("keptLinesFrom", () => {
 describe("configFileLines", () => {
   it("writes the kept lines after the page's own, under a comment", () => {
     const lines = configFileLines({ color: true }, ["SYMBOLS=S_ghost:X"]);
-    expect(lines).toEqual(["OPTIONS=color", "# Kept from your config file", "SYMBOLS=S_ghost:X"]);
+    expect(lines).toEqual(["OPTIONS=color", "# Not supported here. Kept from imported config.", "SYMBOLS=S_ghost:X"]);
   });
 
   it("writes no comment when nothing is kept", () => {

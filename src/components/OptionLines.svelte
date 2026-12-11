@@ -58,13 +58,13 @@
       autocapitalize="off"
       rows={Math.max(rows, MAX_ROWS)}
       aria-label="Config file to import"
-      placeholder="Paste your config file here"
+      placeholder="Paste your config file (.nethackrc) here"
       bind:value={pasted}
       bind:this={pasteBox}
       in:fade={{ duration: prefersReducedMotion.current ? 0 : SLIDE_MS }}
     ></textarea>
     <div class="buttons">
-      <button type="button" class="btn" disabled={!pasted.trim()} onclick={importPasted}>Set these</button>
+      <button type="button" class="btn" disabled={!pasted.trim()} onclick={importPasted}>Set options</button>
       <button type="button" class="btn" onclick={() => (importing = false)}>Cancel</button>
     </div>
   {:else}

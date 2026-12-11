@@ -118,7 +118,7 @@ export function optionLines(settings: OptionSettings): string[] {
   return rows.flatMap((row) => configLines(row, settings[row.option.name]));
 }
 
-const KEPT_LINES_HEADING = "# Kept from your config file";
+const KEPT_LINES_HEADING = "# Not supported here. Kept from imported config.";
 
 /** The whole config file: the lines for the settings, then the imported lines the page has no control for */
 export function configFileLines(settings: OptionSettings, keptLines: string[]): string[] {
