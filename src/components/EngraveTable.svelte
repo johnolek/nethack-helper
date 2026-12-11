@@ -33,9 +33,9 @@
   }
 
   function conclusion(group: EngraveGroup): string {
-    if (group.key === "auto") return "Identified on the spot.";
-    if (group.key === "vanish") return "One of three. Only happens if there was an engraving on the square.";
-    if (group.key === "nothing") return `One of ${group.wands.length}. Narrow it down by price.`;
+    if (group.key === "auto") return "The game identifies the wand.";
+    if (group.key === "vanish") return "It is one of these three. The message is printed only when the square had an engraving.";
+    if (group.key === "nothing") return `It is one of these ${group.wands.length}. Their prices tell some of them apart.`;
     return group.tell?.what ?? "";
   }
 </script>
@@ -44,18 +44,18 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>What you see</th><th>Wand</th><th>So</th></tr>
+        <tr><th>What you see</th><th>Wand</th><th>What it means</th></tr>
       </thead>
       <tbody>
         {#each engraveGroups() as group}
           <tr>
             <td>
               {#if group.key === "auto"}
-                <span>The game tells you: <span class="msg">This is a wand of digging!</span> or an obvious effect</span>
+                <span>The game names the wand: <span class="msg">This is a wand of digging!</span> Or its effect is plain to see.</span>
               {:else if group.key === "nothing"}
-                <span>Nothing special. You are just asked what to write.</span>
+                <span>No message. The game asks what to write.</span>
               {:else if group.key === "needs"}
-                <span>The engraving already there turns into different words</span>
+                <span>The engraving already on the square changes into different words</span>
               {:else}
                 <span class="msg">{group.tell?.msg}</span>
               {/if}

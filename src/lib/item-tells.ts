@@ -1,4 +1,4 @@
-import { ITEM_MESSAGES, POTION_DRINK, RING_SINK, SCROLL_READ, WAND_ENGRAVE, type ItemMessage, type Tell } from "../data/item-notes";
+import { ITEM_MESSAGES, OWN_MESSAGE, POTION_DRINK, RING_SINK, SCROLL_READ, WAND_ENGRAVE, type ItemMessage, type Tell } from "../data/item-notes";
 import type { Item, ObjectClass } from "./objects";
 
 // Magic marker ink, from cost() in src/write.c
@@ -44,7 +44,7 @@ const TESTS: Partial<Record<ObjectClass, { label: string; src: string; tell: (na
 function wandTell(name: string): Tell | null {
   const engraving = WAND_ENGRAVE.byName[name];
   if (!engraving) return null;
-  return { msg: engraving.msg, what: engraving.what.replace("Unique message.", "").trim() };
+  return { msg: engraving.msg, what: engraving.what.replace(OWN_MESSAGE, "").trim() };
 }
 
 function ringTell(name: string): Tell | null {

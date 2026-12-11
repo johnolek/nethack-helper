@@ -18,18 +18,19 @@ test("a list ends in and", () => {
 });
 
 test("blessed and cursed are cut out as words of their own", () => {
-  expect(bucParts("Heals 8 HP (blessed 12, cursed 4).")).toEqual([
-    { text: "Heals 8 HP (" },
+  expect(bucParts("A blessed potion heals 12 HP and a cursed one 4.")).toEqual([
+    { text: "A " },
     { text: "blessed", buc: "blessed" },
-    { text: " 12, " },
+    { text: " potion heals 12 HP and a " },
     { text: "cursed", buc: "cursed" },
-    { text: " 4)." },
+    { text: " one 4." },
   ]);
-  expect(bucParts("Cursed: no effect.")).toEqual([{ text: "Cursed", buc: "cursed" }, { text: ": no effect." }]);
+  expect(bucParts("Cursed, it has no effect.")).toEqual([{ text: "Cursed", buc: "cursed" }, { text: ", it has no effect." }]);
 });
 
-test("uncursed, non-cursed and non-blessed are neither", () => {
-  expect(bucParts("Uncursed: 1 in 5.")).toEqual([{ text: "Uncursed: 1 in 5." }]);
+test("uncursed, not cursed, non-cursed and non-blessed are neither", () => {
+  expect(bucParts("An uncursed scroll does it 20% of the time.")).toEqual([{ text: "An uncursed scroll does it 20% of the time." }]);
+  expect(bucParts("A potion that is not cursed cures blindness.")).toEqual([{ text: "A potion that is " }, { text: "not cursed" }, { text: " cures blindness." }]);
   expect(bucParts("Non-cursed: cures blindness.")).toEqual([{ text: "Non-cursed" }, { text: ": cures blindness." }]);
   expect(bucParts("Read, non-blessed")).toEqual([{ text: "Read, " }, { text: "non-blessed" }]);
 });

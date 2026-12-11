@@ -28,32 +28,32 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'identify': {
       note: [
         'Identifies one item.',
-        'Uncursed: 1 in 5 it rolls again for 1 to 4 items, or 1 in 5 the whole pack.',
-        'Blessed: always rolls again, at least 2 items while your Luck is positive.',
-        'Confused: only identifies itself.',
-        'Cursed: always one item.',
-        'Cursed, with the scroll type not yet known: only identifies itself.',
+        'An uncursed scroll rolls again 20% of the time. The second roll identifies 1 to 4 items, or the whole pack 20% of the time.',
+        'A blessed scroll always rolls again, and identifies at least 2 items while your Luck is positive.',
+        'Read while confused, it identifies only itself.',
+        'A cursed scroll always identifies one item.',
+        'A cursed scroll of a type you do not know yet identifies only itself.',
         'The most common scroll.',
-        'The only scroll at base 20.',
+        'The only scroll with base price 20.',
       ],
       src: 'src/read.c seffect_identify()',
     },
     'light': {
       note: [
         'Lights the area around you.',
-        'Cursed: darkens it.',
-        'Confused: 3 or 4 tame yellow lights around you (5 or 6 if blessed), black lights if cursed.',
-        'The only scroll at base 50.',
+        'A cursed scroll darkens it.',
+        'Read while confused, it creates 3 or 4 tame yellow lights around you. A blessed scroll creates 5 or 6. A cursed scroll creates black lights in their place.',
+        'The only scroll with base price 50.',
       ],
       src: 'src/read.c seffect_light() · src/read.c litroom()',
     },
     'enchant weapon': {
       note: [
-        '+1 to the wielded weapon.',
-        'Blessed: +1 to +3, less once the weapon is +3 or more.',
-        'Cursed: -1.',
-        'Weapon above +5: evaporates 2 in 3.',
-        'Confused: makes the weapon erodeproof and repairs its erosion instead.',
+        'Adds 1 to the enchantment of the weapon you are wielding.',
+        'A blessed scroll adds 1 to 3, and less once the weapon is +3 or more.',
+        'A cursed scroll takes 1 away.',
+        'A weapon above +5 evaporates 67% of the time.',
+        'Read while confused, it makes the weapon erodeproof and repairs its erosion instead.',
       ],
       src: 'src/read.c seffect_enchant_weapon() · src/wield.c chwepon()',
     },
@@ -67,35 +67,35 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'enchant armor': {
       note: [
-        'Adds rnd(N) to one worn piece. N = (4 − current enchantment) ÷ 2.',
-        'N gets +1 each for: non-magical armor, elven armor (or a cornuthaum worn by a Wizard), blessed scroll.',
-        'Uncursed scroll on a +0 non-magical piece: +1 to +3.',
-        'Piece: the cloak, else body armor, else shirt.',
-        'Helmet, gloves, boots and shield then each take its place 1 in 4.',
-        'A piece above +3 (+5 for elven) evaporates with chance (E−1)/E, where E is its enchantment.',
-        'A piece enchanted past the evaporation limit vibrates: always for elven armor, 1 in 7 otherwise.',
-        'Confused: makes the piece erodeproof and repairs its erosion instead.',
-        'Cursed: subtracts the roll instead and curses the piece.',
-        'Non-cursed: uncurses the piece (blessed: blesses it).',
+        'Adds a roll from 1 up to a limit to one worn piece. The limit is 2 for a piece at +0, 1 for a piece at +1 or +2 and 0 for a piece at +3 or +4.',
+        'The limit is 1 higher for non-magical armor, 1 higher for elven armor or a cornuthaum worn by a Wizard, and 1 higher for a blessed scroll.',
+        'An uncursed scroll on a +0 non-magical piece adds 1 to 3.',
+        'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
+        'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
+        'A piece above +3 evaporates 75% of the time at +4 and 80% at +5. Elven armor is safe through +5 and evaporates 83% of the time at +6.',
+        'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
+        'Read while confused, it makes the piece erodeproof and repairs its erosion instead.',
+        'A cursed scroll subtracts the roll and curses the piece.',
+        'An uncursed scroll uncurses the piece. A blessed scroll blesses it.',
       ],
       src: 'src/read.c seffect_enchant_armor() · src/do_wear.c some_armor()',
     },
     'remove curse': {
       note: [
         'Uncurses items you wear or wield, loadstones and a leash in use.',
-        'Blessed: every item you carry.',
-        'Cursed: no effect.',
-        'Confused: each uncursed item it covers becomes blessed or cursed 1 in 2.',
-        'Not confused: also removes a ball and chain.',
+        'A blessed scroll uncurses every item you carry.',
+        'A cursed scroll has no effect.',
+        'Read while confused, it blesses or curses each uncursed item it covers 50% of the time.',
+        'Read while not confused, it also removes a ball and chain.',
       ],
       src: 'src/read.c seffect_remove_curse() · src/mkobj.c blessorcurse()',
     },
     'confuse monster': {
       note: [
         'Your hands glow red.',
-        'Your next 4 or 5 melee hits (5 to 12 if blessed) on a monster not yet confused each try to confuse it.',
+        'Your next 4 or 5 melee hits on a monster not yet confused each try to confuse it. A blessed scroll gives 5 to 12 hits.',
         'The monster gets a resistance roll.',
-        'Cursed, or read while polymorphed into something other than @: confuses you instead.',
+        'A cursed scroll, or one read while polymorphed into something other than @, confuses you instead.',
       ],
       src: 'src/read.c seffect_confuse_monster() · src/uhitm.c nohandglow()',
     },
@@ -104,91 +104,91 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Makes 1 to 4 hits on random worn pieces.',
         'Each hit erodes a piece that is not erodeproof by one step.',
         'A hit on a fully eroded piece destroys it.',
-        'Blessed, with two or more pieces worn: you choose one piece and it is destroyed.',
-        'Cursed: destroys one worn piece.',
-        'Cursed scroll on a cursed piece: lowers its enchantment by 1 and stuns you instead.',
-        'Confused: removes a piece\'s erodeproofing (cursed: makes it erodeproof).',
+        'A blessed scroll read with two or more pieces worn lets you choose the piece it destroys.',
+        'A cursed scroll destroys one worn piece.',
+        'A cursed scroll on a cursed piece lowers its enchantment by 1 and stuns you instead.',
+        'Read while confused, it removes a piece\'s erodeproofing. A cursed scroll read while confused makes the piece erodeproof.',
       ],
       src: 'src/read.c seffect_destroy_armor() · src/do_wear.c destroy_arm() · src/trap.c erode_obj()',
     },
     'fire': {
       note: [
-        'Fire explosion centered on you: 2 or 3 damage (cursed 1 or 2).',
-        'Blessed: 15 to 25 damage, and you choose the center.',
+        'Makes a fire explosion centered on you for 2 or 3 damage. A cursed scroll does 1 or 2.',
+        'A blessed scroll does 15 to 25 damage and lets you choose the center.',
         'Can burn scrolls and boil potions you carry.',
-        'Confused: burns your hands for 1 HP.',
+        'Read while confused, it burns your hands for 1 HP.',
       ],
       src: 'src/read.c seffect_fire() · src/explode.c explode()',
     },
     'food detection': {
       note: [
         'Shows food on the level.',
-        'Cursed, or read while confused: shows potions instead.',
-        'Blessed: the game also warns you before you next eat something harmful.',
+        'A cursed scroll, or one read while confused, shows potions instead.',
+        'A blessed scroll also makes the game warn you before you next eat something harmful.',
       ],
       src: 'src/read.c seffect_food_detection() · src/detect.c food_detect()',
     },
     'gold detection': {
       note: [
         'Shows gold on the level.',
-        'Cursed, or read while confused: shows traps instead.',
-        'Cursed: the traps are drawn as gold.',
-        'Blessed: also shows items made of gold.',
+        'A cursed scroll, or one read while confused, shows traps instead.',
+        'A cursed scroll draws the traps as gold.',
+        'A blessed scroll also shows items made of gold.',
       ],
       src: 'src/read.c seffect_gold_detection() · src/detect.c gold_detect() · src/detect.c trap_detect()',
     },
     'magic mapping': {
       note: [
         'Maps the level, including secret corridors.',
-        'Blessed: also turns secret doors into doors.',
-        'Cursed: the map comes out garbled.',
+        'A blessed scroll also turns secret doors into doors.',
+        'A cursed scroll gives a garbled map.',
         'On a level that cannot be mapped, reading it confuses you.',
       ],
       src: 'src/read.c seffect_magic_mapping()',
     },
     'scare monster': {
       note: [
-        'On the floor: most monsters will not move onto its square or attack you in melee there.',
-        'Ignored by humans (@), unique monsters, lawful minions, Angels, the Riders, and shopkeepers and priests inside their own shop or temple.',
-        'Picked up blessed: becomes uncursed.',
-        'Picked up uncursed: survives the first pickup, turns to dust on the next.',
-        'Picked up cursed: turns to dust.',
-        'Read: monsters you can see flee unless they resist.',
-        'Read cursed, or while confused: monsters you can see wake and stop fleeing.',
+        'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
+        'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
+        'Picking up a blessed scroll makes it uncursed.',
+        'An uncursed scroll survives the first time you pick it up and turns to dust the next time.',
+        'Picking up a cursed scroll turns it to dust.',
+        'Reading it makes the monsters you can see flee unless they resist.',
+        'A cursed scroll, or one read while confused, wakes the monsters you can see and stops them fleeing.',
       ],
       src: 'src/monmove.c onscary() · src/pickup.c pickup_object() · src/read.c seffect_scare_monster()',
     },
     'teleportation': {
       note: [
         'Teleports you to a random spot on the level.',
-        'Blessed, or with teleport control: you choose the spot.',
-        'Cursed, or read while confused: sends you to another level.',
+        'With a blessed scroll, or with teleport control, you choose the spot.',
+        'A cursed scroll, or one read while confused, sends you to another level.',
       ],
       src: 'src/read.c seffect_teleportation() · src/teleport.c scrolltele()',
     },
     'amnesia': {
       note: [
-        'You may forget some or all of your spells (not if blessed).',
-        '1 to 5 of your advanced skills drop a level (1 to 3 if blessed).',
+        'You may forget some or all of your spells, unless the scroll is blessed.',
+        '1 to 5 of your advanced skills drop a level, or 1 to 3 with a blessed scroll.',
         'Your map and discoveries are not touched.',
       ],
       src: 'src/read.c forget() · src/spell.c losespells() · src/weapon.c drain_weapon_skill()',
     },
     'create monster': {
       note: [
-        'Makes one monster next to you.',
-        '1 in 73: another 1 to 4 (never if blessed).',
-        'Cursed, or read while confused: 13 monsters.',
-        'Confused: they are acid blobs.',
+        'Creates one monster next to you.',
+        '1% of the time it creates another 1 to 4. A blessed scroll never does.',
+        'A cursed scroll, or one read while confused, creates 13 monsters.',
+        'Read while confused, it creates acid blobs.',
       ],
       src: 'src/read.c seffect_create_monster()',
     },
     'earth': {
       note: [
         'Drops boulders on the eight squares around you.',
-        'Also one on your head unless blessed.',
-        'Cursed: only the one on your head.',
-        'Needs a ceiling.',
+        'It also drops one on your head unless it is blessed.',
+        'A cursed scroll drops only the one on your head.',
+        'It needs a ceiling.',
         'Reading it in Sokoban costs 1 Luck.',
       ],
       src: 'src/read.c seffect_earth() · src/trap.c sokoban_guilt()',
@@ -196,38 +196,38 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'taming': {
       note: [
         'Tames each monster next to you that fails a resistance roll.',
-        'Confused: reaches 5 squares in every direction.',
-        'Cursed: angers them instead.',
+        'Read while confused, it reaches 5 squares in every direction.',
+        'A cursed scroll angers them instead.',
       ],
       src: 'src/read.c seffect_taming() · src/read.c maybe_tame()',
     },
     'charging': {
       note: [
-        'Asks for a wand, tool or ring and recharges it (cursed: drains it).',
-        'Confused: refills your spell power instead.',
-        'The refill adds 4d4 (blessed 6d4).',
+        'Asks for a wand, tool or ring and recharges it. A cursed scroll drains it.',
+        'Read while confused, it refills your energy instead.',
+        'The refill adds 4d4, or 6d4 with a blessed scroll.',
         'If that passes your maximum, the maximum rises to match.',
-        'Cursed and confused: drains your spell power to 0.',
-        'Blessed: raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
-        'Uncursed: raises it to a random number from 1 up to that.',
+        'A cursed scroll read while confused drains your energy to 0.',
+        'A blessed scroll raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
+        'An uncursed scroll raises it to a random number from 1 up to that.',
       ],
       src: 'src/read.c seffect_charging() · src/read.c recharge()',
     },
     'genocide': {
       note: [
         'Wipes out one species you name.',
-        'Blessed: a whole monster class (one letter).',
-        'Cursed: 4 to 6 of the named monster appear around you.',
-        'Uncursed and read while confused: wipes out your own kind and kills you.',
+        'A blessed scroll wipes out a whole monster class (one letter).',
+        'A cursed scroll creates 4 to 6 of the named monster around you.',
+        'An uncursed scroll read while confused wipes out your own kind and kills you.',
       ],
       src: 'src/read.c seffect_genocide() · src/read.c do_genocide()',
     },
     'punishment': {
       note: [
         'Chains a heavy iron ball to your leg.',
-        'Already chained: the ball gets heavier.',
-        'Blessed, or read while confused: you only feel guilty.',
-        'Cursed, already chained: the ball gains twice the weight.',
+        'If you are already chained, the ball gets heavier.',
+        'With a blessed scroll, or one read while confused, you only feel guilty.',
+        'A cursed scroll read while already chained adds twice the weight.',
       ],
       src: 'src/read.c seffect_punishment() · src/read.c punish()',
     },
@@ -235,8 +235,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Asks where to put a poison cloud.',
         'Identifies itself when read.',
-        'The cloud covers up to 15 squares (blessed 25, cursed 5).',
-        'Each turn inside costs 6 to 13 HP (blessed 6 to 17, cursed 6 to 9) unless you resist poison.',
+        'The cloud covers up to 15 squares, 25 from a blessed scroll and 5 from a cursed one.',
+        'Each turn inside costs 6 to 13 HP unless you resist poison. A blessed scroll\'s cloud costs 6 to 17 and a cursed scroll\'s 6 to 9.',
       ],
       src: 'src/read.c seffect_stinking_cloud() · src/read.c do_stinking_cloud() · src/region.c inside_gas_cloud()',
     }
@@ -245,114 +245,114 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   potion: {
     'water': {
       note: [
-        'Always "clear".',
-        'Dipping into holy (blessed) water: uncurses a cursed item, blesses an uncursed one.',
-        'Dipping into unholy (cursed) water: unblesses a blessed item, curses an uncursed one.',
-        'Drunk blessed: cures sickness and lycanthropy.',
-        'Drunk blessed while chaotic, undead or a demon: cures lycanthropy and does 2d6 damage.',
-        'Drunk cursed: a lycanthrope turns into the animal.',
-        'Drunk cursed while lawful: also 2d6 damage.',
-        'Drunk cursed while chaotic, undead or a demon: heals 2d6 HP.',
+        'Always shows as "clear".',
+        'Dipping an item into holy (blessed) water uncurses a cursed item and blesses an uncursed one.',
+        'Dipping an item into unholy (cursed) water unblesses a blessed item and curses an uncursed one.',
+        'Drinking blessed water cures sickness and lycanthropy.',
+        'Drinking blessed water while chaotic, undead or a demon cures lycanthropy and does 2d6 damage.',
+        'Drinking cursed water turns a lycanthrope into the animal.',
+        'Drinking cursed water while lawful also does 2d6 damage.',
+        'Drinking cursed water while chaotic, undead or a demon heals 2d6 HP.',
       ],
       src: 'src/potion.c H2Opotion_dip() · src/potion.c peffect_water()',
     },
     'healing': {
       note: [
-        'Heals 8+4d4 HP (blessed 8+6d4, cursed 8+2d4).',
-        'Healing past your maximum raises the maximum by 1 unless cursed.',
-        'Non-cursed: also cures blindness.',
-        'Blessed: also cures sickness.',
+        'Heals 8+4d4 HP. A blessed potion heals 8+6d4 and a cursed one 8+2d4.',
+        'Healing past your maximum raises the maximum by 1 unless the potion is cursed.',
+        'A potion that is not cursed also cures blindness.',
+        'A blessed potion also cures sickness.',
       ],
       src: 'src/potion.c peffect_healing() · src/potion.c healup()',
     },
     'booze': {
       note: [
-        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that (not if blessed).',
+        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that. A blessed potion does not confuse you.',
         'Heals 1 HP.',
         'Gives a little nutrition.',
-        'Cursed: you also pass out for 1 to 15 turns.',
+        'A cursed potion also makes you pass out for 1 to 15 turns.',
       ],
       src: 'src/potion.c peffect_booze()',
     },
     'fruit juice': {
       note: [
-        'Gives 20 nutrition (blessed 30, cursed 10).',
+        'Gives 20 nutrition. A blessed potion gives 30 and a cursed one 10.',
         'Its "This tastes like" message is the same as for see invisible.',
       ],
       src: 'src/potion.c peffect_see_invisible()',
     },
     'see invisible': {
       note: [
-        'See invisible for 750 to 849 turns.',
-        'Blessed: permanent 1 in 10, more often if you are invisible or already see invisible.',
-        'Non-cursed: also cures blindness.',
+        'Gives see invisible for 750 to 849 turns.',
+        'A blessed potion makes it permanent 10% of the time, and more often if you are invisible or already see invisible.',
+        'A potion that is not cursed also cures blindness.',
       ],
       src: 'src/potion.c peffect_see_invisible()',
     },
     'sickness': {
       note: [
         'Lowers a random stat by 3 to 6.',
-        'Costs 1d10 HP (cursed 1d10+5).',
-        'Poison resistance: 1 stat point and 1 or 2 HP.',
-        'Blessed: only 1 HP.',
+        'Costs 1d10 HP, or 1d10+5 from a cursed potion.',
+        'With poison resistance it costs 1 stat point and 1 or 2 HP.',
+        'A blessed potion costs only 1 HP.',
         'Healers are unaffected.',
         'Dipping darts, arrows and other poisonable weapons into it poisons them.',
       ],
       src: 'src/potion.c peffect_sickness() · src/potion.c potion_dip()',
     },
     'confusion': {
-      note: ['Confused for 16 to 22 turns (blessed 8 to 14, cursed 24 to 30).'],
+      note: ['Confuses you for 16 to 22 turns. A blessed potion lasts 8 to 14 turns and a cursed one 24 to 30.'],
       src: 'src/potion.c peffect_confusion()',
     },
     'extra healing': {
       note: [
-        'Heals 16+4d8 HP (blessed 16+6d8, cursed 16+2d8).',
-        'Healing past your maximum raises the maximum by 2 (blessed 5, cursed 0).',
+        'Heals 16+4d8 HP. A blessed potion heals 16+6d8 and a cursed one 16+2d8.',
+        'Healing past your maximum raises the maximum by 2. A blessed potion raises it by 5 and a cursed one not at all.',
         'Cures blindness and hallucination.',
-        'Non-cursed: also cures sickness.',
-        'Blessed: also heals wounded legs.',
+        'A potion that is not cursed also cures sickness.',
+        'A blessed potion also heals wounded legs.',
       ],
       src: 'src/potion.c peffect_extra_healing() · src/potion.c healup()',
     },
     'hallucination': {
       note: [
-        'You see random monsters and items for 600 to 799 turns (blessed 300 to 499, cursed 900 to 1099).',
-        'Uncursed: 1 in 6 you also get the enlightenment screen (blessed 4 in 9).',
+        'You see random monsters and items for 600 to 799 turns. A blessed potion lasts 300 to 499 turns and a cursed one 900 to 1099.',
+        'An uncursed potion also shows the enlightenment screen 17% of the time, and a blessed one 44%.',
       ],
       src: 'src/potion.c peffect_hallucination()',
     },
     'restore ability': {
       note: [
-        'Restores one drained stat (blessed: all of them).',
-        'Restores one lost experience level (blessed: all of them).',
-        'Cursed: no effect.',
+        'Restores one drained stat. A blessed potion restores all of them.',
+        'Restores one lost experience level. A blessed potion restores all of them.',
+        'A cursed potion has no effect.',
       ],
       src: 'src/potion.c peffect_restore_ability()',
     },
     'sleeping': {
       note: [
-        'You fall asleep for 25 to 34 turns (blessed 13 to 22, cursed 37 to 46).',
-        'Sleep resistance or free action: you only yawn.',
+        'You fall asleep for 25 to 34 turns. A blessed potion lasts 13 to 22 turns and a cursed one 37 to 46.',
+        'With sleep resistance or free action you only yawn.',
       ],
       src: 'src/potion.c peffect_sleeping()',
     },
     'blindness': {
-      note: ['Blind for 250 to 449 turns (blessed 125 to 324, cursed 375 to 574).'],
+      note: ['Blinds you for 250 to 449 turns. A blessed potion lasts 125 to 324 turns and a cursed one 375 to 574.'],
       src: 'src/potion.c peffect_blindness()',
     },
     'gain energy': {
       note: [
-        'Raises maximum spell power by 2d6 (blessed 3d6).',
-        'Raises current spell power by three times that.',
-        'Cursed: lowers the maximum by 1d6 and current spell power by three times that.',
+        'Raises maximum energy by 2d6, or 3d6 with a blessed potion.',
+        'Raises current energy by three times that.',
+        'A cursed potion lowers the maximum by 1d6 and current energy by three times that.',
       ],
       src: 'src/potion.c peffect_gain_energy()',
     },
     'invisibility': {
       note: [
-        'Invisible for 6d100+100 turns (blessed 3d100+100, cursed 9d100+100).',
-        'Blessed: permanent 1 in 30.',
-        'Cursed: also aggravates monsters and removes permanent invisibility.',
+        'Makes you invisible for 6d100+100 turns. A blessed potion lasts 3d100+100 turns and a cursed one 9d100+100.',
+        'A blessed potion makes it permanent 3% of the time.',
+        'A cursed potion also aggravates monsters and removes permanent invisibility.',
         'A shopkeeper blocks the door to an invisible customer.',
       ],
       src: 'src/potion.c peffect_invisibility() · src/shk.c u_entered_shop()',
@@ -360,45 +360,45 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'monster detection': {
       note: [
         'Shows the monsters on the level.',
-        'Blessed: you keep sensing them for 100 to 199 turns.',
-        'Cursed: sleeping and paralyzed monsters wake.',
+        'With a blessed potion you keep sensing them for 100 to 199 turns.',
+        'A cursed potion wakes sleeping and paralyzed monsters.',
       ],
       src: 'src/potion.c peffect_monster_detection() · src/detect.c monster_detect()',
     },
     'object detection': {
       note: [
         'Shows the objects on the level.',
-        'Blessed: shows each object as if you had seen it up close.',
-        'Cursed: also shows mimics posing as objects.',
+        'A blessed potion shows each object as if you had seen it up close.',
+        'A cursed potion also shows mimics posing as objects.',
       ],
       src: 'src/potion.c peffect_object_detection() · src/detect.c object_detect()',
     },
     'enlightenment': {
       note: [
         'Shows your intrinsics, Luck and alignment standing.',
-        'Blessed: also raises Int and Wis by 1.',
-        'Cursed: no effect.',
+        'A blessed potion also raises Intelligence and Wisdom by 1.',
+        'A cursed potion has no effect.',
       ],
       src: 'src/potion.c peffect_enlightenment()',
     },
     'full healing': {
       note: [
         'Heals 400 HP.',
-        'Healing past your maximum raises the maximum by 4 (blessed 8, cursed 0).',
-        'Blessed: also restores one lost experience level.',
+        'Healing past your maximum raises the maximum by 4. A blessed potion raises it by 8 and a cursed one not at all.',
+        'A blessed potion also restores one lost experience level.',
         'Cures blindness and hallucination.',
-        'Non-cursed: also cures sickness and wounded legs.',
+        'A potion that is not cursed also cures sickness and wounded legs.',
       ],
       src: 'src/potion.c peffect_full_healing() · src/potion.c healup()',
     },
     'levitation': {
       note: [
-        'You float: you cannot reach the floor or go down stairs.',
-        'Uncursed: 10 to 149 turns.',
-        'Blessed: 250 to 299 turns, and > ends it early.',
-        'Cursed, on up stairs: you go up them.',
-        'Cursed, elsewhere: you hit your head on the ceiling.',
-        'Cursed: you come down next turn.',
+        'You float. You cannot reach the floor or go down stairs.',
+        'An uncursed potion lasts 10 to 149 turns.',
+        'A blessed potion lasts 250 to 299 turns, and > ends it early.',
+        'A cursed potion drunk on up stairs takes you up them.',
+        'A cursed potion drunk anywhere else makes you hit your head on the ceiling.',
+        'After a cursed potion you come down on the next turn.',
       ],
       src: 'src/potion.c peffect_levitation() · src/do.c dodown() · src/engrave.c can_reach_floor()',
     },
@@ -406,21 +406,21 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Turns you into a random monster.',
         'Armor that does not fit the new form can break or fall off.',
-        'Blessed, drunk in your own form: you choose the monster, and the form lasts 10 to 24 turns at most.',
+        'With a blessed potion drunk in your own form, you choose the monster, and the form lasts 10 to 24 turns at most.',
       ],
       src: 'src/potion.c peffect_polymorph() · src/polyself.c break_armor()',
     },
     'speed': {
       note: [
-        'Very fast for 100 to 109 turns (blessed 160 to 169, cursed 40 to 49).',
-        'Non-cursed: also gives intrinsic speed for good ("Your quickness feels very natural.").',
-        'Non-cursed, with wounded legs: only heals them.',
+        'Makes you very fast for 100 to 109 turns. A blessed potion lasts 160 to 169 turns and a cursed one 40 to 49.',
+        'A potion that is not cursed also gives intrinsic speed for good ("Your quickness feels very natural.").',
+        'A potion that is not cursed, drunk with wounded legs, only heals them.',
       ],
       src: 'src/potion.c peffect_speed() · src/potion.c speed_up()',
     },
     'acid': {
       note: [
-        '1d8 damage (blessed 1d4, cursed 2d8) unless you resist acid.',
+        'Does 1d8 damage unless you resist acid. A blessed potion does 1d4 and a cursed one 2d8.',
         'Cures stoning.',
         'A potion of acid that gets wet explodes.',
       ],
@@ -428,8 +428,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'oil': {
       note: [
-        'Drunk unlit: nothing.',
-        'Drunk lit: burns your face for 4d4 (2d4 with fire resistance).',
+        'Drinking it unlit does nothing.',
+        'Drinking it lit burns your face for 4d4, or 2d4 with fire resistance.',
         'Applying it lights it.',
         'Dipping an oil lamp into it refills the lamp.',
       ],
@@ -438,22 +438,22 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'gain ability': {
       note: [
         'Raises one random stat by 1.',
-        'Blessed: raises all six.',
-        'Cursed: no effect.',
+        'A blessed potion raises all six.',
+        'A cursed potion has no effect.',
       ],
       src: 'src/potion.c peffect_gain_ability()',
     },
     'gain level': {
       note: [
         'You gain an experience level.',
-        'Blessed: also puts you partway into the new level.',
-        'Cursed: you rise through the ceiling to the level above instead.',
+        'A blessed potion also puts you partway into the new level.',
+        'A cursed potion makes you rise through the ceiling to the level above instead.',
       ],
       src: 'src/potion.c peffect_gain_level()',
     },
     'paralysis': {
       note: [
-        'You cannot move for 25 to 34 turns (blessed 13 to 22, cursed 37 to 46).',
+        'You cannot move for 25 to 34 turns. A blessed potion lasts 13 to 22 turns and a cursed one 37 to 46.',
         'Free action protects you.',
       ],
       src: 'src/potion.c peffect_paralysis()',
@@ -468,7 +468,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'hunger': {
       note: [
         'Burns about 1 extra nutrition every 2 turns.',
-        'Generated cursed 9 in 10.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/eat.c gethungry() · src/mkobj.c mksobj_init()',
     },
@@ -487,7 +487,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'stealth': {
       note: [
         'Sleeping monsters near you do not wake from your movement.',
-        'An ettin still wakes 1 in 10.',
+        'An ettin still wakes 10% of the time.',
       ],
       src: 'src/monmove.c disturb()',
     },
@@ -503,14 +503,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Sleeping monsters in line of sight within 10 squares wake up, unless you have stealth.',
         'Pets left behind lose tameness faster.',
-        'Generated cursed 9 in 10.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/monmove.c disturb() · src/dog.c Aggravate_monster || Conflict · src/mkobj.c mksobj_init()',
     },
     'cold resistance': {
       note: [
         'Cold resistance while worn.',
-        'While worn, cold destroys carried potions only 1 in 100.',
+        'While worn, cold destroys carried potions only 1% of the time.',
       ],
       src: 'src/zap.c u_adtyp_resistance_obj()',
     },
@@ -546,14 +546,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'shock resistance': {
       note: [
         'Shock resistance while worn.',
-        'While worn, lightning destroys carried rings and wands only 1 in 100.',
+        'While worn, lightning destroys carried rings and wands only 1% of the time.',
       ],
       src: 'src/zap.c u_adtyp_resistance_obj()',
     },
     'fire resistance': {
       note: [
         'Fire resistance while worn.',
-        'While worn, fire destroys carried scrolls, potions and spellbooks only 1 in 100.',
+        'While worn, fire destroys carried scrolls, potions and spellbooks only 1% of the time.',
       ],
       src: 'src/zap.c u_adtyp_resistance_obj()',
     },
@@ -567,8 +567,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'levitation': {
       note: [
-        'Float while worn: you cannot reach the floor or go down stairs.',
-        'Cursed: cannot be taken off.',
+        'You float while it is worn. You cannot reach the floor or go down stairs.',
+        'A cursed ring cannot be taken off.',
       ],
       src: 'src/do.c dodown() · src/engrave.c can_reach_floor()',
     },
@@ -592,9 +592,9 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'teleportation': {
       note: [
-        'Teleports you at random, 1 turn in 85 on average.',
+        'Teleports you at random on about 1% of turns.',
         'With teleport control you choose where each one lands.',
-        'Generated cursed 9 in 10.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/allmain.c Teleportation && !rn2(85) · src/mkobj.c mksobj_init()',
     },
@@ -608,8 +608,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'polymorph': {
       note: [
-        'Polymorphs you at random, 1 turn in 100 on average.',
-        'Generated cursed 9 in 10.',
+        'Polymorphs you at random on 1% of turns.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/allmain.c Polymorph && !rn2(100) · src/mkobj.c mksobj_init()',
     },
@@ -626,36 +626,36 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'light': {
       note: [
         'Lights the area around you.',
-        'Broken: explodes for up to 4 damage per charge, lights the area and can blind you.',
+        'Broken, it explodes for up to 4 damage per charge, lights the area and can blind you.',
       ],
       src: 'src/zap.c zapnodir() · src/read.c litroom() · src/apply.c do_break_wand()',
     },
     'nothing': {
       note: [
         'Does nothing.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'secret door detection': {
       note: [
         'Reveals secret doors, secret corridors and traps near you.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c zapnodir() · src/detect.c findit() · src/apply.c do_break_wand()',
     },
     'enlightenment': {
       note: [
         'Shows your intrinsics, Luck and alignment standing.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c zapnodir() · src/apply.c do_break_wand()',
     },
     'create monster': {
       note: [
-        'Makes one monster.',
-        '1 in 23: makes 2 to 8.',
-        'Broken: explodes for up to 4 damage per charge and makes 9 monsters around you.',
+        'Creates one monster.',
+        '4% of the time it creates 2 to 8.',
+        'Broken, it explodes for up to 4 damage per charge and creates 9 monsters around you.',
       ],
       src: 'src/zap.c zapnodir() · src/apply.c do_break_wand()',
     },
@@ -665,69 +665,69 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'For 10 to 30 turns nobody on the level, you or monsters, can teleport.',
         'Magic whistles do not work for those turns.',
         'Zapping it gives no message.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c zapnodir() · src/teleport.c noteleport_level() · src/apply.c do_break_wand()',
     },
     'striking': {
       note: [
-        'Force bolt: 2d12 damage.',
+        'Hits with a force bolt for 2d12 damage.',
         'Magic-resistant monsters take none.',
         'Breaks boulders and statues.',
         'Breaking a boulder in Sokoban costs 1 Luck.',
-        'Zapped up: 2 times in 3 a rock falls on your head.',
-        'Broken: a wall of force hits you for 1d6 per charge plus 1d6, and hits everything next to you.',
+        'Zapped up, it drops a rock on your head 67% of the time.',
+        'Broken, it releases a wall of force that hits you for 1d6 per charge plus 1d6, and hits everything next to you.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c bhito() · src/zap.c fracture_rock() · src/trap.c sokoban_guilt() · src/zap.c zap_updown() · src/apply.c do_break_wand()',
     },
     'make invisible': {
       note: [
         'Makes a monster invisible for good.',
-        'Zapped at yourself: invisible for 31 to 45 turns.',
+        'Zapped at yourself, it makes you invisible for 31 to 45 turns.',
         'A shopkeeper blocks the door to an invisible customer.',
-        'Broken: explodes for up to 4 damage per charge, then makes you and every monster next to you invisible.',
+        'Broken, it explodes for up to 4 damage per charge, then makes you and every monster next to you invisible.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/shk.c u_entered_shop() · src/apply.c do_break_wand()',
     },
     'slow monster': {
       note: [
         'Slows a monster that fails a resistance roll.',
-        'Zapped at yourself: takes away your speed.',
-        'Broken: explodes for up to 4 damage per charge, then slows you and every monster next to you.',
+        'Zapped at yourself, it takes away your speed.',
+        'Broken, it explodes for up to 4 damage per charge, then slows you and every monster next to you.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'speed monster': {
       note: [
         'Speeds up a monster that fails a resistance roll.',
-        'Zapped at yourself: very fast for 50 to 74 turns.',
+        'Zapped at yourself, it makes you very fast for 50 to 74 turns.',
         'Does not give intrinsic speed.',
-        'Broken: explodes for up to 4 damage per charge, then speeds up you and every monster next to you.',
+        'Broken, it explodes for up to 4 damage per charge, then speeds up you and every monster next to you.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'undead turning': {
       note: [
-        '1d8 damage to undead.',
+        'Does 1d8 damage to undead.',
         'Undead flee unless they resist.',
         'Revives corpses it hits.',
-        'Broken: explodes for up to 4 damage per charge, then hits every monster and corpse next to you.',
+        'Broken, it explodes for up to 4 damage per charge, then hits every monster and corpse next to you.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c bhito() · src/apply.c do_break_wand()',
     },
     'opening': {
       note: [
         'Unlocks doors and boxes.',
-        'Zapped at yourself: frees you from a monster holding you, a ball and chain and holding traps.',
-        'Broken: frees you from a monster holding you. Nothing else happens.',
+        'Zapped at yourself, it frees you from a monster holding you, a ball and chain and holding traps.',
+        'Broken, it frees you from a monster holding you and does nothing else.',
       ],
       src: 'src/lock.c doorlock() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'locking': {
       note: [
         'Locks doors and boxes.',
-        'Zapped down: turns a hole into a trapdoor.',
-        'Broken: nothing else happens.',
+        'Zapped down, it turns a hole into a trap door.',
+        'Broken, it does nothing.',
       ],
       src: 'src/lock.c doorlock() · src/zap.c zap_updown() · src/apply.c do_break_wand()',
     },
@@ -735,59 +735,59 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Shows a monster\'s inventory and status.',
         'Shows what is inside a box without opening it.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c bhito() · src/apply.c do_break_wand()',
     },
     'digging': {
       note: [
-        'Zapped down (>): digs a hole you fall through to the next level, where the floor can be dug.',
-        'Zapped sideways: digs through walls and rock.',
-        'Broken: explodes for up to 4 damage per charge and digs a pit or a hole under you and on every square next to you.',
+        'Zapped down (>), it digs a hole you fall through to the next level, where the floor can be dug.',
+        'Zapped sideways, it digs through walls and rock.',
+        'Broken, it explodes for up to 4 damage per charge and digs a pit or a hole under you and on every square next to you.',
       ],
       src: 'src/dig.c zap_dig() · src/dungeon.c Can_dig_down() · src/apply.c do_break_wand()',
     },
     'magic missile': {
       note: [
-        'Ray, 2d6 damage.',
-        'Zapped at yourself: 4d6 damage.',
-        'Broken: explodes for 4 damage per charge.',
+        'Fires a ray for 2d6 damage.',
+        'Zapped at yourself, it does 4d6 damage.',
+        'Broken, it explodes for 4 damage per charge.',
       ],
       src: 'src/zap.c weffects() · src/zap.c zhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'fire': {
       note: [
-        'Ray, 6d6 fire damage.',
+        'Fires a ray for 6d6 fire damage.',
         'Engraving with it burns the text into the floor.',
         'Burned text does not smudge, except on ice.',
-        'Zapped at yourself: 12d6 damage, and it burns your armor and pack.',
-        'Broken: a fiery explosion for 8 damage per charge.',
+        'Zapped at yourself, it does 12d6 damage and burns your armor and pack.',
+        'Broken, it makes a fiery explosion for 8 damage per charge.',
       ],
       src: 'src/zap.c zhitm() · src/engrave.c wipe_engr_at() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'cold': {
       note: [
-        'Ray, 6d6 cold damage.',
+        'Fires a ray for 6d6 cold damage.',
         'Freezes water it crosses.',
-        'Zapped at yourself: 12d6 damage.',
-        'Broken: a frosty explosion for 8 damage per charge.',
+        'Zapped at yourself, it does 12d6 damage.',
+        'Broken, it makes a frosty explosion for 8 damage per charge.',
       ],
       src: 'src/zap.c zhitm() · src/zap.c zap_over_floor() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'sleep': {
       note: [
-        'Ray. Monsters sleep for 6d25 turns unless they resist.',
+        'Fires a ray. Monsters it hits sleep for 6d25 turns unless they resist.',
         'If it hits you, you sleep for 1 to 50 turns unless you resist sleep.',
-        'Broken: explodes for up to 4 damage per charge, then puts you and every monster next to you to sleep.',
+        'Broken, it explodes for up to 4 damage per charge, then puts you and every monster next to you to sleep.',
       ],
       src: 'src/zap.c zhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'lightning': {
       note: [
-        'Ray, 6d6 shock damage.',
+        'Fires a ray for 6d6 shock damage.',
         'A lightning ray that reaches your square blinds you, hit or miss.',
-        'Zapped at yourself: 12d6 damage, and the flash blinds you.',
-        'Broken: explodes for 16 damage per charge.',
+        'Zapped at yourself, it does 12d6 damage and the flash blinds you.',
+        'Broken, it explodes for 16 damage per charge.',
       ],
       src: 'src/zap.c zhitm() · src/zap.c dobuzz() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
@@ -797,8 +797,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Turns objects into random objects of the same class.',
         'Magic-resistant monsters are unaffected.',
         'Polymorphing a boulder in Sokoban costs 1 Luck.',
-        'Zapped at yourself: polymorphs you.',
-        'Broken: explodes for up to 4 damage per charge, then polymorphs you, every monster next to you and the items under them.',
+        'Zapped at yourself, it polymorphs you.',
+        'Broken, it explodes for up to 4 damage per charge, then polymorphs you, every monster next to you and the items under them.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c poly_obj() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
@@ -806,25 +806,25 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Cancels a monster, which removes its special attacks.',
         'A charged wand of cancellation put into a bag of holding makes the bag explode.',
-        'Zapped at yourself: cancels everything you carry.',
-        'Broken: explodes for up to 4 damage per charge, then cancels you, every monster next to you and the items under them.',
+        'Zapped at yourself, it cancels everything you carry.',
+        'Broken, it explodes for up to 4 damage per charge, then cancels you, every monster next to you and the items under them.',
       ],
       src: 'src/zap.c cancel_monst() · src/pickup.c mbag_explodes() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'teleportation': {
       note: [
-        'Zapped at a monster: teleports it elsewhere on the level.',
-        'Zapped at yourself: teleports you.',
-        'Broken: explodes for up to 4 damage per charge, then teleports you, every monster next to you and the items under them.',
+        'Zapped at a monster, it teleports the monster elsewhere on the level.',
+        'Zapped at yourself, it teleports you.',
+        'Broken, it explodes for up to 4 damage per charge, then teleports you, every monster next to you and the items under them.',
       ],
       src: 'src/zap.c bhitm() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
     'death': {
       note: [
-        'Death ray.',
+        'Fires a death ray.',
         'Kills what it hits outright.',
-        'Zapped at yourself: you die.',
-        'Broken: explodes for 16 damage per charge.',
+        'Zapped at yourself, it kills you.',
+        'Broken, it explodes for 16 damage per charge.',
       ],
       src: 'src/zap.c zhitm() · src/zap.c dobuzz() · src/zap.c zapyourself() · src/apply.c do_break_wand()',
     },
@@ -833,7 +833,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Grants a wish per charge.',
         'With negative Luck a wish can fail.',
         'The Castle has one in a chest in one of its four towers.',
-        'Broken: nothing else happens.',
+        'Broken, it does nothing.',
       ],
       src: 'src/zap.c zapnodir() · dat/castle.lua THE WAND OF WISHING · src/apply.c do_break_wand()',
     }
@@ -874,7 +874,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: ['Poison resistance while worn.'],
     },
     'amulet of change': {
-      note: ['Changes your sex, then crumbles.'],
+      note: ['Changes your sex, then disintegrates.'],
       src: 'src/do_wear.c Amulet_on()',
     },
     'amulet of unchanging': {
@@ -898,7 +898,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'amulet of guarding': {
       note: [
         'New in 5.0.',
-        '+2 AC.',
+        'Lowers your AC by 2.',
         'Raises your magic cancellation by 2 (up to 3).',
         'Identifies itself when worn.',
       ],
@@ -923,7 +923,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
 
   armor: {
     'helmet': {
-      note: ['Plain +1 AC helmet.'],
+      note: ['A plain helmet that gives 1 point of AC.'],
     },
     'helm of caution': {
       note: [
@@ -933,7 +933,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'helm of opposite alignment': {
       note: [
-        'Flips your alignment (neutrals become lawful or chaotic).',
+        'Changes your alignment to the opposite one. A neutral character becomes lawful or chaotic.',
         'Curses itself onto your head.',
       ],
       src: 'src/do_wear.c Helmet_on()',
@@ -950,14 +950,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Changes Int and Wis by its enchantment.',
         'Always a "crystal helmet" in 5.0.',
-        'Glass: does not raise spell failure like a metal helmet.',
+        'It is glass and does not raise spell failure the way a metal helmet does.',
       ],
       src: 'src/do_wear.c Helmet_on() · src/spell.c percent_success()',
     },
     'cornuthaum': {
       note: [
-        'Worn by a Wizard: +1 Charisma and clairvoyance.',
-        'Worn by anyone else: -1 Charisma, and it blocks clairvoyance.',
+        'Worn by a Wizard, it gives +1 Charisma and clairvoyance.',
+        'Worn by anyone else, it gives -1 Charisma and blocks clairvoyance.',
         'Identifies itself when worn.',
         'Shares the "conical hat" look with the dunce cap.',
       ],
@@ -968,13 +968,13 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Sets Int and Wis to 6.',
         'Curses itself onto your head.',
         'While worn, shopkeepers charge a third more and buy at a third of base price.',
-        'Base price 1. A cornuthaum is base 80.',
+        'Its base price is 1. A cornuthaum\'s is 80.',
       ],
       src: 'src/do_wear.c Helmet_on() · src/attrib.c acurr() · src/shk.c get_cost() · src/shk.c set_cost()',
     },
     'leather gloves': {
       note: [
-        'Plain +1 AC gloves.',
+        'Plain gloves that give 1 point of AC.',
         'Any gloves let you wield a cockatrice corpse safely.',
       ],
       src: 'src/wield.c cant_wield_corpse()',
@@ -982,14 +982,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'gauntlets of fumbling': {
       note: [
         'You trip and drop things while wearing them.',
-        'Generated cursed 9 in 10.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/mkobj.c mksobj_init()',
     },
     'gauntlets of power': {
       note: [
         'Strength 25 while worn.',
-        'Iron: they raise spell failure.',
+        'They are iron and raise spell failure.',
       ],
       src: 'src/attrib.c acurr() · src/spell.c percent_success()',
     },
@@ -1034,7 +1034,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'water walking boots': {
       note: [
-        'Walk on water.',
+        'Let you walk on water.',
         'Lava burns them up unless they are fireproof.',
       ],
       src: 'src/trap.c lava_effects()',
@@ -1047,20 +1047,20 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/do_wear.c Boots_on()',
     },
     'kicking boots': {
-      note: ['Stronger kicks.'],
+      note: ['Make your kicks stronger.'],
     },
     'fumble boots': {
       note: [
         'You trip while wearing them.',
-        'Generated cursed 9 in 10.',
+        'Created cursed 90% of the time.',
       ],
       src: 'src/mkobj.c mksobj_init()',
     },
     'levitation boots': {
       note: [
-        'Float while worn.',
-        'Generated cursed 9 in 10.',
-        'Cursed: cannot be taken off.',
+        'You float while they are worn.',
+        'Created cursed 90% of the time.',
+        'Cursed boots cannot be taken off.',
       ],
       src: 'src/mkobj.c mksobj_init()',
     },
@@ -1070,14 +1070,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'shield of drain resistance': {
       note: [
         'New in 5.0.',
-        'Level-drain resistance.',
+        'Gives level-drain resistance.',
         'Looks like a "wooden shield".',
       ],
     },
     'shield of shock resistance': {
       note: [
         'New in 5.0.',
-        'Shock resistance.',
+        'Gives shock resistance.',
         'Looks like a "wooden shield".',
       ],
     },
@@ -1087,7 +1087,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'oilskin cloak': {
       note: [
         'Grabbing and wrapping attacks slip off it.',
-        'Cursed: fails 1 in 3.',
+        'A cursed cloak fails 33% of the time.',
       ],
       src: 'src/mhitu.c u_slip_free()',
     },
@@ -1108,7 +1108,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'dwarvish mithril-coat': {
       note: [
         'AC 6 at weight 150.',
-        'An armed dwarf has one 1 in 3.',
+        'An armed dwarf has one 33% of the time.',
       ],
       src: 'src/makemon.c m_initweap()',
     },
@@ -1133,8 +1133,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   tool: {
     'sack': {
       note: [
-        'Plain bag.',
-        'Base 2. The other bags are base 100.',
+        'A plain bag.',
+        'Its base price is 2. The other bags have base price 100.',
       ],
     },
     'oilskin sack': {
@@ -1143,14 +1143,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'bag of holding': {
       note: [
-        'Contents weigh half as much (a quarter if blessed, double if cursed).',
+        'Its contents weigh half as much. In a blessed bag they weigh a quarter, and in a cursed bag double.',
         'Explodes if you put in a bag of holding, a charged bag of tricks or a charged wand of cancellation.',
       ],
       src: 'src/mkobj.c weight() · src/pickup.c mbag_explodes()',
     },
     'bag of tricks': {
       note: [
-        'Not a container.',
+        'It is not a container.',
         '#loot it and it bites you for 1d10.',
         'Applying it releases a monster and uses a charge.',
       ],
@@ -1158,7 +1158,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'oil lamp': {
       note: [
-        'Base 10.',
+        'Its base price is 10.',
         'Starts with 1000 to 1499 turns of oil.',
         'Dipping it into a potion of oil refills it.',
       ],
@@ -1166,10 +1166,10 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'magic lamp': {
       note: [
-        'Base 50.',
+        'Its base price is 50.',
         'Never runs out.',
-        'Rubbing it releases a djinni 1 in 3.',
-        'The djinni grants a wish 4 in 5 if the lamp is blessed, 1 in 5 if uncursed.',
+        'Rubbing it releases a djinni 33% of the time.',
+        'The djinni grants a wish 80% of the time from a blessed lamp and 20% from an uncursed one.',
       ],
       src: 'src/apply.c dorub() · src/potion.c djinni_from_bottle()',
     },
@@ -1196,14 +1196,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'wooden flute': {
       note: [
-        'Base 12.',
-        'Can charm nearby snakes when rn2(Dex) + your level is over 25.',
+        'Its base price is 12.',
+        'Can charm nearby snakes when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.',
       ],
       src: 'src/music.c do_improvisation()',
     },
     'magic flute': {
       note: [
-        'Base 36.',
+        'Its base price is 36.',
         'Puts nearby monsters to sleep.',
         'Uses a charge.',
       ],
@@ -1211,14 +1211,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'tooled horn': {
       note: [
-        'Base 15.',
+        'Its base price is 15.',
         'Wakes and scares nearby monsters.',
       ],
       src: 'src/music.c do_improvisation()',
     },
     'frost horn': {
       note: [
-        'Base 50.',
+        'Its base price is 50.',
         'Asks for a direction and fires a cold ray of 6d6 to 11d6.',
         'Uses a charge.',
       ],
@@ -1226,7 +1226,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'fire horn': {
       note: [
-        'Base 50.',
+        'Its base price is 50.',
         'Asks for a direction and fires a fire ray of 6d6 to 11d6.',
         'Uses a charge.',
       ],
@@ -1234,8 +1234,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'horn of plenty': {
       note: [
-        'Base 50.',
-        'Applying it produces food, or 1 in 13 a potion.',
+        'Its base price is 50.',
+        'Applying it produces food, or a potion 8% of the time.',
         'Uses a charge.',
       ],
       src: 'src/mkobj.c hornoplenty()',
@@ -1243,7 +1243,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'wooden harp': {
       note: [
         'Same base price as the magic harp (50).',
-        'Can calm nearby nymphs when rn2(Dex) + your level is over 25.',
+        'Can calm nearby nymphs when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.',
       ],
       src: 'src/music.c do_improvisation()',
     },
@@ -1272,14 +1272,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'tallow candle': {
       note: [
-        'Base 10.',
+        'Its base price is 10.',
         'Burns for 200 turns.',
       ],
       src: 'include/obj.h candle_max_burn_time',
     },
     'wax candle': {
       note: [
-        'Base 20.',
+        'Its base price is 20.',
         'Burns for 400 turns.',
         'The invocation needs seven candles of either kind on the Candelabrum.',
       ],
@@ -1302,9 +1302,9 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'unicorn horn': {
       note: [
-        'Applying it cures some of: sickness, blindness, hallucination, vomiting, confusion, stun and deafness.',
-        'Blessed: fixes more at once.',
-        'Cursed: gives you one of them instead.',
+        'Applying it cures some of your sickness, blindness, hallucination, vomiting, confusion, stun and deafness.',
+        'A blessed horn fixes more at once.',
+        'A cursed horn gives you one of them instead.',
       ],
       src: 'src/apply.c use_unicorn_horn()',
     },
@@ -1326,7 +1326,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/apply.c use_tinning_kit()',
     },
     'crystal ball': {
-      note: ['Goes wrong when cursed, or when rnd(20) (rnd(16) if blessed) beats your Int.'],
+      note: ['Goes wrong when cursed, or when a roll from 1 to 20 is above your Intelligence. A blessed ball rolls from 1 to 16.'],
       src: 'src/detect.c use_crystal_ball()',
     },
     'expensive camera': {
@@ -1342,22 +1342,22 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   spellbook: {
     'force bolt': {
       note: [
-        '2d12 damage to one monster.',
+        'Does 2d12 damage to one monster.',
         'Magic-resistant monsters take none.',
       ],
       src: 'src/zap.c bhitm()',
     },
     'sleep': {
       note: [
-        'Sleep ray.',
-        'Level 3.',
+        'Fires a sleep ray.',
+        'It is a level 3 spell.',
       ],
     },
     'protection': {
       note: [
-        'Temporary AC bonus.',
+        'Gives a temporary AC bonus.',
         'Each extra cast adds less.',
-        'Better natural AC gets less.',
+        'A better natural AC gets less.',
       ],
       src: 'src/spell.c cast_protection()',
     },
@@ -1368,14 +1368,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'identify': {
       note: [
         'Works like the scroll.',
-        'At Skilled or better: like a blessed scroll.',
+        'At Skilled or better it works like a blessed scroll.',
       ],
       src: 'src/spell.c spelleffects()',
     },
     'remove curse': {
       note: [
         'Works like the scroll.',
-        'At Skilled or better: like a blessed scroll.',
+        'At Skilled or better it works like a blessed scroll.',
       ],
       src: 'src/spell.c spelleffects()',
     },
@@ -1386,7 +1386,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'charm monster': {
       note: [
         'Works like a scroll of taming on the monsters next to you.',
-        'Level 5.',
+        'It is a level 5 spell.',
       ],
       src: 'src/spell.c spelleffects()',
     },
@@ -1394,21 +1394,21 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'New in 5.0.',
         'Lightning spreads out from you and jumps between nearby monsters.',
-        '2d6 shock damage each.',
+        'Each monster takes 2d6 shock damage.',
       ],
       src: 'src/spell.c cast_chain_lightning()',
     },
     'blank paper': {
       note: [
-        'Always "plain".',
+        'Always shows as "plain".',
         'A magic marker writes a spellbook on it.',
       ],
       src: 'src/write.c dowrite()',
     },
     'novel': {
       note: [
-        'A "paperback".',
-        'Not a spellbook.',
+        'Shows as a "paperback".',
+        'It is not a spellbook.',
       ],
     },
     'Book of the Dead': {
@@ -1422,7 +1422,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   food: {
     'tripe ration': {
       note: [
-        'Eating it gives 1 experience point and makes you vomit half the time.',
+        'Eating it gives 1 experience point and makes you vomit 50% of the time.',
         'A Caveman never vomits from it.',
         'An orc gets neither effect.',
         'Neither does a carnivorous form that is not humanoid.',
@@ -1442,10 +1442,10 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'eucalyptus leaf': {
       note: [
-        'Eaten uncursed or blessed: cures sickness and vomiting.',
-        'Applied: whistles like a tin whistle.',
-        'Applied blessed: works as a magic whistle.',
-        'Each blessed use removes the blessing 1 time in 49.',
+        'Eaten while not cursed, it cures sickness and vomiting.',
+        'Applied, it whistles like a tin whistle.',
+        'Applied while blessed, it works as a magic whistle.',
+        'Each blessed use removes the blessing 2% of the time.',
       ],
       src: 'src/eat.c fpostfx() · src/apply.c doapply()',
     },
@@ -1478,7 +1478,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       note: [
         'Eating it makes monsters within 2 squares flee.',
         'Golems, jellies, puddings, blobs, vortices, elementals, fungi, lights, floating eyes and spheres cannot smell it.',
-        'Eaten in an undead form: you vomit instead.',
+        'Eaten in an undead form, it makes you vomit instead.',
         'A clove that is cursed or tastes rotten does neither.',
         'Undead and shapeshifted vampires will not step onto a square that holds one.',
         'Ghosts and shades ignore it.',
@@ -1487,19 +1487,19 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'lump of royal jelly': {
       note: [
-        'Eating it raises Strength by 1 and heals 1 to 20 HP.',
-        '1 time in 17, healing past full HP raises maximum HP by 1.',
-        'Uncursed or blessed: also heals wounded legs.',
-        'Cursed: lowers Strength by 1 and takes 1 to 20 HP instead.',
+        'Eating it raises Strength by 1 and heals 1d20 HP.',
+        'Healing past full HP raises maximum HP by 1, 6% of the time.',
+        'A lump that is not cursed also heals wounded legs.',
+        'A cursed lump lowers Strength by 1 and takes 1d20 HP instead.',
         'The HP loss can kill you.',
-        'Eaten as a killer bee: you become a queen bee instead.',
+        'Eaten as a killer bee, it turns you into a queen bee instead.',
       ],
       src: 'src/eat.c fpostfx() · src/attrib.c gainstr()',
     },
     'fortune cookie': {
       note: [
         'Eating it shows a rumor.',
-        'Blessed: a true rumor. Cursed: a false one. Uncursed: either.',
+        'A blessed cookie shows a true rumor, a cursed cookie a false one and an uncursed cookie either.',
         'Reading it also shows a rumor and destroys the cookie.',
         'Blind, you cannot read the rumor.',
         'Cursed or old, it never tastes rotten.',
@@ -1524,6 +1524,9 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   }
 };
 
+/** Said of a wand whose engrave message no other wand prints */
+export const OWN_MESSAGE = 'Only this wand prints it.';
+
 // msg is the text printed on an ordinary floor
 export const WAND_ENGRAVE: { src: string; byName: Record<string, EngraveTell> } = {
   src: 'src/engrave.c doengrave_sfx_item_WAN() · src/zap.c zapnodir() · src/read.c litroom() · include/objects.h WAND("death"',
@@ -1531,7 +1534,7 @@ export const WAND_ENGRAVE: { src: string; byName: Record<string, EngraveTell> } 
   'light': { msg: 'A lit field surrounds you!', auto: true, what: 'The area around you lights up.' },
   'secret door detection': { msg: '', auto: true, what: 'The wand is identified as soon as you engrave with it.' },
   'enlightenment': { msg: 'You feel self-knowledgeable...', auto: true, what: 'You get the enlightenment screen.' },
-  'create monster': { msg: '', auto: true, what: 'A monster appears next to you. Identified if you see it arrive.' },
+  'create monster': { msg: '', auto: true, what: 'A monster is created next to you. The wand is identified if you see it arrive.' },
   'wishing': { msg: 'For what do you wish?', auto: true, what: 'You get a wish. With negative Luck the wish can fail.' },
   'stasis': { msg: '', group: 'nothing', what: 'No message.' },
   'nothing': { msg: '', group: 'nothing', what: 'No message.' },
@@ -1539,17 +1542,17 @@ export const WAND_ENGRAVE: { src: string; byName: Record<string, EngraveTell> } 
   'locking': { msg: '', group: 'nothing', what: 'No message.' },
   'probing': { msg: '', group: 'nothing', what: 'No message.' },
   'undead turning': { msg: '', group: 'nothing', what: 'No message.' },
-  'striking': { msg: 'The wand unsuccessfully fights your attempt to write!', what: 'Unique message.' },
-  'slow monster': { msg: 'The bugs on the floor slow down!', what: 'Unique message.' },
-  'speed monster': { msg: 'The bugs on the floor speed up!', what: 'Unique message.' },
-  'sleep': { msg: 'The bugs on the floor stop moving!', group: 'stop', what: 'Sleep or death. Death is base 500, sleep 175.' },
-  'death': { msg: 'The bugs on the floor stop moving!', group: 'stop', what: 'Sleep or death. Death is base 500, sleep 175.' },
-  'cold': { msg: 'A few ice cubes drop from the wand.', what: 'Unique message. A burned engraving already on the square also vanishes.' },
-  'magic missile': { msg: 'The floor is riddled by bullet holes!', what: 'Unique message.' },
+  'striking': { msg: 'The wand unsuccessfully fights your attempt to write!', what: OWN_MESSAGE },
+  'slow monster': { msg: 'The bugs on the floor slow down!', what: OWN_MESSAGE },
+  'speed monster': { msg: 'The bugs on the floor speed up!', what: OWN_MESSAGE },
+  'sleep': { msg: 'The bugs on the floor stop moving!', group: 'stop', what: 'The wand is sleep or death. Death has base price 500 and sleep 175.' },
+  'death': { msg: 'The bugs on the floor stop moving!', group: 'stop', what: 'The wand is sleep or death. Death has base price 500 and sleep 175.' },
+  'cold': { msg: 'A few ice cubes drop from the wand.', what: `${OWN_MESSAGE} A burned engraving already on the square also vanishes.` },
+  'magic missile': { msg: 'The floor is riddled by bullet holes!', what: OWN_MESSAGE },
   'polymorph': { msg: '', group: 'needs', what: 'The engraving already on the square changes into different text.' },
-  'cancellation': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Needs an engraving on the square. Headstones are not affected.' },
-  'make invisible': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Needs an engraving on the square. Headstones are not affected.' },
-  'teleportation': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Needs an engraving on the square. Headstones are not affected.' },
+  'cancellation': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Printed only when the square has an engraving. Headstones are not affected.' },
+  'make invisible': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Printed only when the square has an engraving. Headstones are not affected.' },
+  'teleportation': { msg: 'The engraving on the floor vanishes!', group: 'vanish', what: 'Printed only when the square has an engraving. Headstones are not affected.' },
   'digging': { msg: 'Gravel flies up from the floor.', auto: true, what: 'Engraves into the floor.' },
   'fire': { msg: 'Flames fly from the wand.', auto: true, what: 'Burns into the floor.' },
   'lightning': { msg: 'Lightning arcs from the wand.', auto: true, what: 'Burns into the floor. The flash blinds you.' }
@@ -1637,7 +1640,7 @@ export const SCROLL_READ: { src: string; byName: Record<string, Tell> } = {
   'confuse monster': { msg: 'Your hands begin to glow red.' },
   'destroy armor': { msg: '', what: 'A worn piece rusts, corrodes, burns or rots.', none: 'Your skin itches.', noneWhen: 'with no armor worn' },
   'scare monster': { msg: 'You hear maniacal laughter in the distance.', what: 'With a monster in view it is "close by".' },
-  'create monster': { msg: '', what: 'No message. A monster appears next to you.' },
+  'create monster': { msg: '', what: 'No message. A monster is created next to you.' },
   'taming': { msg: 'The neighborhood is friendlier.', none: 'Nothing interesting happens.', noneWhen: 'with no monster next to you' },
   'genocide': { msg: 'You have found a scroll of genocide!' },
   'charging': { msg: 'This is a charging scroll.' },
@@ -1675,16 +1678,16 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
     byName: {
       'water': [
         { use: 'Drink', when: 'blessed', msg: 'You feel full of awe.', what: 'Cures sickness and lycanthropy.' },
-        { use: 'Drink', when: 'blessed, while chaotic, undead or a demon', msg: 'This burns like acid!', what: '2d6 damage. Cures lycanthropy.' },
+        { use: 'Drink', when: 'blessed, while chaotic, undead or a demon', msg: 'This burns like acid!', what: 'Does 2d6 damage and cures lycanthropy.' },
         { use: 'Drink', when: 'cursed', msg: 'You feel full of dread.', what: 'A lycanthrope turns into the animal.' },
-        { use: 'Drink', when: 'cursed, while lawful', msg: 'This burns like acid!', what: '2d6 damage.' },
+        { use: 'Drink', when: 'cursed, while lawful', msg: 'This burns like acid!', what: 'Does 2d6 damage.' },
         { use: 'Drink', when: 'cursed, while chaotic, undead or a demon', msg: 'You feel quite proud of yourself.', what: 'Heals 2d6 HP.' },
       ],
       'booze': [
-        { use: 'Drink', when: 'cursed', msg: 'You pass out.', what: 'For 1 to 15 turns.' },
+        { use: 'Drink', when: 'cursed', msg: 'You pass out.', what: 'You are out for 1 to 15 turns.' },
         { use: 'Drink', when: 'cursed, on waking', msg: 'You awake with a headache.' },
         { use: 'Drink', when: 'diluted', msg: 'Ooph! This tastes like watered down liquid fire!' },
-        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'Confused for 1 to 5 turns. Confusion prints the same.' },
+        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'You are confused for 1 to 5 turns. Confusion prints the same.' },
       ],
       'fruit juice': [
         { use: 'Drink', when: 'cursed', msg: 'Yecch! This tastes rotten.', what: 'See invisible prints the same.' },
@@ -1696,45 +1699,45 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Drink', when: 'while invisible', msg: 'You can see through yourself, but you are visible!', what: 'Identifies the potion.' },
       ],
       'sickness': [
-        { use: 'Drink', when: 'blessed', msg: '(But in fact it was mildly stale (your fruit).)', what: 'Follows the first line. 1 HP.' },
-        { use: 'Drink', when: 'with poison resistance', msg: '(But in fact it was biologically contaminated (your fruit).)', what: 'Follows the first line. 1 stat point and 1 or 2 HP.' },
-        { use: 'Drink', when: 'as a Healer', msg: 'Fortunately, you have been immunized.', what: 'No harm.' },
+        { use: 'Drink', when: 'blessed', msg: '(But in fact it was mildly stale (your fruit).)', what: 'Printed after the first message. It costs 1 HP.' },
+        { use: 'Drink', when: 'with poison resistance', msg: '(But in fact it was biologically contaminated (your fruit).)', what: 'Printed after the first message. It costs 1 stat point and 1 or 2 HP.' },
+        { use: 'Drink', when: 'as a Healer', msg: 'Fortunately, you have been immunized.', what: 'It does no harm.' },
       ],
       'confusion': [
         { use: 'Drink', when: 'while already confused', msg: PECULIAR_FEELING, what: 'You stay confused longer.' },
-        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'Confused for 1 to 5 turns. Booze prints the same.' },
+        { use: 'Vapors', msg: 'You feel somewhat dizzy.', what: 'You are confused for 1 to 5 turns. Booze prints the same.' },
       ],
       'hallucination': [
-        { use: 'Drink', when: 'non-cursed', msg: 'You perceive yourself...', what: 'The enlightenment screen follows. 1 in 6 uncursed, 4 in 9 blessed.' },
+        { use: 'Drink', when: 'not cursed', msg: 'You perceive yourself...', what: 'The enlightenment screen follows. That happens 17% of the time with an uncursed potion and 44% with a blessed one.' },
         { use: 'Drink', when: 'while already hallucinating', msg: 'You have a normal feeling for a moment, then it passes.', what: 'You hallucinate longer.' },
         { use: 'Vapors', msg: 'You have a momentary vision.' },
       ],
       'restore ability': [
         { use: 'Drink', when: 'blessed', msg: 'Wow! This makes you feel great!' },
         { use: 'Drink', when: 'blessed, with a trouble it cannot fix', msg: 'Wow! This makes you feel better!' },
-        { use: 'Drink', when: 'cursed', msg: 'Ulch! This makes you feel mediocre!', what: 'No effect.' },
+        { use: 'Drink', when: 'cursed', msg: 'Ulch! This makes you feel mediocre!', what: 'It has no effect.' },
         { use: 'Vapors', when: 'cursed', msg: 'Ulch! That potion smells terrible!', what: 'Gain ability prints the same.' },
       ],
       'sleeping': [
         { use: 'Drink or vapors', when: 'with sleep resistance or free action', msg: 'You yawn.' },
-        { use: 'Vapors', msg: 'You feel rather tired.', what: 'Helpless for 1 to 5 turns. Identifies the potion.' },
+        { use: 'Vapors', msg: 'You feel rather tired.', what: 'You are helpless for 1 to 5 turns. Identifies the potion.' },
       ],
       'blindness': [
         { use: 'Drink', when: 'while already blind', msg: PECULIAR_FEELING, what: 'You stay blind longer.' },
-        { use: 'Vapors', msg: 'It suddenly gets dark.', what: 'Blind for 1 to 5 turns. Identifies the potion.' },
+        { use: 'Vapors', msg: 'It suddenly gets dark.', what: 'You are blind for 1 to 5 turns. Identifies the potion.' },
       ],
       'gain energy': [
-        { use: 'Drink', when: 'cursed', msg: 'You feel lackluster.', what: 'Lowers your spell power.' },
+        { use: 'Drink', when: 'cursed', msg: 'You feel lackluster.', what: 'Lowers your energy.' },
       ],
       'invisibility': [
         { use: 'Drink', when: 'with see invisible', msg: 'Gee! All of a sudden, you can see right through yourself.' },
-        { use: 'Drink', when: 'cursed', msg: 'For some reason, you feel your presence is known.', what: 'Follows the first line. Aggravates monsters.' },
+        { use: 'Drink', when: 'cursed', msg: 'For some reason, you feel your presence is known.', what: 'Printed after the first message. Aggravates monsters.' },
         { use: 'Drink', when: 'while already invisible, or blind', msg: PECULIAR_FEELING },
         { use: 'Vapors', msg: 'For an instant you couldn\'t see yourself!', what: 'Identifies the potion.' },
       ],
       'monster detection': [
         { use: 'Drink', when: 'blessed, with no monsters on the level', msg: 'You feel lonely.' },
-        { use: 'Drink', when: 'cursed', msg: 'Monsters sense the presence of you.', what: 'Follows the first line. Sleeping and paralyzed monsters wake.' },
+        { use: 'Drink', when: 'cursed', msg: 'Monsters sense the presence of you.', what: 'Printed after the first message. Sleeping and paralyzed monsters wake.' },
         { use: 'Drink', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
       ],
       'object detection': [
@@ -1742,44 +1745,44 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Drink', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
       ],
       'enlightenment': [
-        { use: 'Drink', when: 'cursed', msg: 'You have an uneasy feeling...', what: 'No effect.' },
+        { use: 'Drink', when: 'cursed', msg: 'You have an uneasy feeling...', what: 'It has no effect.' },
       ],
       'levitation': [
-        { use: 'Drink', when: 'cursed', msg: 'You hit your head on the ceiling.', what: 'Follows the first line. 1 to 10 damage (1 to 6 in a soft helmet, 1 to 3 in a hard one).' },
+        { use: 'Drink', when: 'cursed', msg: 'You hit your head on the ceiling.', what: 'Printed after the first message. It does 1d10 damage, 1d6 in a soft helmet and 1d3 in a hard one.' },
         { use: 'Drink', when: 'while already levitating', msg: PECULIAR_FEELING, what: 'You levitate longer.' },
       ],
       'speed': [
-        { use: 'Drink', when: 'non-cursed', msg: 'Your quickness feels very natural.', what: 'Follows the first line. You are now fast for good.' },
+        { use: 'Drink', when: 'not cursed', msg: 'Your quickness feels very natural.', what: 'Printed after the first message. You are now fast for good.' },
         { use: 'Drink', when: 'while already fast', msg: 'You are suddenly moving faster.' },
         { use: 'Drink', when: 'while already very fast', msg: 'Your legs get new energy.' },
-        { use: 'Drink', when: 'non-cursed, with wounded legs', msg: 'Your legs feel better.', what: 'It only heals them.' },
-        { use: 'Vapors', msg: 'Your knees seem more flexible now.', what: 'Fast for 1 to 5 turns.' },
+        { use: 'Drink', when: 'not cursed, with wounded legs', msg: 'Your legs feel better.', what: 'It only heals them.' },
+        { use: 'Vapors', msg: 'Your knees seem more flexible now.', what: 'You are fast for 1 to 5 turns.' },
       ],
       'acid': [
         { use: 'Drink', when: 'blessed', msg: 'This burns a little!' },
         { use: 'Drink', when: 'cursed', msg: 'This burns a lot!' },
-        { use: 'Drink', when: 'with acid resistance', msg: 'This tastes sour.', what: 'No damage.' },
+        { use: 'Drink', when: 'with acid resistance', msg: 'This tastes sour.', what: 'It does no damage.' },
       ],
       'oil': [
-        { use: 'Drink', when: 'cursed', msg: 'This tastes like castor oil.', what: 'No effect.' },
+        { use: 'Drink', when: 'cursed', msg: 'This tastes like castor oil.', what: 'It has no effect.' },
         { use: 'Drink', when: 'lit', msg: 'You burn your face.' },
       ],
       'gain ability': [
         { use: 'Drink', msg: 'You feel (smart, wise, agile, tough or charismatic)!' },
-        { use: 'Drink', when: 'cursed', msg: 'Ulch! That potion tasted foul!', what: 'No effect.' },
+        { use: 'Drink', when: 'cursed', msg: 'Ulch! That potion tasted foul!', what: 'It has no effect.' },
         { use: 'Drink', when: 'with that stat at its highest', msg: 'You\'re already as (strong, smart, wise, agile, tough or charismatic) as you can get.' },
-        { use: 'Drink', when: 'with sustain ability', msg: PECULIAR_FEELING, what: 'No effect.' },
+        { use: 'Drink', when: 'with sustain ability', msg: PECULIAR_FEELING, what: 'It has no effect.' },
         { use: 'Vapors', when: 'cursed', msg: 'Ulch! That potion smells terrible!', what: 'Restore ability prints the same.' },
       ],
       'gain level': [
         { use: 'Drink', when: 'cursed', msg: 'You rise up, through the ceiling!' },
-        { use: 'Drink', when: 'cursed, where you cannot rise', msg: 'You have an uneasy feeling.', what: 'No effect.' },
+        { use: 'Drink', when: 'cursed, where you cannot rise', msg: 'You have an uneasy feeling.', what: 'It has no effect.' },
       ],
       'paralysis': [
         { use: 'Drink or vapors', when: 'with free action', msg: 'You stiffen momentarily.' },
         { use: 'Drink', when: 'while levitating', msg: 'You are motionlessly suspended.' },
         { use: 'Drink', when: 'while riding', msg: 'You are frozen in place!' },
-        { use: 'Vapors', msg: 'Something seems to be holding you.', what: 'Helpless for 1 to 5 turns. Identifies the potion.' },
+        { use: 'Vapors', msg: 'Something seems to be holding you.', what: 'You are helpless for 1 to 5 turns. Identifies the potion.' },
       ],
     },
   },
@@ -1792,16 +1795,16 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
       ],
       'light': [
         { use: 'Read', when: 'cursed', msg: 'You are surrounded by darkness!' },
-        { use: 'Read', when: 'confused', msg: 'Lights appear all around you!', what: 'Tame yellow lights. Black lights if cursed.' },
+        { use: 'Read', when: 'confused', msg: 'Lights appear all around you!', what: 'They are tame yellow lights, or black lights from a cursed scroll.' },
       ],
       'enchant weapon': [
-        { use: 'Read', when: 'blessed', msg: 'Your (weapon) glows blue for a while.', what: '+2 or +3.' },
-        { use: 'Read', when: 'cursed', msg: 'Your (weapon) glows black for a moment.', what: '-1.' },
+        { use: 'Read', when: 'blessed', msg: 'Your (weapon) glows blue for a while.', what: 'It adds 2 or 3.' },
+        { use: 'Read', when: 'cursed', msg: 'Your (weapon) glows black for a moment.', what: 'It takes 1 away.' },
         { use: 'Read', when: 'cursed, with no weapon wielded', msg: 'Your hands itch.' },
-        { use: 'Read', when: 'with a weapon above +5', msg: 'Your (weapon) violently glows blue for a while and then evaporates.', what: '2 in 3. The weapon is gone.' },
-        { use: 'Read', when: 'cursed, with a weapon below -5', msg: 'Your (weapon) violently glows black for a while and then evaporates.', what: '2 in 3. The weapon is gone.' },
-        { use: 'Read', when: 'with a weapon at +9 or more', msg: 'Your (weapon) violently glows blue for a while.', what: 'No change.' },
-        { use: 'Read', when: 'when the weapon ends above +5', msg: 'Your (weapon) suddenly vibrates unexpectedly.', what: '1 in 7. Always for elven weapons and artifacts.' },
+        { use: 'Read', when: 'with a weapon above +5', msg: 'Your (weapon) violently glows blue for a while and then evaporates.', what: 'This happens 67% of the time. The weapon is gone.' },
+        { use: 'Read', when: 'cursed, with a weapon below -5', msg: 'Your (weapon) violently glows black for a while and then evaporates.', what: 'This happens 67% of the time. The weapon is gone.' },
+        { use: 'Read', when: 'with a weapon at +9 or more', msg: 'Your (weapon) violently glows blue for a while.', what: 'Nothing changes.' },
+        { use: 'Read', when: 'when the weapon ends above +5', msg: 'Your (weapon) suddenly vibrates unexpectedly.', what: 'This happens 14% of the time, and always for elven weapons and artifacts.' },
         { use: 'Read', when: 'confused', msg: 'Your (weapon) is covered by a shimmering golden shield!', what: 'It is now erodeproof.' },
         { use: 'Read', when: 'confused, with a damaged weapon', msg: 'Your (weapon) looks as good as new!' },
         { use: 'Read', when: 'cursed and confused', msg: 'Your (weapon) is covered by a mottled purple glow!', what: 'It is no longer erodeproof.' },
@@ -1812,7 +1815,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Read', when: 'gaining 2 or more', msg: 'Your (armor) glows silver for a while.' },
         { use: 'Read', when: 'cursed', msg: 'Your (armor) glows black for a moment.', what: 'It loses enchantment and becomes cursed.' },
         { use: 'Read', when: 'cursed, losing 2 or more', msg: 'Your (armor) glows black for a while.' },
-        { use: 'Read', when: 'with a piece too high to gain', msg: 'Your (armor) violently glows silver for a moment.', what: 'No change.' },
+        { use: 'Read', when: 'with a piece too high to gain', msg: 'Your (armor) violently glows silver for a moment.', what: 'Nothing changes.' },
         { use: 'Read', when: 'with a piece above +3 (+5 elven)', msg: 'Your (armor) violently glows silver for a while, then evaporates.', what: 'The piece is gone.' },
         { use: 'Read', when: 'cursed, with a piece below -3 (-5 elven)', msg: 'Your (armor) violently glows black for a while, then evaporates.', what: 'The piece is gone.' },
         { use: 'Read', when: 'when the piece ends above +3 (+5 elven)', msg: 'Your (armor) suddenly vibrates unexpectedly.' },
@@ -1824,7 +1827,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
       ],
       'remove curse': [
         { use: 'Read', when: 'confused', msg: 'You feel like you need some help.' },
-        { use: 'Read', when: 'cursed', msg: 'The scroll disintegrates.', what: 'Follows the first line. No effect.' },
+        { use: 'Read', when: 'cursed', msg: 'The scroll disintegrates.', what: 'Printed after the first message. It has no effect.' },
       ],
       'confuse monster': [
         { use: 'Read', when: 'blessed', msg: 'Your hands glow a brilliant red.' },
@@ -1842,8 +1845,8 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Read', when: 'blessed or cursed', msg: 'Your (boots) disintegrate!' },
         { use: 'Read', when: 'blessed or cursed', msg: 'Your (shield) crumbles away!' },
         { use: 'Read', when: 'blessed, with two or more pieces worn', msg: 'This is a scroll of destroy armor!', what: 'It then asks which piece.' },
-        { use: 'Read', when: 'cursed, on a cursed piece', msg: 'Your (armor) vibrates.', what: '-1 to the piece, and you are stunned.' },
-        { use: 'Read', when: 'confused', msg: 'Your (armor) glows purple for a moment.', what: 'It loses its erodeproofing. Cursed: it gains it.' },
+        { use: 'Read', when: 'cursed, on a cursed piece', msg: 'Your (armor) vibrates.', what: 'The piece loses 1 enchantment and you are stunned.' },
+        { use: 'Read', when: 'confused', msg: 'Your (armor) glows purple for a moment.', what: 'It loses its erodeproofing. With a cursed scroll it gains it.' },
         { use: 'Read', when: 'confused, with no armor worn', msg: 'Your bones itch.' },
         { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
       ],
@@ -1860,39 +1863,39 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
       'genocide': [
         { use: 'Read', msg: 'Wiped out all (monsters).' },
         { use: 'Read', when: 'blessed', msg: 'What class of monsters do you want to genocide?' },
-        { use: 'Read', when: 'cursed', msg: 'Sent in some (monsters).', what: '4 to 6 of them appear around you.' },
+        { use: 'Read', when: 'cursed', msg: 'Sent in some (monsters).', what: '4 to 6 of them are created around you.' },
       ],
       'charging': [
-        { use: 'Read', when: 'confused', msg: 'You feel charged up!', what: 'Refills your spell power.' },
-        { use: 'Read', when: 'cursed and confused', msg: 'You feel discharged.', what: 'Your spell power drops to 0.' },
+        { use: 'Read', when: 'confused', msg: 'You feel charged up!', what: 'Refills your energy.' },
+        { use: 'Read', when: 'cursed and confused', msg: 'You feel discharged.', what: 'Your energy drops to 0.' },
       ],
       'amnesia': [
-        { use: 'Read', msg: 'Who was that Maud person anyway?', what: '1 in 2, in place of the first line.' },
+        { use: 'Read', msg: 'Who was that Maud person anyway?', what: 'Printed 50% of the time in place of the first message.' },
       ],
       'fire': [
         { use: 'Read', when: 'blessed', msg: 'This is a scroll of fire!', what: 'It then asks where to center the explosion.' },
-        { use: 'Read', when: 'confused', msg: 'The scroll catches fire and you burn your hands.', what: '1 damage.' },
+        { use: 'Read', when: 'confused', msg: 'The scroll catches fire and you burn your hands.', what: 'It does 1 damage.' },
         { use: 'Read', when: 'confused, with fire resistance', msg: 'Oh, look, what a pretty fire in your hands.' },
       ],
       'earth': [
         { use: 'Read', when: 'blessed', msg: 'The ceiling rumbles around you!' },
         { use: 'Read', when: 'blessed, with no room for a boulder', msg: 'But nothing else happens.' },
-        { use: 'Read', when: 'non-blessed', msg: 'You are hit by (a boulder)!' },
-        { use: 'Read', when: 'non-blessed, in a hard helmet', msg: 'Fortunately, you are wearing a hard helmet.', what: 'The boulder does 2 damage at most.' },
+        { use: 'Read', when: 'not blessed', msg: 'You are hit by (a boulder)!' },
+        { use: 'Read', when: 'not blessed, in a hard helmet', msg: 'Fortunately, you are wearing a hard helmet.', what: 'The boulder does 2 damage at most.' },
       ],
       'punishment': [
-        { use: 'Read', when: 'blessed or confused', msg: 'You feel guilty.', what: 'No ball and chain.' },
+        { use: 'Read', when: 'blessed or confused', msg: 'You feel guilty.', what: 'You get no ball and chain.' },
         { use: 'Read', when: 'while already chained', msg: 'Your iron ball gets heavier.' },
       ],
       'stinking cloud': [
         { use: 'Read', msg: 'Where do you want to center the cloud?' },
-        { use: 'Read', when: 'with the spot out of reach', msg: 'The scroll crumbles with a whiff of rotten eggs.', what: 'No cloud.' },
+        { use: 'Read', when: 'with the spot out of reach', msg: 'The scroll crumbles with a whiff of rotten eggs.', what: 'No cloud forms.' },
       ],
       'teleportation': [
         { use: 'Read', when: 'blessed, or with teleport control', msg: 'Where do you want to be teleported?' },
         { use: 'Read', when: 'cursed or confused, with teleport control', msg: 'To what level do you want to teleport?' },
         { use: 'Read', when: 'on a level that blocks teleporting', msg: 'A mysterious force prevents you from teleporting!' },
-        { use: 'Read', when: 'carrying the Amulet, or in the Wizard\'s Tower', msg: 'You feel disoriented for a moment.', what: '1 in 3. You stay where you are.' },
+        { use: 'Read', when: 'carrying the Amulet, or in the Wizard\'s Tower', msg: 'You feel disoriented for a moment.', what: 'This happens 33% of the time. You stay where you are.' },
       ],
       'gold detection': [
         { use: 'Read', when: 'with gold only in your pack', msg: 'You feel worried about your future financial situation.' },
@@ -1911,7 +1914,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Read', when: AS_A_BEGINNER, msg: STRANGE_FEELING, what: BEGINNER_LINE },
       ],
       'magic mapping': [
-        { use: 'Read', when: 'cursed', msg: 'Unfortunately, you can\'t grasp the details.', what: 'Follows the first line. The map is garbled.' },
+        { use: 'Read', when: 'cursed', msg: 'Unfortunately, you can\'t grasp the details.', what: 'Printed after the first message. The map is garbled.' },
         { use: 'Read', when: 'on a level that cannot be mapped', msg: 'Your mind is filled with crazy lines!', what: 'You are confused.' },
       ],
     },
@@ -1928,7 +1931,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Zap', when: 'with bad Luck', msg: 'Unfortunately, nothing happens.' },
       ],
       'striking': [
-        { use: 'Zap yourself', msg: 'You bash yourself!', what: '2d12 damage.' },
+        { use: 'Zap yourself', msg: 'You bash yourself!', what: 'It does 2d12 damage.' },
         { use: 'Zap a monster', msg: 'The wand hits (the monster)!' },
         { use: 'Zap a monster', msg: 'The wand misses (the monster).' },
         { use: 'Zap', when: 'at a target with magic resistance', msg: 'Boing!' },
@@ -1953,22 +1956,22 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Zap upward', msg: 'You loosen a rock from the ceiling.' },
       ],
       'magic missile': [
-        { use: 'Zap yourself', msg: 'Idiot! You\'ve shot yourself!', what: '4d6 damage.' },
+        { use: 'Zap yourself', msg: 'Idiot! You\'ve shot yourself!', what: 'It does 4d6 damage.' },
         { use: 'Zap yourself', when: 'with magic resistance', msg: 'The missiles bounce!' },
         { use: 'Zap', when: 'at a wall', msg: 'The magic missile bounces!' },
       ],
       'fire': [
-        { use: 'Zap yourself', msg: 'You\'ve set yourself afire!', what: '12d6 damage.' },
+        { use: 'Zap yourself', msg: 'You\'ve set yourself afire!', what: 'It does 12d6 damage.' },
         { use: 'Zap yourself', when: 'with fire resistance', msg: 'You feel rather warm.' },
         { use: 'Zap', when: 'at a wall', msg: 'The bolt of fire bounces!' },
       ],
       'cold': [
-        { use: 'Zap yourself', msg: 'You imitate a popsicle!', what: '12d6 damage.' },
+        { use: 'Zap yourself', msg: 'You imitate a popsicle!', what: 'It does 12d6 damage.' },
         { use: 'Zap yourself', when: 'with cold resistance', msg: 'You feel a little chill.' },
         { use: 'Zap', when: 'at a wall', msg: 'The bolt of cold bounces!' },
       ],
       'sleep': [
-        { use: 'Zap yourself', msg: 'The sleep ray hits you!', what: 'Asleep for 1 to 50 turns.' },
+        { use: 'Zap yourself', msg: 'The sleep ray hits you!', what: 'You sleep for 1 to 50 turns.' },
         { use: 'Zap yourself', when: 'with sleep resistance', msg: 'You don\'t feel sleepy!' },
         { use: 'Zap', when: 'at a wall', msg: 'The sleep ray bounces!' },
       ],
@@ -1978,7 +1981,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
         { use: 'Zap', when: 'at a wall', msg: 'The death ray bounces!' },
       ],
       'lightning': [
-        { use: 'Zap yourself', msg: 'You shock yourself!', what: '12d6 damage. The flash blinds you.' },
+        { use: 'Zap yourself', msg: 'You shock yourself!', what: 'It does 12d6 damage. The flash blinds you.' },
         { use: 'Zap yourself', when: 'with shock resistance', msg: 'You zap yourself, but seem unharmed.' },
         { use: 'Zap', when: 'at a wall', msg: 'The bolt of lightning bounces!' },
       ],
@@ -2009,7 +2012,7 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
       'amulet of change': [
         { use: 'Put on', msg: 'You are suddenly very feminine!' },
         { use: 'Put on', msg: 'You are suddenly very masculine!' },
-        { use: 'Put on', msg: 'The amulet disintegrates!', what: 'Follows either line.' },
+        { use: 'Put on', msg: 'The amulet disintegrates!', what: 'Printed after either message.' },
       ],
       'amulet of flying': [{ use: 'Put on', msg: 'You are now in flight.' }],
       'amulet of magical breathing': [{ use: 'Put on', when: 'in a poison cloud', msg: 'You are no longer bothered by the poison gas.' }],
@@ -2035,12 +2038,12 @@ export const ITEM_MESSAGES: Record<string, { src: string; byName: Record<string,
       'mummy wrapping': [{ use: 'Put on', when: 'while invisible', msg: 'You can see yourself!' }],
       'helm of opposite alignment': [
         { use: 'Put on', msg: 'Your mind oscillates briefly.', what: 'Your alignment changes.' },
-        { use: 'Put on', when: 'non-cursed', msg: 'The (helmet) glows black for a moment.', what: 'It curses itself. The dunce cap prints the same.' },
+        { use: 'Put on', when: 'not cursed', msg: 'The (helmet) glows black for a moment.', what: 'It curses itself. The dunce cap prints the same.' },
       ],
       'dunce cap': [
         { use: 'Put on', msg: 'You feel like sitting in a corner.' },
         { use: 'Put on', when: 'with Int below 6', msg: 'You feel giddy.' },
-        { use: 'Put on', when: 'non-cursed', msg: 'The (cap) glows black for a moment.', what: 'It curses itself. The helm of opposite alignment prints the same.' },
+        { use: 'Put on', when: 'not cursed', msg: 'The (cap) glows black for a moment.', what: 'It curses itself. The helm of opposite alignment prints the same.' },
       ],
     },
   },

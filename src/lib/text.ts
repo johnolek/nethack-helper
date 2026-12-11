@@ -30,9 +30,9 @@ export interface BucPart {
   buc?: "blessed" | "cursed";
 }
 
-/** The text cut at each "blessed" and "cursed". "Uncursed", "non-cursed" and "non-blessed" stay part of the plain text. */
+/** The text cut at each "blessed" and "cursed". "Uncursed", "not cursed", "not blessed" and the "non-" forms stay part of the plain text. */
 export function bucParts(text: string): BucPart[] {
-  const pieces = text.split(/\b(non-cursed|non-blessed|blessed|cursed)\b/i).filter((piece) => piece !== "");
+  const pieces = text.split(/\b(non-cursed|non-blessed|not cursed|not blessed|blessed|cursed)\b/i).filter((piece) => piece !== "");
   return pieces.map((piece) => {
     const word = piece.toLowerCase();
     return word === "blessed" || word === "cursed" ? { text: piece, buc: word } : { text: piece };

@@ -104,7 +104,7 @@ function aimVaries(item: Item): boolean {
 
 function aimBadge(item: Item): WandBadge {
   const outlined = { color: "gray", outlined: true };
-  if (aimVaries(item)) return { label: "beam or no direction", icon: "arrow-narrow-right", tip: "Each game picks one. In half of games it asks a direction.", ...outlined };
+  if (aimVaries(item)) return { label: "beam or no direction", icon: "arrow-narrow-right", tip: "Each game picks one. It asks a direction in 50% of games.", ...outlined };
   if (item.direction === "nodir") return { label: "no direction", icon: "focus-2", tip: "Works as soon as you zap it.", ...outlined };
   if (item.name === "digging") return { label: "ray", icon: "arrow-big-right-lines", tip: "Asks a direction. Digs 8 to 25 squares.", ...outlined };
   if (item.direction === "ray")
@@ -136,9 +136,10 @@ function startingCharges(item: Item): string {
 
 /** recharge() in src/read.c */
 function rechargeFact(item: Item): string {
-  if (item.name === "wishing") return "Charging: sets it to 1 charge, or adds 1 if it has any. Charged a second time, it explodes.";
-  const roll = aimVaries(item) ? "4 to 8 or 11 to 15, as it is generated" : item.direction === "nodir" ? "11 to 15" : "4 to 8";
-  return `Charging: blessed rolls ${roll}, uncursed rolls 1 up to that. A wand already holding that many gains 1 charge.`;
+  if (item.name === "wishing") return "A scroll of charging sets it to 1 charge, or adds 1 if it has any. Charged a second time, it explodes.";
+  const roll = aimVaries(item) ? "4 to 8 or 11 to 15" : item.direction === "nodir" ? "11 to 15" : "4 to 8";
+  const ownRange = aimVaries(item) ? ", whichever range it was created with" : "";
+  return `A blessed scroll of charging sets it to ${roll} charges${ownRange}. An uncursed scroll sets it to 1 up to that. A wand already holding that many gains 1 charge.`;
 }
 
 // The sides of the dice a wand does when it explodes while engraving. wand_explode() in src/read.c
@@ -157,16 +158,16 @@ const EXPLOSION_DIE: Record<string, number> = {
 
 function cursedFact(item: Item): string {
   const die = EXPLOSION_DIE[item.name] ?? 6;
-  const engraving = die === 6 ? "Engraving with it runs the same risk." : `Engraving with it runs the same risk, with d${die} in place of d6.`;
-  return `Cursed: 1 zap in 100 it explodes and is gone. You take 1d6 for each charge it had, plus 1d6. ${engraving}`;
+  const engraving = die === 6 ? "Engraving with it runs the same risk." : `Engraving with it runs the same risk, with 1d${die} in place of each 1d6.`;
+  return `A cursed wand explodes and is gone on 1% of zaps. You take 1d6 for each charge it had, plus 1d6. ${engraving}`;
 }
 
 /** What holds for every wand, with this wand's numbers */
 export function wandUseFacts(item: Item): string[] {
   return [
-    `Generated with ${startingCharges(item)}.`,
+    `Created with ${startingCharges(item)}.`,
     rechargeFact(item),
     cursedFact(item),
-    "Blessed: zaps the same as uncursed. A cursed scroll of charging does not drain it.",
+    "A blessed wand zaps the same as an uncursed one. A cursed scroll of charging does not drain a blessed wand.",
   ];
 }
