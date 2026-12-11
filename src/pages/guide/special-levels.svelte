@@ -81,6 +81,7 @@
 <li>Each turn he notices 1 time in 3.</li>
 <li>First time for that door: <span class="msg">Hey, stop picking that lock!</span></li>
 <li>Next time: he arrests you and the whole Watch turns hostile.</li>
+<li>Locking a door draws no warning.</li>
 </ul>
 <h4>Kicking a door with a watchman in view</h4>
 <ul>

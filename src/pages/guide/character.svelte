@@ -248,7 +248,7 @@
 <li>Without it the form is random.</li>
 <li>Without it there is first a system shock roll: when a roll of 0 to 19 is higher than your Constitution, <span class="msg">You shudder for a moment.</span> You lose 1 to 30 hit points and do not change.</li>
 <li>Wearing dragon scales or dragon scale mail skips the shock roll. An uncontrolled change turns you into that dragon: <span class="msg">You merge with your scaly armor.</span></li>
-<li>A form that is human, your own race or your own role gives you a new body of your own kind in place of a monster form. See below.</li>
+<li>A form that is human, your own race or your own role gives no monster form. See <a href="#/guide/character/you-feel-like-a-new-man">You feel like a new man!</a></li>
 </ul>
 <p class="src">src/polyself.c polyself() · src/polyself.c armor_to_dragon()</p>
 
@@ -265,13 +265,16 @@
 </ul>
 <p class="src">src/polyself.c polymon() · src/polyself.c break_armor() · src/polyself.c rehumanize()</p>
 
-<h3>A new body of your own kind</h3>
+<h3>You feel like a new man!</h3>
 <ul>
-<li><span class="msg">You feel like a new man!</span> (or woman, elf, dwarf and so on)</li>
+<li>The message names your own race and sex: a new woman, elf, dwarf and so on.</li>
 <li>Your experience level changes by &minus;2 to +2. Below level 1 you die.</li>
-<li>The hit points and energy you gained from levels are rolled again for the new level.</li>
-<li>Your attribute points are shuffled.</li>
+<li>A loss lowers your peak level by the same amount. Restore ability and full healing cannot bring those levels back.</li>
+<li>Intrinsics tied to the lost levels go with them, each with its own message.</li>
+<li>Strength, Dexterity, Constitution and Charisma each move &minus;2 to +2, maximum included. Intelligence and Wisdom stay.</li>
+<li>Maximum HP and Pw are rebuilt for the new level. Current HP and Pw keep their proportion.</li>
+<li>Nutrition is set to 500 to 999.</li>
 <li>1 time in 10 your sex changes.</li>
 </ul>
-<p class="src">src/polyself.c newman()</p>
+<p class="src">src/polyself.c newman() · src/attrib.c redist_attr()</p>
 </GuidePage>

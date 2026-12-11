@@ -81,18 +81,11 @@
 <h2>Polymorph traps</h2>
 <ul>
 <li>With magic resistance the trap does nothing to you.</li>
-<li>Without it the trap polymorphs you and is used up. One outcome keeps your race (<span class="msg">You feel like a new man!</span>):
-<ul>
-<li>Experience level changes by &minus;2 to +2, and your peak level drops with it, so restore ability and full healing can&rsquo;t undo a loss. A dip to level 0 kills you.</li>
-<li>Intrinsics tied to the lost levels go with them, each with its own message.</li>
-<li>Strength, Dexterity, Constitution and Charisma each move &minus;2 to +2, maximum included. Intelligence and Wisdom stay.</li>
-<li>Max HP and max Pw are rebuilt for the new level; current HP and Pw keep their proportion. Hunger is reset.</li>
-<li>1 time in 10 your sex changes.</li>
-</ul></li>
+<li>Without it the trap polymorphs you and is used up. See <a href="#/guide/character/polymorph">Polymorph</a>.</li>
 <li>A monster that steps on one and fails a resistance roll turns into a random monster. The trap stays. The new form is picked from almost every monster, ignoring depth and the Gehennom-only rule, so a level with a polymorph trap can fill up with things like demons and adult dragons.</li>
 <li>Worn iron shoes become kicking boots and worn kicking boots become iron shoes, whether or not you resist. That uses up the trap.</li>
 </ul>
-<p class="src">src/trap.c trapeffect_poly_trap() · src/mon.c select_newcham_form() · src/polyself.c newman() · src/attrib.c redist_attr()</p>
+<p class="src">src/trap.c trapeffect_poly_trap() · src/mon.c select_newcham_form()</p>
 
 <h2>Level teleporters</h2>
 <ul>

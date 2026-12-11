@@ -266,15 +266,7 @@
 </ul>
 <h4>Sacrifice (<kbd>#offer</kbd>) at an altar of your alignment</h4>
 <ul>
-<li>A corpse is worth its monster&rsquo;s difficulty + 1 if it died no more than 50 turns ago.</li>
-<li>An acid blob corpse counts at any age.</li>
-<li>The sacrifice does the first of these that applies:
-<ul>
-<li>God angry: reduces the anger.</li>
-<li>Alignment negative: raises your alignment.</li>
-<li>Prayer timeout above 0: lowers the timeout.</li>
-<li>None of those: may give you an artifact. If not, it raises Luck (<span class="msg">You glimpse a four-leaf clover at your feet.</span>).</li>
-</ul></li>
+<li><a href="#/guide/dungeon/sacrificing-at-a-co-aligned-altar">Sacrificing at a co-aligned altar</a> has what a corpse is worth and what a sacrifice does first.</li>
 <li>Luck gained from a sacrifice: value &times; 10 &divide; 48, rounded down.
 <ul>
 <li>+1 for values 5&ndash;9, +2 for 10&ndash;14, +3 for 15&ndash;19, +4 for 20&ndash;23, +5 for 24&ndash;28.</li>
@@ -283,7 +275,7 @@
 <li>Reaching Luck 10 takes a monster of difficulty 9 or more.</li>
 </ul></li>
 </ul>
-<p class="src">src/dothrow.c gem_accept() · src/pray.c sacrifice_value() · src/pray.c offer_corpse()</p>
+<p class="src">src/dothrow.c gem_accept() · src/pray.c offer_corpse()</p>
 <h3>Losing Luck</h3>
 <ul>
 <li>Praying too soon: &minus;3.</li>
@@ -305,6 +297,7 @@
 <li>The engraving must read <code>Elbereth</code> and nothing else.</li>
 <li>Upper and lower case both count.</li>
 <li>While you stand on it, a monster next to you that respects it becomes scared and flees.</li>
+<li>An Elbereth that came with the level also scares monsters while objects lie on it.</li>
 <li>A scared monster does not attack you.</li>
 <li>A scared monster with nowhere to move attacks you.</li>
 <li>A monster that is not next to you is not scared. It can shoot, zap, breathe or cast at you.</li>
@@ -355,8 +348,17 @@
 <p class="src">src/dog.c keepdogs() · src/mondata.c levl_follower()</p>
 
 <h2>Pets</h2>
+<ul>
+<li><a href="#/guide/monsters/taming-a-pet">Taming a pet</a> has what tames each monster.</li>
+</ul>
 <h3>Your pet</h3>
 <ul>
+<li>There is no limit on the number of pets.</li>
+<li>You can lead at most 2 pets on leashes.</li>
+<li>A magic whistle brings every pet on the level next to you.</li>
+<li>Kills made by pets give you no experience.</li>
+<li>A pet killing a peaceful monster costs you nothing.</li>
+<li>Pets grow as they gain levels: little dog &rarr; dog &rarr; large dog, kitten &rarr; housecat &rarr; large cat.</li>
 <li>A pet takes the stairs with you only if it is next to you when you leave. See <a href="#leaving-a-level">Leaving a level</a>.</li>
 <li>A pet steps <span class="msg">reluctantly</span> onto a square that holds a cursed object.</li>
 <li>Walking into a pet swaps places with it.</li>
@@ -384,40 +386,7 @@
 <li>Tameness drops by 1 for every 150 turns you were gone.</li>
 <li>Hungry for more than 750 of those turns: it turns hostile.</li>
 </ul>
-<p class="src">src/dog.c keepdogs() · src/dog.c abuse_dog() · src/dogmove.c dog_move() · src/dog.c mon_catchup_elapsed_time()</p>
-<h3>Taming</h3>
-<ul>
-<li>There is no limit on the number of pets.</li>
-<li>You can lead at most 2 pets on leashes.</li>
-<li>A magic whistle brings every pet on the level next to you.</li>
-<li>Each time a pet eats, its tameness rises by 1, to a maximum of 20.</li>
-<li>Kills made by pets give you no experience.</li>
-<li>A pet killing a peaceful monster costs you nothing.</li>
-<li>Pets grow as they gain levels: little dog &rarr; dog &rarr; large dog, kitten &rarr; housecat &rarr; large cat.</li>
-</ul>
-<h4>Thrown food</h4>
-<ul>
-<li>Thrown food tames dogs, cats and horses (little dog, dog, large dog, kitten, housecat, large cat, pony, horse, warhorse) if it is food they will eat.</li>
-<li>Horses eat only vegetarian food.</li>
-<li>It works on hostile ones, a former pet included.</li>
-<li>A banana thrown at a monkey or ape tames it.</li>
-<li>At night under a full moon, a dog refuses 5 times in 6.</li>
-</ul>
-<h4>Scroll of taming, spell of charm monster, magic harp</h4>
-<ul>
-<li>Each tames monsters next to you that fail a resistance check.</li>
-<li>A scroll of taming read while confused reaches monsters up to 5 squares away.</li>
-</ul>
-<h4>Never tamed</h4>
-<ul>
-<li>Humans, shopkeepers, guards, priests and minions.</li>
-<li>Demons, unless you are polymorphed into one.</li>
-<li>Your quest leader.</li>
-<li>Monsters that seek the Amulet or artifacts, such as the Wizard of Yendor and quest nemeses.</li>
-<li>Taming magic calms an angry shopkeeper.</li>
-<li>The <a href="#/monster/wizard-of-yendor">Wizard</a>, Medusa and quest nemeses do not become peaceful either.</li>
-</ul>
-<p class="src">src/dog.c tamedog() · include/mondata.h befriend_with_obj · src/read.c seffect_taming() · src/mondata.c grownups</p>
+<p class="src">src/dog.c keepdogs() · src/dog.c abuse_dog() · src/dogmove.c dog_move() · src/dog.c mon_catchup_elapsed_time() · src/mondata.c grownups</p>
 <h3>Using pets</h3>
 <h4>Shop theft</h4>
 <ul>
@@ -678,7 +647,7 @@
 <h2>When you die</h2>
 <ul>
 <li>Answering yes to <span class="msg">Do you want your possessions identified?</span> shows what every unknown item you carried was.</li>
-<li>Restoring a saved game deletes the save file.</li>
+<li>Death is permanent. See <a href="#/guide/basics/what-nethack-is">What NetHack is</a>.</li>
 </ul>
-<p class="src">src/end.c disclose() · src/restore.c dorecover()</p>
+<p class="src">src/end.c disclose()</p>
 </GuidePage>

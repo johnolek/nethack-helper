@@ -14,14 +14,8 @@
 <li>Worn cursed armor, rings, amulets and blindfolds <strong>cannot be taken off</strong>.</li>
 <li>A wielded cursed weapon is welded to your hand.</li>
 <li><strong>Pet:</strong> stepping onto a square with a cursed item gives a message such as <span class="msg">The kitten steps reluctantly onto a dagger.</span></li>
+<li>An item dropped on an altar shows its curse state. See <a href="#/guide/dungeon/any-altar-any-alignment">Any altar, any alignment</a>.</li>
 <li>The <kbd>D</kbd> (drop several) menu and the take-out menu of a container have <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> entries: items known blessed, uncursed or cursed, and items of unknown status.</li>
-</ul>
-<h3>Dropping items on an altar</h3>
-<ul>
-<li>Drop items on any altar while you can see.</li>
-<li>Black flash: cursed.</li>
-<li>Amber flash: blessed.</li>
-<li>No flash: uncursed.</li>
 </ul>
 <h3>Removing a curse</h3>
 <ul>
@@ -36,7 +30,7 @@
 <li>Major trouble: cursed levitation, a cursed blindfold, a welded weapon that leaves you no free hand.</li>
 <li>Minor trouble: other cursed worn items.</li>
 </ul>
-<p class="src">src/do_wear.c cursed() · src/do.c doaltarobj() · src/dogmove.c reluctantly · src/pray.c in_trouble() · src/read.c seffect_remove_curse() · src/potion.c H2Opotion_dip()</p>
+<p class="src">src/do_wear.c cursed() · src/dogmove.c reluctantly · src/pray.c in_trouble() · src/read.c seffect_remove_curse() · src/potion.c H2Opotion_dip()</p>
 
 <h2>Finding out what something is</h2>
 <div class="table-wrap">
@@ -203,14 +197,9 @@
 <li>A key or lock pick applied while standing on a box or chest locks or unlocks it.</li>
 <li>A credit card only unlocks.</li>
 <li>Empty large box: weighs 350. Empty chest: 600.</li>
+<li>Picking a door&rsquo;s lock in Minetown: see <a href="#/guide/special-levels/the-watch">The Watch</a>.</li>
 </ul>
-<h3>Picking locks in Minetown</h3>
-<ul>
-<li>A watchman who sees you picking the lock of a locked door yells a warning.</li>
-<li>Doing it again at the same door angers the Watch.</li>
-<li>Locking a door draws no warning.</li>
-</ul>
-<p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/monmove.c watch_on_duty() · src/lock.c pick_lock()</p>
+<p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/lock.c pick_lock()</p>
 
 <h2>Drinking unknown potions</h2>
 <ul>

@@ -61,6 +61,11 @@
 <p class="src">include/monst.h monmax_difficulty · src/exper.c newuexp()</p>
 
 <h2>Rules that cover most monsters</h2>
+<ul>
+<li><a href="#/guide/survival/elbereth">Elbereth</a> lists the monsters it does not scare.</li>
+<li><a href="#/guide/survival/tainted-corpses">Tainted corpses</a> has how fast a corpse rots.</li>
+<li>Each monster's page says what eating it does.</li>
+</ul>
 
 <h3>Slow monsters</h3>
 <ul>
@@ -145,16 +150,6 @@
 </ul>
 <p class="src">src/monmove.c disturb() · src/sounds.c growl() · src/mon.c wakeup() · src/mon.c wake_nearby()</p>
 
-<h3>Elbereth</h3>
-<ul>
-<li>An Elbereth you engrave scares monsters only while you stand on it.</li>
-<li>One that came with the level also scares them while objects lie on it.</li>
-<li>Never scared: <span class="g c-white">@</span> (humans and elves), minotaurs, shopkeepers, guards, unique monsters, the Riders, Angels, lawful minions.</li>
-<li>Blind and peaceful monsters ignore it.</li>
-<li>No effect in Gehennom or on the Planes.</li>
-</ul>
-<p class="src">src/monmove.c onscary()</p>
-
 <h3>Peaceful monsters</h3>
 <ul>
 <li>Attacking a peaceful monster asks <span class="msg">Really attack?</span> first while the <code>confirm</code> option is on. It is on by default.</li>
@@ -163,16 +158,6 @@
 <li>Killing a peaceful human is usually murder.</li>
 </ul>
 <p class="src">src/uhitm.c attack_checks() · src/mon.c xkilled()</p>
-
-<h3>Corpses</h3>
-<ul>
-<li>An uncursed corpse can be tainted from 60 turns old and always is from 174 turns.</li>
-<li>A blessed one lasts longer. A cursed one lasts less.</li>
-<li>Eating a tainted corpse gives food poisoning, which kills you unless it is cured.</li>
-<li>Lichen, lizard and acid blob corpses never rot.</li>
-<li>Each monster's page says what eating it does.</li>
-</ul>
-<p class="src">src/eat.c eatcorpse() · src/eat.c define nonrotting_corpse</p>
 
 <h2>Mid-game threats</h2>
 <div class="table-wrap">
@@ -198,6 +183,7 @@
 <ul>
 <li>Food only tames 11 monsters: dogs, cats and horses, plus monkeys and apes.</li>
 <li>The food has to be thrown at it with <kbd>t</kbd>.</li>
+<li>It works on hostile ones, a former pet included.</li>
 <li>On the <a href="#/monsters">Monsters</a> page, <em>Tameable with food</em> lists them.</li>
 <li><strong>Monkeys and apes</strong>: bananas only.</li>
 </ul>
@@ -218,9 +204,20 @@
 <h3>Most other monsters</h3>
 <ul>
 <li>Most other monsters can be tamed with a scroll of taming, the charm monster spell or a magic harp.</li>
-<li>Humans, demons, shopkeepers, guards and priests only become peaceful.</li>
+<li>Each tames monsters next to you that fail a resistance check.</li>
+<li>A scroll of taming read while confused reaches monsters up to 5 squares away.</li>
 <li>Monsters with high magic resistance often resist.</li>
 <li>Each monster's page gives the chance.</li>
+</ul>
+<h4>Never tamed</h4>
+<ul>
+<li>Humans, shopkeepers, guards, priests and minions.</li>
+<li>Demons, unless you are polymorphed into one.</li>
+<li>Your quest leader.</li>
+<li>Monsters that seek the Amulet or artifacts, such as the Wizard of Yendor and quest nemeses.</li>
+<li>Taming magic makes these peaceful.</li>
+<li>Taming magic calms an angry shopkeeper.</li>
+<li>The <a href="#/monster/wizard-of-yendor">Wizard</a>, Medusa and quest nemeses do not become peaceful either.</li>
 </ul>
 <h3>Tameness</h3>
 <ul>
@@ -228,6 +225,6 @@
 <li>Pets that eat neither meat nor vegetables (most golems and undead, lights, vortices) never get hungry and never eat.</li>
 <li>Food cannot raise their tameness.</li>
 </ul>
-<p>More on pets, leashes and re-taming: <a href="#/guide/survival/taming">Taming</a> in the survival guide.</p>
-<p class="src">include/mondata.h define befriend_with_obj · src/dog.c dogfood() · src/dog.c tamedog() · src/dogmove.c dog_eat()</p>
+<p>More on pets and leashes: <a href="#/guide/survival/pets">Pets</a> in the survival guide.</p>
+<p class="src">include/mondata.h define befriend_with_obj · src/dog.c dogfood() · src/dog.c tamedog() · src/dogmove.c dog_eat() · src/read.c seffect_taming()</p>
 </GuidePage>

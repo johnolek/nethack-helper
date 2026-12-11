@@ -81,8 +81,9 @@
 <li>A monster hits you when 10 + its level + your AC is higher than a roll of a 20-sided die.</li>
 <li>When your AC is below zero, that sum uses a random number from &minus;1 down to your AC in its place.</li>
 <li>With AC below zero, each hit that lands also does less damage: 1 up to the size of your AC, and never less than 1 in total.</li>
+<li>Breath, spells, wand rays, thrown or fired missiles and traps get no damage reduction. AC only affects whether missiles and rays hit.</li>
 <li>The monster gets +4 while you are helpless and &minus;2 when it cannot see you or is trapped.</li>
 <li>A monster with several attacks rolls a larger die for each one after the first.</li>
 </ul>
-<p class="src">src/do_wear.c find_ac() · include/hack.h ARM_BONUS · include/hack.h AC_VALUE · src/mhitu.c Work out the armor class differential · src/mhitu.c mattacku()</p>
+<p class="src">src/do_wear.c find_ac() · include/hack.h ARM_BONUS · include/hack.h AC_VALUE · src/mhitu.c Work out the armor class differential · src/mhitu.c mattacku() · src/mthrowu.c thitu() · src/zap.c zhitu()</p>
 </GuidePage>

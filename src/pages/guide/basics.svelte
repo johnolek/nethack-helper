@@ -162,12 +162,7 @@
 <ul>
 <li><strong>HP</strong>: hit points.</li>
 <li><strong>Pw</strong>: spell power.</li>
-<li><strong>AC</strong>: armor class. Lower AC makes you harder to hit. Below 0 it also cuts damage:
-<ul>
-<li>Each melee hit you take loses a random 1 to |AC| damage, but always does at least 1. At AC &minus;9 that is 1&ndash;9 off every hit.</li>
-<li>Below 0, AC also counts for a random 1 to |AC| when a monster rolls to hit you, rather than its full value.</li>
-<li>Breath, spells, wand rays, thrown or fired missiles and traps get no damage reduction. AC only affects whether missiles and rays hit.</li>
-</ul></li>
+<li><strong>AC</strong>: armor class. Lower AC makes you harder to hit. See <a href="#/guide/combat/your-armor-class">Your armor class</a>.</li>
 <li><strong>Xp</strong>: experience level.</li>
 <li><strong>$</strong>: gold carried.</li>
 <li>Your alignment (Lawful, Neutral or Chaotic) is shown.
@@ -182,12 +177,13 @@
 <li>Weak: Strength is 1 lower until you eat.</li>
 <li>Fainting: you pass out now and then.</li>
 <li>Satiated: you are full.</li>
+<li><a href="#/guide/survival/hunger-in-numbers">Hunger in numbers</a> has the nutrition each one starts at.</li>
 </ul></li>
-<li><strong>Burdened</strong>, Stressed, Strained and Overtaxed cut your speed by &frac14;, &frac12;, &frac34; and &frac78;.</li>
+<li><strong>Burdened</strong>, Stressed, Strained and Overtaxed: see <a href="#/guide/items/weight-and-carrying-capacity">Weight and carrying capacity</a>.</li>
 <li>Overloaded: you cannot move.</li>
 <li>The game shows no item weights. The <a href="#/items">All items</a> table lists them.</li>
 <li>Conf, Stun, Blind, Hallu and similar words are conditions.</li>
 <li>Conditions from a potion, spell or attack wear off after a number of turns.</li>
 </ul>
-<p class="src">src/botl.c describe_level() · src/insight.c attributes_enlightenment() · src/allmain.c u_calc_moveamt() · src/hack.c carrying_too_much()</p>
+<p class="src">src/botl.c describe_level() · src/insight.c attributes_enlightenment() · src/hack.c carrying_too_much()</p>
 </GuidePage>

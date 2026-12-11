@@ -32,9 +32,7 @@
 <li><strong>The Rogue level</strong> (levels 15 to 18): drawn with the symbols of the old game Rogue.</li>
 <li><strong>Fort Ludios:</strong>
 <ul>
-<li>Reached only through a magic portal in a vault.</li>
-<li>The vault must be below level 10 and above Medusa.</li>
-<li>Each such vault gets the portal 1 time in 3 until one has it.</li>
+<li>Reached only through a magic portal in a vault. See <a href="#/guide/special-levels/fort-ludios">Fort Ludios</a>.</li>
 <li>Holds soldiers, four dragons, Croesus and a lot of gold.</li>
 </ul></li>
 <li><strong>Medusa</strong> (1 to 4 levels above the Castle, level 21 to 28): her island is across water. See <a href="#/guide/special-levels/medusa">Medusa</a>.</li>
@@ -60,7 +58,7 @@
 <li><kbd>Ctrl</kbd>+<kbd>O</kbd> (<code>#overview</code>): lists the levels you have visited and what is on them.</li>
 <li><code>#annotate</code>: adds your own note to a level.</li>
 </ul>
-<p class="src">dat/dungeon.lua · include/quest.h MIN_QUEST_LEVEL · src/mklev.c mk_knox_portal() · src/pray.c prayer_done()</p>
+<p class="src">dat/dungeon.lua · include/quest.h MIN_QUEST_LEVEL · src/pray.c prayer_done()</p>
 
 <h2>Altars</h2>
 <ul>
@@ -142,8 +140,8 @@
   </ul></li>
 <li>Otherwise your Luck rises.
   <ul>
-  <li>Sacrifice never raises it above the corpse's value.</li>
   <li><span class="msg">You glimpse a four-leaf clover at your feet.</span>: it rose.</li>
+  <li><a href="#/guide/survival/raising-luck">Raising Luck</a> has how much.</li>
   </ul></li>
 </ul>
 <p class="src">Sacrifice · src/pray.c sacrifice_value() · src/pray.c eval_offering() · src/pray.c offer_corpse()</p>
