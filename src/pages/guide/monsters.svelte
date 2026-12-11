@@ -52,12 +52,17 @@
 
 <h2>Rules that cover most monsters</h2>
 
-<h3>Monsters that never move</h3>
+<h3>Slow monsters</h3>
 <ul>
 <li>Molds: speed 0. They never move.</li>
 <li>Blue and spotted jellies: speed 0.</li>
 <li>Ochre jellies: speed 3.</li>
 <li>Floating eyes and lichens: speed 1.</li>
+</ul>
+<p class="src">include/monsters.h MON(NAM("brown mold") · include/monsters.h MON(NAM("blue jelly") · include/monsters.h MON(NAM("ochre jelly") · include/monsters.h MON(NAM("floating eye") · include/monsters.h MON(NAM("lichen")</p>
+
+<h3>Passive attacks</h3>
+<ul>
 <li>A passive attack only reaches you when you attack the monster in melee.</li>
 <li>Fire, cold, shock, stun and paralysis passives work 2 times in 3, hit or miss, as long as the monster survives your attack.</li>
 <li>An acid passive splashes you half the time you hit, even when the hit kills it.</li>
