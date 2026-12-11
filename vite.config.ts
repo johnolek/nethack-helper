@@ -1,7 +1,6 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { VitePWA } from "vite-plugin-pwa";
-import { readFile } from "node:fs/promises";
-import { transformWithOxc, type Plugin } from "vite";
+import { build, type Plugin, type Rolldown } from "vite";
 import { defineConfig } from "vitest/config";
 import { linkPageNames } from "./src/lib/page-name-links.ts";
 
@@ -43,20 +42,29 @@ function userscriptHeader(): string {
 `;
 }
 
-/** Publishes the userscript at the site's root as one plain script under its header */
+/** The userscript and what it imports as one plain script */
+async function bundledUserscript(): Promise<string> {
+  const built = await build({
+    configFile: false,
+    logLevel: "warn",
+    define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL) },
+    build: {
+      write: false,
+      minify: false,
+      lib: { entry: USERSCRIPT_SOURCE, formats: ["iife"], name: "PocketNetHack" },
+    },
+  });
+  const [{ output }] = built as Rolldown.RolldownOutput[];
+  return output[0].code;
+}
+
+/** Publishes the userscript at the site's root under its header */
 function userscript(): Plugin {
   return {
     name: "userscript",
     apply: "build",
     async generateBundle() {
-      const source = await readFile(USERSCRIPT_SOURCE, "utf8");
-      const script = await transformWithOxc(source, USERSCRIPT_SOURCE);
-      const origin = `const POCKET_NETHACK_URL = ${JSON.stringify(POCKET_NETHACK_URL)};`;
-      this.emitFile({
-        type: "asset",
-        fileName: USERSCRIPT_FILE,
-        source: `${userscriptHeader()}(() => {\n${origin}\n${script.code}})();\n`,
-      });
+      this.emitFile({ type: "asset", fileName: USERSCRIPT_FILE, source: userscriptHeader() + (await bundledUserscript()) });
     },
   };
 }

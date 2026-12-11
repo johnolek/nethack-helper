@@ -69,7 +69,8 @@ npm run build    # the published site, in dist/
       lib/                  logic with no markup: price maths, monster facts, search,
                             the router, saved state. Specs sit beside it as *.test.ts
       api/                  modules published without a hash for other sites to import
-      userscript/           the nethack.app userscript, published as pocket-nethack.user.js
+      userscript/           the nethack.app userscript, one file per feature, published as one
+                            script, pocket-nethack.user.js
       pages/                hand-written pages, one Svelte file each. A file's path is its
                             address: pages/guide/basics.svelte is #/guide/basics
       role-notes/           hand-written notes for each role, shown on the role's page
