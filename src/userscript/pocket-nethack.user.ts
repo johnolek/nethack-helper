@@ -2,6 +2,7 @@
 import { startCorpseNotes } from "./corpse-notes";
 import { startDiscoveriesButton } from "./discoveries-button";
 import { startInventoryOdds } from "./inventory-odds";
+import { startItemMessageNotes } from "./item-message-notes";
 import { startMonsterNames } from "./monster-names";
 import { startSearchShortcut } from "./search-shortcut";
 
@@ -10,3 +11,4 @@ startDiscoveriesButton();
 void startInventoryOdds();
 void startMonsterNames();
 void startCorpseNotes();
+void startItemMessageNotes();
