@@ -12,9 +12,9 @@
 
 <h2>What a conduct is</h2>
 <ul>
-<li>A conduct is a restriction you choose to play under. The game counts what you do. It does not stop you.</li>
+<li>A conduct is a restriction you choose to play under. The game lets you break a conduct and records that you did.</li>
 <li><code>#conduct</code> lists the ones you have kept so far. The same list is shown when the game ends.</li>
-<li>Each conduct is separate. Breaking one leaves the others as they were.</li>
+<li>Breaking one conduct does not break another.</li>
 </ul>
 <p class="src">Conduct · src/insight.c show_conduct()</p>
 
@@ -29,7 +29,7 @@
 <tr><td>Atheist</td><td><span class="msg">You have been an atheist.</span></td><td>Praying, sacrificing, <code>#turn</code>, chatting with a priest, or dropping an item on an altar to see whether it is cursed.</td></tr>
 <tr><td>Weaponless</td><td><span class="msg">You have never hit with a wielded weapon.</span></td><td>Hitting with a wielded weapon or weapon-tool, or with an applied polearm. Throwing and firing do not count.</td></tr>
 <tr><td>Pacifist</td><td><span class="msg">You have been a pacifist.</span></td><td>Killing a monster yourself. Kills by a pet do not count.</td></tr>
-<tr><td>Illiterate</td><td><span class="msg">You have been illiterate.</span></td><td>Reading a scroll, spellbook, shirt, fortune cookie, candy wrapper, coin or dunce cap; engraving anything but a single <code>x</code>; writing with a magic marker; naming an item into an artifact. Blank scrolls and blank spellbooks do not count.</td></tr>
+<tr><td>Illiterate</td><td><span class="msg">You have been illiterate.</span></td><td>Reading a scroll, spellbook, shirt, fortune cookie, candy wrapper, coin or dunce cap. Engraving anything but a single <code>x</code>. Writing with a magic marker. Naming an item into an artifact. Blank scrolls and blank spellbooks do not count.</td></tr>
 <tr><td>Petless</td><td><span class="msg">You have never had a pet.</span></td><td>Having any pet, including the one you start with and a guardian angel. The <code>pettype:none</code> option starts you without one.</td></tr>
 <tr><td>Genocideless</td><td><span class="msg">You have never genocided any monsters.</span></td><td>Wiping out a kind of monster.</td></tr>
 <tr><td>Polypileless</td><td><span class="msg">You have never polymorphed an object.</span></td><td>Polymorphing an item with a wand, spell or potion.</td></tr>
@@ -60,7 +60,7 @@
 <h2>Staying fed without eating</h2>
 <ul>
 <li>A successful prayer while Weak or worse sets nutrition back to 900. Prayer breaks atheist conduct.</li>
-<li>Potions add nutrition without counting as food: fruit juice 20, or 30 if blessed and 10 if cursed; booze the same; uncursed water 1 to 10. A diluted fruit juice gives half.</li>
+<li>Drinking a potion adds nutrition and does not count as food. Fruit juice gives 20, or 30 when blessed and 10 when cursed. Booze gives the same amounts. Uncursed water gives 1 to 10. Diluted fruit juice gives half.</li>
 <li>Slow digestion stops the 1 nutrition you otherwise use each turn. Rings, amulets and some intrinsics still use their own.</li>
 </ul>
 <p class="src">src/pray.c fix_worst_trouble() · src/eat.c init_uhunger() · src/potion.c otmp->otyp == POT_FRUIT_JUICE · src/potion.c peffect_booze() · src/potion.c peffect_water() · src/eat.c gethungry()</p>
