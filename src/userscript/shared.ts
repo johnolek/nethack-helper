@@ -15,12 +15,29 @@ export function apiAddress(name: string): string {
   return `${SITE_URL}/api/${name}.js?v=${BUILD_VERSION}`;
 }
 
+export type NamesApi = typeof import("../api/names");
+
+export function namesApi(): Promise<NamesApi> {
+  return import(apiAddress("names"));
+}
+
 // Every element this script adds to the page carries this class
 export const ADDED = "pocket-nethack";
 
 // An element that appears in answer to something fades in with this animation
 export const FADE = `${ADDED}-fade`;
 export const FADE_KEYFRAMES = `@keyframes ${FADE} { from { opacity: 0; } }`;
+
+/** The text nodes the game put under the element, in order */
+export function gameTexts(root: Element): Text[] {
+  const texts: Text[] = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode as Text;
+    if (!text.parentElement?.closest(`.${ADDED}`)) texts.push(text);
+  }
+  return texts;
+}
 
 export function addStyles(styles: string): void {
   const style = document.createElement("style");

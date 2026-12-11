@@ -1,8 +1,7 @@
 // Underlines the monster names in the message feed. A click on one opens that monster's page over the game.
 import { openPage } from "./page-modal";
-import { ADDED, addStyles, apiAddress, watchPage } from "./shared";
+import { ADDED, addStyles, gameTexts, namesApi, watchPage, type NamesApi } from "./shared";
 
-type NamesApi = typeof import("../api/names");
 
 const HIGHLIGHT = `${ADDED}-monster`;
 const OVER_NAME = `${ADDED}-over-name`;
@@ -24,11 +23,7 @@ let nameRanges: NameRange[] = [];
 
 function messageTexts(): Text[] {
   const feed = document.querySelector(".messages");
-  if (!feed) return [];
-  const texts: Text[] = [];
-  const walker = document.createTreeWalker(feed, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) texts.push(walker.currentNode as Text);
-  return texts;
+  return feed ? gameTexts(feed) : [];
 }
 
 function nameRangesIn(text: Text, api: NamesApi): NameRange[] {
@@ -76,7 +71,7 @@ export async function startMonsterNames(): Promise<void> {
   if (!("highlights" in CSS)) return;
   let api: NamesApi;
   try {
-    api = await import(apiAddress("names"));
+    api = await namesApi();
   } catch (error) {
     console.error(error);
     return;

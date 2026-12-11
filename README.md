@@ -35,6 +35,10 @@ The `;` command and "Look here" in the map's right-click menu write what they fi
 the feed, where a monster's name is underlined as in any other message. In "d        a dog
 or other canine (fox)" only "fox" is underlined.
 
+A message that names a corpse gets a muted line under it saying what eating that corpse
+does, in the words of the monster's page here: under "You see here a lichen corpse." it
+says "Never rots."
+
 Cmd+K on a Mac, or Ctrl+K elsewhere, opens this site's search in the same frame with the
 cursor in the search field. Picking a result shows its page there, and the shortcut opens
 the search again from any page. The frame's "Open in a new tab" link follows the page it
