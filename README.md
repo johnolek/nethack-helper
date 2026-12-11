@@ -17,6 +17,7 @@ the back button work.
     #/identify/discoveries      paste the discoveries list to see what each unknown item can be
     #/guide/survival/eating     a guide page, scrolled to a section
     #/options                   every option, and the config file lines for the ones you set
+    #/tools                     every calculator on the site, and the dungeon map
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes
 
 ## Development
