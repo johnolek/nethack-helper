@@ -102,6 +102,13 @@ export function configLines(row: OptionRow, setting: OptionSetting | undefined):
   return text === null ? [] : [`OPTIONS=${text}`];
 }
 
+/** Whether two settings of one option write the same config lines */
+export function writeSameLines(row: OptionRow, first: OptionSetting | undefined, second: OptionSetting | undefined): boolean {
+  const firstLines = configLines(row, first);
+  const secondLines = configLines(row, second);
+  return firstLines.join("\n") === secondLines.join("\n");
+}
+
 /** windowtype decides which other options exist, so its line has to come first */
 function windowTypeFirst(rows: OptionRow[]): OptionRow[] {
   const windowType = rows.filter((row) => row.option.name === "windowtype");

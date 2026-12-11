@@ -1,8 +1,8 @@
 <script lang="ts">
   // One tier of the options list. Each row explains an option and sets it for the config lines.
   import type { LinesControl, OptionTier, OptionValue, SetControl } from "../data/option-notes";
-  import { optionSettings, setOption, unsetOption } from "../lib/option-settings.svelte";
-  import { chosenValues, configLines, OPTION_ROWS, typedLines, type OptionRow, type TypedLine } from "../lib/options";
+  import { importedSettings, optionSettings, restoreImported, setOption, unsetOption } from "../lib/option-settings.svelte";
+  import { chosenValues, configLines, OPTION_ROWS, typedLines, writeSameLines, type OptionRow, type TypedLine } from "../lib/options";
 
   interface Props {
     tier: OptionTier;
@@ -153,8 +153,16 @@
             {/each}
           </div>
         {/if}
-        {#if optionSettings[name] !== undefined}
+        {#if importedSettings[name] === undefined}
+          {#if optionSettings[name] !== undefined}
+            <button type="button" class="reset" data-tip="Back to what the game starts with" onclick={() => unsetOption(name)}>reset</button>
+          {/if}
+        {:else if writeSameLines(row, optionSettings[name], importedSettings[name])}
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <small class="imported" tabindex="0" data-tip={configLines(row, importedSettings[name]).join("\n")}>imported</small>
           <button type="button" class="reset" data-tip="Back to what the game starts with" onclick={() => unsetOption(name)}>reset</button>
+        {:else}
+          <button type="button" class="reset" data-tip="Revert to the value from your imported config" onclick={() => restoreImported(name)}>revert</button>
         {/if}
       </div>
     </div>
@@ -188,6 +196,7 @@
   .typed-line input { flex: 1 1 8rem; min-width: 0; }
   .reset { background: none; border: 0; padding: 0; color: var(--mute); font-size: 0.78rem; text-decoration: underline; cursor: pointer; }
   .reset:hover { color: var(--hi); }
+  .imported { color: var(--c-cyan); font-size: 0.78rem; }
   @media (max-width: 44rem) {
     .option { grid-template-columns: minmax(0, 1fr); }
   }

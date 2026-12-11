@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OPTION_NOTES, OPTION_TIERS } from "../data/option-notes";
-import { GAME_OPTIONS, OPTION_ROWS, optionLines, TIER_ORDER } from "./options";
+import { GAME_OPTIONS, OPTION_ROWS, optionLines, TIER_ORDER, writeSameLines } from "./options";
 
 const listedNames = TIER_ORDER.flatMap((tier) => OPTION_TIERS[tier]);
 const rows = TIER_ORDER.flatMap((tier) => OPTION_ROWS[tier]);
@@ -28,6 +28,19 @@ describe("the options list", () => {
   it("keeps the options an OPTIONS line cannot set in the last tier", () => {
     const withoutControl = rows.filter((row) => row.control.kind === "none").map((row) => row.option.name);
     expect(withoutControl.sort()).toEqual([...OPTION_TIERS.elsewhere].sort());
+  });
+});
+
+describe("writeSameLines", () => {
+  const autounlock = rows.find((row) => row.option.name === "autounlock")!;
+
+  it("takes a set in another order as the same setting", () => {
+    expect(writeSameLines(autounlock, ["untrap", "kick"], ["kick", "untrap"])).toBe(true);
+  });
+
+  it("tells a changed setting and a removed one from the first", () => {
+    expect(writeSameLines(autounlock, ["untrap", "kick"], ["untrap"])).toBe(false);
+    expect(writeSameLines(autounlock, ["untrap", "kick"], undefined)).toBe(false);
   });
 });
 
