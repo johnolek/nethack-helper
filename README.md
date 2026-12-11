@@ -38,11 +38,13 @@ site. That module exports two functions:
   more. `worn` holds the inventory line of each worn item.
 - `discoveryOdds(listText, { charisma, sucker })` takes the list as text, one line per
   row. It returns one entry for each unidentified line that has a price:
-  `{ index, text, types, leftOut }`. `index` is the line's place in the list counted
+  `{ index, text, types, sell, leftOut }`. `index` is the line's place in the list counted
   from 0. Each of `types` is `{ name, share, lean, path }`: `share` runs from 0 to 1,
   `lean` is `good`, `neutral` or `bad`, and `path` is the type's address here from `#/`
-  on. `leftOut` names the prices that fit no type and were set aside. A `charisma` of
-  `null` works the Charisma out from the identified lines.
+  on. `sell` is the line's quoted sell prices as `{ min, max }`, or `null`. `leftOut`
+  names the prices that fit no type and were set aside: `lowSell` kept only `sell.max`,
+  `noSell` kept the buy price, `nothing` kept no price. A `charisma` of `null` works the
+  Charisma out from the identified lines.
 
 `POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
 of the site served from that address.

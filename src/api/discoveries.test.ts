@@ -12,6 +12,7 @@ test("a line's types come most likely first with their share of the odds", () =>
       { name: "enchant weapon", share: 80 / 143, lean: "good", path: "#/items/scroll/enchant-weapon" },
       { name: "enchant armor", share: 63 / 143, lean: "good", path: "#/items/scroll/enchant-armor" },
     ],
+    sell: null,
     leftOut: null,
   });
 });
@@ -29,9 +30,17 @@ test("the hero's Charisma and sucker pricing set which types a price fits", () =
   expect(asSucker[0].types.map((type) => type.name)).toEqual(["identify"]);
 });
 
-test("a price that was left out is reported", () => {
+test("a price that was left out is reported beside the line's sell prices", () => {
   const [scroll] = discoveryOdds("  scroll (ZELGO MER) {buy 20 sell 3}", { charisma: null, sucker: false });
   expect(scroll.leftOut).toBe("noSell");
+  expect(scroll.sell).toEqual({ min: 3, max: 3 });
+});
+
+test("a line whose lowest sell price fits no type keeps its highest", () => {
+  // identify costs 20 and sells for 10
+  const [scroll] = discoveryOdds("  scroll (ZELGO MER) {buy 20 sell 3-10}", { charisma: null, sucker: false });
+  expect(scroll.leftOut).toBe("lowSell");
+  expect(scroll.sell).toEqual({ min: 3, max: 10 });
 });
 
 test("identified lines and lines with no price are left out", () => {

@@ -1,9 +1,9 @@
 // Published at api/discoveries.js for pages on other sites to import
-import { leanOf, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut } from "../lib/discoveries";
+import { leanOf, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut, type PriceRange } from "../lib/discoveries";
 import { itemHref, type Item } from "../lib/objects";
 
 export { chargedAsSucker, type Shopper } from "../lib/sucker";
-export type { Lean, LeftOut };
+export type { Lean, LeftOut, PriceRange };
 
 export interface Hero {
   /** Null works the Charisma out from the identified lines that have a buy price */
@@ -27,6 +27,8 @@ export interface LineOdds {
   text: string;
   /** Most likely first */
   types: PossibleType[];
+  /** The sell prices quoted on the line */
+  sell: PriceRange | null;
   leftOut: LeftOut | null;
 }
 
@@ -46,6 +48,7 @@ function lineOdds(candidates: Candidates): LineOdds {
     index: candidates.line.index,
     text: candidates.line.text,
     types: mostLikelyFirst.map((item) => possibleType(item, total)),
+    sell: candidates.line.sell,
     leftOut: candidates.leftOut,
   };
 }

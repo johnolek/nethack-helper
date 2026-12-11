@@ -1,21 +1,18 @@
 // The discoveries list (the \ command) gets a button that writes under each unidentified line
 // with a price what it can still be.
-import type { Hero, LeftOut, LineOdds, PossibleType, Shopper } from "../api/discoveries";
+import type { Hero, LineOdds, PossibleType, Shopper } from "../api/discoveries";
 import { ADDED, addStyles, SITE_URL, watchPage } from "./shared";
 
 type DiscoveriesApi = typeof import("../api/discoveries");
 
 const COPY = {
   button: "Analyze items",
-  working: "Reading…",
-  failed: "Pocket NetHack did not answer",
+  working: "Analyzing...",
+  failed: "Couldn't reach Pocket NetHack",
   nothingPriced: "No unidentified line here has a price",
   underOnePercent: "<1%",
-  leftOut: {
-    lowSell: "lowest sell price left out",
-    noSell: "sell price left out",
-    nothing: "prices left out",
-  } satisfies Record<LeftOut, string>,
+  ignoredSell: "ignored sell price",
+  onlyUsedSell: (price: number) => `only used sell price of ${price}`,
 };
 
 // Every element added to the dialog carries this class
@@ -112,10 +109,17 @@ function typeRow(type: PossibleType, odds: LineOdds): HTMLAnchorElement {
   return row;
 }
 
-function leftOutRow(leftOut: LeftOut): HTMLElement {
+/** A line with every price left out says nothing */
+function leftOutText(odds: LineOdds): string | null {
+  if (odds.leftOut === "noSell") return COPY.ignoredSell;
+  if (odds.leftOut === "lowSell" && odds.sell) return COPY.onlyUsedSell(odds.sell.max);
+  return null;
+}
+
+function leftOutRow(text: string): HTMLElement {
   const row = document.createElement("span");
   row.className = `${IN_DIALOG} ${ADDED}-row left-out`;
-  row.textContent = COPY.leftOut[leftOut];
+  row.textContent = text;
   return row;
 }
 
@@ -123,7 +127,8 @@ function writeOdds(lines: HTMLElement[], allOdds: LineOdds[]): void {
   for (const odds of allOdds) {
     const line = lines[odds.index];
     for (const type of odds.types) line.append(typeRow(type, odds));
-    if (odds.leftOut) line.append(leftOutRow(odds.leftOut));
+    const leftOut = leftOutText(odds);
+    if (leftOut) line.append(leftOutRow(leftOut));
   }
 }
 
