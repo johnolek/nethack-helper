@@ -13,7 +13,7 @@ const COPY = {
 // The panel shrinks the frame to fit under its bar
 const STYLES = `
 iframe.${MODAL}-pane {
-  width: min(900px, 94vw); max-width: 100%; height: 86vh; min-height: 0;
+  width: min(1200px, 94vw); max-width: 100%; height: 86vh; min-height: 0;
   border: 1px solid var(--border, #3a3a3a); border-radius: 6px; background: #000;
 }
 .${MODAL}-page-bar { display: flex; align-items: center; gap: 16px; }

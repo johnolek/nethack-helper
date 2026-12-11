@@ -28,7 +28,7 @@ const STYLES = `
   font-family: var(--mono, monospace); color: var(--muted, #9a9a9a);
 }
 .${BUTTON}:hover { border-color: var(--border-hover, #555); color: inherit; }
-.${ODDS} { display: flex; flex-direction: column; gap: 10px; min-width: 320px; min-height: 0; overflow: auto; }
+.${ODDS} { display: flex; flex-direction: column; gap: 10px; min-width: 320px; max-width: 900px; min-height: 0; overflow: auto; }
 .${ODDS}-heading { font-weight: 600; }
 .${ODDS} table { border-collapse: collapse; font: calc(12px * var(--text-scale, 1))/1.35 var(--mono, monospace); }
 .${ODDS} th { text-align: left; font-weight: 700; }

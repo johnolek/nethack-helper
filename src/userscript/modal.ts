@@ -15,7 +15,7 @@ const STYLES = `
 }
 .${MODAL}[hidden], .${MODAL} [hidden] { display: none; }
 .${MODAL}-panel {
-  display: flex; flex-direction: column; gap: 10px; max-width: min(900px, 94vw); max-height: 86vh; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px; max-width: 94vw; max-height: 86vh; padding: 14px;
   background: var(--panel, #262626); border: 1px solid var(--border, #3a3a3a); border-radius: 10px;
   box-shadow: rgba(0, 0, 0, 0.5) 0 12px 40px;
 }

@@ -5,6 +5,7 @@
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
   import { cardBadges, elberethText, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
@@ -21,6 +22,9 @@
   const LONGEST_NAME = 20;
   const LONGEST_SMALL_NAME = 13;
   const FREQUENCY_STEPS = [1, 2, 3, 4, 5];
+  // Whole multiples of the sheet's 64px tiles keep the pixels square
+  const ART_SIZE = 192;
+  const FRAMED_ART_SIZE = 128;
 
   const name = $derived(displayName(monster));
   const effects = $derived(cardEffects(monster));
@@ -107,7 +111,7 @@
         {@render effectIcons()}
       </div>
     </header>
-    <div class="mc-art"><Tile tile={monster.tile} size={192} label={capitalize(monster.name)} /></div>
+    <div class="mc-art"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
     <div class="mc-type">
       <span>{capitalize(monster.kind)}</span>
       <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.symbol}">{symbolText(monster.symbol)}</button>
@@ -153,6 +157,7 @@
     border: 1.5px solid var(--hi); border-radius: 50%; font: 700 0.92rem var(--mono); color: var(--hi);
   }
   .mc-art { display: grid; place-items: center; height: 13.5rem; background: #000; border-bottom: 1px solid var(--rule); }
+  :global(:root.embedded) article > .mc-art { height: 9.5rem; }
   .mc-type { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.3rem 0.55rem 0.3rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; }
   .mc-type > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-sym { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #000; border: 1px solid var(--rule-hi); font-weight: 700; font-size: 1.05rem; }

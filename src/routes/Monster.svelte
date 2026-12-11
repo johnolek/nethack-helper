@@ -44,87 +44,89 @@
   <PageTitle title={capitalize(monster.name)} />
   <p class="crumbs"><a href="#/monsters">Monsters</a> / <span class="g {colorClass(monster.color)}">{symbolText(monster.symbol)}</span>{" "}{capitalize(monster.kind)}</p>
   <h1>{displayName(monster)}</h1>
-  <div class="mdetail">
-    <div class="mdetail-card">
-      <MonsterCard {monster} />
-      {#if monster.male && monster.female}
-        <p class="alt"><Tile tile={monster.tile + 1} size={48} /><span>{capitalize(monster.female)}</span></p>
-      {/if}
-    </div>
-    <div class="mdetail-body">
-      <h2>Elbereth and resistances</h2>
-      <dl class="facts">
-        <dt>Elbereth</dt>
-        <dd>{elberethText(monster)}</dd>
-        <dt>Resists</dt>
-        <dd>{resistances ? capitalize(resistances) : "Nothing"}</dd>
-      </dl>
-      <Sources refs="Elbereth · src/monmove.c onscary()" />
-
-      {#if monster.attacks.some(dependsOnAc)}
-        <h2>Damage at your AC</h2>
-        <MonsterHits {monster} />
-      {/if}
-
-      {#if note?.does.length}
-        <h2>Notes</h2>
-        <FactList facts={note.does} />
-      {/if}
-
-      <h2>Eating it</h2>
-      <p>{corpse}</p>
-      {#if corpseNotes.length}<FactList facts={corpseNotes} />{/if}
-      {#if leavesCorpse(monster)}
+  <div class="mdetail-room wide">
+    <div class="mdetail">
+      <div class="mdetail-card">
+        <MonsterCard {monster} />
+        {#if monster.male && monster.female}
+          <p class="alt"><Tile tile={monster.tile + 1} size={48} /><span>{capitalize(monster.female)}</span></p>
+        {/if}
+      </div>
+      <div class="mdetail-body">
+        <h2>Elbereth and resistances</h2>
         <dl class="facts">
-          <dt>Nutrition</dt>
-          <dd>{monster.nutrition}</dd>
-          <dt>Turns to eat</dt>
-          <dd>{corpseEatingTurns(monster)}</dd>
+          <dt>Elbereth</dt>
+          <dd>{elberethText(monster)}</dd>
+          <dt>Resists</dt>
+          <dd>{resistances ? capitalize(resistances) : "Nothing"}</dd>
         </dl>
-      {/if}
-      <Sources refs="Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit() · src/eat.c eatcorpse()" />
+        <Sources refs="Elbereth · src/monmove.c onscary()" />
 
-      <h2>Taming</h2>
-      <dl class="facts">
-        <dt>With food</dt>
-        <dd>{#if foodFacts}<FactList facts={foodFacts} />{:else}No.{/if}</dd>
-        <dt>With magic</dt>
-        <dd><FactList facts={magicTamingFacts(monster)} /></dd>
-        {#if isTameable(monster)}
-          <dt>As a pet</dt>
-          <dd><FactList facts={petDietFacts(monster)} /></dd>
+        {#if monster.attacks.some(dependsOnAc)}
+          <h2>Damage at your AC</h2>
+          <MonsterHits {monster} />
         {/if}
-      </dl>
-      <Sources refs="Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()" />
 
-      <h2>Alignment, traits and where it is created</h2>
-      <dl class="facts">
-        <dt>Alignment</dt>
-        <dd>{alignmentText(monster.alignment)}</dd>
-        {#if traits}
-          <dt>Traits</dt>
-          <dd>{traits}</dd>
+        {#if note?.does.length}
+          <h2>Notes</h2>
+          <FactList facts={note.does} />
         {/if}
-        <dt>Created</dt>
-        <dd>{appearsText(monster)}</dd>
-        <dt>Body</dt>
-        <dd>{capitalize(monster.size)}, weight {monster.weight}</dd>
-        {#if monster.female && monster.female !== monster.name}
-          <dt>Female</dt>
-          <dd>{capitalize(monster.female)}</dd>
-        {/if}
-      </dl>
-      <Sources refs="src/makemon.c m_initgrp()" />
-      <Sources links={monsterLinks(monster.id, note?.src)} />
 
-      {#if encyclopedia.length}
-        <h2>Encyclopedia entry</h2>
-        <div class="entry">
-          {#each encyclopedia as paragraph}
-            <p class={{ cite: paragraph.startsWith("— ") }}>{paragraph}</p>
-          {/each}
-        </div>
-      {/if}
+        <h2>Eating it</h2>
+        <p>{corpse}</p>
+        {#if corpseNotes.length}<FactList facts={corpseNotes} />{/if}
+        {#if leavesCorpse(monster)}
+          <dl class="facts">
+            <dt>Nutrition</dt>
+            <dd>{monster.nutrition}</dd>
+            <dt>Turns to eat</dt>
+            <dd>{corpseEatingTurns(monster)}</dd>
+          </dl>
+        {/if}
+        <Sources refs="Corpse · src/eat.c cprefx() · src/eat.c cpostfx() · src/eat.c should_givit() · src/eat.c eatcorpse()" />
+
+        <h2>Taming</h2>
+        <dl class="facts">
+          <dt>With food</dt>
+          <dd>{#if foodFacts}<FactList facts={foodFacts} />{:else}No.{/if}</dd>
+          <dt>With magic</dt>
+          <dd><FactList facts={magicTamingFacts(monster)} /></dd>
+          {#if isTameable(monster)}
+            <dt>As a pet</dt>
+            <dd><FactList facts={petDietFacts(monster)} /></dd>
+          {/if}
+        </dl>
+        <Sources refs="Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()" />
+
+        <h2>Alignment, traits and where it is created</h2>
+        <dl class="facts">
+          <dt>Alignment</dt>
+          <dd>{alignmentText(monster.alignment)}</dd>
+          {#if traits}
+            <dt>Traits</dt>
+            <dd>{traits}</dd>
+          {/if}
+          <dt>Created</dt>
+          <dd>{appearsText(monster)}</dd>
+          <dt>Body</dt>
+          <dd>{capitalize(monster.size)}, weight {monster.weight}</dd>
+          {#if monster.female && monster.female !== monster.name}
+            <dt>Female</dt>
+            <dd>{capitalize(monster.female)}</dd>
+          {/if}
+        </dl>
+        <Sources refs="src/makemon.c m_initgrp()" />
+        <Sources links={monsterLinks(monster.id, note?.src)} />
+
+        {#if encyclopedia.length}
+          <h2>Encyclopedia entry</h2>
+          <div class="entry">
+            {#each encyclopedia as paragraph}
+              <p class={{ cite: paragraph.startsWith("— ") }}>{paragraph}</p>
+            {/each}
+          </div>
+        {/if}
+      </div>
     </div>
   </div>
 
@@ -148,7 +150,8 @@
 
 <style>
   .crumbs { font: 0.84rem var(--mono); color: var(--mute); margin: 0 0 0.3rem; }
-  .mdetail { max-width: none; display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+  .mdetail-room { container-type: inline-size; }
+  .mdetail { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 2.4rem; align-items: start; }
   .mdetail-card { position: sticky; top: calc(1rem + var(--search-bar-height)); }
   .mdetail-card .alt { display: flex; align-items: center; gap: 0.7rem; color: var(--mute); font: 0.84rem var(--mono); margin: 0.6rem 0 0; }
   .mdetail-card .alt :global(.tile) { background-color: #000; }
@@ -165,7 +168,8 @@
   .kin a[aria-current="page"] span { color: var(--hi); font-weight: 700; }
   .pager { max-width: none; display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; font: 0.86rem var(--mono); }
 
-  @media (max-width: 1100px) {
+  /* the card's 23rem, the gap and about 22rem of text */
+  @container (max-width: 48rem) {
     .mdetail { grid-template-columns: minmax(0, 1fr); }
     .mdetail-card { position: static; }
   }
