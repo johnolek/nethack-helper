@@ -30,6 +30,23 @@ test("your own name for a type and the heading lines are skipped", () => {
   expect(reading.unread.map((line) => line.text)).toEqual(["what is this"]);
 });
 
+test("a line remembers where it sits in the list", () => {
+  const reading = readDiscoveries("Scrolls\n  scroll of light (KIRJE)\n\n  scroll (ZELGO MER) {buy 20}", false);
+  expect(reading.known[0].index).toBe(1);
+  expect(reading.candidates[0].line.index).toBe(3);
+});
+
+test("a given Charisma is used in place of the one the identified lines point to", () => {
+  // light costs 50, and its 75 here points to Charisma 6 to 7
+  const list = "  scroll of light (KIRJE) {buy 75}\n  scroll (ZELGO MER) {buy 40}";
+  // Charisma 5 doubles a price, and only identify costs 20
+  const reading = readDiscoveries(list, false, 5);
+  expect(reading.candidates[0].types.map((item) => item.name)).toEqual(["identify"]);
+  expect(reading.candidates[0].leftOut).toBe(null);
+  expect(reading.evidence).toEqual([]);
+  expect(reading.fitting).toEqual([{ cha: 5, sucker: false }]);
+});
+
 test("a sell price that fits nothing is left out and said so", () => {
   const [candidates] = readDiscoveries("  scroll (ZELGO MER) {buy 20 sell 3}", false).candidates;
   expect(candidates.types.map((item) => item.name)).toEqual(["identify"]);

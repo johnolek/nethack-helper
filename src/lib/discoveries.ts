@@ -110,6 +110,8 @@ export interface PriceRange {
 }
 
 export interface DiscoveryLine {
+  /** Where the line sits in the list, counted from 0 */
+  index: number;
   text: string;
   buy: PriceRange | null;
   sell: PriceRange | null;
@@ -129,10 +131,10 @@ function quotedRange(quote: string, word: string): PriceRange | null {
  * " [x]" is the plain name a Samurai is shown beside the Japanese one, and "{buy 100 sell 50}"
  * holds the prices shopkeepers have quoted.
  */
-function readLine(raw: string): DiscoveryLine | null {
+function readLine(raw: string, index: number): DiscoveryLine | null {
   let text = raw.replace(/^\s*\*?\s*/, "").replace(/\s+$/, "");
   if (!text || text.startsWith("Discoveries,") || HEADINGS.includes(text)) return null;
-  const line: DiscoveryLine = { text, buy: null, sell: null, known: null, looks: null };
+  const line: DiscoveryLine = { index, text, buy: null, sell: null, known: null, looks: null };
   const quote = /\s*\{([^}]*)\}$/.exec(text);
   if (quote) {
     text = text.slice(0, quote.index);
@@ -288,25 +290,28 @@ export interface Reading {
   known: DiscoveryLine[];
   /** The identified lines the Charisma was worked out from */
   evidence: DiscoveryLine[];
-  /** The Charisma bands that fit the evidence. Every band when there is no evidence. */
+  /** The Charisma bands that fit the evidence. Every band when there is no evidence. The hero's Charisma alone when it was given. */
   fitting: PriceTerms[];
   /** The evidence, when no Charisma band fits all of it */
   misfits: DiscoveryLine[];
   unread: DiscoveryLine[];
 }
 
-export function readDiscoveries(text: string, sucker: boolean): Reading {
+/**
+ * @param charisma The hero's Charisma. Null works it out from the identified lines.
+ */
+export function readDiscoveries(text: string, sucker: boolean, charisma: number | null = null): Reading {
   const lines = text
     .split("\n")
-    .map(readLine)
+    .map((raw, index) => readLine(raw, index))
     .filter((line): line is DiscoveryLine => line !== null);
   const known = lines.filter((line) => line.known);
   const knownTypes = known.map((line) => line.known);
   const all: Candidates[] = lines
     .filter((line) => line.looks)
     .map((line) => ({ line, types: typesBehind(line.looks!).filter((item) => !knownTypes.includes(item)), leftOut: null }));
-  const evidence = charismaEvidence(known);
-  const fitting = fittingTerms(evidence, sucker);
+  const evidence = charisma === null ? charismaEvidence(known) : [];
+  const fitting = charisma === null ? fittingTerms(evidence, sucker) : [{ cha: charisma, sucker }];
   const bands = fitting.length ? fitting : everyBand(sucker);
   for (const candidates of all) if (candidates.types.length > 1) narrowByPrice(candidates, bands);
   narrowByEachOther(all);
