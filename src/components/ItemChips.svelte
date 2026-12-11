@@ -18,7 +18,7 @@
 
 <span class="chips">
   {#each items as item}
-    <a class="chip" href={itemHref(item)} title={itemNoteText(item)} style="text-decoration:none;color:inherit"
+    <a class="chip" href={itemHref(item)} data-tip={itemNoteText(item) || undefined} style="text-decoration:none;color:inherit"
       >{item.id === "POT_WATER" ? "holy or unholy water" : item.name}{#if hasFixedLook(item)}<small class="mute">always "{item.look}"</small
         >{:else if showChances}<small class="mute">{percent((100 * item.probability) / totalProbability)}</small>{/if}</a
     >

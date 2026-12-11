@@ -2,6 +2,7 @@
   // Any element with a data-tip attribute shows that text on hover and on keyboard focus.
   // One tooltip serves the whole page.
   import { tick } from "svelte";
+  import BucText from "./BucText.svelte";
 
   const GAP_PX = 6;
   const EDGE_PX = 8;
@@ -59,7 +60,7 @@
 <svelte:document {onpointerover} onpointerleave={hide} {onfocusin} onkeydown={(event) => event.key === "Escape" && hide()} />
 <svelte:window onscroll={hide} onhashchange={hide} />
 
-<div id="tip" role="tooltip" class:on={shown} style:left="{left}px" style:top="{top}px" bind:this={tip}>{text}</div>
+<div id="tip" role="tooltip" class:on={shown} style:left="{left}px" style:top="{top}px" bind:this={tip}><BucText {text} /></div>
 
 <style>
   #tip {

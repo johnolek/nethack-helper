@@ -98,7 +98,7 @@
               <ItemName tile={object ? itemTile(object) : RANDOM_ITEM_TILE} size={32} name={kitName(kitItem)} href={object ? itemHref(object) : undefined} />
             </td>
             <td class="num">{kitItem.quantity}</td>
-            <td class="mute">{kitItem.blessed ? "blessed" : ""}</td>
+            <td class="blessed">{kitItem.blessed ? "blessed" : ""}</td>
           </tr>
         {/each}
       </tbody>

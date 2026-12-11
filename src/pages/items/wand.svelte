@@ -11,7 +11,7 @@
 <li><kbd>z</kbd> zaps.</li>
 <li>For wands that ask a direction, <kbd>.</kbd> aims at yourself, <kbd>&lt;</kbd> up and <kbd>&gt;</kbd> down.</li>
 <li><kbd>a</kbd> breaks a wand in two. That takes Strength 10, or 5 for a balsa or glass wand.</li>
-<li>2.9% of wands are generated cursed and 2.9% blessed.</li>
+<li>2.9% of wands are generated <span class="cursed">cursed</span> and 2.9% <span class="blessed">blessed</span>.</li>
 </ul>
 <h3>Charges</h3>
 <ul>
@@ -25,7 +25,7 @@
 <ul>
 <li>A scroll of charging (base 300, 16 ink to write) asks which item to charge.</li>
 <li>Each wand's entry gives the charges it gets.</li>
-<li>A cursed scroll of charging drains the wand to 0 unless the wand is blessed.</li>
+<li>A <span class="cursed">cursed</span> scroll of charging drains the wand to 0 unless the wand is <span class="blessed">blessed</span>.</li>
 <li>Each attempt can make the wand explode. The chance depends on how many times the wand was recharged before.</li>
 <li>A wand of wishing recharged once before always explodes.</li>
 <li>An exploding wand hurts you.</li>
@@ -47,10 +47,10 @@
 </div>
 <h3>Scroll of charging read while confused</h3>
 <ul>
-<li>It adds to your energy (Pw on the status line) instead: 6d4 if blessed and 4d4 if uncursed.</li>
+<li>It adds to your energy (Pw on the status line) instead: 6d4 if <span class="blessed">blessed</span> and 4d4 if <span class="uncursed">uncursed</span>.</li>
 <li>If that takes you past your maximum, the maximum rises to match.</li>
 <li>Otherwise your energy is set to its maximum.</li>
-<li>A cursed scroll drops your energy to 0.</li>
+<li>A <span class="cursed">cursed</span> scroll drops your energy to 0.</li>
 </ul>
 <p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe()</p>
 

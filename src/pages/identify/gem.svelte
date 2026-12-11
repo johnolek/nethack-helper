@@ -26,10 +26,10 @@
 <table>
 <thead><tr><th>Stone</th><th class="num">Base</th><th class="num">Weight</th><th>What it is</th></tr></thead>
 <tbody>
-<tr><td class="name">luckstone</td><td class="num">60</td><td class="num">10</td><td>A luckstone changes how Luck drifts back toward its base value. A blessed one keeps good Luck. An uncursed one keeps good and bad Luck. A cursed one keeps bad Luck. Mines' End has one.</td></tr>
+<tr><td class="name">luckstone</td><td class="num">60</td><td class="num">10</td><td>A luckstone changes how Luck drifts back toward its base value. A <span class="blessed">blessed</span> one keeps good Luck. An <span class="uncursed">uncursed</span> one keeps good and bad Luck. A <span class="cursed">cursed</span> one keeps bad Luck. Mines' End has one.</td></tr>
 <tr><td class="name">touchstone</td><td class="num">45</td><td class="num">10</td><td>Rubbing a gem on a touchstone tells a real gem from glass. See <a href="#/identify/gem/touchstone">Touchstone</a>.</td></tr>
 <tr><td class="name">flint</td><td class="num">1</td><td class="num">10</td><td>Flint is sling ammunition that deals 1d6. Other stones deal 1d3.</td></tr>
-<tr><td class="name">loadstone</td><td class="num">1</td><td class="num">500</td><td>A loadstone is always generated cursed. A cursed loadstone cannot be dropped.</td></tr>
+<tr><td class="name">loadstone</td><td class="num">1</td><td class="num">500</td><td>A loadstone is always generated <span class="cursed">cursed</span>. A <span class="cursed">cursed</span> loadstone cannot be dropped.</td></tr>
 </tbody>
 </table>
 </div>
@@ -45,7 +45,7 @@
 <li>Kicking an object in water reduces it.</li>
 <li>A loadstone's weight of 500 subtracts 12. A kick almost never moves one.</li>
 <li>An object that does not move gives <span class="msg">Thump!</span></li>
-<li>Trying to drop a cursed loadstone gives <span class="msg">For some reason, you cannot drop the stone!</span></li>
+<li>Trying to drop a <span class="cursed">cursed</span> loadstone gives <span class="msg">For some reason, you cannot drop the stone!</span></li>
 </ul>
 <p class="src">include/objects.h ROCK("luckstone" · src/timeout.c nh_timeout() · dat/minend-1.lua id="luckstone" · src/dokick.c really_kick_object() · src/do.c canletgo() · src/mkobj.c mksobj_init()</p>
 
@@ -55,8 +55,8 @@
 <li><code>#rub</code> the touchstone and choose the gem.</li>
 <li>Glass gives <span class="msg">You make scratch marks on the stone.</span></li>
 <li>A real gem leaves streaks in its own color, as in <span class="msg">You see red streaks on the stone.</span></li>
-<li>A blessed touchstone names the gem.</li>
-<li>A cursed touchstone shatters the gem 20% of the time.</li>
+<li>A <span class="blessed">blessed</span> touchstone names the gem.</li>
+<li>A <span class="cursed">cursed</span> touchstone shatters the gem 20% of the time.</li>
 <li>Any other gray stone only gives scratch marks.</li>
 </ul>
 <h3>Engrave with it</h3>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { WAND_ENGRAVE, type EngraveTell } from "../data/item-notes";
   import { itemsOf, type Item } from "../lib/objects";
+  import BucText from "./BucText.svelte";
   import ItemChips from "./ItemChips.svelte";
   import Sources from "./Sources.svelte";
 
@@ -61,7 +62,7 @@
               {/if}
             </td>
             <td><ItemChips items={group.wands} chances={group.key !== "auto"} /></td>
-            <td>{conclusion(group)}</td>
+            <td><BucText text={conclusion(group)} /></td>
           </tr>
         {/each}
       </tbody>

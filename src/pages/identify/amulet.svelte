@@ -17,9 +17,9 @@
 </ul>
 <h3>Cursed amulets</h3>
 <ul>
-<li>Dropping an amulet on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
-<li>Strangulation, change and restful sleep are generated cursed 90% of the time.</li>
-<li>Other amulets are generated cursed 5% of the time.</li>
+<li>Dropping an amulet on an altar gives a black flash if it is <span class="cursed">cursed</span> and an amber flash if it is <span class="blessed">blessed</span>.</li>
+<li>Strangulation, change and restful sleep are generated <span class="cursed">cursed</span> 90% of the time.</li>
+<li>Other amulets are generated <span class="cursed">cursed</span> 5% of the time.</li>
 </ul>
 <h3>Amulet of change</h3>
 <ul>

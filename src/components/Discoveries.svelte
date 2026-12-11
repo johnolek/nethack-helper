@@ -34,7 +34,7 @@
       <span class="lean-head">{title}{total && types.length < candidates.types.length ? ` ${percent((100 * totalProbability(types)) / total)}` : ""}</span>
       <span class="chips">
         {#each types as item}
-          <a class="chip" href={itemHref(item)} title={itemNoteText(item)}
+          <a class="chip" href={itemHref(item)} data-tip={itemNoteText(item) || undefined}
             >{item.name}{#if total && candidates.types.length > 1}<small>{percent((100 * item.probability) / total)}</small>{/if}</a
           >
         {/each}

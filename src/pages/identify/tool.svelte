@@ -37,7 +37,7 @@
 <h4><code>#dip</code>ping a bag into a fountain</h4>
 <ul>
 <li>An oilskin sack gives <span class="msg">The water cannot get into your bag.</span> It is identified.</li>
-<li>A cursed oilskin sack lets the water in 33% of the time.</li>
+<li>A <span class="cursed">cursed</span> oilskin sack lets the water in 33% of the time.</li>
 <li>Water that gets into a bag gives <span class="msg">Some water gets into your bag!</span> It can blank the scrolls and spellbooks inside and dilute the potions.</li>
 <li>50% of the time the dip then has a fountain effect.</li>
 <li>The fountain effect curses the bag 3.3% of the time. The fountain then dries up 33% of the time.</li>
@@ -61,7 +61,7 @@
 <h4>Applying one</h4>
 <ul>
 <li>A tin whistle gives <span class="msg">You produce a high whistling sound.</span></li>
-<li>A cursed tin whistle gives <span class="msg">shrill</span> in place of high.</li>
+<li>A <span class="cursed">cursed</span> tin whistle gives <span class="msg">shrill</span> in place of high.</li>
 <li>A magic whistle gives <span class="msg">You produce a strange whistling sound.</span></li>
 </ul>
 <p class="src">src/apply.c use_whistle() · src/apply.c use_magic_whistle()</p>

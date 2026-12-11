@@ -38,7 +38,7 @@
 <li>A wand with 0 charges gives <span class="msg">The wand is too worn out to engrave.</span></li>
 <li>0.8% of the time you <span class="msg">wrest one last charge</span> instead.</li>
 <li>A wand at −1 charges <span class="msg">glows violently, then turns to dust.</span></li>
-<li>A cursed wand explodes 1% of the time.</li>
+<li>A <span class="cursed">cursed</span> wand explodes 1% of the time.</li>
 </ul>
 <p class="src">src/engrave.c doengrave() · src/engrave.c doengrave_sfx_item_WAN() · src/engrave.c doengrave_sfx_item() · src/zap.c zapnodir() · src/zap.c zappable() · include/objects.h WAND("sleep" · include/objects.h WAND("cancellation" · src/pickup.c mbag_explodes()</p>
 

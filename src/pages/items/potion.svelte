@@ -16,12 +16,12 @@
 <ul>
 <li>Either potion can be the one dipped.</li>
 <li>The dipped stack is the one that changes. The stack dipped into loses one potion.</li>
-<li>The result is uncursed.</li>
+<li>The result is <span class="uncursed">uncursed</span>.</li>
 <li>It is diluted unless it is water.</li>
 </ul>
 <h3>Explosions</h3>
 <ul>
-<li>A dipped potion that is cursed or acid explodes instead.</li>
+<li>A dipped potion that is <span class="cursed">cursed</span> or acid explodes instead.</li>
 <li>A dipped potion of oil that is lit explodes too.</li>
 <li>Any other dipped potion explodes 10% of the time, or 3.3% while you wear an alchemy smock.</li>
 <li>An explosion destroys the potions being mixed and hurts you.</li>
@@ -45,9 +45,9 @@
 <ul>
 <li>One potion of the stack dipped into changes.</li>
 <li>The unicorn horn or amethyst is not used up.</li>
-<li>Water comes out uncursed and undiluted.</li>
-<li>Fruit juice comes out cursed if the unicorn horn or amethyst is cursed.</li>
-<li>Fruit juice comes out uncursed if it is not.</li>
+<li>Water comes out <span class="uncursed">uncursed</span> and undiluted.</li>
+<li>Fruit juice comes out <span class="cursed">cursed</span> if the unicorn horn or amethyst is <span class="cursed">cursed</span>.</li>
+<li>Fruit juice comes out <span class="uncursed">uncursed</span> if it is not.</li>
 <li>Fruit juice comes out diluted if the potion was diluted.</li>
 </ul>
 <p class="src">src/potion.c potion_dip() · src/potion.c mixtype() · src/potion.c dip_potion_explosion()</p>
@@ -60,18 +60,18 @@
 </ul>
 <h3>Into holy water</h3>
 <ul>
-<li>A cursed item becomes uncursed.</li>
-<li>An uncursed item becomes blessed.</li>
+<li>A <span class="cursed">cursed</span> item becomes <span class="uncursed">uncursed</span>.</li>
+<li>An <span class="uncursed">uncursed</span> item becomes <span class="blessed">blessed</span>.</li>
 </ul>
 <h3>Into unholy water</h3>
 <ul>
-<li>A blessed item becomes uncursed.</li>
-<li>An uncursed item becomes cursed.</li>
+<li>A <span class="blessed">blessed</span> item becomes <span class="uncursed">uncursed</span>.</li>
+<li>An <span class="uncursed">uncursed</span> item becomes <span class="cursed">cursed</span>.</li>
 </ul>
 <h3>Into uncursed water</h3>
 <ul>
 <li>A potion becomes diluted.</li>
-<li>A diluted potion becomes uncursed water.</li>
+<li>A diluted potion becomes <span class="uncursed">uncursed</span> water.</li>
 <li>A potion of acid is destroyed.</li>
 <li>Scrolls and spellbooks go blank.</li>
 <li>A fountain does the same. It may then cause a random fountain effect.</li>

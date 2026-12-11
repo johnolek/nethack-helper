@@ -14,24 +14,24 @@
 
 <h2>Before you use it</h2>
 <ul>
-<li>Dropping a potion on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
+<li>Dropping a potion on an altar gives a black flash if it is <span class="cursed">cursed</span> and an amber flash if it is <span class="blessed">blessed</span>.</li>
 </ul>
 <h3>Drinking an unknown potion</h3>
 <ul>
-<li>The times in the table are for uncursed potions.</li>
-<li>A blessed potion of sleeping or paralysis lasts 12 turns less. A cursed one lasts 12 turns more.</li>
+<li>The times in the table are for <span class="uncursed">uncursed</span> potions.</li>
+<li>A <span class="blessed">blessed</span> potion of sleeping or paralysis lasts 12 turns less. A <span class="cursed">cursed</span> one lasts 12 turns more.</li>
 </ul>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Base</th><th>Potions</th><th>What drinking does</th></tr></thead>
 <tbody>
 <tr><td class="num">20</td><td>healing</td><td>Healing restores HP.</td></tr>
-<tr><td class="num">50</td><td>booze, fruit juice, see invisible, sickness</td><td>Fruit juice and see invisible give <span class="msg">This tastes like</span> your fruit. Booze confuses you unless it is blessed. Sickness takes 3 to 6 points off a random attribute and 1 to 10 HP. With poison resistance it takes 1 point and 1 or 2 HP.</td></tr>
+<tr><td class="num">50</td><td>booze, fruit juice, see invisible, sickness</td><td>Fruit juice and see invisible give <span class="msg">This tastes like</span> your fruit. Booze confuses you unless it is <span class="blessed">blessed</span>. Sickness takes 3 to 6 points off a random attribute and 1 to 10 HP. With poison resistance it takes 1 point and 1 or 2 HP.</td></tr>
 <tr><td class="num">100</td><td>confusion, extra healing, hallucination, restore ability, sleeping</td><td>Confusion lasts 16 to 22 turns. Hallucination lasts 600 to 799 turns. Sleeping puts you to sleep for 25 to 34 turns. Sleep resistance or free action prevents it.</td></tr>
 <tr><td class="num">150</td><td>blindness, gain energy, invisibility, monster detection, object detection</td><td>Blindness lasts 250 to 449 turns.</td></tr>
-<tr><td class="num">200</td><td>enlightenment, full healing, levitation, polymorph, speed</td><td>Levitation lasts 10 to 149 turns. You cannot come down before it ends. Cursed levitation bumps your head on the ceiling. Polymorph turns you into a random monster. A form too big or too small for your armor breaks it or makes it fall off.</td></tr>
+<tr><td class="num">200</td><td>enlightenment, full healing, levitation, polymorph, speed</td><td>Levitation lasts 10 to 149 turns. You cannot come down before it ends. <span class="cursed">Cursed</span> levitation bumps your head on the ceiling. Polymorph turns you into a random monster. A form too big or too small for your armor breaks it or makes it fall off.</td></tr>
 <tr><td class="num">250</td><td>acid, oil</td><td>Acid deals 1d8 damage unless you resist acid. It cures stoning. Unlit oil does nothing.</td></tr>
-<tr><td class="num">300</td><td>gain ability, gain level, paralysis</td><td>Paralysis freezes you for 25 to 34 turns unless you have free action. Cursed gain level sends you up through the ceiling to the level above.</td></tr>
+<tr><td class="num">300</td><td>gain ability, gain level, paralysis</td><td>Paralysis freezes you for 25 to 34 turns unless you have free action. <span class="cursed">Cursed</span> gain level sends you up through the ceiling to the level above.</td></tr>
 </tbody>
 </table>
 </div>
@@ -40,9 +40,9 @@
 <h2>Other tests</h2>
 <h3>Clear potions</h3>
 <ul>
-<li>A blessed clear potion is holy water.</li>
-<li>A cursed clear potion is unholy water.</li>
-<li>Dipping into holy, unholy and uncursed water is covered under <a href="#/items/potion/dipping-into-water">Dipping into water</a>.</li>
+<li>A <span class="blessed">blessed</span> clear potion is holy water.</li>
+<li>A <span class="cursed">cursed</span> clear potion is unholy water.</li>
+<li>Dipping into holy, unholy and <span class="uncursed">uncursed</span> water is covered under <a href="#/items/potion/dipping-into-water">Dipping into water</a>.</li>
 </ul>
 <h3>Oil</h3>
 <ul>
@@ -52,7 +52,7 @@
 <h3>Monsters</h3>
 <ul>
 <li>Healing, extra healing, full healing, polymorph and gain level are identified when you see a monster drink one.</li>
-<li>When a monster drinks a cursed potion of gain level, the game only asks you to name the potion.</li>
+<li>When a monster drinks a <span class="cursed">cursed</span> potion of gain level, the game only asks you to name the potion.</li>
 <li>Invisibility is identified when you see the monster turn invisible.</li>
 <li>Speed is identified when you see the monster speed up.</li>
 </ul>

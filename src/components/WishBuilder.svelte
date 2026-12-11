@@ -4,6 +4,7 @@
   import { fullName, isListedItem, OBJECTS, type Item } from "../lib/objects";
   import { WISH_PRESET_GROUPS, type WishPreset } from "../data/wish-presets";
   import { capitalize, percent } from "../lib/text";
+  import BucText from "./BucText.svelte";
   import { erosionMatters, isPoisonable, proofWord, takesEnchantment, takesQuantity, wishChance, wishNotes, wishText, type Buc, type Wish } from "../lib/wish";
   import MultiSelect, { type Option } from "./MultiSelect.svelte";
   import Sources from "./Sources.svelte";
@@ -145,7 +146,7 @@
         {#if preset && presetShown}<p class="mute">{preset.gives}</p>{/if}
         <ul class="wish-notes">
           {#each wishNotes(wish) as note}
-            <li><code>{note.part}</code> <span class="outcome">{note.outcome}</span> {note.text}</li>
+            <li><code>{note.part}</code> <span class="outcome">{note.outcome}</span> <BucText text={note.text} /></li>
           {/each}
         </ul>
       {:else}

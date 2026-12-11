@@ -10,7 +10,7 @@
 <p class="lead">Ring materials are shuffled every game.</p>
 <ul>
 <li>All 28 rings are equally likely when a ring is generated at random.</li>
-<li>A cursed ring cannot be taken off.</li>
+<li>A <span class="cursed">cursed</span> ring cannot be taken off.</li>
 </ul>
 
 <h2>Narrow it down by price</h2>
@@ -37,17 +37,17 @@
 </ul>
 <h3>Cursed rings</h3>
 <ul>
-<li>Dropping a ring on an altar gives a black flash if it is cursed and an amber flash if it is blessed.</li>
-<li>Hunger, aggravate monster, teleportation and polymorph are generated cursed 90% of the time.</li>
-<li>Other rings without a +/− number are generated cursed 10% of the time.</li>
-<li>A ring with a negative number is cursed at least 80% of the time.</li>
-<li>When a pet moves onto a square that holds a cursed object, the game says <span class="msg">Your kitten steps reluctantly onto</span> and names the top item there.</li>
+<li>Dropping a ring on an altar gives a black flash if it is <span class="cursed">cursed</span> and an amber flash if it is <span class="blessed">blessed</span>.</li>
+<li>Hunger, aggravate monster, teleportation and polymorph are generated <span class="cursed">cursed</span> 90% of the time.</li>
+<li>Other rings without a +/− number are generated <span class="cursed">cursed</span> 10% of the time.</li>
+<li>A ring with a negative number is <span class="cursed">cursed</span> at least 80% of the time.</li>
+<li>When a pet moves onto a square that holds a <span class="cursed">cursed</span> object, the game says <span class="msg">Your kitten steps reluctantly onto</span> and names the top item there.</li>
 </ul>
 <h3>Dipping into a fountain</h3>
 <ul>
-<li><code>#dip</code>ping a cursed ring into a fountain uncurses it 13% of the time. If you can see, the game says <span class="msg">The water glows for a moment.</span></li>
+<li><code>#dip</code>ping a <span class="cursed">cursed</span> ring into a fountain uncurses it 13% of the time. If you can see, the game says <span class="msg">The water glows for a moment.</span></li>
 <li>13% of the time a ring that is not cursed gives <span class="msg">A feeling of loss comes over you.</span></li>
-<li>A ring that is not cursed becomes cursed 3.3% of the time, with no message.</li>
+<li>A ring that is not cursed becomes <span class="cursed">cursed</span> 3.3% of the time, with no message.</li>
 <li>A water demon, a water nymph and water moccasins each come 3.3% of the time.</li>
 <li>A dip that rusts an iron ring skips all of these 50% of the time.</li>
 <li>Afterward the fountain dries up 33% of the time.</li>
@@ -60,7 +60,7 @@
 <li>A ring gives a message when its number changes. Only the six numbered rings give them.</li>
 <li>When the number goes up the game says <span class="msg">Your ring spins clockwise for a moment.</span></li>
 <li>When the number goes down the ring spins <span class="msg">counterclockwise</span>.</li>
-<li>An uncursed scroll of charging adds 1 and a blessed one adds 1 to 3. A cursed one takes away 1 or 2.</li>
+<li>An <span class="uncursed">uncursed</span> scroll of charging adds 1 and a <span class="blessed">blessed</span> one adds 1 to 3. A <span class="cursed">cursed</span> one takes away 1 or 2.</li>
 <li>The ring explodes instead when its number is above a roll from 0 to 6, or is −5 or lower.</li>
 </ul>
 <p class="src">src/read.c recharge()</p>

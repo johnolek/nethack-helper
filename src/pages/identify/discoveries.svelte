@@ -27,7 +27,7 @@
 <li>When more than one Charisma fits, a type stays if its prices fit at any of them.</li>
 <li>A line with one answer left rules that answer out for the others.</li>
 <li>Sell prices say nothing about a gem. See <a href="#/identify/gem">Gems</a>.</li>
-<li>Good, neutral and bad describe using an uncursed item of a type you have not identified. An item that is not magical is neutral.</li>
+<li>Good, neutral and bad describe using an <span class="uncursed">uncursed</span> item of a type you have not identified. An item that is not magical is neutral.</li>
 <li>A line with no price is left out. So is a look that only one item has, such as "crude dagger".</li>
 </ul>
 <p class="src">src/o_init.c dodiscovered() · src/shk.c record_price_quote() · src/shk.c append_price_quote() · src/shk.c sellobj() · src/objnam.c doname_base()</p>
