@@ -381,7 +381,7 @@
 <ul>
 <li>The pet is frozen in time until you return. Then it catches up.</li>
 <li>Its tameness drops by 1 for every 150 turns you were gone.</li>
-<li>A pet that was hungry for more than 750 of those turns turns hostile.</li>
+<li>A pet that was hungry for more than 750 of those turns becomes hostile.</li>
 </ul>
 <p class="src">src/dog.c keepdogs() · src/dog.c abuse_dog() · src/dogmove.c dog_move() · src/dog.c mon_catchup_elapsed_time() · src/mondata.c grownups</p>
 <h3>Using pets</h3>

@@ -80,7 +80,7 @@
 <h3>Converting an altar</h3>
 <ul>
 <li>Sacrificing a fresh corpse with <code>#offer</code> on an altar of another alignment can convert the altar.</li>
-<li>Each try succeeds 33% of the time at experience level 1, 65% at level 9 and 80% at level 22.</li>
+<li>Each try succeeds 33% of the time at experience level 1, 65% at experience level 9 and 80% at experience level 22.</li>
 <li>On a success the altar turns to your alignment and you gain 1 Luck.</li>
 <li>A failure costs 1 Luck.</li>
 <li>Either way a hostile minion of the altar's god can be created if your alignment record is very high.</li>
@@ -188,6 +188,11 @@
 <li>The multiplier is the gold you carry divided by 3 &times; base, rounded down. It is at least 1.</li>
 <li>Gold inside a bag does not count.</li>
 <li>The prompt shows base &times; multiplier and twice that.</li>
+<li>Refusing a priest raises that priest&rsquo;s random number by 40 for the rest of the game.
+<ul>
+<li>A refusal is an offer of 0, or less than the first number while you carry more than twice your offer.</li>
+<li>Offering 0 to a priest of your own alignment also costs 1 point of alignment.</li>
+</ul></li>
 </ul>
 <h4>What an offer buys</h4>
 <ul>
@@ -196,11 +201,6 @@
 <li>From 9 points on, each further point comes less often: 11% of the time at 9 points and 5% at 19.</li>
 <li>Protection stops at 20 points.</li>
 <li>An offer of three times the first number or more buys no AC.</li>
-<li>Refusing a priest raises that priest&rsquo;s random number by 40 for the rest of the game.
-<ul>
-<li>A refusal is an offer of 0, or less than the first number while you carry more than twice your offer.</li>
-<li>Offering 0 to a priest of your own alignment also costs 1 point of alignment.</li>
-</ul></li>
 </ul>
 </div>
 <p class="src">src/priest.c priest_talk() · src/hack.c money_cnt() · Aligned cleric</p>
@@ -220,9 +220,9 @@
 <tr><td class="name">Throne room</td><td><span class="msg">You enter an opulent throne room!</span></td><td>5</td><td>Kobolds, gnomes, hobgoblins, bugbears and orcs. Deeper levels add centaurs, trolls, giants and dragons. A ruler with a mace sleeps on the <a href="#/guide/dungeon/thrones">throne</a>. A chest, the royal coffers, holds gold and other loot.</td></tr>
 <tr><td class="name">Leprechaun hall</td><td><span class="msg">You enter a leprechaun hall!</span></td><td>6</td><td>Leprechauns. Gold on every square. A leprechaun that hits you steals gold and teleports away.</td></tr>
 <tr><td class="name">Treasure zoo</td><td><span class="msg">Welcome to David's treasure zoo!</span></td><td>7</td><td>Random monsters of any kind. Gold on every square.</td></tr>
-<tr><td class="name">Beehive</td><td><span class="msg">You enter a giant beehive!</span></td><td>10</td><td>Killer bees. A queen bee in the middle. Lumps of royal jelly on about a third of the squares. Bees are fast. Their sting is poisonous.</td></tr>
+<tr><td class="name">Beehive</td><td><span class="msg">You enter a giant beehive!</span></td><td>10</td><td>Killer bees. A queen bee in the middle. Lumps of royal jelly on about 33% of the squares. Bees are fast. Their sting is poisonous.</td></tr>
 <tr><td class="name">Graveyard</td><td><span class="msg">You have an uncanny feeling...</span> (at midnight <span class="msg">Run away!  Run away!</span>)</td><td>12</td><td>Zombies, wraiths and ghosts. Deeper levels add vampires and an occasional demon. Old corpses, graves, some chests and large boxes. Eating a wraith corpse raises your experience level.</td></tr>
-<tr><td class="name">Anthole</td><td><span class="msg">You enter an anthole!</span></td><td>13</td><td>One kind of ant throughout: giant, soldier or fire. Food on about a third of the squares.</td></tr>
+<tr><td class="name">Anthole</td><td><span class="msg">You enter an anthole!</span></td><td>13</td><td>One kind of ant throughout: giant, soldier or fire. Food on about 33% of the squares.</td></tr>
 <tr><td class="name">Barracks</td><td><span class="msg">You enter a military barracks!</span></td><td>15</td><td>Soldiers, some sergeants, a few lieutenants, rarely a captain. A few chests and large boxes. Soldiers are human, and Elbereth does not scare humans.</td></tr>
 <tr><td class="name">Swamp</td><td><span class="msg">It looks rather muddy down here.</span></td><td>16</td><td>Pools in a checkerboard. Some hold giant eels, piranhas or electric eels, which can wrap around you and drown you. Fungi grow on some of the dry squares.</td></tr>
 <tr><td class="name">Cockatrice nest</td><td><span class="msg">You enter a disgusting nest!</span></td><td>17</td><td>Cockatrices. Statues with items inside. Touching a cockatrice with bare skin turns you to stone.</td></tr>
