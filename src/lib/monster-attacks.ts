@@ -110,7 +110,7 @@ function isRanged(attack: Attack): boolean {
 // For these the dice set how long the effect lasts (make_blinded, drain_en)
 const EFFECTS_WITHOUT_HP_LOSS = ["blnd", "dren", "halu", "curs", "conf"];
 
-function takesHpAdjacent(attack: Attack): boolean {
+export function takesHpAdjacent(attack: Attack): boolean {
   if (!isActive(attack) || isRanged(attack) || !attack.dice) return false;
   // gazemu() only takes HP with fire
   if (attack.kind === "gaze") return attack.effect === "fire";
