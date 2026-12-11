@@ -61,7 +61,7 @@ export const TOOLS: Tool[] = [
     glyph: "d",
     color: "red",
     summary: "Enter your experience level and the dungeon level. It lists the odds of each monster the game can create there.",
-    path: "guide/monsters/what-spawns-on-a-level",
+    path: "guide/monsters/monsters-created-on-a-level",
     keywords: ["spawn", "spawns", "appear", "appears"],
   },
   {
