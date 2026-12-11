@@ -16,7 +16,7 @@ export type KeyPress = Pick<KeyboardEvent, "code" | "metaKey" | "ctrlKey" | "alt
 const MODIFIER_KEY = /^(Meta|Control|Alt|Shift|OS)(Left|Right)?$/;
 const FUNCTION_KEY = /^F\d+$/;
 const APPLE_SIGNS = { ctrl: "⌃", alt: "⌥", shift: "⇧", meta: "⌘" };
-const NAMES = { ctrl: "Ctrl", alt: "Alt", shift: "Shift", meta: "Meta" };
+const NAMES = { ctrl: "Ctrl", alt: "Alt", shift: "Shift", meta: "Win" };
 const MODIFIERS = ["ctrl", "alt", "shift", "meta"] as const;
 
 /** Cmd+K where the keyboard has a Command key, Ctrl+K elsewhere */

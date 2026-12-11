@@ -5,7 +5,7 @@ import { savedShortcut, saveShortcut } from "./search-shortcut-setting";
 
 const COPY = {
   shortcut: (keys: string) => `Search: ${keys}`,
-  change: "Change the search shortcut",
+  change: "Change shortcut",
   waiting: "Press the new shortcut",
   rule: () => `Hold ${isApplePlatform() ? "⌘, Ctrl or Option" : "Ctrl or Alt"} with a key, or press a function key. Escape cancels.`,
 };

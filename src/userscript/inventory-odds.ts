@@ -15,7 +15,7 @@ const COPY = {
   type: "Item",
   chance: "Odds",
   basePrice: "Base price",
-  unknownLine: "Can't tell which line of the discoveries list this is",
+  unknownLine: "Two discoveries share this name",
 };
 
 const BUTTON = `${ADDED}-odds-button`;
