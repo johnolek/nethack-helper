@@ -13,24 +13,24 @@
 <h2>Blessed, uncursed, cursed</h2>
 <ul>
 <li>Every item is blessed, uncursed or cursed.</li>
-<li>Worn cursed armor, rings, amulets and blindfolds <strong>cannot be taken off</strong>.</li>
+<li>Worn cursed armor, rings, amulets and blindfolds cannot be taken off.</li>
 <li>A wielded cursed weapon is welded to your hand.</li>
-<li><strong>Pet:</strong> stepping onto a square with a cursed item gives a message such as <span class="msg">The kitten steps reluctantly onto a dagger.</span></li>
+<li>A pet that steps onto a square with a cursed item gives a message such as <span class="msg">The kitten steps reluctantly onto a dagger.</span></li>
 <li>An item dropped on an altar shows its curse state. See <a href="#/guide/dungeon/any-altar-any-alignment">Any altar, any alignment</a>.</li>
-<li>The <kbd>D</kbd> (drop several) menu and the take-out menu of a container have <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> entries: items known blessed, uncursed or cursed, and items of unknown status.</li>
+<li>The <kbd>D</kbd> (drop several) menu and the take-out menu of a container have <kbd>B</kbd>, <kbd>U</kbd>, <kbd>C</kbd> and <kbd>X</kbd> entries for items known to be blessed, uncursed or cursed and for items of unknown status.</li>
 </ul>
 <h3>Removing a curse</h3>
 <ul>
-<li>Uncursed scroll of remove curse: uncurses what you wear and wield.</li>
-<li>Blessed scroll: uncurses everything you carry.</li>
+<li>An uncursed scroll of remove curse uncurses what you wear and wield.</li>
+<li>A blessed scroll uncurses everything you carry.</li>
 <li>Dipping a cursed item into holy water uncurses it.</li>
 </ul>
 <h3>Praying with cursed items</h3>
 <ul>
 <li>A successful prayer fixes your worst major trouble.</li>
 <li>With more Luck and a better alignment record it also fixes minor troubles.</li>
-<li>Major trouble: cursed levitation, a cursed blindfold, a welded weapon that leaves you no free hand.</li>
-<li>Minor trouble: other cursed worn items.</li>
+<li>Cursed levitation, a cursed blindfold and a welded weapon that leaves you no free hand are major troubles.</li>
+<li>Other cursed worn items are minor troubles.</li>
 </ul>
 <p class="src">src/do_wear.c cursed() · src/dogmove.c reluctantly · src/pray.c in_trouble() · src/read.c seffect_remove_curse() · src/potion.c H2Opotion_dip()</p>
 
@@ -60,26 +60,18 @@
 
 <h2>Weight and carrying capacity</h2>
 <ul>
-<li>Carrying capacity: 25 &times; (Strength + Constitution) + 50, up to 1,000.</li>
-<li>Levitating: 1,000.</li>
-<li>Each wounded leg: 100 less.</li>
-<li>Over capacity: Burdened.</li>
-<li>Each further half of your capacity is one step: Stressed, Strained, Overtaxed, Overloaded.</li>
-<li>A loadstone weighs 500.</li>
-<li>Every randomly generated loadstone is cursed.</li>
-<li>A cursed loadstone cannot be dropped.</li>
+<li>Your carrying capacity is 25 &times; (Strength + Constitution) + 50, up to 1,000.</li>
+<li>While you levitate it is 1,000.</li>
+<li>Each wounded leg lowers it by 100 unless you are flying.</li>
+<li>Carrying more than your capacity makes you Burdened. Each further half of your capacity is one more step: Stressed, Strained, Overtaxed, Overloaded.</li>
+<li>A loadstone weighs 500. Every loadstone created at random is cursed, and a cursed loadstone cannot be dropped.</li>
 </ul>
 <h3>Speed lost</h3>
-<ul>
-<li>Burdened: a quarter.</li>
-<li>Stressed: half.</li>
-<li>Strained: three quarters.</li>
-<li>Overtaxed: seven eighths.</li>
-</ul>
+<p>Being Burdened takes a quarter of your speed, Stressed half, Strained three quarters and Overtaxed seven eighths.</p>
 <p class="src">src/hack.c weight_cap() · src/hack.c calc_capacity() · src/allmain.c u_calc_moveamt() · src/do.c canletgo()</p>
 
 <h2>Weights at a glance</h2>
-<p>Full list: <a href="#/items">All items</a>.</p>
+<p>The full list is on <a href="#/items">All items</a>.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Item</th><th class="num">Weight</th></tr></thead>
@@ -106,16 +98,16 @@
 
 <h2>Things you meet early</h2>
 <ul>
-<li><strong>Pick-axe.</strong> Apply it and pick a direction to dig. <kbd>&gt;</kbd> digs down.</li>
+<li><strong>Pick-axe.</strong> Applying it and picking a direction digs that way. <kbd>&gt;</kbd> as the direction digs down.</li>
 <li><strong>Food.</strong> See <a href="#/guide/survival/eating">Eating</a>.</li>
 </ul>
 <h3>Lamps</h3>
 <ul>
-<li>A randomly generated "lamp": magic lamp 1 in 4, otherwise oil lamp.</li>
-<li>Base price: oil lamp 10, magic lamp 50.</li>
+<li>Of the items called "lamp" that are created at random, 25% are magic lamps and the rest are oil lamps.</li>
+<li>An oil lamp&rsquo;s base price is 10 and a magic lamp&rsquo;s is 50.</li>
 <li>Rubbing a magic lamp wields it.</li>
-<li>Each rub releases a djinni 1 in 3. The lamp then becomes an oil lamp.</li>
-<li>The djinni grants a wish: blessed lamp 80%, uncursed 20%, cursed 5%.</li>
+<li>Each rub releases a djinni 33% of the time. The lamp then becomes an oil lamp.</li>
+<li>The djinni grants a wish 80% of the time from a blessed lamp, 20% from an uncursed lamp and 5% from a cursed lamp.</li>
 </ul>
 <h3>Telling gray stones apart</h3>
 <ul>
@@ -125,35 +117,34 @@
 </ul>
 <h3>Hawaiian shirt</h3>
 <ul>
-<li>A shirt, worn under body armor and a cloak.</li>
-<li>It is not body armor.</li>
+<li>A Hawaiian shirt is a shirt, worn under body armor and a cloak.</li>
 </ul>
 <h3>Stethoscope</h3>
 <ul>
-<li>Applied at a monster: shows its level, hit points and Armor Class.</li>
-<li>Applied at a wall: finds a secret door or corridor there.</li>
+<li>Applied at a monster, it shows the monster&rsquo;s level, HP and AC.</li>
+<li>Applied at a wall, it finds a secret door or corridor there.</li>
 <li>The first use on each of your moves takes no time.</li>
 <li>It does not show what a monster carries.</li>
 </ul>
 <h3>Unicorn horn</h3>
 <ul>
-<li>Applying an uncursed or blessed one fixes a random number of: sickness, blindness, hallucination, vomiting, confusion, stunning, deafness.</li>
-<li>Uncursed: none 35% of the time, at most three.</li>
-<li>Blessed: up to seven.</li>
-<li>Cursed: inflicts one of them.</li>
+<li>Applying one that is not cursed fixes a random number of these: sickness, blindness, hallucination, vomiting, confusion, stunning, deafness.</li>
+<li>An uncursed horn fixes none of them 35% of the time and at most three.</li>
+<li>A blessed horn fixes up to seven.</li>
+<li>A cursed horn inflicts one of them.</li>
 </ul>
 <h3>Scroll of scare monster, when picked up</h3>
 <ul>
-<li>Cursed, or uncursed and picked up before: turns to dust.</li>
-<li>Blessed: becomes uncursed.</li>
-<li>In a shop the dust goes on your bill.</li>
+<li>A cursed scroll, or an uncursed one that was picked up before, turns to dust.</li>
+<li>A blessed scroll becomes uncursed.</li>
+<li>A scroll that turns to dust in a shop goes on your bill.</li>
 </ul>
 <p class="src">src/apply.c dorub() · src/potion.c djinni_from_bottle() · src/apply.c use_stethoscope() · src/apply.c use_unicorn_horn() · src/pickup.c pickup_object()</p>
 
 <h2>Bag of holding</h2>
 <ul>
 <li>The bag weighs 15.</li>
-<li>Opening a cursed bag of holding: each item inside vanishes 1 in 13, every time.</li>
+<li>Each time you open a cursed bag of holding, each item inside has an 8% chance of vanishing.</li>
 <li>A luckstone affects Luck only in your main inventory.</li>
 <li>Taking an item out of a bag takes a turn.</li>
 <li>Fire and cold destroy potions and scrolls in your main inventory. They do not reach inside a bag.</li>
@@ -161,31 +152,25 @@
 <li>A temple priest asks for a larger donation the more gold you carry. Gold in a bag does not count.</li>
 </ul>
 <h3>Weight of its contents</h3>
-<ul>
-<li>Uncursed bag: half.</li>
-<li>Blessed: a quarter.</li>
-<li>Cursed: double.</li>
-</ul>
+<p>An uncursed bag counts half the weight of its contents, a blessed bag a quarter and a cursed bag double.</p>
 <h3>Explosion</h3>
 <ul>
-<li>Caused by putting in a wand of cancellation, a bag of tricks or another bag of holding.</li>
+<li>The bag explodes when you put in a wand of cancellation, a bag of tricks or another bag of holding.</li>
 <li>A container holding one of these sets it off too.</li>
 <li>A wand of cancellation or bag of tricks with 0 charges does not.</li>
-<li>Destroys the bag and the item you put in.</li>
-<li>Deals 6d6 damage to you.</li>
-<li>Each item that was inside vanishes 1 in 13. The rest scatter around you.</li>
+<li>The explosion destroys the bag and the item you put in, and deals 6d6 damage to you.</li>
+<li>Each item that was inside has an 8% chance of vanishing. The rest scatter around you.</li>
 </ul>
 <p class="src">src/mkobj.c weight() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion()</p>
 
 <h2>Theft by a nymph or monkey</h2>
 <ul>
-<li>Steals one inventory entry at random.</li>
-<li>Each worn piece of armor, ring or amulet counts five times.</li>
-<li>Every other entry counts once.</li>
-<li>The bag is one entry however much it holds.</li>
+<li>A nymph or monkey steals one inventory entry at random.</li>
+<li>Each worn piece of armor, ring or amulet counts five times and every other entry counts once.</li>
+<li>A bag is one entry however much it holds.</li>
 <li>A thief that takes the bag takes everything inside it.</li>
 <li>A killed thief drops what it stole.</li>
-<li>A mirror applied at a nymph who can see it: she takes the mirror and teleports away.</li>
+<li>A nymph who can see a mirror applied at her takes the mirror and teleports away.</li>
 </ul>
 <p class="src">src/steal.c steal()</p>
 
@@ -198,81 +183,71 @@
 <li>Dwarves and leprechauns pick up gold.</li>
 <li>A key or lock pick applied while standing on a box or chest locks or unlocks it.</li>
 <li>A credit card only unlocks.</li>
-<li>Empty large box: weighs 350. Empty chest: 600.</li>
-<li>Picking a door&rsquo;s lock in Minetown: see <a href="#/guide/special-levels/the-watch">The Watch</a>.</li>
+<li>An empty large box weighs 350 and an empty chest weighs 600.</li>
+<li><a href="#/guide/special-levels/the-watch">The Watch</a> covers picking a door&rsquo;s lock in Minetown.</li>
 </ul>
 <p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/lock.c pick_lock()</p>
 
 <h2>Drinking unknown potions</h2>
 <ul>
-<li><strong>Blindness</strong>: 250&ndash;449 turns from an uncursed potion.</li>
-<li><strong>Hallucination</strong>: 600&ndash;799 turns from an uncursed potion.</li>
+<li>An uncursed potion of blindness blinds you for 250&ndash;449 turns.</li>
+<li>An uncursed potion of hallucination makes you hallucinate for 600&ndash;799 turns.</li>
 <li>A unicorn horn can cure blindness and hallucination.</li>
-<li><strong>Levitation:</strong> while levitating you cannot go down stairs.</li>
-<li><strong>Confusion</strong>: 16&ndash;22 turns from an uncursed potion.</li>
+<li>A potion of levitation makes you levitate. While levitating you cannot go down stairs.</li>
+<li>An uncursed potion of confusion confuses you for 16&ndash;22 turns.</li>
 </ul>
 <h3>Potion of paralysis</h3>
 <ul>
-<li>Freezes you for 25&ndash;34 turns (blessed 13&ndash;22, cursed 37&ndash;46).</li>
+<li>A potion of paralysis freezes you for 25&ndash;34 turns (blessed 13&ndash;22, cursed 37&ndash;46).</li>
 <li>Free action prevents it.</li>
 </ul>
 <h3>Potion of sleeping</h3>
 <ul>
-<li>Sleep for the same number of turns as paralysis.</li>
+<li>A potion of sleeping puts you to sleep for the same number of turns as paralysis.</li>
 <li>Sleep resistance or free action prevents it.</li>
 </ul>
 <h3>Potion of polymorph</h3>
 <ul>
-<li>Turns you into a random monster for a while.</li>
+<li>A potion of polymorph turns you into a random monster for a while.</li>
 <li>A form too big for your armor destroys your body armor and shirt. Your cloak falls off.</li>
 <li>Other forms can make body armor, gloves, boots or a helmet fall off.</li>
 </ul>
 <h3>Potion of sickness</h3>
 <ul>
-<li>Lowers a random attribute by 3&ndash;6 and deals 1&ndash;10 damage (cursed 6&ndash;15).</li>
-<li>With poison resistance: attribute lowered by 1, 1&ndash;2 damage.</li>
-<li>Blessed: 1 damage.</li>
+<li>A potion of sickness lowers a random attribute by 3&ndash;6 and deals 1&ndash;10 damage (cursed 6&ndash;15).</li>
+<li>With poison resistance the attribute falls by 1 and the damage is 1&ndash;2.</li>
+<li>A blessed potion deals 1 damage.</li>
 </ul>
 <h3>Potion of acid</h3>
 <ul>
-<li>Deals 1d8 damage (blessed 1d4, cursed 2d8).</li>
+<li>A potion of acid deals 1d8 damage (blessed 1d4, cursed 2d8).</li>
 <li>Acid resistance prevents the damage.</li>
-<li>Cures stoning.</li>
+<li>Drinking it cures stoning.</li>
 </ul>
 <h3>Potion of booze</h3>
 <ul>
-<li>Confuses you unless it is blessed.</li>
-<li>Cursed: also knocks you out for 1&ndash;15 turns.</li>
+<li>A potion of booze confuses you unless it is blessed.</li>
+<li>A cursed one also knocks you out for 1&ndash;15 turns.</li>
 </ul>
 <h3>Smoky and milky potions</h3>
 <ul>
-<li>A smoky potion is any potion whose appearance is &ldquo;smoky&rdquo;.</li>
-<li>Release a djinni instead of their effect 1 in 13.</li>
-<li>The odds become 1 in 15, then 1 in 17, and so on, for each djinni already created this game.</li>
-<li>The djinni grants a wish: blessed potion 80%, uncursed 20%, cursed 5%.</li>
-<li><strong>Milky potions</strong> release a ghost on the same odds, counted by ghosts created.</li>
+<li>A potion that looks smoky has an 8% chance of releasing a djinni in place of its own effect.</li>
+<li>Each djinni already created this game lowers the chance. It is 7% after one djinni and 6% after two.</li>
+<li>The djinni grants a wish 80% of the time from a blessed potion, 20% from an uncursed potion and 5% from a cursed potion.</li>
+<li>A potion that looks milky releases a ghost with the same chance, lowered by each ghost already created.</li>
 </ul>
 <p class="src">src/potion.c peffect_paralysis() · src/polyself.c break_armor() · src/potion.c peffect_sickness() · src/potion.c dodrink()</p>
 
 <h2>Shops</h2>
-<p>Prices and the calculator: <a href="#/identify/price">Price ID</a>.</p>
+<p><a href="#/identify/price">Identify by price</a> has the prices and the calculator.</p>
 <ul>
-<li>Picking up an item in a shop: the shopkeeper quotes its price.</li>
-<li>Dropping your own item: the shopkeeper offers to buy it.</li>
-<li>A shop buys only the kinds of item it sells.</li>
-<li>A general store buys anything.</li>
+<li>When you pick up an item in a shop, the shopkeeper quotes its price.</li>
+<li>When you drop your own item, the shopkeeper offers to buy it.</li>
+<li>A shop buys only the kinds of item it sells. A general store buys anything.</li>
 <li><kbd>p</kbd> pays your bill.</li>
 <li>A curse does not change the price a shopkeeper pays for an item.</li>
-<li>Wearing a shirt with no body armor or cloak over it, or a dunce cap:
-<ul>
-<li>Shopkeepers charge a third more.</li>
-<li>They offer a third of the base price instead of half.</li>
-</ul></li>
-<li><span class="msg">You hear someone cursing shoplifters.</span> or <span class="msg">You hear the chime of a cash register.</span>
-<ul>
-<li>A shop with its keeper is on this level.</li>
-<li>Heard only while you are outside that shop.</li>
-</ul></li>
+<li>While you wear a dunce cap, or a shirt with no body armor or cloak over it, shopkeepers charge a third more and offer a third of the base price instead of half.</li>
+<li><span class="msg">You hear someone cursing shoplifters.</span> or <span class="msg">You hear the chime of a cash register.</span> means a shop with its keeper is on this level. You hear these only while you are outside that shop.</li>
 </ul>
 <h3>How shopkeepers react</h3>
 <ul>
@@ -286,49 +261,42 @@
 </ul>
 <h3>Leaving the shop with unpaid goods</h3>
 <ul>
-<li>An alarm sounds.</li>
-<li>The shopkeeper gets angry.</li>
-<li>The Keystone Kops arrive.</li>
+<li>An alarm sounds, the shopkeeper gets angry and the Keystone Kops arrive.</li>
 <li>Teleporting out with unpaid goods counts as leaving without paying.</li>
 </ul>
 <h3>Breaking a shop door</h3>
 <ul>
 <li>The shopkeeper demands payment for the damage.</li>
 <li>Refusing or being unable to pay angers the shopkeeper.</li>
-<li>1 in 50 the shopkeeper gets angry whether or not you pay.</li>
+<li>2% of the time the shopkeeper gets angry whether or not you pay.</li>
 </ul>
 <p class="src">src/shk.c get_cost() · src/shk.c set_cost() · src/shknam.c saleable() · src/shk.c sellobj() · src/shk.c u_left_shop() · src/shk.c shk_move() · src/shk.c pay_for_damage() · Stealing from shops#Using your pet · src/sounds.c dosounds()</p>
 
 <h2 id="magic-marker">Magic marker</h2>
 <ul>
-<li>A tool. Base price 50, weight 2.</li>
-<li>Turns blank scrolls and spellbooks into ones you choose.</li>
+<li>A magic marker is a tool with base price 50 and weight 2.</li>
+<li>It turns blank scrolls and spellbooks into ones you choose.</li>
 </ul>
 <p class="src">Magic marker · include/objects.h TOOL("magic marker"</p>
 <h3>Getting one</h3>
 <ul>
-<li>A randomly generated marker has 30&ndash;99 charges.</li>
-<li>Starting inventory: every Wizard, 25% of Monks, 20% of Priests, 13.5% of Archeologists, about 4.4% of Tourists.</li>
+<li>A marker created at random has 30&ndash;99 charges.</li>
+<li>Every Wizard starts with one, as do 25% of Monks, 20% of Priests, 13.5% of Archeologists and about 4.4% of Tourists.</li>
 <li>A starting marker has 19&ndash;22 charges.</li>
-<li>Orcus Town has a magic marker or a magic lamp, at even odds.</li>
+<li>Orcus Town has a magic marker or a magic lamp, with a 50% chance of each.</li>
 </ul>
 <p class="src">include/objects.h TOOL("magic marker" · src/mkobj.c case MAGIC_MARKER: · src/u_init.c Magicmarker[] · dat/orcus.lua magic marker</p>
 <h3>Writing</h3>
 <ol>
-<li>Blank paper: an "unlabeled" scroll, or a scroll dipped into a fountain, a pool or an uncursed potion of water. Spellbooks blank the same way.</li>
-<li>Apply the marker, pick the blank, and type what to write, such as <code>enchant armor</code>.</li>
+<li>Blank paper is an "unlabeled" scroll, or a scroll dipped into a fountain, a pool or an uncursed potion of water. Spellbooks blank the same way.</li>
+<li>You apply the marker, pick the blank and type what to write, such as <code>enchant armor</code>.</li>
 </ol>
 <ul>
 <li><strong>A type you have identified</strong> always succeeds if the marker has enough ink.</li>
 <li><strong>A scroll label you have seen</strong>, such as <code>ZELGO MER</code>, always succeeds too.</li>
 <li>Spellbooks cannot be written by their cover description.</li>
-<li><strong>A spell you know</strong> can be written as a spellbook while more than a tenth of its memory remains. With less left, the chance is the Wizard column below.</li>
-<li><strong>Anything else</strong> depends on Luck.
-<ul>
-<li>Ink is spent on success and on failure.</li>
-<li>A failed scroll vanishes.</li>
-<li>A failed spellbook stays blank.</li>
-</ul></li>
+<li><strong>A spell you know</strong> can be written as a spellbook while more than a tenth of its memory remains. With less left, the chance is the one in the table&rsquo;s Wizard column.</li>
+<li><strong>Anything else</strong> depends on Luck. Ink is spent on success and on failure. A failed scroll vanishes and a failed spellbook stays blank.</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -343,48 +311,41 @@
 </table>
 </div>
 <ul>
-<li>Luck &minus;2 or lower: under 1%.</li>
+<li>At Luck &minus;2 or lower the chance is under 1%.</li>
 <li>Writing an unidentified type by name does not identify it.</li>
 <li>A novel and the Book of the Dead cannot be written.</li>
 </ul>
 <h4>Blind</h4>
 <ul>
 <li>You cannot write a spellbook.</li>
-<li>A scroll succeeds 1 in 3 at Luck 0, even for a known type.</li>
+<li>A scroll succeeds 33% of the time at Luck 0, even for a known type.</li>
 <li>A scroll that fails this way vanishes.</li>
 </ul>
 <p class="src">src/write.c dowrite() · src/rnd.c rnl() · src/trap.c water_damage() · src/spell.c known_spell()</p>
 <h3>Blessed or cursed results</h3>
 <ul>
-<li>Uncursed marker: the result matches the blank.</li>
-<li>Blessed marker: blessed result, or uncursed if the blank was cursed.</li>
-<li>Cursed marker: cursed result, or uncursed if the blank was blessed.</li>
+<li>An uncursed marker gives a result that matches the blank.</li>
+<li>A blessed marker gives a blessed result, or an uncursed one if the blank was cursed.</li>
+<li>A cursed marker gives a cursed result, or an uncursed one if the blank was blessed.</li>
 </ul>
 <p class="src">src/write.c curseval = bcsign(pen)</p>
 <h3>Ink</h3>
 <ul>
 <li>Each type's ink cost is in the "Marker ink" column on <a href="#/items/scroll">Scrolls</a> and <a href="#/items/spellbook">Spellbooks</a>.</li>
 <li>Spellbooks cost 10 × level.</li>
-<li>Charges used: random, from half the cost up to cost − 1.</li>
-<li>A marker holding less than half the cost refuses: <span class="msg">Your marker is too dry to write that!</span></li>
+<li>Writing uses a random number of charges, from half the cost up to 1 less than the cost.</li>
+<li>A marker holding less than half the cost refuses with <span class="msg">Your marker is too dry to write that!</span></li>
 </ul>
 <h4>A marker that runs dry part-way</h4>
-<ul>
-<li>The marker is left empty.</li>
-<li>A scroll is lost.</li>
-<li>A spellbook stays blank.</li>
-</ul>
+<p>The marker is left empty. A scroll is lost and a spellbook stays blank.</p>
 <p class="src">src/write.c cost() · src/write.c dowrite()</p>
 <h3>Other uses and limits</h3>
 <ul>
-<li>Engraving with a marker writes graffiti. Cost: 1 charge per 2 letters.</li>
-<li>A marker can be recharged <strong>only once</strong>, with a scroll of charging.
-<ul>
-<li>New total 50 or less: set to 50, blessed or uncursed scroll.</li>
-<li>Blessed scroll, new total between 51 and 75: set to 75.</li>
-<li>Marker with 20 charges or fewer: blessed and uncursed scrolls both set it to 50.</li>
-<li>Cursed scroll: empties the marker and uses up its one recharge.</li>
-</ul></li>
+<li>Engraving with a marker writes graffiti. It costs 1 charge per 2 letters.</li>
+<li>A marker can be recharged only once, with a scroll of charging.</li>
+<li>An uncursed scroll adds 10 to 20 charges. A new total of 50 or less becomes 50.</li>
+<li>A blessed scroll adds 15 to 30 charges. A new total of 50 or less becomes 50, and a new total from 51 to 75 becomes 75.</li>
+<li>A cursed scroll empties the marker and uses up its one recharge.</li>
 </ul>
 <p class="src">src/engrave.c engrave() · src/read.c recharge()</p>
 </GuidePage>
