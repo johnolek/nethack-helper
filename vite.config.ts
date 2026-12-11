@@ -1,5 +1,7 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { VitePWA } from "vite-plugin-pwa";
+import { readFile } from "node:fs/promises";
+import { transformWithOxc, type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { linkPageNames } from "./src/lib/page-name-links.ts";
 
@@ -15,10 +17,55 @@ function linkNames({ content, filename = "" }: { content: string; filename?: str
   return undefined;
 }
 
+// Where the userscript finds this site. A local build can point it at a local server.
+const POCKET_NETHACK_URL = process.env.POCKET_NETHACK_URL ?? "https://nethack.inimical.dev";
+const USERSCRIPT_SOURCE = "src/userscript/pocket-nethack.user.ts";
+const USERSCRIPT_FILE = "pocket-nethack.user.js";
+
+/** "2026.1211.1045": the build's time in UTC, so a later build always has a higher version */
+function buildVersion(): string {
+  const stamp = new Date().toISOString();
+  return `${stamp.slice(0, 4)}.${stamp.slice(5, 7)}${stamp.slice(8, 10)}.${stamp.slice(11, 13)}${stamp.slice(14, 16)}`;
+}
+
+function userscriptHeader(): string {
+  const address = `${POCKET_NETHACK_URL}/${USERSCRIPT_FILE}`;
+  return `// ==UserScript==
+// @name        Pocket NetHack
+// @namespace   ${POCKET_NETHACK_URL}
+// @description On nethack.app, shows what each priced line of the discoveries list can be
+// @match       https://nethack.app/*
+// @version     ${buildVersion()}
+// @grant       none
+// @updateURL   ${address}
+// @downloadURL ${address}
+// ==/UserScript==
+`;
+}
+
+/** Publishes the userscript at the site's root as one plain script under its header */
+function userscript(): Plugin {
+  return {
+    name: "userscript",
+    apply: "build",
+    async generateBundle() {
+      const source = await readFile(USERSCRIPT_SOURCE, "utf8");
+      const script = await transformWithOxc(source, USERSCRIPT_SOURCE);
+      const origin = `const POCKET_NETHACK_URL = ${JSON.stringify(POCKET_NETHACK_URL)};`;
+      this.emitFile({
+        type: "asset",
+        fileName: USERSCRIPT_FILE,
+        source: `${userscriptHeader()}(() => {\n${origin}\n${script.code}})();\n`,
+      });
+    },
+  };
+}
+
 const API_ENTRY = "api/discoveries";
 
 export default defineConfig({
   plugins: [
+    userscript(),
     svelte({ preprocess: { markup: linkNames } }),
     VitePWA({
       // A new version waits until the reader taps the notice or closes every copy of the app

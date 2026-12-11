@@ -20,6 +20,33 @@ the back button work.
     #/tools                     every calculator on the site, and the dungeon map
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes
 
+## The nethack.app userscript
+
+A userscript for https://nethack.app adds an "Analyze items" button to the game's
+discoveries list (the `\` command). Pressing it writes under each unidentified line that
+has a shop price the types it can still be, most likely first, each linked to its page here.
+
+To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
+that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
+the script a higher `@version`, taken from the build's time.
+
+The script reads the hero's Charisma, role and experience level from the status panel and
+the worn items from the inventory sidebar, then imports `api/discoveries.js` from this
+site. That module exports two functions:
+
+- `chargedAsSucker({ role, level, worn })` returns whether shopkeepers charge a third
+  more. `worn` holds the inventory line of each worn item.
+- `discoveryOdds(listText, { charisma, sucker })` takes the list as text, one line per
+  row. It returns one entry for each unidentified line that has a price:
+  `{ index, text, types, leftOut }`. `index` is the line's place in the list counted
+  from 0. Each of `types` is `{ name, share, lean, path }`: `share` runs from 0 to 1,
+  `lean` is `good`, `neutral` or `bad`, and `path` is the type's address here from `#/`
+  on. `leftOut` names the prices that fit no type and were set aside. A `charisma` of
+  `null` works the Charisma out from the identified lines.
+
+`POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
+of the site served from that address.
+
 ## Development
 
 ```sh
@@ -41,6 +68,8 @@ npm run build    # the published site, in dist/
                             the price calculator, the level map
       lib/                  logic with no markup: price maths, monster facts, search,
                             the router, saved state. Specs sit beside it as *.test.ts
+      api/                  modules published without a hash for other sites to import
+      userscript/           the nethack.app userscript, published as pocket-nethack.user.js
       pages/                hand-written pages, one Svelte file each. A file's path is its
                             address: pages/guide/basics.svelte is #/guide/basics
       role-notes/           hand-written notes for each role, shown on the role's page
