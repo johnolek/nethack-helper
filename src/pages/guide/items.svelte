@@ -146,7 +146,13 @@
 <li>Blessed: up to seven.</li>
 <li>Cursed: inflicts one of them.</li>
 </ul>
-<p class="src">src/apply.c dorub() · src/potion.c djinni_from_bottle() · src/apply.c use_stethoscope() · src/apply.c use_unicorn_horn()</p>
+<h3>Scroll of scare monster, when picked up</h3>
+<ul>
+<li>Cursed, or uncursed and picked up before: turns to dust.</li>
+<li>Blessed: becomes uncursed.</li>
+<li>In a shop the dust goes on your bill.</li>
+</ul>
+<p class="src">src/apply.c dorub() · src/potion.c djinni_from_bottle() · src/apply.c use_stethoscope() · src/apply.c use_unicorn_horn() · src/pickup.c pickup_object()</p>
 
 <h2>Bag of holding</h2>
 <ul>
@@ -173,7 +179,9 @@
 <li>Deals 6d6 damage to you.</li>
 <li>Each item that was inside vanishes 1 in 13. The rest scatter around you.</li>
 </ul>
-<h3>Theft by a nymph or monkey</h3>
+<p class="src">src/mkobj.c weight() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion()</p>
+
+<h2>Theft by a nymph or monkey</h2>
 <ul>
 <li>Steals one inventory entry at random.</li>
 <li>Each worn piece of armor, ring or amulet counts five times.</li>
@@ -183,7 +191,7 @@
 <li>A killed thief drops what it stole.</li>
 <li>A mirror applied at a nymph who can see it: she takes the mirror and teleports away.</li>
 </ul>
-<p class="src">src/mkobj.c weight() · src/pickup.c mbag_explodes() · src/pickup.c do_boh_explosion() · src/steal.c steal()</p>
+<p class="src">src/steal.c steal()</p>
 
 <h2>Containers on the floor</h2>
 <ul>
@@ -194,13 +202,6 @@
 <li>Dwarves and leprechauns pick up gold.</li>
 <li>A key or lock pick applied while standing on a box or chest locks or unlocks it.</li>
 <li>A credit card only unlocks.</li>
-</ul>
-<h3>A monster's carrying limit</h3>
-<ul>
-<li>1,000 &times; its body weight &divide; 1,450 (a human's).</li>
-<li>Strong monster no heavier than a human: 1,000.</li>
-<li>Monster that is not strong: half that.</li>
-<li>Nymphs: no limit.</li>
 <li>Empty large box: weighs 350. Empty chest: 600.</li>
 </ul>
 <h3>Picking locks in Minetown</h3>
@@ -209,7 +210,7 @@
 <li>Doing it again at the same door angers the Watch.</li>
 <li>Locking a door draws no warning.</li>
 </ul>
-<p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/mon.c max_mon_load() · src/monmove.c watch_on_duty() · src/lock.c pick_lock()</p>
+<p class="src">src/monmove.c mon_would_take_item() · src/muse.c searches_for_item() · src/monmove.c watch_on_duty() · src/lock.c pick_lock()</p>
 
 <h2>Drinking unknown potions</h2>
 <ul>
@@ -276,8 +277,36 @@
 <li>Shopkeepers charge a third more.</li>
 <li>They offer a third of the base price instead of half.</li>
 </ul></li>
+<li><span class="msg">You hear someone cursing shoplifters.</span> or <span class="msg">You hear the chime of a cash register.</span>
+<ul>
+<li>A shop with its keeper is on this level.</li>
+<li>Heard only while you are outside that shop.</li>
+</ul></li>
 </ul>
-<p class="src">src/shk.c get_cost() · src/shk.c set_cost() · src/shknam.c saleable() · src/shk.c sellobj()</p>
+<h3>How shopkeepers react</h3>
+<ul>
+<li>Reading, drinking or eating an unpaid item puts its price on your bill.</li>
+<li>Using an unpaid tool or zapping an unpaid wand adds a usage fee.</li>
+<li>A shopkeeper is a level 12 monster with speed 16 and two 4d4 weapon attacks.</li>
+<li>A shop with a locked door has <span class="msg">Closed for inventory</span> written in the dust outside.</li>
+<li>A shopkeeper blocks the door while you are invisible, riding, or carrying a pick-axe or dwarvish mattock.</li>
+<li>Fire that burns goods in a shop, such as from a scroll of fire, puts them on your bill.</li>
+<li>Items your pet carries out of the shop are free.</li>
+</ul>
+<h3>Leaving the shop with unpaid goods</h3>
+<ul>
+<li>An alarm sounds.</li>
+<li>The shopkeeper gets angry.</li>
+<li>The Keystone Kops arrive.</li>
+<li>Teleporting out with unpaid goods counts as leaving without paying.</li>
+</ul>
+<h3>Breaking a shop door</h3>
+<ul>
+<li>The shopkeeper demands payment for the damage.</li>
+<li>Refusing or being unable to pay angers the shopkeeper.</li>
+<li>1 in 50 the shopkeeper gets angry whether or not you pay.</li>
+</ul>
+<p class="src">src/shk.c get_cost() · src/shk.c set_cost() · src/shknam.c saleable() · src/shk.c sellobj() · src/shk.c u_left_shop() · src/shk.c shk_move() · src/shk.c pay_for_damage() · Stealing from shops#Using your pet · src/sounds.c dosounds()</p>
 
 <h2 id="magic-marker">Magic marker</h2>
 <ul>
@@ -367,45 +396,4 @@
 </ul></li>
 </ul>
 <p class="src">src/engrave.c engrave() · src/read.c recharge()</p>
-
-<h2>How shopkeepers react</h2>
-<ul>
-<li>Reading, drinking or eating an unpaid item puts its price on your bill.</li>
-<li>Using an unpaid tool or zapping an unpaid wand adds a usage fee.</li>
-<li>A shopkeeper is a level 12 monster with speed 16 and two 4d4 weapon attacks.</li>
-<li>A shop with a locked door has <span class="msg">Closed for inventory</span> written in the dust outside.</li>
-<li>A shopkeeper blocks the door while you are invisible, riding, or carrying a pick-axe or dwarvish mattock.</li>
-<li>Fire that burns goods in a shop, such as from a scroll of fire, puts them on your bill.</li>
-<li>Items your pet carries out of the shop are free.</li>
-</ul>
-<h3>Leaving the shop with unpaid goods</h3>
-<ul>
-<li>An alarm sounds.</li>
-<li>The shopkeeper gets angry.</li>
-<li>The Keystone Kops arrive.</li>
-<li>Teleporting out with unpaid goods counts as leaving without paying.</li>
-</ul>
-<h3>Breaking a shop door</h3>
-<ul>
-<li>The shopkeeper demands payment for the damage.</li>
-<li>Refusing or being unable to pay angers the shopkeeper.</li>
-<li>1 in 50 the shopkeeper gets angry whether or not you pay.</li>
-</ul>
-<h3>Scroll of scare monster, when picked up</h3>
-<ul>
-<li>Cursed, or uncursed and picked up before: turns to dust.</li>
-<li>Blessed: becomes uncursed.</li>
-<li>In a shop the dust goes on your bill.</li>
-</ul>
-<p class="src">src/shk.c u_left_shop() · src/shk.c shk_move() · src/shk.c pay_for_damage() · Stealing from shops#Using your pet</p>
-
-<h2>Sounds that tell you a shop is on the level</h2>
-<ul>
-<li><span class="msg">You hear someone cursing shoplifters.</span> or <span class="msg">You hear the chime of a cash register.</span>
-<ul>
-<li>A shop with its keeper is on this level.</li>
-<li>Heard only while you are outside that shop.</li>
-</ul></li>
-</ul>
-<p class="src">src/sounds.c dosounds()</p>
 </GuidePage>

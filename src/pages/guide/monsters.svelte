@@ -116,6 +116,15 @@
 </ul>
 <p class="src">src/makemon.c set_mimic_sym() · src/detect.c mfind0()</p>
 
+<h3>A monster's carrying limit</h3>
+<ul>
+<li>1,000 &times; its body weight &divide; 1,450 (a human's).</li>
+<li>Strong monster no heavier than a human: 1,000.</li>
+<li>Monster that is not strong: half that.</li>
+<li>Nymphs: no limit.</li>
+</ul>
+<p class="src">src/mon.c max_mon_load()</p>
+
 <h3>Waking sleeping monsters (zoos, Sokoban treasure room)</h3>
 <ul>
 <li>Hitting a sleeping monster wakes it.</li>
