@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { VitePWA } from "vite-plugin-pwa";
 import { build, type Plugin, type Rolldown } from "vite";
@@ -15,6 +16,8 @@ function linkNames({ content, filename = "" }: { content: string; filename?: str
   if (PAGE.test(filename)) return linkPageNames(content, null);
   return undefined;
 }
+
+const CLAUDE_FOLDER = fileURLToPath(new URL(".claude", import.meta.url));
 
 // Where the userscript finds this site. A local build can point it at a local server.
 const POCKET_NETHACK_URL = process.env.POCKET_NETHACK_URL ?? "https://nethack.inimical.dev";
@@ -143,7 +146,8 @@ export default defineConfig({
   server: {
     watch: {
       // The NetHack source, the wiki dump and the Sokoban project sit next to the site
-      ignored: ["**/nethack-git/**", "**/nethackwiki_current.xml", "**/sokoban/**", "**/.claude/**"],
+      // Worktrees live under .claude/. Only this checkout's own .claude/ is skipped
+      ignored: ["**/nethack-git/**", "**/nethackwiki_current.xml", "**/sokoban/**", `${CLAUDE_FOLDER}/**`],
     },
   },
   build: {
