@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { throwingFoods } from "./monster-taming";
+import { magicTamingColor, throwingFoods } from "./monster-taming";
 import { monsterBySlug } from "./monsters";
 
 test("only a banana tames an ape or a monkey", () => {
@@ -14,4 +14,10 @@ test("a horse takes fruit and a dog or cat takes meat", () => {
 
 test("food tames nothing else", () => {
   expect(throwingFoods(monsterBySlug("floating-eye")!)).toEqual([]);
+});
+
+test("magic taming is yellow when the monster resists it more often than not", () => {
+  expect(magicTamingColor(monsterBySlug("ape")!)).toBe("green");
+  expect(magicTamingColor(monsterBySlug("ki-rin")!)).toBe("yellow");
+  expect(magicTamingColor(monsterBySlug("medusa")!)).toBe("red");
 });

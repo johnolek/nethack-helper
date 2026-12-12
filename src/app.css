@@ -157,6 +157,13 @@ ul.facts li { margin: 0.1rem 0; }
 .src-mark.cited { background-clip: content-box; }
 .sources li.cited :is(a, code), .sources li.hit :is(a, code) { color: var(--sel-ink); }
 
+/* a box on a monster's page */
+.mbox { border: 1px solid var(--rule-hi); font: 0.86rem/1.45 var(--mono); }
+.mbox h2 { margin: 0; padding: 0.1rem 0.55rem; font-size: 0.8rem; background: var(--sel-bg); color: var(--sel-ink); }
+.mbox > p { margin: 0; padding: 0.4rem 0.55rem; font: 0.95rem/1.45 var(--serif); }
+.mbox > ul { list-style: none; margin: 0; padding: 0.4rem 0.55rem; }
+.mbox > ul li { margin: 0; }
+
 /* a fact as a small label; --b is its color */
 .mbadge { --b: var(--ink); padding: 0 0.35rem; border: 1px solid var(--b); border-radius: 0; background: var(--b); color: var(--bg); font: 700 0.74rem/1.45 var(--mono); }
 .mbadge.passive { background: none; color: var(--b); }

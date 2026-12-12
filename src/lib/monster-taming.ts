@@ -1,7 +1,6 @@
 // Checked against befriend_with_obj in include/mondata.h, dogfood() and tamedog() in src/dog.c,
 // the thrown-food branch in src/dothrow.c, maybe_tame() in src/read.c and resist() in src/zap.c
 import { hasFlag, type Monster } from "./monsters";
-import { listWithAnd } from "./text";
 
 const DOG_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG"];
 
@@ -43,7 +42,7 @@ export function isFoodTameable(monster: Monster): boolean {
 }
 
 /** The percent chance it resists a scroll of taming: rn2(100 + 9 - level) < magic resistance */
-function tamingResistChance(monster: Monster): number {
+export function tamingResistChance(monster: Monster): number {
   const level = Math.min(50, Math.max(1, monster.level));
   return Math.min(100, Math.round((100 * monster.magicResistance) / (109 - level)));
 }
@@ -57,9 +56,15 @@ export function isCovetous(monster: Monster): boolean {
   return ["wantsamul", "wantsbook", "wantscand", "covetous"].some((flag) => hasFlag(monster, flag));
 }
 
-function isMagicTameable(monster: Monster): boolean {
+export function isMagicTameable(monster: Monster): boolean {
   if (isImmuneToTaming(monster) || tamingResistChance(monster) >= 100) return false;
   return !hasFlag(monster, "human") && !hasFlag(monster, "demon") && !isCovetous(monster);
+}
+
+/** Green when magic tames it, yellow when it resists more often than not, red when magic cannot tame it */
+export function magicTamingColor(monster: Monster): "green" | "yellow" | "red" {
+  if (!isMagicTameable(monster)) return "red";
+  return tamingResistChance(monster) > 50 ? "yellow" : "green";
 }
 
 export function isTameable(monster: Monster): boolean {
@@ -79,19 +84,33 @@ export function magicTamingFacts(monster: Monster): string[] {
   return facts;
 }
 
-/** What it eats once it is a pet */
-export function petDietFacts(monster: Monster): string[] {
-  const eatsMeat = hasFlag(monster, "carnivore") || hasFlag(monster, "omnivore");
-  const eatsPlants = hasFlag(monster, "herbivore") || hasFlag(monster, "omnivore");
-  if (hasFlag(monster, "metallivore")) return ["Never gets hungry.", "Eats metal items lying around, rustable iron first."];
-  if (!eatsMeat && !eatsPlants) return ["Never eats and never gets hungry.", "Feeding it cannot make it tamer."];
+function eatsMeat(monster: Monster): boolean {
+  return hasFlag(monster, "carnivore") || hasFlag(monster, "omnivore");
+}
+
+function eatsPlants(monster: Monster): boolean {
+  return hasFlag(monster, "herbivore") || hasFlag(monster, "omnivore");
+}
+
+/** The item names of its favorite treats once it is a pet */
+export function favoriteFoods(monster: Monster): string[] {
+  if (hasFlag(monster, "metallivore")) return [];
   const treats: string[] = [];
-  if (eatsMeat) treats.push("tripe rations", "meatballs", "meat sticks");
-  if (eatsPlants) treats.push("apples", "carrots");
-  if (eatsPlants && monster.symbol === "Y") treats.push("bananas");
-  const facts = [`Its favorite treats are ${listWithAnd(treats)}.`];
-  if (eatsMeat && eatsPlants) facts.push("Also eats fresh corpses and most other food.");
-  else if (eatsMeat) facts.push("Also eats fresh meat corpses.", "When hungry it also eats prepared food such as food rations.", "It eats fruit and vegetables only when starving.");
+  if (eatsMeat(monster)) treats.push("tripe ration", "meatball", "meat stick");
+  if (eatsPlants(monster)) treats.push("apple", "carrot");
+  if (eatsPlants(monster) && monster.symbol === "Y") treats.push("banana");
+  return treats;
+}
+
+/** What it eats once it is a pet, past its favorite treats */
+export function petDietFacts(monster: Monster): string[] {
+  const meat = eatsMeat(monster);
+  const plants = eatsPlants(monster);
+  if (hasFlag(monster, "metallivore")) return ["Never gets hungry.", "Eats metal items lying around, rustable iron first."];
+  if (!meat && !plants) return ["Never eats and never gets hungry.", "Feeding it cannot make it tamer."];
+  const facts: string[] = [];
+  if (meat && plants) facts.push("Also eats fresh corpses and most other food.");
+  else if (meat) facts.push("Also eats fresh meat corpses.", "When hungry it also eats prepared food such as food rations.", "It eats fruit and vegetables only when starving.");
   else facts.push("Also eats other fruit, vegetables and lichen corpses.", "Never eats meat.", "It eats prepared food such as food rations only when starving.");
   return facts;
 }

@@ -1,5 +1,5 @@
 import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
-import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
+import { corpseSentences, corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse, unbadgedCorpseEffects } from "./monster-corpse";
 import { foodTamingFacts, isCovetous, isFoodTameable, isTameable, throwingFoods } from "./monster-taming";
 import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
 import { capitalize, percent } from "./text";
@@ -51,11 +51,13 @@ const TRAIT_WORDS: [flag: string, words: string][] = [
   ["displaces", "swaps places with other monsters"],
 ];
 
-/** Its traits as a comma-separated phrase */
-export function traitWords(monster: Monster): string {
-  return TRAIT_WORDS.filter(([flag]) => hasFlag(monster, flag))
-    .map(([, words]) => words)
-    .join(", ");
+
+// The card already shows these as an icon or a badge
+const FLAGS_ON_CARD = ["fly", "swim", "wallwalk", "tunnel", "see_invis", "regen", "hide", "conceal", "undead", "demon", "peaceful", "domestic", "stalk"];
+
+/** Its traits the card leaves out */
+export function offCardTraits(monster: Monster): string[] {
+  return TRAIT_WORDS.filter(([flag]) => hasFlag(monster, flag) && !FLAGS_ON_CARD.includes(flag)).map(([, words]) => words);
 }
 
 /** A fact shown as a small label on a monster card */
@@ -115,6 +117,16 @@ function corpseBadges(monster: Monster): Badge[] {
     badges.push({ label: `gives ${names}`, tip: `Chance that eating one corpse gives you: ${chances}.`, color: "bright-cyan" });
   }
   return badges;
+}
+
+/** What eating it does beyond its card's corpse badges, or "" when the badges say it all */
+export function offCardCorpseText(monster: Monster): string {
+  if (!leavesCorpse(monster)) return "Leaves no corpse.";
+  // A corpse that kills is worth saying twice
+  if (hasDeadlyCorpse(monster)) return corpseText(monster);
+  const effects = unbadgedCorpseEffects(monster);
+  if (effects.length) return corpseSentences(effects);
+  return corpseBadges(monster).length ? "" : "No effect when eaten fresh.";
 }
 
 function grayIcon(label: string, icon: SpecialAttribute["icon"], tip: string): SpecialAttribute {

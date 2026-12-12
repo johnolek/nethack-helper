@@ -90,6 +90,30 @@ const SPECIAL_CORPSES: Record<string, string> = {
   GIANT_MIMIC: "makes you mimic an object for a while",
 };
 
+function sideEffects(monster: Monster): string[] {
+  const effects: string[] = [];
+  if (PET_IDS.includes(monster.id)) effects.push("aggravates monsters for good unless you are an orc or Caveman");
+  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race))) effects.push("counts as cannibalism if it is your own race");
+  return effects;
+}
+
+function giftEffects(gifts: CorpseGift[]): string[] {
+  if (!gifts.length) return [];
+  return [`can give ${gifts.map((gift) => gift.name + (gift.temporary ? " (for a few turns)" : "")).join(", ")}`];
+}
+
+function specialEffects(monster: Monster): string[] {
+  const effects: string[] = [];
+  if (SPECIAL_CORPSES[monster.id]) effects.push(SPECIAL_CORPSES[monster.id]);
+  const hallucinogenic = monster.attacks.some((attack) => attack.effect === "stun" || attack.effect === "halu") || monster.id === "VIOLET_FUNGUS";
+  if (hallucinogenic) effects.push("causes hallucination");
+  return effects;
+}
+
+export function corpseSentences(effects: string[]): string {
+  return effects.map((effect) => `${capitalize(effect)}.`).join(" ");
+}
+
 /** What eating the corpse does, one sentence for each effect */
 export function corpseText(monster: Monster): string {
   if (!leavesCorpse(monster)) return "Leaves no corpse.";
@@ -98,18 +122,20 @@ export function corpseText(monster: Monster): string {
   if (RIDER_IDS.includes(monster.id)) return "Eating it kills you.";
   const effects: string[] = [];
   if (hasFlag(monster, "were")) effects.push("gives you lycanthropy");
-  if (PET_IDS.includes(monster.id)) effects.push("aggravates monsters for good unless you are an orc or Caveman");
-  if (PLAYABLE_RACE_FLAGS.some((race) => hasFlag(monster, race))) effects.push("counts as cannibalism if it is your own race");
+  effects.push(...sideEffects(monster));
   if (hasFlag(monster, "pois")) effects.push("poisonous unless you resist poison");
   if (hasFlag(monster, "acid")) effects.push("acidic, small damage, cures stoning");
-  const gifts = corpseGifts(monster).map((gift) => gift.name + (gift.temporary ? " (for a few turns)" : ""));
-  if (gifts.length) effects.push(`can give ${gifts.join(", ")}`);
-  if (SPECIAL_CORPSES[monster.id]) effects.push(SPECIAL_CORPSES[monster.id]);
-  const hallucinogenic = monster.attacks.some((attack) => attack.effect === "stun" || attack.effect === "halu") || monster.id === "VIOLET_FUNGUS";
-  if (hallucinogenic) effects.push("causes hallucination");
+  effects.push(...giftEffects(corpseGifts(monster)));
+  effects.push(...specialEffects(monster));
   if (!effects.length) effects.push("no effect when eaten fresh");
-  const sentences = effects.map((effect) => `${capitalize(effect)}.`);
-  return sentences.join(" ");
+  return corpseSentences(effects);
+}
+
+/** The effects of eating it that a monster card has no badge for */
+export function unbadgedCorpseEffects(monster: Monster): string[] {
+  const badgedGifts = lastingGifts(monster).map(({ gift }) => gift.key);
+  const otherGifts = corpseGifts(monster).filter((gift) => !badgedGifts.includes(gift.key));
+  return [...sideEffects(monster), ...giftEffects(otherGifts), ...specialEffects(monster)];
 }
 
 /** The name of everything some corpse can give for good, in the order the monsters come */

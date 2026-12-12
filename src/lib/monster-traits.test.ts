@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cardBadges, resistBadges } from "./monster-traits";
+import { cardBadges, offCardCorpseText, offCardTraits, resistBadges } from "./monster-traits";
 import { MONSTERS, monsterBySlug } from "./monsters";
 
 test("each resistance gets its own badge with an icon and a color", () => {
@@ -32,4 +32,26 @@ test("an ape's card names the banana that tames it", () => {
   expect(ape?.label).toBe("tame: banana");
   const dog = cardBadges(monsterBySlug("little-dog")!).find((badge) => badge.label.startsWith("tame"));
   expect(dog?.label).toBe("tame: food");
+});
+
+test("the corpse line leaves out what the corpse badges already say", () => {
+  expect(offCardCorpseText(monsterBySlug("soldier-ant")!)).toBe("");
+  expect(offCardCorpseText(monsterBySlug("little-dog")!)).toBe("Aggravates monsters for good unless you are an orc or Caveman.");
+});
+
+test("a corpse with no badge and no effect says so", () => {
+  expect(offCardCorpseText(monsterBySlug("ape")!)).toBe("No effect when eaten fresh.");
+  expect(offCardCorpseText(monsterBySlug("grid-bug")!)).toBe("Leaves no corpse.");
+});
+
+test("a resistance that lasts only a few turns stays in the corpse line", () => {
+  expect(offCardCorpseText(monsterBySlug("acid-blob")!)).toBe("Can give acid resistance (for a few turns), stoning resistance (for a few turns). Never rots.");
+});
+
+test("the traits list leaves out what the card shows as an icon or badge", () => {
+  expect(offCardTraits(monsterBySlug("floating-eye")!)).toEqual(["amphibious", "always hostile", "visible by infravision"]);
+});
+
+test("a deadly corpse is said again beside its badge", () => {
+  expect(offCardCorpseText(monsterBySlug("cockatrice")!)).toBe("Eating it, or touching it bare-handed, turns you to stone.");
 });
