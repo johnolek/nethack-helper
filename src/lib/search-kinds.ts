@@ -33,7 +33,7 @@ const CLASS_WORDS: Record<string, [word: string, shortWord: string]> = {
 
 const CLASS_EXAMPLES: Record<string, string> = {
   weapon: "long sword, elven dagger, silver saber",
-  armor: "speed boots, cloak of magic resistance, gray dragon scale mail",
+  armor: "speed boots, cloak of magic resistance, gray dragon scales",
   ring: "free action, conflict, slow digestion",
   amulet: "life saving, reflection, strangulation",
   tool: "magic lamp, bag of holding, unicorn horn",

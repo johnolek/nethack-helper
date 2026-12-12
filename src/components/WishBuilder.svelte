@@ -103,7 +103,7 @@
     <div class="row">
       <MultiSelect
         label="Item to wish for"
-        placeholder="Item, e.g. gray dragon scale mail"
+        placeholder="Item, e.g. cloak of magic resistance"
         options={OPTIONS}
         bind:selected={pickedIds}
         single
