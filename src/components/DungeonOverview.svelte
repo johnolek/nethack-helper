@@ -49,6 +49,10 @@
     return `max-content repeat(${laneTotal}, minmax(0, 1fr))`;
   }
 
+  function entranceTip(branch: PictureBranch): string {
+    return `Entrance is between levels ${branch.entrance.first}–${branch.entrance.last}`;
+  }
+
   // two # to a row, less one so that neighboring runs do not touch
   function corridorRun(levelCount: number): string {
     return "#".repeat(levelCount * 2 - 1);
@@ -66,9 +70,9 @@
   {/if}
 {/snippet}
 
-{#snippet island(picture: DungeonPicture, column: number, firstRow: number)}
+{#snippet island(picture: DungeonPicture, column: number, firstRow: number, tip: string | null)}
   <div class="dp-island" style="grid-column:{column};grid-row:{firstRow}/{firstRow + picture.rows.length + 1};grid-template-columns:{islandColumns(picture)}">
-    <div class="dp-name">
+    <div class="dp-name" data-tip={tip}>
       {#if picture.path}<a href="#/{picture.path}">{picture.name}</a>{:else}{picture.name}{/if}
     </div>
     {#each picture.rows as row, index}
@@ -102,9 +106,9 @@
       {@const leadsOn = index < pictures.length - 1}
       {@const levelRows = picture.rows.length}
       <div class="dp-scene" style="grid-template-columns:{sceneColumns(picture)};grid-template-rows:auto repeat({levelRows + (leadsOn ? DROP_ROWS : 0)}, var(--row))">
-        {@render island(picture, trunkColumn(picture), 1)}
+        {@render island(picture, trunkColumn(picture), 1, null)}
         {#each picture.branches as branch}
-          {@render island(branch.picture, sideColumn(picture, branch), branch.top)}
+          {@render island(branch.picture, sideColumn(picture, branch), branch.top, entranceTip(branch))}
           {@render corridor(picture, branch)}
         {/each}
         {#if leadsOn}
