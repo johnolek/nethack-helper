@@ -449,7 +449,7 @@
 <li>A tainted corpse gives food poisoning. See <a href="#/guide/survival/food-poisoning">Food poisoning</a>.</li>
 <li>Sickness resistance prevents it.</li>
 <li>From 40 turns old (20 if <span class="cursed">cursed</span>, 60 if <span class="blessed">blessed</span>), a corpse can instead make you feel sick and lose up to 8 HP.</li>
-<li>Zombie and mummy corpses are more than 100 turns old when they drop.</li>
+<li>Zombie and mummy corpses are more than 50 turns old when they drop.</li>
 <li>A corpse you did not see die can be any age.</li>
 <li>Lichen, lizard and acid blob corpses never rot.</li>
 </ul>
@@ -495,7 +495,7 @@
 <li>5% of the time you vomit instead.</li>
 <li>A character who does not breathe always vomits instead.</li>
 </ul>
-<p class="src">src/eat.c eatcorpse() · src/eat.c cprefx() · src/eat.c start_eating() · src/eat.c choke()</p>
+<p class="src">src/eat.c eatcorpse() · src/eat.c cprefx() · src/eat.c start_eating() · src/eat.c choke() · src/mon.c make_corpse() · include/hack.h #define TAINT_AGE</p>
 
 <h2 id="lycanthropy">Lycanthropy (were-creatures)</h2>
 <h3>Catching it</h3>

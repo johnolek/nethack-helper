@@ -267,7 +267,6 @@
 <tr><td class="name">Ghost of an adventurer</td><td>A sleeping ghost on a pile of a dead adventurer's things: often a dagger, a weapon and armor, sometimes a bow and arrows, a ring or a scroll. Nothing in the pile is <span class="blessed">blessed</span>.</td></tr>
 <tr><td class="name">Statuary</td><td>5 to 25 statues and one to three statue traps. A statue trap's statue comes to life when you step onto it, find it by searching or kick it.</td></tr>
 <tr><td class="name">Light source</td><td>A dark room with a lit oil lamp on the floor.</td></tr>
-<tr><td class="name">Meat</td><td>Meatballs, enormous meatballs, meat sticks and meat rings on the floor. On level 9 and deeper, usually a flesh golem too.</td></tr>
 <tr><td class="name">Ice room</td><td>The floor is ice. You can slip on it. 25% of the time the ice melts later.</td></tr>
 <tr><td class="name">Cloud room</td><td>Filled with fog that blocks sight. One sleeping fog cloud per 4 squares.</td></tr>
 </tbody>
@@ -363,7 +362,6 @@
 <li>Most other kicks drop 2 to 8 fruit (apples, oranges, pears, bananas or eucalyptus leaves).</li>
 <li>Some bring out 2 to 5 angry killer bees.</li>
 <li>Each tree gives fruit once and bees once.</li>
-<li><span class="msg">You hear a low buzzing.</span> after a kick means the tree still has bees.</li>
 </ul>
 <h4>Killer bees</h4>
 <ul>
@@ -388,7 +386,7 @@
 <li>Chopping a tree in Minetown brings a warning the first time and an arrest after that.</li>
 <li>Kicking trees gets no reaction from the Watch.</li>
 </ul>
-<p class="src">Tree · src/dokick.c low buzzing · src/attrib.c poisoned() · src/dig.c You cut down the tree</p>
+<p class="src">Tree · src/dokick.c looted |= TREE_SWARM · src/attrib.c poisoned() · src/dig.c You cut down the tree</p>
 <h3><Tile tile={TILES.throne} size={32} /> Thrones <span class="g c-yellow">\</span></h3>
 <ul>
 <li><code>#sit</code> on a throne does nothing 67% of the time (<span class="msg">You feel somehow out of place...</span>).</li>

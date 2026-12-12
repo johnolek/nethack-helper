@@ -34,7 +34,7 @@
 <tr><td>Genocideless</td><td><span class="msg">You have never genocided any monsters.</span></td><td>Wiping out a kind of monster.</td></tr>
 <tr><td>Polypileless</td><td><span class="msg">You have never polymorphed an object.</span></td><td>Polymorphing an item with a wand, spell or potion.</td></tr>
 <tr><td>Polyselfless</td><td><span class="msg">You have never changed form.</span></td><td>Changing form yourself, by any cause.</td></tr>
-<tr><td>Wishless</td><td><span class="msg">You have attempted no wishes.</span></td><td>Making a wish, whether or not it is granted.</td></tr>
+<tr><td>Wishless</td><td><span class="msg">You have used no wishes.</span></td><td>Even if you wish for nothing it will still break this conduct. The only wish that doesn't is wishing for an artifact you aren't allowed.</td></tr>
 <tr><td>Artifact-wishless</td><td><span class="msg">You have not wished for any artifacts.</span></td><td>Wishing for an artifact.</td></tr>
 <tr><td>Sokoban</td><td>Shown once you have entered Sokoban.</td><td>Anything in Sokoban that costs Luck, such as breaking a boulder or squeezing past one.</td></tr>
 </tbody>

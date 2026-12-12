@@ -305,7 +305,6 @@
 <li>The room in the east is a barracks full of soldiers.</li>
 <li>The vault west of the throne room has gold on all 60 squares, 600 to 900 on each.</li>
 <li>33% of vault squares are trapped. A trapped square has a land mine 67% of the time and a spiked pit the rest.</li>
-<li>No monster is created inside the vault or the towers.</li>
 </ul>
 <p class="src">Fort Ludios · dat/knox.lua Fort's entry is via a secret door · src/mklev.c mk_knox_portal() · src/mklev.c The portal to Ludios is special</p>
 
