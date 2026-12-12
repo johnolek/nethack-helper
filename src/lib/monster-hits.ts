@@ -121,3 +121,15 @@ export function averageDamagePerTurn(monster: Monster, ac: number): number {
   monster.attacks.forEach((attack, index) => (damage += chances[index] * averageHitDamage(attack, ac)));
   return damage;
 }
+
+/**
+ * The whole turns next to it that the HP lasts at its average damage
+ * @returns Null when it takes no HP at that AC
+ */
+export function turnsSurvived(monster: Monster, ac: number, hitPoints: number): number | null {
+  const damagePerTurn = averageDamagePerTurn(monster, ac);
+  if (damagePerTurn <= 0) return null;
+  // The turn that brings the HP to 0 is not survived
+  const lastTurn = Math.ceil(hitPoints / damagePerTurn);
+  return Math.max(0, lastTurn - 1);
+}

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { acRolls, averageDamagePerTurn, averageHitDamage, hitChances } from "./monster-hits";
+import { acRolls, averageDamagePerTurn, averageHitDamage, hitChances, turnsSurvived } from "./monster-hits";
 import { monsterBySlug } from "./monsters";
 
 function monster(slug: string) {
@@ -71,4 +71,11 @@ test("an engulfer rolls to hit and takes no HP on that turn", () => {
   // level 8 at AC 10: to-hit 28, above every d20 roll
   expect(hitChances(monster("fire-vortex"), 10)[0]).toBe(1);
   expect(averageHitDamage(engulf, 10)).toBe(0);
+});
+
+test("HP lasts the whole turns before the one that brings it to 0", () => {
+  const jackal = monster("jackal");
+  // 1.425 damage a turn at AC 10: 9 turns take 12.825, the tenth takes the rest of 14 HP
+  expect(turnsSurvived(jackal, 10, 14)).toBe(9);
+  expect(turnsSurvived(jackal, 10, 1)).toBe(0);
 });

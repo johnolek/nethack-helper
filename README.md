@@ -31,6 +31,10 @@ It also underlines each monster's name in the message feed. Clicking a name open
 monster's page from this site in a frame over the game. Escape, the Close button or a
 click outside the frame closes it, and the game gets no keys while it is open.
 
+Each time the script shows a page it posts the hero's AC and HP from the status panel to
+the frame. A monster's page starts its "Your AC" and "Your HP" fields from them, so its
+table of attacks and the turns the HP lasts are worked out for the hero in the game.
+
 The `;` command and "Look here" in the map's right-click menu write what they find into
 the feed, where a monster's name is underlined as in any other message. In "d        a dog
 or other canine (fox)" only "fox" is underlined.
@@ -154,7 +158,9 @@ status panel and imports `api/weights.js`, which exports three functions:
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The
-script closes the frame on that message when it comes from this site.
+script closes the frame on that message when it comes from this site. The framed site
+takes the message `{ type: "pocket-nethack-hero", armorClass, hitPoints }` from the page
+around it and never saves it.
 
 `POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
 of the site served from that address.
