@@ -75,6 +75,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Adds 1 to 3 to the enchantment of the weapon you are wielding.',
         'It adds less once the weapon is +3 or more.',
+        'At +9 or more it usually adds nothing.',
         'A weapon above +5 evaporates 67% of the time.',
       ],
       confused: [
@@ -105,6 +106,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Adds a roll from 1 up to a limit to one worn piece. The limit is 2 for a piece at +0, 1 for a piece at +1 or +2 and 0 for a piece at +3 or +4.',
         'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
         'On a +0 non-magical piece it adds 1 to 3.',
+        'Where the limit is 0, a piece at +N still gains 1 one time in N.',
         'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
         'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
         'A piece above +3 evaporates 75% of the time at +4 and 80% at +5. Elven armor is safe through +5 and evaporates 83% of the time at +6.',
@@ -113,6 +115,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Adds a roll from 1 up to a limit to one worn piece. The limit is 3 for a piece at +0, 2 for a piece at +1 or +2 and 1 for a piece at +3 or +4.',
+        'Where the limit is 0, a piece at +N still gains 1 one time in N.',
         'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
         'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
         'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
@@ -451,18 +454,18 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'booze': {
       cursed: [
         'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
-        'Heals 1 HP.',
+        'Heals 1 HP if it is not diluted.',
         'Gives a little nutrition.',
         'Makes you pass out for 1 to 15 turns.',
       ],
       uncursed: [
         'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
-        'Heals 1 HP.',
+        'Heals 1 HP if it is not diluted.',
         'Gives a little nutrition.',
       ],
       blessed: [
         'Does not confuse you.',
-        'Heals 1 HP.',
+        'Heals 1 HP if it is not diluted.',
         'Gives a little nutrition.',
       ],
       src: 'src/potion.c peffect_booze()',
@@ -606,7 +609,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Makes you invisible for 3d100+100 turns.',
-        '3.3% of the time it makes it permanent.',
+        '3.3% of the time it makes it permanent. The chance is 6.7% if a potion or intrinsic already makes you invisible.',
         'A shopkeeper blocks the door to an invisible customer.',
       ],
       src: 'src/potion.c peffect_invisibility() · src/shk.c u_entered_shop()',
@@ -694,10 +697,11 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Drunk in your own form, it lets you choose the monster.',
         'That form lasts 10 to 24 turns at most.',
+        'You get no choice while you wear dragon scales or dragon scale mail, or are a lycanthrope.',
         'Drunk while polymorphed, it turns you into a random monster.',
         'Armor that does not fit the new form can break or fall off.',
       ],
-      src: 'src/potion.c peffect_polymorph() · src/polyself.c break_armor()',
+      src: 'src/potion.c peffect_polymorph() · src/polyself.c polyself() · src/polyself.c break_armor()',
     },
     'speed': {
       cursed: ['Makes you very fast for 40 to 49 turns.'],
