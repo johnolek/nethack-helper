@@ -431,6 +431,7 @@
 "src/makemon.c adj_lev()":2016,
 "src/makemon.c align_shift()":1611,
 "src/makemon.c bagotricks()":2554,
+"src/makemon.c golemhp()":2233,
 "src/makemon.c m_initgrp()":79,
 "src/makemon.c m_initinv()":589,
 "src/makemon.c m_initweap()":161,

@@ -252,15 +252,18 @@
 
 <h3>In a monster form</h3>
 <ul>
-<li>The form has HP of its own. It gets 4 HP plus 1d4 for each monster level.</li>
-<li>It lasts 500 to 999 turns.</li>
+<li>The form has its own HP, 1d8 for each of its levels. A level 0 form gets 1d4.</li>
+<li>An adult dragon gets 1d4+4 HP per level, or 8 per level on the Planes.</li>
+<li>Golems get fixed HP, from 20 for straw or paper to 120 for iron.</li>
+<li>Elementals on their home Plane get a 3x HP bonus.</li>
+<li>The form lasts 500 to 999 turns, less if your experience level is below its level.</li>
 <li>When its HP runs out you return to your own form. With unchanging you die.</li>
 <li>A large form breaks body armor, cloak and shirt, with the message <span class="msg">You break out of your armor!</span></li>
 <li>A very small or bodiless form drops them, with the message <span class="msg">Your armor falls around you!</span></li>
 <li>A form with no hands, or a very small one, drops gloves, weapon and shield.</li>
 <li>A horned form pushes a helmet off, or pierces a soft hat.</li>
 </ul>
-<p class="src">src/polyself.c polymon() · src/polyself.c break_armor() · src/polyself.c rehumanize()</p>
+<p class="src">src/polyself.c polymon() · src/makemon.c golemhp() · src/polyself.c break_armor() · src/polyself.c rehumanize()</p>
 
 <h3>You feel like a new man!</h3>
 <ul>
