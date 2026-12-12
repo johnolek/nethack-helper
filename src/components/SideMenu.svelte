@@ -16,9 +16,15 @@
   const THEME_KEY = "nethack-helper.theme";
 
   // index.html sets the saved theme on the page before the first paint
+  let siteMenu: HTMLElement;
   let theme = $state(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 
   const currentPath = $derived(menuPathFor(router.path));
+
+  $effect(() => {
+    void currentPath;
+    siteMenu.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  });
 
   function switchTheme(): void {
     theme = theme === "light" ? "dark" : "light";
@@ -27,12 +33,12 @@
   }
 </script>
 
-<aside id="side" class={{ open }}>
+<aside id="side" class={{ open, home: router.path === "" }}>
   <div class="side-top">
     <a class="brand" href="#/"><span class="at">@</span> Pocket NetHack</a>
     <button class="menu-btn" type="button" aria-expanded={open} aria-controls="site-menu" onclick={() => (open = !open)}>Menu</button>
   </div>
-  <nav id="site-menu" aria-label="Site">
+  <nav id="site-menu" aria-label="Site" bind:this={siteMenu}>
     <MenuSections {currentPath} />
   </nav>
   <div class="side-foot">
@@ -66,6 +72,8 @@
     #side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
     .side-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0; }
     .menu-btn { display: inline-block; }
+    /* the start page is the menu */
+    #side.home .menu-btn { display: none; }
     #site-menu, .side-foot { display: none; }
     #side.open #site-menu, #side.open .side-foot { display: block; }
     #side.open .side-top { padding-bottom: 0.6rem; }
