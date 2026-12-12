@@ -6,6 +6,10 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
+<h2>Every spellbook</h2>
+<ItemTable itemClass="spellbook" sort="level" />
+<p class="src">Spell · include/objects.h #define SPELL(</p>
+
 <h2>Learning and casting</h2>
 <ul>
 <li>Reading takes more turns the higher the book's level.</li>
@@ -39,7 +43,3 @@
 <li>Wielding a quarterstaff lowers it a little.</li>
 </ul>
 <p class="src">src/spell.c study_book() · src/spell.c percent_success() · src/spell.c spelleffects() · include/objects.h SPELL("blank paper"</p>
-
-<h2>Every spellbook</h2>
-<ItemTable itemClass="spellbook" sort="level" />
-<p class="src">Spell · include/objects.h #define SPELL(</p>

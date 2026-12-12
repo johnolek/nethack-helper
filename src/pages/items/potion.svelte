@@ -7,10 +7,10 @@
 </script>
 
 <h2>Every potion</h2>
+<ItemTable itemClass="potion" />
 <ul>
 <li>A potion that does nothing stays unidentified.</li>
 </ul>
-<ItemTable itemClass="potion" />
 <p class="src">Potion · src/potion.c dopotion() · include/objects.h #define POTION(</p>
 
 <p>See <a href="#/tools/potion-mixer">Potion mixer</a> for mixing potions.</p>

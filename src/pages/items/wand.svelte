@@ -6,6 +6,10 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
+<h2>Every wand</h2>
+<ItemTable itemClass="wand" />
+<p class="src">include/objects.h #define WAND( · src/zap.c backfire() · src/zap.c dobuzz() · src/zap.c bhit() · src/zap.c bhito() · src/zap.c destroyable() · src/zap.c maybe_destroy_item() · src/dig.c zap_dig() · src/read.c wand_explode() · src/read.c recharge() · src/read.c stripspe() · src/mkobj.c WAND_CLASS · src/o_init.c WAN_NOTHING · src/muse.c find_offensive() · src/muse.c find_defensive() · src/muse.c find_misc()</p>
+
 <h2>Using wands</h2>
 <ul>
 <li><kbd>z</kbd> zaps.</li>
@@ -53,7 +57,3 @@
 <li>A <span class="cursed">cursed</span> scroll drops your energy to 0.</li>
 </ul>
 <p class="src">src/read.c recharge() · src/read.c seffect_charging() · src/read.c stripspe()</p>
-
-<h2>Every wand</h2>
-<ItemTable itemClass="wand" />
-<p class="src">include/objects.h #define WAND( · src/zap.c backfire() · src/zap.c dobuzz() · src/zap.c bhit() · src/zap.c bhito() · src/zap.c destroyable() · src/zap.c maybe_destroy_item() · src/dig.c zap_dig() · src/read.c wand_explode() · src/read.c recharge() · src/read.c stripspe() · src/mkobj.c WAND_CLASS · src/o_init.c WAN_NOTHING · src/muse.c find_offensive() · src/muse.c find_defensive() · src/muse.c find_misc()</p>

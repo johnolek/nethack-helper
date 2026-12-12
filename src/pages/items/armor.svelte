@@ -6,6 +6,10 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
+<h2>Every piece of armor</h2>
+<ItemTable itemClass="armor" sort="slot" />
+<p class="src">Armor · include/objects.h #define ARMOR(</p>
+
 <h2>Armor basics</h2>
 <ul>
 <li><kbd>W</kbd> wears, <kbd>T</kbd> takes off, <kbd>A</kbd> takes off several things.</li>
@@ -33,7 +37,3 @@
 <li>Body armor cannot go on over a cloak.</li>
 </ul>
 <p class="src">src/do_wear.c find_ac() · src/mhitu.c magic_negation() · src/uhitm.c mhitm_mgc_atk_negated() · src/do_wear.c canwearobj()</p>
-
-<h2>Every piece of armor</h2>
-<ItemTable itemClass="armor" sort="slot" />
-<p class="src">Armor · include/objects.h #define ARMOR(</p>

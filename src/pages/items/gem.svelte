@@ -6,6 +6,10 @@
   import ItemTable from "../../components/ItemTable.svelte";
 </script>
 
+<h2>Every gem and stone</h2>
+<ItemTable itemClass="gem" sort="cost" />
+<p class="src">Gem · include/objects.h #define GEM(</p>
+
 <h2>What gems are for</h2>
 <ul>
 <li>Gems and stones are sling ammunition.</li>
@@ -37,7 +41,3 @@
 <li>An identified gem sells for half its base price.</li>
 </ul>
 <p class="src">src/dothrow.c thitmonst() · src/dothrow.c gem_accept() · src/mon.c xkilled() · include/objects.h #define GEM( · src/end.c get_valuables() · src/shk.c set_cost()</p>
-
-<h2>Every gem and stone</h2>
-<ItemTable itemClass="gem" sort="cost" />
-<p class="src">Gem · include/objects.h #define GEM(</p>
