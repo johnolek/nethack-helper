@@ -1,5 +1,6 @@
 // Reads the hero from the game's status panel and inventory sidebar
 import type { Hero, Shopper } from "../api/discoveries";
+import type { Carrier } from "../api/weights";
 import { apiAddress } from "./shared";
 
 export type DiscoveriesApi = typeof import("../api/discoveries");
@@ -8,18 +9,57 @@ export function discoveriesApi(): Promise<DiscoveriesApi> {
   return import(apiAddress("discoveries"));
 }
 
-/** A number from the status panel, by its label there: "Ch" or "XL" */
-function statusNumber(label: string): number | null {
+/** A value from the status panel, by its label there: "Ch" or "XL". Null when the panel has no such label. */
+function statusText(label: string): string | null {
   for (const stat of document.querySelectorAll(".stats .stat")) {
     const labelElement = stat.querySelector(".stat-label");
     const labelText = labelElement?.textContent ?? "";
     if (labelText.trim() !== label) continue;
+    // An arrow that marks a change follows the value in an element of its own
     const valueElement = stat.querySelector(".stat-value");
-    const valueText = valueElement?.textContent ?? "";
-    const value = Number.parseInt(valueText, 10);
-    return Number.isNaN(value) ? null : value;
+    const valueText = valueElement?.firstChild?.textContent ?? "";
+    return valueText.trim();
   }
   return null;
+}
+
+function statusNumber(label: string): number | null {
+  const value = Number.parseInt(statusText(label) ?? "", 10);
+  return Number.isNaN(value) ? null : value;
+}
+
+/** A hidden description follows the condition's name in its badge */
+function conditionName(badge: Element): string {
+  const name = badge.firstChild?.textContent ?? "";
+  return name.trim();
+}
+
+/** The conditions under the status panel's numbers: "Levitating", "Burdened" */
+function conditions(): string[] {
+  const badges = [...document.querySelectorAll(".stats .badges .badge")];
+  return badges.map(conditionName);
+}
+
+/** The hero's gold, which the status panel holds and the inventory sidebar leaves out */
+export function goldPieces(): number {
+  return statusNumber("$") ?? 0;
+}
+
+// The panel doesn't say how many legs are hurt or how strong the steed is
+const CAPACITY_UNKNOWN_WITH = ["Wounded legs", "Riding"];
+
+/**
+ * What the hero's carrying capacity is worked out from
+ * @returns Null when the panel doesn't show enough: in another form it shows HD in place of XL
+ */
+export function carrier(): Carrier | null {
+  const strength = statusText("St");
+  const constitution = statusNumber("Co");
+  const ownForm = statusText("XL") !== null;
+  const shown = conditions();
+  const unknown = CAPACITY_UNKNOWN_WITH.some((condition) => shown.includes(condition));
+  if (strength === null || constitution === null || !ownForm || unknown) return null;
+  return { strength, constitution, levitating: shown.includes("Levitating") };
 }
 
 /** The last word of the status panel's "Neutral human wizard" */
