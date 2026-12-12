@@ -5,6 +5,14 @@ import { monsterByName, type Monster } from "./monsters";
 import { fullName, OBJECTS, type GameObject, type Item } from "./objects";
 import { plural } from "./plural";
 
+/** What is known of a line beyond its text */
+export interface KnownOfLine {
+  /** The lines the game listed inside the container on the line. Without them a container has no upper limit. */
+  contents?: string[] | null;
+  /** The names of the types the item can still be, when the discoveries list rules some of its look's types out */
+  typeNames?: string[] | null;
+}
+
 export interface Weight {
   min: number;
   /** Null when the line puts no upper limit on it */
@@ -154,7 +162,7 @@ function containedWeight(contentLine: string): Weight | null {
 
 /** What the container on the line adds for the lines listed inside it */
 function contentsWeight(types: Set<GameObject>, line: string, contents: string[]): Weight {
-  const inside = carriedWeight(contents.map(containedWeight));
+  const inside = totalWeight(contents.map(containedWeight));
   const shares = contentShares(types, line);
   const lightest = Math.min(...shares.map((share) => share(inside.min)));
   const heaviest = inside.max === null ? null : Math.max(...shares.map((share) => share(inside.max!)));
@@ -165,25 +173,31 @@ function typesWeight(types: Set<GameObject>, count: number, line: string, conten
   const weights = [...types].map((type) => type.weight);
   const own = { min: count * Math.min(...weights), max: count * Math.max(...weights) };
   const holdsItems = [...types].some((type) => CONTAINER_IDS.includes(type.id));
-  if (holdsItems && contents) return carriedWeight([own, contentsWeight(types, line, contents)]);
+  if (holdsItems && contents) return totalWeight([own, contentsWeight(types, line, contents)]);
   const knownEmpty = /\bempty\b/.test(line);
   // An iron ball made heavier is "very heavy"
   const open = (holdsItems && !knownEmpty) || /\bvery heavy iron ball\b/.test(line);
   return open ? { min: own.min, max: null } : own;
 }
 
+/** The types among them with one of the names, or all of them when none has */
+function typesNamed(types: Set<GameObject>, typeNames: string[]): Set<GameObject> {
+  const named = [...types].filter((type) => type.name !== null && typeNames.includes(type.name));
+  return named.length ? new Set(named) : types;
+}
+
 /**
  * What the item or stack on one line of the inventory weighs. An item that can be several types gets
  * the lightest and the heaviest.
- * @param contents The lines the game listed inside the container on the line. Without them a container has no upper limit.
  * @returns Null when the line's name is none the game gives an item
  */
-export function lineWeight(inventoryLine: string, contents: string[] | null = null): Weight | null {
+export function lineWeight(inventoryLine: string, known: KnownOfLine = {}): Weight | null {
   const count = stackCount(inventoryLine);
   const [name] = nameOnLine(inventoryLine).split(" called ");
   const kind = name.replace(KIND_AFTER, "$1").replace(KIND_BEFORE, "$1");
-  const types = typesByName.get(kind);
-  const weight = specialWeight(name, count, inventoryLine) ?? (types ? typesWeight(types, count, inventoryLine, contents) : null);
+  const typesOfName = typesByName.get(kind);
+  const types = typesOfName && known.typeNames ? typesNamed(typesOfName, known.typeNames) : typesOfName;
+  const weight = specialWeight(name, count, inventoryLine) ?? (types ? typesWeight(types, count, inventoryLine, known.contents ?? null) : null);
   if (!weight) return null;
   // eaten_stat() in src/eat.c scales the weight by what is left, down to 1
   return PARTLY_EATEN.test(inventoryLine) ? { ...weight, min: Math.min(weight.min, 1) } : weight;
@@ -193,11 +207,16 @@ export function lineWeight(inventoryLine: string, contents: string[] | null = nu
  * The weights added up
  * @returns Its max is null when one of them has no upper limit or is null
  */
-export function carriedWeight(weights: (Weight | null)[]): Weight {
+export function totalWeight(weights: (Weight | null)[]): Weight {
   const min = weights.reduce((sum, weight) => sum + (weight?.min ?? 0), 0);
   const open = weights.some((weight) => !weight || weight.max === null);
   const max = open ? null : weights.reduce((sum, weight) => sum + weight!.max!, 0);
   return { min, max };
+}
+
+/** What the lines of the inventory weigh together, each as lineWeight() reads it alone */
+export function carriedWeight(inventoryLines: string[]): Weight {
+  return totalWeight(inventoryLines.map((line) => lineWeight(line)));
 }
 
 /** The inventory line of the container a "Contents of an uncursed sack containing 3 items:" title names, or null for another title */

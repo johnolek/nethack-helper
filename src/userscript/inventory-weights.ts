@@ -1,7 +1,8 @@
 // Each row of the inventory sidebar shows what its item weighs, and a line under the rows shows the total beside the hero's capacity
 import type { Weight } from "../api/weights";
 import { rememberedContents, rememberListedContents } from "./container-contents";
-import { carrier, goldPieces } from "./hero";
+import { keepListCurrent, latestList } from "./discovered-types";
+import { carrier, discoveriesApi, goldPieces, hero, type DiscoveriesApi } from "./hero";
 import { ADDED, addStyles, apiAddress, FADE, FADE_KEYFRAMES, rangeText, watchPage } from "./shared";
 
 export type WeightsApi = typeof import("../api/weights");
@@ -80,25 +81,48 @@ function tidyCarried(api: WeightsApi, total: Weight): void {
   carried.classList.toggle(OVER, capacity !== null && total.min > capacity);
 }
 
+interface Apis {
+  weights: WeightsApi;
+  discoveries: DiscoveriesApi;
+}
+
+/** An unidentified item whose types differ in weight */
+function hasWeightRange(apis: Apis, line: string): boolean {
+  const weight = apis.weights.lineWeight(line);
+  return apis.discoveries.isUnidentified(line) && weight !== null && weight.max !== null && weight.max > weight.min;
+}
+
+/** The names of the types the discoveries list leaves the item. Null before the list is read or for an item it says nothing of. */
+function typeNames(apis: Apis, line: string): string[] | null {
+  const list = latestList();
+  if (list === null || !hasWeightRange(apis, line)) return null;
+  const odds = apis.discoveries.itemOdds(line, list, hero(apis.discoveries));
+  return odds ? odds.types.map((type) => type.name) : null;
+}
+
 /** Runs after every change to the page, its own included, so it changes nothing once every row and the total are in order */
-function tidyWeights(api: WeightsApi): void {
-  rememberListedContents(api);
+function tidyWeights(apis: Apis): void {
+  rememberListedContents(apis.weights);
   const rows = [...document.querySelectorAll(".inventory .inv-item")];
   const lines = rows.map(rowLine);
-  const weights = lines.map((line) => api.lineWeight(line, rememberedContents(line, lines)));
+  // Any change to the inventory can come with a discovery
+  const wantsList = lines.some((line) => hasWeightRange(apis, line));
+  keepListCurrent(wantsList ? lines : [], () => tidyWeights(apis));
+  const weights = lines.map((line) => apis.weights.lineWeight(line, { contents: rememberedContents(line, lines), typeNames: typeNames(apis, line) }));
   rows.forEach((row, index) => tidyRow(row, weights[index]));
-  const gold = api.lineWeight(`${goldPieces()} gold pieces`);
-  tidyCarried(api, api.carriedWeight([...weights, gold]));
+  const gold = apis.weights.lineWeight(`${goldPieces()} gold pieces`);
+  tidyCarried(apis.weights, apis.weights.totalWeight([...weights, gold]));
 }
 
 export async function startInventoryWeights(): Promise<void> {
-  let api: WeightsApi;
+  let apis: Apis;
   try {
-    api = await import(apiAddress("weights"));
+    const [weights, discoveries] = await Promise.all([import(apiAddress("weights")), discoveriesApi()]);
+    apis = { weights, discoveries };
   } catch (error) {
     console.error(error);
     return;
   }
   addStyles(STYLES);
-  watchPage(() => tidyWeights(api));
+  watchPage(() => tidyWeights(apis));
 }

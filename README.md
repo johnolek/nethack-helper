@@ -72,7 +72,10 @@ list hidden, reads the list and closes it. That takes no game time. The button d
 nothing while the game is waiting for an answer to something else.
 
 Each row of the inventory sidebar shows what its item or stack weighs. An item that can
-be several types shows its lightest and heaviest, as in `10-500` for a gray stone. A
+be several types shows its lightest and heaviest, as in `10-500` for a gray stone. For
+such an item the script runs the game's Discoveries command with the menu and the list
+hidden, as the `?` button does, and leaves out the types the list rules out. While the inventory
+holds such an item it runs the command again each time a row changes. A
 container counts without what it holds and shows `15+`. Once the player looks inside
 one, the script remembers the list the game shows and counts it, so the row reads `75`.
 It forgets the list when the container's line changes, as when an item goes in, and
@@ -147,17 +150,21 @@ It also imports `api/messages.js`, which exports one function:
   then the ones with the most words of their own.
 
 For the weights it reads Strength, Constitution, the gold and the conditions from the
-status panel and imports `api/weights.js`, which exports four functions:
+status panel and imports `api/weights.js`, which exports five functions:
 
-- `lineWeight(inventoryLine, contents)` returns what the item or stack on one line of the
-  inventory weighs as `{ min, max }`. The two differ when the item can be several types.
-  `contents` holds the lines listed inside a container, or is left out. `max` is `null`
+- `lineWeight(inventoryLine, { contents, typeNames })` returns what the item or stack on
+  one line of the inventory weighs as `{ min, max }`. The two differ when the item can be
+  several types. `contents` holds the lines listed inside a container. `typeNames` holds
+  the names of the types the item can still be, as `itemOdds` gives them. Either can be
+  left out. `max` is `null`
   for a container without `contents`, a statue, an iron ball made heavier and a very
   large glob. Gold
   weighs 1 for each 100 pieces, to the nearest. It returns `null` for a name the game
   gives no item.
-- `carriedWeight(weights)` adds weights up as `{ min, max }`. `max` is `null` when any
-  weight's is, or when one of them is `null`.
+- `carriedWeight(inventoryLines)` adds the lines up as `{ min, max }`. `max` is `null`
+  when any line's is, or when a line has no weight.
+- `totalWeight(weights)` adds weights up the same way, for weights worked out with
+  `contents` or `typeNames`.
 - `listedContainer(menuTitle)` takes a menu's title and returns the inventory line of the
   container whose contents it lists, or `null` for another menu.
 - `carryingCapacity({ strength, constitution, levitating })` returns the most the hero
