@@ -219,8 +219,40 @@ export function carriedWeight(inventoryLines: string[]): Weight {
   return totalWeight(inventoryLines.map((line) => lineWeight(line)));
 }
 
-/** The inventory line of the container a "Contents of an uncursed sack containing 3 items:" title names, or null for another title */
-export function listedContainer(menuTitle: string): string | null {
-  const listed = /^Contents of (.*):$/.exec(menuTitle.trim());
-  return listed ? listed[1] : null;
+/** What the game listed inside a container when the hero looked into it */
+export interface ListedContents {
+  /** The container's name as nameOnLine() gives it: "sack", "bag called loot" */
+  container: string;
+  contents: string[];
+}
+
+// display_cinventory() in src/invent.c heads the list with the container's name
+const CONTENTS_HEADING = /^Contents of (.*):$/;
+
+/**
+ * Reads the text window the game shows for a look into a container
+ * @param lines The window's lines. The items are indented under the heading and under each class name.
+ * @returns Null for any other window
+ */
+export function readContentsList(lines: string[]): ListedContents | null {
+  const heading = CONTENTS_HEADING.exec(lines[0]?.trim() ?? "");
+  if (!heading) return null;
+  const itemLines = lines.slice(1).filter((line) => /^\s+\S/.test(line));
+  return { container: nameOnLine(heading[1]), contents: itemLines.map((line) => line.trim()) };
+}
+
+const ITEM_COUNT = / containing (\d+) items?\b/;
+
+/**
+ * What was listed inside the container on an inventory line
+ * @param listed The latest list for each container name
+ * @returns Null when no list has the line's name and its count of items, or another line has the same name
+ */
+export function contentsFor(inventoryLine: string, inventoryLines: string[], listed: ListedContents[]): string[] | null {
+  const name = nameOnLine(inventoryLine);
+  const count = ITEM_COUNT.exec(inventoryLine);
+  const sameName = inventoryLines.filter((line) => nameOnLine(line) === name);
+  if (!count || sameName.length !== 1) return null;
+  const list = listed.find((each) => each.container === name && each.contents.length === Number(count[1]));
+  return list ? list.contents : null;
 }

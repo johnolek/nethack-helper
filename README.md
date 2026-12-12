@@ -78,8 +78,8 @@ hidden, as the `?` button does, and leaves out the types the list rules out. Whi
 holds such an item it runs the command again each time a row changes. A
 container counts without what it holds and shows `15+`. Once the player looks inside
 one, the script remembers the list the game shows and counts it, so the row reads `75`.
-It forgets the list when the container's line changes, as when an item goes in, and
-after the page loads again. A bag of holding counts its contents at a quarter, a half or
+The list counts while the row still says it holds that many items, and until the page
+loads again. Two containers with the same name get no list. A bag of holding counts its contents at a quarter, a half or
 double by its blessing, and at all three when the line doesn't give it. A row the script can't name, such
 as a fruit the player named, shows nothing. Under the rows a line shows the total beside
 the weight the hero carries before being Burdened, as in `366 / 675`. The total includes
@@ -150,7 +150,7 @@ It also imports `api/messages.js`, which exports one function:
   then the ones with the most words of their own.
 
 For the weights it reads Strength, Constitution, the gold and the conditions from the
-status panel and imports `api/weights.js`, which exports five functions:
+status panel and imports `api/weights.js`, which exports six functions:
 
 - `lineWeight(inventoryLine, { contents, typeNames })` returns what the item or stack on
   one line of the inventory weighs as `{ min, max }`. The two differ when the item can be
@@ -165,8 +165,10 @@ status panel and imports `api/weights.js`, which exports five functions:
   when any line's is, or when a line has no weight.
 - `totalWeight(weights)` adds weights up the same way, for weights worked out with
   `contents` or `typeNames`.
-- `listedContainer(menuTitle)` takes a menu's title and returns the inventory line of the
-  container whose contents it lists, or `null` for another menu.
+- `readContentsList(lines)` takes the lines of a text window and returns
+  `{ container, contents }` when it is a look into a container, or `null`.
+- `contentsFor(inventoryLine, inventoryLines, listed)` returns the contents among those
+  lists that belong to the line: the one with its name and its count of items.
 - `carryingCapacity({ strength, constitution, levitating })` returns the most the hero
   carries unburdened. `strength` is the status panel's text, such as `18/50`. It leaves
   out wounded legs, a steed and a form other than the hero's own.

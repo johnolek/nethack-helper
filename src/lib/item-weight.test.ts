@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { itemOdds } from "../api/discoveries";
-import { carriedWeight, lineWeight, listedContainer, totalWeight } from "./item-weight";
+import { carriedWeight, contentsFor, lineWeight, readContentsList, totalWeight } from "./item-weight";
 
 test("an identified item weighs what its type weighs, whatever its state", () => {
   expect(lineWeight("a blessed +1 long sword (weapon in hand)")).toEqual({ min: 40, max: 40 });
@@ -111,9 +111,20 @@ test("a bag of holding counts its contents at a quarter, a half or double", () =
   expect(lineWeight("an uncursed bag containing 2 items", { contents })).toEqual({ min: 70, max: 125 });
 });
 
-test("a contents listing's title gives the container's inventory line", () => {
-  expect(listedContainer("Contents of an uncursed sack containing 3 items:")).toBe("an uncursed sack containing 3 items");
-  expect(listedContainer("Take out what?")).toBeNull();
+test("a look into a container is read from its text window", () => {
+  const lines = ["Contents of the sack:", "\u00a0", "Comestibles", "  5 uncursed food rations", "Gems/Stones", "  an uncursed touchstone"];
+  expect(readContentsList(lines)).toEqual({ container: "sack", contents: ["5 uncursed food rations", "an uncursed touchstone"] });
+  expect(readContentsList(["Contents of the bag called loot:", "  2 uncursed daggers"])?.container).toBe("bag called loot");
+  expect(readContentsList(["Discoveries, by order of discovery within each class", "  scroll of light"])).toBeNull();
+});
+
+test("listed contents belong to the one line with the container's name and count of items", () => {
+  const listed = [{ container: "sack", contents: ["5 uncursed food rations", "an uncursed touchstone"] }];
+  const sack = "an uncursed sack containing 2 items";
+  expect(contentsFor(sack, ["a dagger", sack], listed)).toEqual(["5 uncursed food rations", "an uncursed touchstone"]);
+  expect(contentsFor("an uncursed sack containing 3 items", ["an uncursed sack containing 3 items"], listed)).toBeNull();
+  expect(contentsFor(sack, [sack, "a cursed sack"], listed)).toBeNull();
+  expect(contentsFor("an uncursed sack", ["an uncursed sack"], listed)).toBeNull();
 });
 
 test("the types the discoveries list leaves narrow an unidentified item's range", () => {

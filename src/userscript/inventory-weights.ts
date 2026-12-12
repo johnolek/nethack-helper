@@ -1,6 +1,6 @@
 // Each row of the inventory sidebar shows what its item weighs, and a line under the rows shows the total beside the hero's capacity
 import type { Weight } from "../api/weights";
-import { rememberedContents, rememberListedContents } from "./container-contents";
+import { listedContents, rememberListedContents } from "./container-contents";
 import { keepListCurrent, latestList } from "./discovered-types";
 import { carrier, discoveriesApi, goldPieces, hero, type DiscoveriesApi } from "./hero";
 import { ADDED, addStyles, apiAddress, FADE, FADE_KEYFRAMES, rangeText, watchPage } from "./shared";
@@ -108,7 +108,8 @@ function tidyWeights(apis: Apis): void {
   // Any change to the inventory can come with a discovery
   const wantsList = lines.some((line) => hasWeightRange(apis, line));
   keepListCurrent(wantsList ? lines : [], () => tidyWeights(apis));
-  const weights = lines.map((line) => apis.weights.lineWeight(line, { contents: rememberedContents(line, lines), typeNames: typeNames(apis, line) }));
+  const listed = listedContents();
+  const weights = lines.map((line) => apis.weights.lineWeight(line, { contents: apis.weights.contentsFor(line, lines, listed), typeNames: typeNames(apis, line) }));
   rows.forEach((row, index) => tidyRow(row, weights[index]));
   const gold = apis.weights.lineWeight(`${goldPieces()} gold pieces`);
   tidyCarried(apis.weights, apis.weights.totalWeight([...weights, gold]));
