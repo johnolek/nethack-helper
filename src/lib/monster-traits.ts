@@ -1,6 +1,6 @@
 import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
-import { isCovetous, isFoodTameable, isTameable } from "./monster-taming";
+import { foodTamingFacts, isCovetous, isFoodTameable, isTameable, throwingFoods } from "./monster-taming";
 import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
 import { capitalize, percent } from "./text";
 
@@ -94,7 +94,9 @@ function traitBadges(monster: Monster): Badge[] {
 
 function tamingBadges(monster: Monster): Badge[] {
   const badges: Badge[] = [];
-  if (isFoodTameable(monster)) badges.push({ label: "tame: food", tip: "Throwing the right food at it tames it.", color: "bright-green" });
+  const foods = throwingFoods(monster);
+  if (foods.length === 1) badges.push({ label: `tame: ${foods[0]}`, tip: foodTamingFacts(monster)!.join(" "), color: "yellow" });
+  else if (isFoodTameable(monster)) badges.push({ label: "tame: food", tip: "Throwing the right food at it tames it.", color: "bright-green" });
   if (!isTameable(monster)) badges.push(gray("untameable", "Neither food nor taming magic makes it a pet."));
   return badges;
 }

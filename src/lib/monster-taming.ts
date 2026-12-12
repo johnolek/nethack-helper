@@ -5,9 +5,13 @@ import { listWithAnd } from "./text";
 
 const DOG_IDS = ["LITTLE_DOG", "DOG", "LARGE_DOG"];
 
+function takesOnlyBananas(monster: Monster): boolean {
+  return monster.id === "MONKEY" || monster.id === "APE";
+}
+
 /** The facts about taming it with thrown food, or null when food cannot tame it */
 export function foodTamingFacts(monster: Monster): string[] | null {
-  if (monster.id === "MONKEY" || monster.id === "APE") return ["Throw (t) a banana at it.", "Other food neither tames it nor makes it peaceful."];
+  if (takesOnlyBananas(monster)) return ["Throw (t) a banana at it.", "Other food neither tames it nor makes it peaceful."];
   if (!hasFlag(monster, "domestic")) return null;
   if (monster.symbol === "u")
     return [
@@ -24,6 +28,14 @@ export function foodTamingFacts(monster: Monster): string[] | null {
   ];
   if (DOG_IDS.includes(monster.id)) facts.push("On a full-moon night a dog usually refuses and only turns peaceful.");
   return facts;
+}
+
+/** The foods that tame it when thrown. Favorites come first. */
+export function throwingFoods(monster: Monster): string[] {
+  if (takesOnlyBananas(monster)) return ["banana"];
+  if (!hasFlag(monster, "domestic")) return [];
+  if (monster.symbol === "u") return ["apple", "carrot"];
+  return ["tripe ration", "meatball", "meat stick"];
 }
 
 export function isFoodTameable(monster: Monster): boolean {

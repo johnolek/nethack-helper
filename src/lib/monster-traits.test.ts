@@ -26,3 +26,10 @@ test("the gray badges leave resistances to the resist badges", () => {
   const labels = cardBadges(monsterBySlug("juiblex")!).map((badge) => badge.label);
   expect(labels.some((label) => label.startsWith("resists"))).toBe(false);
 });
+
+test("an ape's card names the banana that tames it", () => {
+  const ape = cardBadges(monsterBySlug("ape")!).find((badge) => badge.label.startsWith("tame"));
+  expect(ape?.label).toBe("tame: banana");
+  const dog = cardBadges(monsterBySlug("little-dog")!).find((badge) => badge.label.startsWith("tame"));
+  expect(dog?.label).toBe("tame: food");
+});
