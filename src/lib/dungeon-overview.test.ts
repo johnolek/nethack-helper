@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { DUNGEON_ENTRANCES, DUNGEON_PLACES } from "../data/dungeon-places";
-import { branchNamed, branchRange, branchTop, dungeonNamed, dungeonPicture, DUNGEONS, entryLevel, lanes, levelCounts, levelNamed, levelRange, spanOver } from "./dungeon-overview";
+import { branchNamed, branchRange, branchTop, branchTops, corridorLevel, dungeonNamed, dungeonPicture, DUNGEONS, entryLevel, lanes, levelCounts, levelNamed, levelRange, spanOver } from "./dungeon-overview";
 
 const doom = dungeonNamed("The Dungeons of Doom");
 const gehennom = dungeonNamed("Gehennom");
@@ -83,6 +83,40 @@ test("a branch's top level, with its entrance as high as it can be", () => {
   expect(branchTop(doom, branchNamed(doom, "Sokoban"))).toBe(2);
   expect(branchTop(doom, branchNamed(doom, "The Quest"))).toBe(11);
   expect(branchTop(gehennom, branchNamed(gehennom, "Vlad's Tower"))).toBe(6);
+});
+
+test("the Quest is drawn below the Mines, which end on level 11 of the same side", () => {
+  const minesBranch = branchNamed(doom, "The Gnomish Mines");
+  const quest = branchNamed(doom, "The Quest");
+  expect(branchTops(doom, [minesBranch, quest])).toEqual([3, 14]);
+});
+
+test("branches on opposite sides are each as high as they can be", () => {
+  const sokoban = branchNamed(doom, "Sokoban");
+  const minesBranch = branchNamed(doom, "The Gnomish Mines");
+  expect(branchTops(doom, [minesBranch, sokoban])).toEqual([3, 2]);
+});
+
+test("a corridor leaves from the branch's first row, or from the entrance's highest level under a branch that is climbed to", () => {
+  expect(corridorLevel(doom, branchNamed(doom, "The Gnomish Mines"), 3)).toBe(3);
+  expect(corridorLevel(doom, branchNamed(doom, "The Quest"), 14)).toBe(14);
+  expect(corridorLevel(doom, branchNamed(doom, "Sokoban"), 2)).toBe(6);
+  expect(corridorLevel(gehennom, branchNamed(gehennom, "Vlad's Tower"), 6)).toBe(9);
+});
+
+test("every corridor leaves from a level its entrance can be on", () => {
+  for (const dungeon of [doom, gehennom]) {
+    for (const branch of dungeonPicture(dungeon).branches) {
+      expect(branch.corridorLevel).toBeGreaterThanOrEqual(branch.entrance.first);
+      expect(branch.corridorLevel).toBeLessThanOrEqual(branch.entrance.last);
+    }
+  }
+});
+
+test("a place that shares no level with another is alone", () => {
+  const places = dungeonPicture(doom).places;
+  const alone = places.filter((band) => band.alone).map((band) => band.label);
+  expect(alone).toEqual(["Oracle", "Big Room", "Rogue level"]);
 });
 
 test("spanOver covers every span", () => {

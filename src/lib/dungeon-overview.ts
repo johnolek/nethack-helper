@@ -1,6 +1,6 @@
 // Where each special level and branch entrance of dat/dungeon.lua can be, and the picture drawn from that
 import type { Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement } from "../data/game-data";
-import { DUNGEON_ENTRANCES, DUNGEON_PLACES, type DungeonPlace } from "../data/dungeon-places";
+import { DUNGEON_ENTRANCES, DUNGEON_PLACES, type DungeonPlace, type DungeonSide } from "../data/dungeon-places";
 import dungeonsJson from "../data/generated/dungeons.json";
 
 export const DUNGEONS = dungeonsJson as Dungeon[];
@@ -13,17 +13,17 @@ export interface LevelSpan {
   last: number;
 }
 
-/** A labeled box over the rows a place or an entrance can be on */
+/** A labeled box over the rows a place can be on */
 export interface PictureBand extends LevelSpan {
   label: string;
   /** The section's address after "#/" */
   path: string | null;
-  /** The map symbol of an entrance */
-  glyph: string | null;
   /** The percentage of games that have it */
   chance: number;
   /** The column it is drawn in. Bands that share a row have different lanes. */
   lane: number;
+  /** No other band shares a row with it */
+  alone: boolean;
 }
 
 export interface PictureRow {
@@ -33,10 +33,20 @@ export interface PictureRow {
   sometimes: boolean;
 }
 
-/** A branch's own picture, and the rows of its parent it is drawn beside */
-export interface PictureBox extends LevelSpan {
+/** A branch's own picture, drawn beside its parent and joined to it by a corridor */
+export interface PictureBranch {
   picture: DungeonPicture;
-  lane: number;
+  side: DungeonSide;
+  /** The map symbol of the entrance */
+  glyph: string;
+  /** The parent's levels the entrance can be on */
+  entrance: LevelSpan;
+  /** The parent's level the branch's first row is drawn beside */
+  top: number;
+  /** The parent's level the corridor to the branch leaves from */
+  corridorLevel: number;
+  /** The corridor reaches the branch from below */
+  fromBelow: boolean;
 }
 
 export interface DungeonPicture {
@@ -44,8 +54,7 @@ export interface DungeonPicture {
   path: string | null;
   rows: PictureRow[];
   places: PictureBand[];
-  entrances: PictureBand[];
-  boxes: PictureBox[];
+  branches: PictureBranch[];
 }
 
 export function dungeonNamed(name: string): Dungeon {
@@ -169,6 +178,11 @@ function placeRange(dungeon: Dungeon, place: DungeonPlace): LevelSpan {
   return spanOver(ranges);
 }
 
+function sharesNoLevel(span: LevelSpan, spans: LevelSpan[]): boolean {
+  const sharing = spans.filter((other) => overlaps(span, other));
+  return sharing.length === 1;
+}
+
 function placeBands(dungeon: Dungeon): PictureBand[] {
   const places = DUNGEON_PLACES[dungeon.name] ?? [];
   const ranges = places.map((place) => placeRange(dungeon, place));
@@ -177,9 +191,9 @@ function placeBands(dungeon: Dungeon): PictureBand[] {
     ...ranges[index],
     label: place.label,
     path: place.path ?? null,
-    glyph: null,
     chance: levelNamed(dungeon, place.levels[0]).chance,
     lane: placeLanes[index],
+    alone: sharesNoLevel(ranges[index], ranges),
   }));
 }
 
@@ -187,35 +201,46 @@ function drawnBranches(dungeon: Dungeon): DungeonBranch[] {
   return dungeon.branches.filter((branch) => branch.name in DUNGEON_ENTRANCES);
 }
 
-function entranceBands(dungeon: Dungeon): PictureBand[] {
-  const branches = drawnBranches(dungeon);
-  const ranges = branches.map((branch) => branchRange(dungeon, branch));
-  const entranceLanes = lanes(ranges);
-  return branches.map((branch, index) => ({
-    ...ranges[index],
-    label: DUNGEON_ENTRANCES[branch.name].label,
-    path: DUNGEON_ENTRANCES[branch.name].path,
-    glyph: entranceGlyph(branch),
-    chance: 100,
-    lane: entranceLanes[index],
-  }));
+function entersFromBelow(branch: DungeonBranch): boolean {
+  return entranceStep(branch) < 0;
 }
 
-/** The parent's rows a branch's picture covers: one for its heading, then one for each level */
-function boxRows(parent: Dungeon, branch: DungeonBranch): LevelSpan {
-  const top = branchTop(parent, branch);
-  const counts = levelCounts(dungeonNamed(branch.name));
-  return { first: top - 1, last: top + counts.last - 1 };
+/** The parent's level each branch's first row is beside: as high as it can be, and below the branch above it on its side */
+export function branchTops(parent: Dungeon, branches: DungeonBranch[]): number[] {
+  const tops: number[] = [];
+  const lowestRow: Partial<Record<DungeonSide, number>> = {};
+  branches.forEach((branch, index) => {
+    const side = DUNGEON_ENTRANCES[branch.name].side;
+    const counts = levelCounts(dungeonNamed(branch.name));
+    const highest = branchTop(parent, branch);
+    const rowAbove = lowestRow[side];
+    // below the last row of the branch above come one empty row and this branch's heading
+    const top = rowAbove === undefined ? highest : Math.max(highest, rowAbove + 3);
+    tops[index] = top;
+    lowestRow[side] = top + counts.last - 1;
+  });
+  return tops;
 }
 
-function branchBoxes(dungeon: Dungeon): PictureBox[] {
+/** The parent's level the corridor leaves from */
+export function corridorLevel(parent: Dungeon, branch: DungeonBranch, top: number): number {
+  const entrance = branchRange(parent, branch);
+  // a branch that is climbed to ends on the row above its entrance's highest level
+  if (entersFromBelow(branch)) return entrance.first;
+  return top;
+}
+
+function pictureBranches(dungeon: Dungeon): PictureBranch[] {
   const branches = drawnBranches(dungeon);
-  const rows = branches.map((branch) => boxRows(dungeon, branch));
-  const boxLanes = lanes(rows);
+  const tops = branchTops(dungeon, branches);
   return branches.map((branch, index) => ({
-    ...rows[index],
     picture: dungeonPicture(dungeonNamed(branch.name)),
-    lane: boxLanes[index],
+    side: DUNGEON_ENTRANCES[branch.name].side,
+    glyph: entranceGlyph(branch),
+    entrance: branchRange(dungeon, branch),
+    top: tops[index],
+    corridorLevel: corridorLevel(dungeon, branch, tops[index]),
+    fromBelow: entersFromBelow(branch),
   }));
 }
 
@@ -229,12 +254,12 @@ function pictureRows(dungeon: Dungeon): PictureRow[] {
 }
 
 export function dungeonPicture(dungeon: Dungeon): DungeonPicture {
+  const entrance = DUNGEON_ENTRANCES[dungeon.name];
   return {
-    name: dungeon.name,
-    path: DUNGEON_ENTRANCES[dungeon.name]?.path ?? null,
+    name: entrance?.label ?? dungeon.name,
+    path: entrance?.path ?? null,
     rows: pictureRows(dungeon),
     places: placeBands(dungeon),
-    entrances: entranceBands(dungeon),
-    boxes: branchBoxes(dungeon),
+    branches: pictureBranches(dungeon),
   };
 }

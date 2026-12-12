@@ -8,10 +8,14 @@ export interface DungeonPlace {
   path?: string;
 }
 
-/** A branch's short label beside its entrance, and the section about it */
+export type DungeonSide = "left" | "right";
+
+/** A branch's short name, the section about it, and the side of its parent it is drawn on */
 export interface DungeonEntrance {
   label: string;
   path: string;
+  /** Two branches on one side have entrances that share no level */
+  side: DungeonSide;
 }
 
 export const DUNGEON_PLACES: Record<string, DungeonPlace[]> = {
@@ -44,9 +48,9 @@ export const DUNGEON_PLACES: Record<string, DungeonPlace[]> = {
 };
 
 export const DUNGEON_ENTRANCES: Record<string, DungeonEntrance> = {
-  "The Gnomish Mines": { label: "Mines", path: "guide/special-levels/the-gnomish-mines" },
-  Sokoban: { label: "Sokoban", path: "guide/special-levels/sokoban" },
-  "The Quest": { label: "Quest", path: "guide/endgame/the-quest" },
-  "Fort Ludios": { label: "Ludios", path: "guide/special-levels/fort-ludios" },
-  "Vlad's Tower": { label: "Vlad", path: "guide/endgame/vlad-s-tower" },
+  "The Gnomish Mines": { label: "Mines", path: "guide/special-levels/the-gnomish-mines", side: "right" },
+  Sokoban: { label: "Sokoban", path: "guide/special-levels/sokoban", side: "left" },
+  "The Quest": { label: "Quest", path: "guide/endgame/the-quest", side: "right" },
+  "Fort Ludios": { label: "Ludios", path: "guide/special-levels/fort-ludios", side: "left" },
+  "Vlad's Tower": { label: "Vlad", path: "guide/endgame/vlad-s-tower", side: "right" },
 };
