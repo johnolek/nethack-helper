@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { DUNGEON_ENTRANCES, DUNGEON_PLACES } from "../data/dungeon-places";
-import { branchNamed, branchRange, branchTop, branchTops, corridorLevel, dungeonNamed, dungeonPicture, DUNGEONS, entryLevel, lanes, levelCounts, levelNamed, levelRange, spanOver } from "./dungeon-overview";
+import { branchNamed, branchRange, branchTop, branchTops, corridorLanes, corridorLevel, dungeonNamed, dungeonPicture, DUNGEONS, entryLevel, lanes, levelCounts, levelNamed, levelRange, spanOver } from "./dungeon-overview";
 
 const doom = dungeonNamed("The Dungeons of Doom");
 const gehennom = dungeonNamed("Gehennom");
@@ -111,6 +111,16 @@ test("every corridor leaves from a level its entrance can be on", () => {
       expect(branch.corridorLevel).toBeLessThanOrEqual(branch.entrance.last);
     }
   }
+});
+
+test("a corridor that would meet another on its side runs a column further out", () => {
+  const sokoban = branchNamed(doom, "Sokoban");
+  const ludios = branchNamed(doom, "Fort Ludios");
+  const minesBranch = branchNamed(doom, "The Gnomish Mines");
+  const quest = branchNamed(doom, "The Quest");
+  expect(branchRange(doom, sokoban)).toEqual({ first: 6, last: 10 });
+  expect(branchRange(doom, ludios)).toEqual({ first: 11, last: 27 });
+  expect(corridorLanes(doom, [minesBranch, sokoban, quest, ludios])).toEqual([0, 0, 0, 1]);
 });
 
 test("a place that shares no level with another is alone", () => {

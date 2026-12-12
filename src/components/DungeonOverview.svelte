@@ -6,16 +6,27 @@
   const pictures = [dungeonPicture(dungeonNamed("The Dungeons of Doom")), dungeonPicture(dungeonNamed("Gehennom"))];
   const DROP_ROWS = 2;
   const SIDE_COLUMN = "max-content";
-  const GUTTER_COLUMN = "calc(2ch + 4px)";
 
   function hasSide(picture: DungeonPicture, side: PictureBranch["side"]): boolean {
     return picture.branches.some((branch) => branch.side === side);
   }
 
+  function outerLane(picture: DungeonPicture, side: PictureBranch["side"]): number {
+    const onSide = picture.branches.filter((branch) => branch.side === side);
+    const corridorLanes = onSide.map((branch) => branch.corridorLane);
+    return Math.max(0, ...corridorLanes);
+  }
+
+  // the entrance glyph, then one column for each corridor lane
+  function gutterColumn(picture: DungeonPicture, side: PictureBranch["side"]): string {
+    const columns = outerLane(picture, side) + 2;
+    return `calc(${columns}ch + 4px)`;
+  }
+
   function sceneColumns(picture: DungeonPicture): string {
     const columns = ["minmax(0, 1fr)"];
-    if (hasSide(picture, "left")) columns.unshift(SIDE_COLUMN, GUTTER_COLUMN);
-    if (hasSide(picture, "right")) columns.push(GUTTER_COLUMN, SIDE_COLUMN);
+    if (hasSide(picture, "left")) columns.unshift(SIDE_COLUMN, gutterColumn(picture, "left"));
+    if (hasSide(picture, "right")) columns.push(gutterColumn(picture, "right"), SIDE_COLUMN);
     return columns.join(" ");
   }
 
@@ -23,7 +34,7 @@
     return hasSide(picture, "left") ? 3 : 1;
   }
 
-  function gutterColumn(picture: DungeonPicture, branch: PictureBranch): number {
+  function gutterIndex(picture: DungeonPicture, branch: PictureBranch): number {
     const trunk = trunkColumn(picture);
     return branch.side === "left" ? trunk - 1 : trunk + 1;
   }
@@ -71,10 +82,11 @@
 {/snippet}
 
 {#snippet corridor(picture: DungeonPicture, branch: PictureBranch)}
-  {@const gutter = gutterColumn(picture, branch)}
+  {@const gutter = gutterIndex(picture, branch)}
   {@const levelCount = branch.entrance.last - branch.entrance.first + 1}
-  <div class="dp-run dp-{branch.side}" style="grid-column:{gutter};grid-row:{branch.entrance.first + 1}/{branch.entrance.last + 2}" aria-hidden="true">{corridorRun(levelCount)}</div>
-  <span class={["dp-glyph", `dp-${branch.side}`, "g", branch.glyph === "^" ? "c-magenta" : "c-white"]} style="grid-column:{gutter};grid-row:{branch.corridorLevel + 1}">{branch.glyph}</span>
+  {@const joiningRun = "#".repeat(outerLane(picture, branch.side) - branch.corridorLane)}
+  <div class="dp-run dp-{branch.side}" style="grid-column:{gutter};grid-row:{branch.entrance.first + 1}/{branch.entrance.last + 2};--lane:{branch.corridorLane}" aria-hidden="true">{corridorRun(levelCount)}</div>
+  <span class={["dp-glyph", `dp-${branch.side}`, "g", branch.glyph === "^" ? "c-magenta" : "c-white"]} style="grid-column:{gutter};grid-row:{branch.corridorLevel + 1}">{#if branch.side === "right"}<span class="c-gray">{joiningRun}</span>{/if}{branch.glyph}{#if branch.side === "left"}<span class="c-gray">{joiningRun}</span>{/if}</span>
   {#if branch.fromBelow}
     <div class="dp-under dp-{branch.side}" style="grid-column:{sideColumn(picture, branch)};grid-row:{branch.corridorLevel + 1}"></div>
   {/if}
@@ -109,19 +121,19 @@
   /* the type shrinks below a 375px screen so that Medusa and the Castle still fit side by side */
   .dp { font: clamp(0.68rem, 3.2vw, 0.75rem)/1 var(--mono); --row: 1.5rem; max-width: 30rem; }
   .dp-scene { display: grid; }
-  .dp-island { display: grid; grid-template-rows: subgrid; column-gap: 3px; padding-right: 2px; border: 1px solid var(--rule-hi); background: var(--bg); }
+  .dp-island { display: grid; grid-template-rows: subgrid; column-gap: 2px; padding-right: 2px; border: 1px solid var(--rule-hi); background: var(--bg); }
   .dp-name { grid-row: 1; grid-column: 1 / -1; margin-right: -2px; display: flex; align-items: center; min-height: var(--row); padding: 0.2rem 4px; line-height: 1.25; background: var(--sel-bg); color: var(--sel-ink); font-weight: 700; }
   .dp-name a { color: inherit; }
   .dp-rule { grid-column: 1 / -1; margin-right: -2px; border-top: 1px solid var(--rule); }
   .dp-number { grid-column: 1; align-self: center; min-width: 2ch; padding-left: 3px; text-align: right; color: var(--hi); }
   .dp-sometimes { color: var(--mute); }
-  .dp-band { border: 1px solid var(--rule-hi); background: var(--bg); padding: 4px 2px; line-height: 1.2; color: var(--ink); overflow: hidden; }
-  .dp-one { display: flex; align-items: center; padding: 0 2px; white-space: nowrap; }
+  .dp-band { border: 1px solid var(--rule-hi); background: var(--bg); padding: 4px 1px; line-height: 1.2; color: var(--ink); overflow: hidden; }
+  .dp-one { display: flex; align-items: center; padding: 0 1px; white-space: nowrap; }
   a.dp-band { color: var(--link); }
 
   .dp-run { align-self: center; width: 1ch; margin: 0 2px; line-height: calc(var(--row) / 2); word-break: break-all; color: var(--c-gray); }
-  .dp-run.dp-left { justify-self: end; }
-  .dp-run.dp-right { justify-self: start; }
+  .dp-run.dp-left { justify-self: end; margin-right: calc(2px + var(--lane) * 1ch); }
+  .dp-run.dp-right { justify-self: start; margin-left: calc(2px + var(--lane) * 1ch); }
   .dp-drop { justify-self: center; }
   .dp-glyph { align-self: center; }
   .dp-glyph.dp-left { justify-self: start; }

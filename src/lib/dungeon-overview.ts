@@ -47,6 +47,8 @@ export interface PictureBranch {
   corridorLevel: number;
   /** The corridor reaches the branch from below */
   fromBelow: boolean;
+  /** 0 runs beside the parent */
+  corridorLane: number;
 }
 
 export interface DungeonPicture {
@@ -201,6 +203,10 @@ function drawnBranches(dungeon: Dungeon): DungeonBranch[] {
   return dungeon.branches.filter((branch) => branch.name in DUNGEON_ENTRANCES);
 }
 
+function sideOf(branch: DungeonBranch): DungeonSide {
+  return DUNGEON_ENTRANCES[branch.name].side;
+}
+
 function entersFromBelow(branch: DungeonBranch): boolean {
   return entranceStep(branch) < 0;
 }
@@ -210,7 +216,7 @@ export function branchTops(parent: Dungeon, branches: DungeonBranch[]): number[]
   const tops: number[] = [];
   const lowestRow: Partial<Record<DungeonSide, number>> = {};
   branches.forEach((branch, index) => {
-    const side = DUNGEON_ENTRANCES[branch.name].side;
+    const side = sideOf(branch);
     const counts = levelCounts(dungeonNamed(branch.name));
     const highest = branchTop(parent, branch);
     const rowAbove = lowestRow[side];
@@ -230,17 +236,39 @@ export function corridorLevel(parent: Dungeon, branch: DungeonBranch, top: numbe
   return top;
 }
 
+// one level longer, so a corridor ending just above another one gets a different lane
+function reachingNextLevel(span: LevelSpan): LevelSpan {
+  return { first: span.first, last: span.last + 1 };
+}
+
+/** Each branch's corridor lane, counted on its own side of the parent */
+export function corridorLanes(parent: Dungeon, branches: DungeonBranch[]): number[] {
+  const assigned: number[] = [];
+  const sides = new Set(branches.map(sideOf));
+  sides.forEach((side) => {
+    const onSide = branches.filter((branch) => sideOf(branch) === side);
+    const spans = onSide.map((branch) => reachingNextLevel(branchRange(parent, branch)));
+    const sideLanes = lanes(spans);
+    onSide.forEach((branch, index) => {
+      assigned[branches.indexOf(branch)] = sideLanes[index];
+    });
+  });
+  return assigned;
+}
+
 function pictureBranches(dungeon: Dungeon): PictureBranch[] {
   const branches = drawnBranches(dungeon);
   const tops = branchTops(dungeon, branches);
+  const corridors = corridorLanes(dungeon, branches);
   return branches.map((branch, index) => ({
     picture: dungeonPicture(dungeonNamed(branch.name)),
-    side: DUNGEON_ENTRANCES[branch.name].side,
+    side: sideOf(branch),
     glyph: entranceGlyph(branch),
     entrance: branchRange(dungeon, branch),
     top: tops[index],
     corridorLevel: corridorLevel(dungeon, branch, tops[index]),
     fromBelow: entersFromBelow(branch),
+    corridorLane: corridors[index],
   }));
 }
 
