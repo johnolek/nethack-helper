@@ -22,6 +22,10 @@ describe("effectRows", () => {
 });
 
 describe("plainEffect", () => {
+  test("is the uncursed row when the note has curse rows", () => {
+    expect(plainEffect(itemNamed("potion", "confusion"))).toEqual(["Confuses you for 16 to 22 turns."]);
+  });
+
   test("is the effect when curse status changes nothing", () => {
     expect(plainEffect(itemNamed("ring", "protection"))).toEqual(["Changes AC by its enchantment."]);
   });

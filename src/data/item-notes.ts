@@ -256,216 +256,375 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
 
   potion: {
     'water': {
-      effect: [
-        'Always shows as "clear".',
-        'Dipping an item into holy (blessed) water uncurses a cursed item and blesses an uncursed one.',
-        'Dipping an item into unholy (cursed) water unblesses a blessed item and curses an uncursed one.',
-        'Drinking blessed water cures sickness and lycanthropy.',
-        'Drinking blessed water while chaotic, undead or a demon cures lycanthropy and does 2d6 damage.',
-        'Drinking cursed water turns a lycanthrope into the animal.',
-        'Drinking cursed water while lawful also does 2d6 damage.',
-        'Drinking cursed water while chaotic, undead or a demon heals 2d6 HP.',
+      cursed: [
+        'Dipping an item into it unblesses a blessed item and curses an uncursed one.',
+        'Drinking it turns a lycanthrope into the animal.',
+        'Drinking it while lawful does 2d6 damage.',
+        'Drinking it while chaotic, undead or a demon heals 2d6 HP.',
+      ],
+      uncursed: [
+        'Dipping an item into it gets the item wet.',
+        'Drinking it gives 1 to 10 nutrition.',
+      ],
+      blessed: [
+        'Dipping an item into it uncurses a cursed item and blesses an uncursed one.',
+        'Drinking it cures sickness and lycanthropy.',
+        'Drinking it while chaotic, undead or a demon cures only lycanthropy and does 2d6 damage.',
+      ],
+      identifying: [
+        'Always the clear potion.',
+        'Blessed water is called holy water.',
+        'Cursed water is called unholy water.',
       ],
       src: 'src/potion.c H2Opotion_dip() · src/potion.c peffect_water()',
     },
     'healing': {
-      effect: [
-        'Heals 8+4d4 HP. A blessed potion heals 8+6d4 and a cursed one 8+2d4.',
-        'Healing past your maximum raises the maximum by 1 unless the potion is cursed.',
-        'A potion that is not cursed also cures blindness.',
-        'A blessed potion also cures sickness.',
+      cursed: ['Heals 8+2d4 HP.'],
+      uncursed: [
+        'Heals 8+4d4 HP.',
+        'Healing past your maximum raises the maximum by 1.',
+        'Cures blindness.',
+      ],
+      blessed: [
+        'Heals 8+6d4 HP.',
+        'Healing past your maximum raises the maximum by 1.',
+        'Cures blindness and sickness.',
       ],
       src: 'src/potion.c peffect_healing() · src/potion.c healup()',
     },
     'booze': {
-      effect: [
-        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that. A blessed potion does not confuse you.',
+      cursed: [
+        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
         'Heals 1 HP.',
         'Gives a little nutrition.',
-        'A cursed potion also makes you pass out for 1 to 15 turns.',
+        'Makes you pass out for 1 to 15 turns.',
+      ],
+      uncursed: [
+        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
+        'Heals 1 HP.',
+        'Gives a little nutrition.',
+      ],
+      blessed: [
+        'Does not confuse you.',
+        'Heals 1 HP.',
+        'Gives a little nutrition.',
       ],
       src: 'src/potion.c peffect_booze()',
     },
     'fruit juice': {
-      effect: [
-        'Gives 20 nutrition. A blessed potion gives 30 and a cursed one 10.',
-        'Its "This tastes like" message is the same as for see invisible.',
-      ],
+      cursed: ['Gives 10 nutrition.'],
+      uncursed: ['Gives 20 nutrition.'],
+      blessed: ['Gives 30 nutrition.'],
+      identifying: ['Shares its "This tastes like" message with see invisible.'],
       src: 'src/potion.c peffect_see_invisible()',
     },
     'see invisible': {
-      effect: [
+      cursed: ['Gives see invisible for 750 to 849 turns.'],
+      uncursed: [
         'Gives see invisible for 750 to 849 turns.',
-        'A blessed potion makes it permanent 10% of the time, and more often if you are invisible or already see invisible.',
-        'A potion that is not cursed also cures blindness.',
+        'Cures blindness.',
+      ],
+      blessed: [
+        'Gives see invisible for 750 to 849 turns.',
+        '10% of the time it makes it permanent.',
+        'The chance is higher if you are invisible or already see invisible.',
+        'Cures blindness.',
       ],
       src: 'src/potion.c peffect_see_invisible()',
     },
     'sickness': {
-      effect: [
+      cursed: [
         'Lowers a random stat by 3 to 6.',
-        'Costs 1d10 HP, or 1d10+5 from a cursed potion.',
+        'Costs 1d10+5 HP.',
         'With poison resistance it costs 1 stat point and 1 or 2 HP.',
-        'A blessed potion costs only 1 HP.',
+        'Healers are unaffected.',
+        'Dipping darts, arrows and other poisonable weapons into it poisons them.',
+      ],
+      uncursed: [
+        'Lowers a random stat by 3 to 6.',
+        'Costs 1d10 HP.',
+        'With poison resistance it costs 1 stat point and 1 or 2 HP.',
+        'Healers are unaffected.',
+        'Dipping darts, arrows and other poisonable weapons into it poisons them.',
+      ],
+      blessed: [
+        'Costs 1 HP.',
         'Healers are unaffected.',
         'Dipping darts, arrows and other poisonable weapons into it poisons them.',
       ],
       src: 'src/potion.c peffect_sickness() · src/potion.c potion_dip()',
     },
     'confusion': {
-      effect: ['Confuses you for 16 to 22 turns. A blessed potion lasts 8 to 14 turns and a cursed one 24 to 30.'],
+      cursed: ['Confuses you for 24 to 30 turns.'],
+      uncursed: ['Confuses you for 16 to 22 turns.'],
+      blessed: ['Confuses you for 8 to 14 turns.'],
       src: 'src/potion.c peffect_confusion()',
     },
     'extra healing': {
-      effect: [
-        'Heals 16+4d8 HP. A blessed potion heals 16+6d8 and a cursed one 16+2d8.',
-        'Healing past your maximum raises the maximum by 2. A blessed potion raises it by 5 and a cursed one not at all.',
+      cursed: [
+        'Heals 16+2d8 HP.',
         'Cures blindness and hallucination.',
-        'A potion that is not cursed also cures sickness.',
-        'A blessed potion also heals wounded legs.',
+      ],
+      uncursed: [
+        'Heals 16+4d8 HP.',
+        'Healing past your maximum raises the maximum by 2.',
+        'Cures blindness, hallucination and sickness.',
+      ],
+      blessed: [
+        'Heals 16+6d8 HP.',
+        'Healing past your maximum raises the maximum by 5.',
+        'Cures blindness, hallucination and sickness.',
+        'Heals wounded legs.',
       ],
       src: 'src/potion.c peffect_extra_healing() · src/potion.c healup()',
     },
     'hallucination': {
-      effect: [
-        'You see random monsters and items for 600 to 799 turns. A blessed potion lasts 300 to 499 turns and a cursed one 900 to 1099.',
-        'An uncursed potion also shows the enlightenment screen 17% of the time, and a blessed one 44%.',
+      cursed: ['You see random monsters and items for 900 to 1099 turns.'],
+      uncursed: [
+        'You see random monsters and items for 600 to 799 turns.',
+        'Shows the enlightenment screen 17% of the time.',
+      ],
+      blessed: [
+        'You see random monsters and items for 300 to 499 turns.',
+        'Shows the enlightenment screen 44% of the time.',
       ],
       src: 'src/potion.c peffect_hallucination()',
     },
     'restore ability': {
-      effect: [
-        'Restores one drained stat. A blessed potion restores all of them.',
-        'Restores one lost experience level. A blessed potion restores all of them.',
-        'A cursed potion has no effect.',
+      cursed: ['Has no effect.'],
+      uncursed: [
+        'Restores one drained stat.',
+        'Restores one lost experience level.',
+      ],
+      blessed: [
+        'Restores all drained stats.',
+        'Restores all lost experience levels.',
       ],
       src: 'src/potion.c peffect_restore_ability()',
     },
     'sleeping': {
-      effect: [
-        'You fall asleep for 25 to 34 turns. A blessed potion lasts 13 to 22 turns and a cursed one 37 to 46.',
+      cursed: [
+        'You fall asleep for 37 to 46 turns.',
+        'With sleep resistance or free action you only yawn.',
+      ],
+      uncursed: [
+        'You fall asleep for 25 to 34 turns.',
+        'With sleep resistance or free action you only yawn.',
+      ],
+      blessed: [
+        'You fall asleep for 13 to 22 turns.',
         'With sleep resistance or free action you only yawn.',
       ],
       src: 'src/potion.c peffect_sleeping()',
     },
     'blindness': {
-      effect: ['Blinds you for 250 to 449 turns. A blessed potion lasts 125 to 324 turns and a cursed one 375 to 574.'],
+      cursed: ['Blinds you for 375 to 574 turns.'],
+      uncursed: ['Blinds you for 250 to 449 turns.'],
+      blessed: ['Blinds you for 125 to 324 turns.'],
       src: 'src/potion.c peffect_blindness()',
     },
     'gain energy': {
-      effect: [
-        'Raises maximum energy by 2d6, or 3d6 with a blessed potion.',
+      cursed: [
+        'Lowers maximum energy by 1d6.',
+        'Lowers current energy by three times that.',
+      ],
+      uncursed: [
+        'Raises maximum energy by 2d6.',
         'Raises current energy by three times that.',
-        'A cursed potion lowers the maximum by 1d6 and current energy by three times that.',
+      ],
+      blessed: [
+        'Raises maximum energy by 3d6.',
+        'Raises current energy by three times that.',
       ],
       src: 'src/potion.c peffect_gain_energy()',
     },
     'invisibility': {
-      effect: [
-        'Makes you invisible for 6d100+100 turns. A blessed potion lasts 3d100+100 turns and a cursed one 9d100+100.',
-        'A blessed potion makes it permanent 3.3% of the time.',
-        'A cursed potion also aggravates monsters and removes permanent invisibility.',
+      cursed: [
+        'Makes you invisible for 9d100+100 turns.',
+        'Aggravates monsters and removes permanent invisibility.',
+        'A shopkeeper blocks the door to an invisible customer.',
+      ],
+      uncursed: [
+        'Makes you invisible for 6d100+100 turns.',
+        'A shopkeeper blocks the door to an invisible customer.',
+      ],
+      blessed: [
+        'Makes you invisible for 3d100+100 turns.',
+        '3.3% of the time it makes it permanent.',
         'A shopkeeper blocks the door to an invisible customer.',
       ],
       src: 'src/potion.c peffect_invisibility() · src/shk.c u_entered_shop()',
     },
     'monster detection': {
-      effect: [
+      cursed: [
         'Shows the monsters on the level.',
-        'With a blessed potion you keep sensing them for 100 to 199 turns.',
-        'A cursed potion wakes sleeping and paralyzed monsters.',
+        'Wakes sleeping and paralyzed monsters.',
+      ],
+      uncursed: ['Shows the monsters on the level.'],
+      blessed: [
+        'Shows the monsters on the level.',
+        'You keep sensing them for 100 to 199 turns.',
       ],
       src: 'src/potion.c peffect_monster_detection() · src/detect.c monster_detect()',
     },
     'object detection': {
-      effect: [
+      cursed: [
         'Shows the objects on the level.',
-        'A blessed potion shows each object as if you had seen it up close.',
-        'A cursed potion also shows mimics posing as objects.',
+        'Shows mimics posing as objects.',
+      ],
+      uncursed: ['Shows the objects on the level.'],
+      blessed: [
+        'Shows the objects on the level.',
+        'Shows each object as if you had seen it up close.',
       ],
       src: 'src/potion.c peffect_object_detection() · src/detect.c object_detect()',
     },
     'enlightenment': {
-      effect: [
+      cursed: ['Has no effect.'],
+      uncursed: ['Shows your intrinsics, Luck and alignment standing.'],
+      blessed: [
         'Shows your intrinsics, Luck and alignment standing.',
-        'A blessed potion also raises Intelligence and Wisdom by 1.',
-        'A cursed potion has no effect.',
+        'Raises Intelligence and Wisdom by 1.',
       ],
       src: 'src/potion.c peffect_enlightenment()',
     },
     'full healing': {
-      effect: [
+      cursed: [
         'Heals 400 HP.',
-        'Healing past your maximum raises the maximum by 4. A blessed potion raises it by 8 and a cursed one not at all.',
-        'A blessed potion also restores one lost experience level.',
         'Cures blindness and hallucination.',
-        'A potion that is not cursed also cures sickness and wounded legs.',
+      ],
+      uncursed: [
+        'Heals 400 HP.',
+        'Healing past your maximum raises the maximum by 4.',
+        'Cures blindness, hallucination and sickness.',
+        'Heals wounded legs.',
+      ],
+      blessed: [
+        'Heals 400 HP.',
+        'Healing past your maximum raises the maximum by 8.',
+        'Restores one lost experience level.',
+        'Cures blindness, hallucination and sickness.',
+        'Heals wounded legs.',
       ],
       src: 'src/potion.c peffect_full_healing() · src/potion.c healup()',
     },
     'levitation': {
-      effect: [
+      cursed: [
         'You float. You cannot reach the floor or go down stairs.',
-        'An uncursed potion lasts 10 to 149 turns.',
-        'A blessed potion lasts 250 to 299 turns, and > ends it early.',
-        'A cursed potion drunk on up stairs takes you up them.',
-        'A cursed potion drunk anywhere else makes you hit your head on the ceiling.',
-        'After a cursed potion you come down on the next turn.',
+        'Drunk on up stairs, it takes you up them.',
+        'Drunk anywhere else, it makes you hit your head on the ceiling.',
+        'You come down on the next turn.',
+      ],
+      uncursed: [
+        'You float. You cannot reach the floor or go down stairs.',
+        'Lasts 11 to 150 turns.',
+      ],
+      blessed: [
+        'You float. You cannot reach the floor or go down stairs.',
+        'Lasts 251 to 300 turns.',
+        'Pressing > ends it early.',
       ],
       src: 'src/potion.c peffect_levitation() · src/do.c dodown() · src/engrave.c can_reach_floor()',
     },
     'polymorph': {
-      effect: [
+      cursed: [
         'Turns you into a random monster.',
         'Armor that does not fit the new form can break or fall off.',
-        'With a blessed potion drunk in your own form, you choose the monster, and the form lasts 10 to 24 turns at most.',
+      ],
+      uncursed: [
+        'Turns you into a random monster.',
+        'Armor that does not fit the new form can break or fall off.',
+      ],
+      blessed: [
+        'Drunk in your own form, it lets you choose the monster.',
+        'That form lasts 10 to 24 turns at most.',
+        'Drunk while polymorphed, it turns you into a random monster.',
+        'Armor that does not fit the new form can break or fall off.',
       ],
       src: 'src/potion.c peffect_polymorph() · src/polyself.c break_armor()',
     },
     'speed': {
-      effect: [
-        'Makes you very fast for 100 to 109 turns. A blessed potion lasts 160 to 169 turns and a cursed one 40 to 49.',
-        'A potion that is not cursed also gives intrinsic speed for good ("Your quickness feels very natural.").',
-        'A potion that is not cursed, drunk with wounded legs, only heals them.',
+      cursed: ['Makes you very fast for 40 to 49 turns.'],
+      uncursed: [
+        'Makes you very fast for 100 to 109 turns.',
+        'Gives intrinsic speed for good ("Your quickness feels very natural.").',
+        'Drunk with wounded legs, it only heals them.',
+      ],
+      blessed: [
+        'Makes you very fast for 160 to 169 turns.',
+        'Gives intrinsic speed for good ("Your quickness feels very natural.").',
+        'Drunk with wounded legs, it only heals them.',
       ],
       src: 'src/potion.c peffect_speed() · src/potion.c speed_up()',
     },
     'acid': {
-      effect: [
-        'Does 1d8 damage unless you resist acid. A blessed potion does 1d4 and a cursed one 2d8.',
+      cursed: [
+        'Does 2d8 damage unless you resist acid.',
+        'Cures stoning.',
+        'A potion of acid that gets wet explodes.',
+      ],
+      uncursed: [
+        'Does 1d8 damage unless you resist acid.',
+        'Cures stoning.',
+        'A potion of acid that gets wet explodes.',
+      ],
+      blessed: [
+        'Does 1d4 damage unless you resist acid.',
         'Cures stoning.',
         'A potion of acid that gets wet explodes.',
       ],
       src: 'src/potion.c peffect_acid() · src/trap.c water_damage()',
     },
     'oil': {
-      effect: [
+      cursed: [
         'Drinking it unlit does nothing.',
-        'Drinking it lit burns your face for 4d4, or 2d4 with fire resistance.',
+        'Drinking it lit burns your face for 4d4.',
+        'Fire resistance without cold resistance cuts that to 2d4.',
+        'Applying it lights it.',
+        'Dipping an item into it spills the oil and makes your fingers slippery.',
+      ],
+      uncursed: [
+        'Drinking it unlit does nothing.',
+        'Drinking it lit burns your face for 4d4.',
+        'Fire resistance without cold resistance cuts that to 2d4.',
+        'Applying it lights it.',
+        'Dipping an oil lamp into it refills the lamp.',
+      ],
+      blessed: [
+        'Drinking it unlit does nothing.',
+        'Drinking it lit burns your face for 4d4.',
+        'Fire resistance without cold resistance cuts that to 2d4.',
         'Applying it lights it.',
         'Dipping an oil lamp into it refills the lamp.',
       ],
       src: 'src/potion.c peffect_oil() · src/apply.c light_cocktail() · src/potion.c potion_dip()',
     },
     'gain ability': {
-      effect: [
-        'Raises one random stat by 1.',
-        'A blessed potion raises all six.',
-        'A cursed potion has no effect.',
-      ],
+      cursed: ['Has no effect.'],
+      uncursed: ['Raises one random stat by 1.'],
+      blessed: ['Raises all six stats by 1.'],
       src: 'src/potion.c peffect_gain_ability()',
     },
     'gain level': {
-      effect: [
+      cursed: ['You rise through the ceiling to the level above.'],
+      uncursed: ['You gain an experience level.'],
+      blessed: [
         'You gain an experience level.',
-        'A blessed potion also puts you partway into the new level.',
-        'A cursed potion makes you rise through the ceiling to the level above instead.',
+        'You start partway into the new level.',
       ],
       src: 'src/potion.c peffect_gain_level()',
     },
     'paralysis': {
-      effect: [
-        'You cannot move for 25 to 34 turns. A blessed potion lasts 13 to 22 turns and a cursed one 37 to 46.',
+      cursed: [
+        'You cannot move for 37 to 46 turns.',
+        'Free action protects you.',
+      ],
+      uncursed: [
+        'You cannot move for 25 to 34 turns.',
+        'Free action protects you.',
+      ],
+      blessed: [
+        'You cannot move for 13 to 22 turns.',
         'Free action protects you.',
       ],
       src: 'src/potion.c peffect_paralysis()',
