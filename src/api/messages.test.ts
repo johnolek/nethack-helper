@@ -80,3 +80,23 @@ test("the line the most items print is the beginner's", () => {
     "scroll of food detection",
   ]);
 });
+
+test("one monster sent in by a cursed scroll of genocide is read as well as several", () => {
+  expect(names("Sent in some newts.")).toEqual(["scroll of genocide"]);
+  expect(names("Sent in a newt.")).toEqual(["scroll of genocide"]);
+});
+
+test("a wand of striking's hit ends in a period or an exclamation mark", () => {
+  expect(names("The wand hits the jackal!")).toEqual(["wand of striking"]);
+  expect(names("The wand hits the jackal.")).toEqual(["wand of striking"]);
+});
+
+test("the cloud question is read with and without the scroll's name in it", () => {
+  expect(names("Where do you want to center the cloud?")).toEqual(["scroll of stinking cloud"]);
+  expect(names("Where do you want to center the stinking cloud?")).toEqual(["scroll of stinking cloud"]);
+});
+
+test("only a boulder's hit is a scroll of earth", () => {
+  expect(names("You are hit by a boulder!")).toEqual(["scroll of earth"]);
+  expect(names("You are hit by a dagger!")).toEqual([]);
+});
