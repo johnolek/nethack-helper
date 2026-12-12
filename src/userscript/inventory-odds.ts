@@ -4,7 +4,7 @@ import { leftOutText, shareText } from "./discoveries-button";
 import { readDiscoveriesList } from "./discoveries-list";
 import { discoveriesApi, hero, type DiscoveriesApi } from "./hero";
 import { openModal } from "./modal";
-import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL, watchPage } from "./shared";
+import { ADDED, addStyles, FADE, FADE_KEYFRAMES, rangeText, SITE_URL, watchPage } from "./shared";
 
 const COPY = {
   button: "?",
@@ -52,11 +52,6 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   made.className = className;
   made.textContent = text;
   return made;
-}
-
-/** "80" or "80-100" */
-function rangeText(range: PriceRange): string {
-  return range.max > range.min ? `${range.min}-${range.max}` : `${range.min}`;
 }
 
 function pricesText(odds: ItemOdds): string {

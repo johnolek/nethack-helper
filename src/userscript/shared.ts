@@ -28,6 +28,11 @@ export const ADDED = "pocket-nethack";
 export const FADE = `${ADDED}-fade`;
 export const FADE_KEYFRAMES = `@keyframes ${FADE} { from { opacity: 0; } }`;
 
+/** "80" or "80-100" */
+export function rangeText(range: { min: number; max: number }): string {
+  return range.max > range.min ? `${range.min}-${range.max}` : `${range.min}`;
+}
+
 /** The text nodes the game put under the element, in order */
 export function gameTexts(root: Element): Text[] {
   const texts: Text[] = [];

@@ -67,6 +67,11 @@ the script runs the game's Discoveries command from the Info menu with the menu 
 list hidden, reads the list and closes it. That takes no game time. The button does
 nothing while the game is waiting for an answer to something else.
 
+Each row of the inventory sidebar shows what its item or stack weighs. An item that can
+be several types shows its lightest and heaviest, as in `10-500` for a gray stone. A
+container counts without what it holds and shows `15+`. A row the script can't name, such
+as a fruit the player named, shows nothing.
+
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
 the script a higher `@version`, taken from the build's time.
@@ -126,6 +131,16 @@ It also imports `api/messages.js`, which exports one function:
   tough or charismatic)!"). A message with one word of its own ("(The monster)
   vanishes!") fits nothing. When several messages fit, the ones with no open part win,
   then the ones with the most words of their own.
+
+For the weights it imports `api/weights.js`, which exports two functions:
+
+- `lineWeight(inventoryLine)` returns what the item or stack on one line of the inventory
+  weighs as `{ min, max }`. The two differ when the item can be several types. `max` is
+  `null` for a container, a statue, an iron ball made heavier and a very large glob. Gold
+  weighs 1 for each 100 pieces, to the nearest. It returns `null` for a name the game
+  gives no item.
+- `carriedWeight(inventoryLines)` adds the lines up as `{ min, max }`. `max` is `null`
+  when any line's is, or when a line has no weight.
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The
