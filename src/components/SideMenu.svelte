@@ -47,6 +47,7 @@
     <p>Data from NetHack {nethackSource.version}, {nethackSource.commit}.</p>
     <p>Game data and tiles are under the <a href={codeHref("dat/license")} target="_blank" rel="noopener">NetHack General Public License</a>.</p>
     <p>Tiles by Kevin Tam, from <a href="https://github.com/glorat/nethack-cocoa" target="_blank" rel="noopener">nethack-cocoa</a>.</p>
+    <p><a href="https://github.com/johnolek/nethack-helper" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </aside>
 
