@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT_DIRECTORY = fileURLToPath(new URL("..", import.meta.url));
 export const NETHACK_DIRECTORY = join(ROOT_DIRECTORY, "nethack-git");
+export const NETHACK_RELEASE = "NetHack-5.0.0_Released";
 export const GENERATED_DIRECTORY = join(ROOT_DIRECTORY, "src", "data", "generated");
 const SITE_DIRECTORY = join(ROOT_DIRECTORY, "src");
 const HAND_WRITTEN = ["pages/**/*.svelte", "role-notes/**/*.svelte", "components/*.svelte", "routes/*.svelte", "data/*.ts"];
@@ -24,6 +25,15 @@ export function readSourceFile(nethackDirectory: string, relativePath: string): 
 export function runGit(nethackDirectory: string, gitArguments: string[]): string {
   const output = execFileSync("git", ["-C", nethackDirectory, ...gitArguments], { encoding: "utf8" });
   return output.trim();
+}
+
+/** Stops the script unless the source is checked out at NETHACK_RELEASE */
+export function checkRelease(nethackDirectory: string): void {
+  const head = runGit(nethackDirectory, ["rev-parse", "HEAD"]);
+  const release = runGit(nethackDirectory, ["rev-parse", `${NETHACK_RELEASE}^{commit}`]);
+  if (head === release) return;
+  console.error(`The NetHack source is not at ${NETHACK_RELEASE}. Run: git -C ${nethackDirectory} checkout ${NETHACK_RELEASE}`);
+  process.exit(1);
 }
 
 export function writeGeneratedFile(fileName: string, json: string): void {

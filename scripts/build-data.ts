@@ -1,7 +1,7 @@
 // Reads the NetHack source and writes the JSON files in src/data/generated.
 // Run: node scripts/build-data.ts [path/to/nethack-git]
 import { resolve } from "node:path";
-import { linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
+import { checkRelease, linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
 import type { Artifact, Attack, ConfigStatement, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
@@ -1568,6 +1568,7 @@ function recordPerLine(records: object[]): string {
 }
 
 const nethackDirectory = process.argv[2] ? resolve(process.argv[2]) : NETHACK_DIRECTORY;
+checkRelease(nethackDirectory);
 const commit = runGit(nethackDirectory, ["rev-parse", "--short", "HEAD"]);
 const source = { version: version(nethackDirectory), commit };
 const gameObjects = buildObjects(nethackDirectory);

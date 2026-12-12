@@ -126,7 +126,7 @@ export const OPTION_TIERS: Record<OptionTier, string[]> = {
     "map_mode", "tile_file", "tile_width", "tile_height", "font_map", "font_menu", "font_message", "font_status",
     "font_text", "font_size_map", "font_size_menu", "font_size_message", "font_size_status", "font_size_text",
     "fullscreen", "player_selection", "popup_dialog", "preload_tiles", "scroll_amount", "scroll_margin",
-    "softkeyboard", "wraptext", "vary_msgcount", "windowcolors", "windowsterminal", "altkeyhandling", "subkeyvalue",
+    "softkeyboard", "wraptext", "vary_msgcount", "windowcolors", "hicolor", "altkeyhandling", "subkeyvalue",
     "BIOS", "video", "videocolors", "videoshades", "video_width", "video_height", "SOUNDDIR", "SOUND",
   ],
   elsewhere: [
@@ -685,7 +685,6 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
       ],
     },
   },
-  windowsterminal: { tip: "Whether the Windows console interface treats its window as Windows Terminal." },
 
   "autopickup exceptions": {
     tip: "Rules for autopickup that go by an item's name, whatever pickup_types says. Each is a pattern matched against the name of one such item. A later rule beats an earlier one.",

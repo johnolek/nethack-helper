@@ -15,6 +15,7 @@
 "Kni-loca":{"flips":null,"features":[["stairsUp",38,0],["stairsDown",18,5],["altar",17,5]],"cutDoors":[],"leader":null,"nemesis":null},
 "Kni-goal":{"flips":null,"features":[["stairsUp",3,8]],"cutDoors":[],"leader":null,"nemesis":[50,6]},
 "Mon-strt":{"flips":null,"features":[["stairsDown",52,9],["altar",28,9],["portal",5,4]],"cutDoors":[],"leader":[28,10],"nemesis":null},
+"Mon-loca":{"flips":null,"features":[],"cutDoors":[],"leader":null,"nemesis":null},
 "Mon-goal":{"flips":null,"features":[["stairsUp",20,5]],"cutDoors":[],"leader":null,"nemesis":null},
 "Pri-strt":{"flips":null,"features":[["stairsDown",52,9],["altar",28,9],["portal",5,4]],"cutDoors":[],"leader":[28,10],"nemesis":null},
 "Pri-loca":{"flips":"none","features":[["stairsDown",20,6],["altar",20,7]],"cutDoors":[],"leader":null,"nemesis":null},

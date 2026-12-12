@@ -208,8 +208,10 @@ npm run build    # the published site, in dist/
     scripts/                the data tools, run with node
       build-data.ts         regenerates the item, monster, role, artifact, encyclopedia, level map and dungeon data
       build-sources.ts      checks every Sources line and writes data/generated/source-links.json
-      source-files.ts       what the two share
-    nethack-git/            NetHack source (NetHack-5.0 branch), used as the reference
+      source-changes.ts     lists the pages whose cited code differs between two releases
+      cited-code.ts         cuts out the code a Sources reference points at
+      source-files.ts       what the scripts share
+    nethack-git/            NetHack source, checked out at NETHACK_RELEASE, used as the reference
     nethackwiki_current.xml wiki dump (mostly describes 3.6; check 5.0 details in the source)
 
 ## Updating
@@ -247,13 +249,25 @@ npm run build    # the published site, in dist/
   (`include/objects.h SCROLL("enchant weapon"`). After editing any of them, run
   `node scripts/build-sources.ts`. It fails and lists every reference that is not in the
   source or the wiki dump.
-- **After pulling a newer NetHack source**: `node scripts/build-data.ts`, then
-  `node scripts/build-sources.ts`. Prices, probabilities, weights, monster stats, tiles,
-  role tables, encyclopedia text and source links then update everywhere.
+- **Moving to a new NetHack release**: the site describes the release named by
+  `NETHACK_RELEASE` in `scripts/source-files.ts`. Both data scripts stop when
+  `nethack-git/` is checked out at any other commit.
+  1. `git -C nethack-git fetch --tags`
+  2. `node scripts/source-changes.ts <current release tag> <new release tag>` lists each
+     page whose cited code changed. Under each page is the `git diff` command that
+     shows the change.
+     It misses a change inside a function that the cited code calls. Read the release's
+     `doc/fixes*.txt` for those.
+  3. Set `NETHACK_RELEASE` to the new tag, then
+     `git -C nethack-git checkout <new release tag>`.
+  4. `node scripts/build-data.ts`, then `node scripts/build-sources.ts`. Prices,
+     probabilities, weights, monster stats, tiles, role tables, encyclopedia text and
+     source links update everywhere. `git diff src/data/generated` shows what changed.
+  5. Rewrite what steps 2 and 4 turned up.
 
 ## Conventions
 
-- Facts that differ between versions are stated for 5.0 and were checked against the
+- Facts that differ between versions are stated for 5.0.0 and were checked against the
   source in `nethack-git/` (shop pricing in `src/shk.c`, engrave messages in
   `src/engrave.c`, sink messages in `src/do.c`, corpse effects in `src/eat.c`, monster
   HP in `src/makemon.c`, temple donations in `src/priest.c`, themed rooms in

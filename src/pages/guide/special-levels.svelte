@@ -207,8 +207,7 @@
 </ul>
 <h3>Pets and rolling boulder traps</h3>
 <ul>
-<li>In 5.0.0 pets treat these traps as dangerous. An unleashed pet steps onto one it has seen 2.5% of the time, and it can get stuck between two of them. A leashed pet steps onto one.</li>
-<li>In 5.0.1 monsters, pets among them, are not scared of these traps.</li>
+<li>Pets treat these traps as dangerous. An unleashed pet steps onto one it has seen 2.5% of the time, and it can get stuck between two of them. A leashed pet steps onto one.</li>
 </ul>
 <h3>Loot</h3>
 <ul>
@@ -217,7 +216,7 @@
 <li>The top level has a treasure zoo (a room full of sleeping monsters and gold) and the prize.</li>
 <li><strong>The prize</strong> is a bag of holding or an amulet of reflection. Each of the two top layouts gives its own prize 75% of the time and the other prize 25% of the time.</li>
 </ul>
-<p class="src">Sokoban · dat/soko1-1.lua bag of holding · dat/soko1-1.lua noteleport · src/trap.c sokoban_guilt() · doc/fixes5-0-1.txt Sokoban rolling boulder</p>
+<p class="src">Sokoban · dat/soko1-1.lua bag of holding · dat/soko1-1.lua noteleport · src/trap.c sokoban_guilt() · src/dogmove.c dog_move()</p>
 
 <h2>The Big Room</h2>
 <ul>

@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { lineHasAnchor } from "./cited-code.ts";
 import {
+  checkRelease,
   GENERATED_DIRECTORY,
   isCodeReference,
   linePerEntry,
@@ -199,6 +200,7 @@ function objectSources(titles: Set<string>): JsonEntry[] {
   return sourceEntries(sources);
 }
 
+checkRelease(NETHACK_DIRECTORY);
 const titles = await wikiTitles();
 const sortedReferences = [...siteReferences()].sort();
 const missed = misses(sortedReferences, titles);

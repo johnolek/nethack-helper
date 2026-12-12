@@ -1277,7 +1277,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Its base price is 10.',
         'Burns for 200 turns.',
       ],
-      src: 'include/obj.h candle_max_burn_time',
+      src: 'src/mkobj.c 400 or 200',
     },
     'wax candle': {
       note: [
@@ -1285,7 +1285,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Burns for 400 turns.',
         'The invocation needs seven candles of either kind on the Candelabrum.',
       ],
-      src: 'include/obj.h candle_max_burn_time · src/apply.c use_candelabrum() · src/spell.c deadbook()',
+      src: 'src/mkobj.c 400 or 200 · src/apply.c use_candelabrum() · src/spell.c deadbook()',
     },
     'magic marker': {
       note: [
