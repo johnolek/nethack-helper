@@ -20,9 +20,9 @@ function leadsSomewhere(path: string): boolean {
 }
 
 test("a heading's id is found from the page's source", () => {
-  expect(headingIds("guide/magic")).toContain("wishes");
-  expect(leadsSomewhere("guide/magic/wishes")).toBe(true);
-  expect(leadsSomewhere("guide/magic/no-such-heading")).toBe(false);
+  expect(headingIds("identify/spellbook")).toContain("before-you-use-it");
+  expect(leadsSomewhere("identify/spellbook/before-you-use-it")).toBe(true);
+  expect(leadsSomewhere("identify/spellbook/no-such-heading")).toBe(false);
 });
 
 test("every tool's address is a page or a heading on one", () => {

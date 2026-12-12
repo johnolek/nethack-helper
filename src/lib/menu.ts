@@ -1,6 +1,6 @@
 // The site menu. It is lettered in order like an in-game menu, and pressing a letter opens that page.
 import { ROLES, roleSlug } from "./roles";
-import { SOKOBAN_TRAINER } from "./tools";
+import { MENU_TOOLS } from "./tools";
 
 interface MenuEntry {
   title: string;
@@ -34,7 +34,7 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
       { path: "options", glyph: "O", color: "gray", title: "Options" },
     ],
   },
-  { title: "Identify", items: [{ path: "identify", glyph: "?", color: "white", title: "Identify" }] },
+  { title: "Tools", items: [{ path: "identify", glyph: "?", color: "white", title: "Identify" }, ...MENU_TOOLS] },
   {
     title: "Guide",
     items: [
@@ -55,8 +55,6 @@ const SECTIONS: { title: string; items: MenuEntry[] }[] = [
     ],
   },
   { title: "Roles", items: ROLES.map((role) => ({ path: `role/${roleSlug(role)}`, glyph: "@", color: "white", title: role.name })) },
-  // An entry's letter is its position, so a new entry goes last
-  { title: "Tools", items: [SOKOBAN_TRAINER, { path: "tools", glyph: "(", color: "brown", title: "Tools" }] },
 ];
 
 let keyIndex = 0;

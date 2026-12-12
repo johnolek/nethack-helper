@@ -10,7 +10,7 @@
   import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
-  import { isApplePlatform } from "./lib/platform";
+  import { isApplePlatform, openInNewTab } from "./lib/platform";
   import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
   import { matchRoute, type RouteMatch } from "./lib/route-match";
   import { router } from "./lib/router.svelte";
@@ -33,12 +33,12 @@
     guide: "guide/:id",
     commands: "commands",
     options: "options",
-    tools: "tools",
+    tool: "tools/:id",
     role: "role/:slug",
   };
   const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
   const IDENTIFY_TABS = [
-    { key: "price", glyph: "$", color: "yellow", title: "Any item" },
+    { key: "price", glyph: "$", color: "yellow", title: "Price identification" },
     { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries" },
     ...IDENTIFY_CLASSES.map((itemClass) => ITEM_CLASSES.find((info) => info.key === itemClass)!),
   ];
@@ -188,7 +188,7 @@
     const item = menuItemForKey(event.key);
     if (!item) return;
     event.preventDefault();
-    if (item.href) location.href = item.href;
+    if (item.href) openInNewTab(item.href);
     else router.go(item.path!);
   }
 
@@ -222,8 +222,8 @@
       <Guide route="commands" />
     {:else if route.name === "options"}
       <Guide route="options" />
-    {:else if route.name === "tools"}
-      <Guide route="tools" />
+    {:else if route.name === "tool"}
+      <Guide route="tools/{route.params.id}" />
     {:else if route.name === "role"}
       <Role slug={route.params.slug} />
     {/if}

@@ -76,7 +76,7 @@
 <ul>
 <li>Each role casts spells with Intelligence or Wisdom. The role&rsquo;s page says which.</li>
 <li>Each new experience level gives you a random amount of energy. Half your Wisdom is added to the highest amount that roll can give.</li>
-<li>Charisma changes shop prices. See <a href="#/identify/price">Identify by price</a>.</li>
+<li>Charisma changes shop prices. See <a href="#/identify/price">Price identification</a>.</li>
 </ul>
 <p class="src">src/exper.c newpw() · src/spell.c percent_success() · src/shk.c get_cost(</p>
 

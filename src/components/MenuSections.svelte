@@ -16,11 +16,11 @@
       {#each section.items as item}
         {@const current = !!item.path && item.path === currentPath}
         <li>
-          <a href={item.href ?? `#/${item.path}`} data-path={item.path} aria-keyshortcuts={item.key} aria-current={current ? "page" : undefined}
+          <a href={item.href ?? `#/${item.path}`} target={item.href ? "_blank" : undefined} rel={item.href ? "noopener" : undefined} aria-keyshortcuts={item.key} aria-current={current ? "page" : undefined}
             ><span class="key" aria-hidden="true">{item.key}</span><span class="sel" aria-hidden="true">{current ? "+" : "-"}</span><span
               class="g c-{item.color}"
               aria-hidden="true">{item.glyph}</span
-            ><span class="lbl">{item.title}</span></a
+            ><span class="lbl">{item.title}</span>{#if item.href}<span class="out" aria-hidden="true">↗</span><span class="visually-hidden">, opens in a new tab</span>{/if}</a
           >
         </li>
       {/each}
@@ -45,6 +45,8 @@
   .key { color: var(--hi); }
   .sel { color: var(--mute); }
   .g { width: 1ch; text-align: center; }
+  .out { color: var(--mute); }
+  a[aria-current="page"] { border-left: 2px solid var(--cursor); padding-left: calc(1rem - 2px); background: var(--rule); }
   a[aria-current="page"] .lbl { color: var(--hi); font-weight: 700; }
   a[aria-current="page"] .sel { color: var(--cursor); }
 </style>

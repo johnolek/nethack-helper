@@ -4,7 +4,6 @@
 </script>
 
 <script lang="ts">
-  import DungeonOverview from "../../components/DungeonOverview.svelte";
   import FilterTable from "../../components/FilterTable.svelte";
   import GuidePage from "../../components/GuidePage.svelte";
   import Tile from "../../components/Tile.svelte";
@@ -15,7 +14,7 @@
   {#snippet lead()}Where each branch and special level is, and what the rooms, altars and fixtures on a level do.{/snippet}
 
 <h2>Top to bottom</h2>
-<DungeonOverview />
+<p><a href="#/tools/dungeon-map">Dungeon map</a> shows which levels each branch and special level can be on.</p>
 <ul>
 <li><strong>The Dungeons of Doom</strong> are the main stack, 25 to 29 levels deep.</li>
 <li><strong>The Gnomish Mines</strong> are a side branch of open caves. The entrance is on level 2, 3 or 4. See <a href="#/guide/special-levels/the-gnomish-mines">The Gnomish Mines</a>.</li>

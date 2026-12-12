@@ -21,7 +21,7 @@
 <li>Shopkeepers charge a third more.</li>
 <li>A shopkeeper who buys from you offers a third of an item's base price instead of half.</li>
 <li>Anyone wearing a dunce cap, or a shirt with no body armor or cloak over it, gets the same prices.</li>
-<li><a href="#/identify/price">Identify by price</a> has the other price rules.</li>
+<li><a href="#/identify/price">Price identification</a> has the other price rules.</li>
 </ul>
 <p class="src">src/shk.c get_cost() · src/shk.c set_cost()</p>
 

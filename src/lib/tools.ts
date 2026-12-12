@@ -14,18 +14,18 @@ export interface Tool {
   keywords: string[];
 }
 
-export const SOKOBAN_TRAINER: Tool = {
-  title: "Sokoban trainer",
-  glyph: "0",
-  color: "white",
-  summary: "Practice the Sokoban levels on another site.",
-  href: "https://nethack-sokoban.inimical.dev/",
-  keywords: ["practice"],
+const SPELLBOOK_BACKFIRE_ODDS: Tool = {
+  title: "Spellbook backfire odds",
+  glyph: "+",
+  color: "magenta",
+  summary: "Will this spellbook backfire?",
+  path: "identify/spellbook/before-you-use-it",
+  keywords: ["backfire"],
 };
 
-export const TOOLS: Tool[] = [
+export const MENU_TOOLS: Tool[] = [
   {
-    title: "Price calculator",
+    title: "Price identification",
     glyph: "$",
     color: "yellow",
     summary: "A shopkeeper named a price. What is the item?",
@@ -45,7 +45,7 @@ export const TOOLS: Tool[] = [
     glyph: "/",
     color: "cyan",
     summary: "What do I type to get the wish I want?",
-    path: "guide/magic/wishes",
+    path: "tools/wish-builder",
     keywords: ["wish", "wishes"],
   },
   {
@@ -53,7 +53,7 @@ export const TOOLS: Tool[] = [
     glyph: "!",
     color: "blue",
     summary: "What can I make from the potions I have?",
-    path: "items/potion/mixing-potions",
+    path: "tools/potion-mixer",
     keywords: ["mix", "mixing", "alchemy"],
   },
   {
@@ -61,7 +61,7 @@ export const TOOLS: Tool[] = [
     glyph: "d",
     color: "red",
     summary: "What can be created here?",
-    path: "guide/monsters/monsters-created-on-a-level",
+    path: "tools/monsters-on-a-level",
     keywords: ["spawn", "spawns", "appear", "appears"],
   },
   {
@@ -69,19 +69,24 @@ export const TOOLS: Tool[] = [
     glyph: ">",
     color: "white",
     summary: "Where is each branch?",
-    path: "guide/dungeon/top-to-bottom",
+    path: "tools/dungeon-map",
     keywords: ["map", "branches"],
   },
   {
-    title: "Spellbook backfire chance",
-    glyph: "+",
-    color: "magenta",
-    summary: "Will this spellbook backfire?",
-    path: "identify/spellbook/before-you-use-it",
-    keywords: ["backfire"],
+    title: "Sokoban trainer",
+    glyph: "0",
+    color: "white",
+    summary: "Practice the Sokoban levels on another site.",
+    href: "https://nethack-sokoban.inimical.dev/",
+    keywords: ["practice"],
   },
-  SOKOBAN_TRAINER,
 ];
+
+export const TOOLS: Tool[] = [...MENU_TOOLS, SPELLBOOK_BACKFIRE_ODDS];
+
+export function isToolPath(path: string): boolean {
+  return TOOLS.some((tool) => tool.path === path);
+}
 
 export function toolHref(tool: Tool): string {
   return tool.href ?? `#/${tool.path}`;

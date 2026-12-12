@@ -1,5 +1,5 @@
 <script module lang="ts">
-  export const title = "Identify by price";
+  export const title = "Price identification";
 </script>
 
 <script lang="ts">

@@ -239,7 +239,7 @@
 <p class="src">src/potion.c peffect_paralysis() · src/polyself.c break_armor() · src/potion.c peffect_sickness() · src/potion.c dodrink()</p>
 
 <h2>Shops</h2>
-<p><a href="#/identify/price">Identify by price</a> has the prices and the calculator.</p>
+<p><a href="#/identify/price">Price identification</a> has the prices and the calculator.</p>
 <ul>
 <li>When you pick up an item in a shop, the shopkeeper quotes its price.</li>
 <li>When you drop your own item, the shopkeeper offers to buy it.</li>

@@ -3,6 +3,7 @@
   import { router } from "../lib/router.svelte";
   import { search } from "../lib/search";
   import { ITEM_CLASSES } from "../lib/objects";
+  import { openInNewTab } from "../lib/platform";
   import { prefixedSearch, searchKind, SEARCH_KINDS, type SearchKind } from "../lib/search-kinds";
   import BucText from "./BucText.svelte";
 
@@ -92,7 +93,7 @@
 
   function open(href: string): void {
     if (href.startsWith("#/")) router.go(href.slice(2));
-    else location.href = href;
+    else openInNewTab(href);
   }
 
   function openActive(event: SubmitEvent): void {
@@ -151,7 +152,7 @@
   {#if wanted.length >= 2}
     {#each results as result, index}
       <li>
-        <a href={result.href} class:active={index === active} onclick={onopened}
+        <a href={result.href} target={result.href.startsWith("#/") ? undefined : "_blank"} rel="noopener" class:active={index === active} onclick={onopened}
           ><span class="kind">{result.kind}</span><span class="t" class:msg={result.kind === "message"}>{result.title}</span>{#if result.detail}<span class="s"
               ><BucText text={result.detail} /></span
             >{/if}</a

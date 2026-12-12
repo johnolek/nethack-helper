@@ -420,7 +420,7 @@
 <li><strong>Perseus's statue</strong> on Medusa's island holds levitation boots 25% of the time (75% on layout 2).</li>
 <li>Dwarves carry pick-axes and mattocks. See <a href="#/guide/special-levels/what-dwarves-carry">What dwarves carry</a>.</li>
 <li><a href="#/identify/wand">Wands</a> has the engraving messages of a wand of digging and a wand of cold.</li>
-<li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Identify by price</a>.</li>
+<li>A shop&rsquo;s price narrows down which boots, potions and rings are levitation. See <a href="#/identify/price">Price identification</a>.</li>
 <li>An altar shows whether boots or a ring are <span class="cursed">cursed</span>. See <a href="#/guide/dungeon/altars">Altars</a>.</li>
 <li>While levitating you cannot go downstairs or pick anything up.</li>
 <li><span class="cursed">Cursed</span> levitation boots or a <span class="cursed">cursed</span> ring of levitation will not come off.</li>

@@ -8,7 +8,7 @@ import { kindLists } from "./search-kinds";
 import { score, toolScore } from "./search-score";
 import { roleHref, ROLE_SUMMARY, ROLES } from "./roles";
 import { oneLine, shortened, slug } from "./text";
-import { toolHref, TOOLS } from "./tools";
+import { isToolPath, toolHref, TOOLS } from "./tools";
 
 /** A page, one of its sections, or a row of a commands table */
 interface Section {
@@ -32,7 +32,8 @@ function pageSections(page: Page): Section[] {
   const taken = new Set<string>();
   let h2Title = "";
   let sectionHref = `#/${page.route}`;
-  const sections: Section[] = [{ kind: "page", title: page.title, href: sectionHref, page: "", text: page.summary }];
+  // A tool's page is listed once, as the tool
+  const sections: Section[] = isToolPath(page.route) ? [] : [{ kind: "page", title: page.title, href: sectionHref, page: "", text: page.summary }];
   for (const element of template.content.querySelectorAll<HTMLElement>('h2, h3, table[data-index="cmd"]')) {
     if (element instanceof HTMLTableElement) {
       for (const row of element.tBodies[0].rows) {
