@@ -928,10 +928,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       effect: ['A plain helmet that gives 1 point of AC.'],
     },
     'helm of caution': {
-      effect: [
-        'New in 5.0.',
-        'Gives warning while worn.',
-      ],
+      effect: ['Gives warning while worn.'],
+      identifying: ['New in 5.0.'],
     },
     'helm of opposite alignment': {
       effect: [
@@ -951,15 +949,17 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'helm of brilliance': {
       effect: [
         'Changes Int and Wis by its enchantment.',
-        'Always a "crystal helmet" in 5.0.',
         'It is glass and does not raise spell failure the way a metal helmet does.',
       ],
+      identifying: ['Always a "crystal helmet" in 5.0.'],
       src: 'src/do_wear.c Helmet_on() · src/spell.c percent_success()',
     },
     'cornuthaum': {
       effect: [
         'Worn by a Wizard, it gives +1 Charisma and clairvoyance.',
         'Worn by anyone else, it gives -1 Charisma and blocks clairvoyance.',
+      ],
+      identifying: [
         'Identifies itself when worn.',
         'Shares the "conical hat" look with the dunce cap.',
       ],
@@ -970,8 +970,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Sets Int and Wis to 6.',
         'Curses itself onto your head.',
         'While worn, shopkeepers charge a third more and buy at a third of base price.',
-        'Its base price is 1. A cornuthaum\'s is 80.',
       ],
+      identifying: ['Costs 1. A cornuthaum costs 80.'],
       src: 'src/do_wear.c Helmet_on() · src/attrib.c acurr() · src/shk.c get_cost() · src/shk.c set_cost()',
     },
     'leather gloves': {
@@ -982,10 +982,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/wield.c cant_wield_corpse()',
     },
     'gauntlets of fumbling': {
-      effect: [
-        'You trip and drop things while wearing them.',
-        'Generated cursed 90% of the time.',
-      ],
+      effect: ['You trip and drop things while wearing them.'],
+      identifying: ['Generated cursed 90% of the time.'],
       src: 'src/mkobj.c mksobj_init()',
     },
     'gauntlets of power': {
@@ -1003,8 +1001,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       effect: [
         'The only armor with magic cancellation 3.',
         'Also gives protection.',
-        'Identifies itself when worn.',
       ],
+      identifying: ['Identifies itself when worn.'],
       src: 'src/mhitu.c magic_negation() · src/do_wear.c Cloak_on()',
     },
     'cloak of invisibility': {
@@ -1028,10 +1026,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
     },
     'speed boots': {
-      effect: [
-        'Very fast while worn.',
-        'Identify themselves when worn unless you are already very fast.',
-      ],
+      effect: ['Very fast while worn.'],
+      identifying: ['Identify themselves when worn unless you are already very fast.'],
       src: 'src/do_wear.c Boots_on()',
     },
     'water walking boots': {
@@ -1052,34 +1048,32 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       effect: ['Make your kicks stronger.'],
     },
     'fumble boots': {
-      effect: [
-        'You trip while wearing them.',
-        'Generated cursed 90% of the time.',
-      ],
+      effect: ['You trip while wearing them.'],
+      identifying: ['Generated cursed 90% of the time.'],
       src: 'src/mkobj.c mksobj_init()',
     },
     'levitation boots': {
       effect: [
         'You float while they are worn.',
-        'Generated cursed 90% of the time.',
         'Cursed boots cannot be taken off.',
       ],
+      identifying: ['Generated cursed 90% of the time.'],
       src: 'src/mkobj.c mksobj_init()',
     },
     'small shield': {
-      effect: ['One of three items that look like a "wooden shield" in 5.0.'],
+      identifying: ['One of three items that look like a "wooden shield" in 5.0.'],
     },
     'shield of drain resistance': {
-      effect: [
+      effect: ['Gives level-drain resistance.'],
+      identifying: [
         'New in 5.0.',
-        'Gives level-drain resistance.',
         'Looks like a "wooden shield".',
       ],
     },
     'shield of shock resistance': {
-      effect: [
+      effect: ['Gives shock resistance.'],
+      identifying: [
         'New in 5.0.',
-        'Gives shock resistance.',
         'Looks like a "wooden shield".',
       ],
     },
@@ -1108,36 +1102,32 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'include/objclass.h define is_metallic · src/spell.c percent_success()',
     },
     'dwarvish mithril-coat': {
-      effect: [
-        'AC 6 at weight 150.',
-        'An armed dwarf has one 33% of the time.',
-      ],
+      effect: ['AC 6 at weight 150.'],
+      identifying: ['An armed dwarf has one 33% of the time.'],
       src: 'src/makemon.c m_initweap()',
     },
     'gold dragon scale mail': {
       effect: [
-        'New in 5.0.',
         'Gives off light while worn.',
         'Blocks hallucination while worn.',
       ],
+      identifying: ['New in 5.0.'],
       src: 'src/do_wear.c Armor_on() · src/artifact.c artifact_light()',
     },
     'gold dragon scales': {
       effect: [
-        'New in 5.0.',
         'Give off light while worn.',
         'Block hallucination while worn.',
       ],
+      identifying: ['New in 5.0.'],
       src: 'src/do_wear.c Armor_on() · src/artifact.c artifact_light()',
     }
   },
 
   tool: {
     'sack': {
-      effect: [
-        'A plain bag.',
-        'Its base price is 2. The other bags have base price 100.',
-      ],
+      effect: ['A plain bag.'],
+      identifying: ['Only bag that costs 2. The other bags cost 100.'],
     },
     'oilskin sack': {
       effect: ['Water does not reach its contents.'],
@@ -1160,7 +1150,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'oil lamp': {
       effect: [
-        'Its base price is 10.',
         'Starts with 1000 to 1499 turns of oil.',
         'Dipping it into a potion of oil refills it.',
       ],
@@ -1168,7 +1157,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'magic lamp': {
       effect: [
-        'Its base price is 50.',
         'Never runs out.',
         'Rubbing it releases a djinni 33% of the time.',
         'The djinni grants a wish 80% of the time from a blessed lamp and 20% from an uncursed one.',
@@ -1197,30 +1185,22 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/apply.c use_magic_whistle()',
     },
     'wooden flute': {
-      effect: [
-        'Its base price is 12.',
-        'Can charm nearby snakes when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.',
-      ],
+      effect: ['Can charm nearby snakes when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.'],
       src: 'src/music.c do_improvisation()',
     },
     'magic flute': {
       effect: [
-        'Its base price is 36.',
         'Puts nearby monsters to sleep.',
         'Uses a charge.',
       ],
       src: 'src/music.c do_improvisation()',
     },
     'tooled horn': {
-      effect: [
-        'Its base price is 15.',
-        'Wakes and scares nearby monsters.',
-      ],
+      effect: ['Wakes and scares nearby monsters.'],
       src: 'src/music.c do_improvisation()',
     },
     'frost horn': {
       effect: [
-        'Its base price is 50.',
         'Asks for a direction and fires a cold ray of 6d6 to 11d6.',
         'Uses a charge.',
       ],
@@ -1228,7 +1208,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'fire horn': {
       effect: [
-        'Its base price is 50.',
         'Asks for a direction and fires a fire ray of 6d6 to 11d6.',
         'Uses a charge.',
       ],
@@ -1236,17 +1215,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'horn of plenty': {
       effect: [
-        'Its base price is 50.',
         'Applying it produces food, or a potion 7.7% of the time.',
         'Uses a charge.',
       ],
       src: 'src/mkobj.c hornoplenty()',
     },
     'wooden harp': {
-      effect: [
-        'Same base price as the magic harp (50).',
-        'Can calm nearby nymphs when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.',
-      ],
+      effect: ['Can calm nearby nymphs when a roll from 0 to your Dexterity minus 1, plus your experience level, is over 25.'],
+      identifying: ['Costs 50. So does the magic harp.'],
       src: 'src/music.c do_improvisation()',
     },
     'magic harp': {
@@ -1260,8 +1236,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       effect: [
         'Wakes and scares nearby monsters.',
         'Deafens you for 30 to 49 turns.',
-        'Same base price as the drum of earthquake (25).',
       ],
+      identifying: ['Costs 25. So does the drum of earthquake.'],
       src: 'src/music.c do_improvisation()',
     },
     'drum of earthquake': {
@@ -1273,15 +1249,11 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/music.c do_improvisation()',
     },
     'tallow candle': {
-      effect: [
-        'Its base price is 10.',
-        'Burns for 200 turns.',
-      ],
+      effect: ['Burns for 200 turns.'],
       src: 'src/mkobj.c 400 or 200',
     },
     'wax candle': {
       effect: [
-        'Its base price is 20.',
         'Burns for 400 turns.',
         'The invocation needs seven candles of either kind on the Candelabrum.',
       ],
@@ -1394,30 +1366,24 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'chain lightning': {
       effect: [
-        'New in 5.0.',
         'Lightning spreads out from you and jumps between nearby monsters.',
         'Each monster takes 2d6 shock damage.',
       ],
+      identifying: ['New in 5.0.'],
       src: 'src/spell.c cast_chain_lightning()',
     },
     'blank paper': {
-      effect: [
-        'Always shows as "plain".',
-        'A magic marker writes a spellbook on it.',
-      ],
+      effect: ['A magic marker writes a spellbook on it.'],
+      identifying: ['Always the plain spellbook.'],
       src: 'src/write.c dowrite()',
     },
     'novel': {
-      effect: [
-        'Shows as a "paperback".',
-        'It is not a spellbook.',
-      ],
+      effect: ['It is not a spellbook.'],
+      identifying: ['Always the paperback book.'],
     },
     'Book of the Dead': {
-      effect: [
-        'One of the three items for the invocation.',
-        'Starts on the Wizard of Yendor\'s square in his tower.',
-      ],
+      effect: ['One of the three items for the invocation.'],
+      identifying: ['Starts on the Wizard of Yendor\'s square in his tower.'],
       src: 'src/spell.c deadbook() · dat/wizard1.lua Book of the Dead',
     }
   },
@@ -1470,11 +1436,11 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'sprig of wolfsbane': {
       effect: [
         'Eating it cures lycanthropy.',
-        'The game prints "You feel purified."',
         'In animal form you also turn back to human.',
         'A hostile monster next to you keeps you in animal form.',
         'Polymorph control lets you stay in animal form.',
       ],
+      identifying: ['The game prints "You feel purified."'],
       src: 'src/eat.c fpostfx() · src/were.c you_unwere()',
     },
     'clove of garlic': {

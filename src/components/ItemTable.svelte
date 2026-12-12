@@ -6,7 +6,6 @@
   import { wandBadges } from "../lib/wand-traits";
   import BucText from "./BucText.svelte";
   import DataTable from "./DataTable.svelte";
-  import FactList from "./FactList.svelte";
   import ItemEffects from "./ItemEffects.svelte";
   import ItemCell from "./ItemCell.svelte";
   import ItemSources from "./ItemSources.svelte";
@@ -76,7 +75,7 @@
             />{/if}{#if message.identifiesItself}{" "}{message.identifiesItself}{/if}
         </p>
       {/each}
-      {#if identifyingFacts(item).length}<FactList facts={identifyingFacts(item)} />{/if}
+      {#if identifyingFacts(item).length}<p class="id-facts"><BucText text={identifyingFacts(item).join(" ")} /></p>{/if}
     {/if}
     {#if item.class === "potion"}<MixingRecipes {item} />{/if}
   </div>
@@ -91,5 +90,6 @@
 <style>
   p.tell { margin: 0 0 0.2rem; }
   .tell-k { font: 700 0.78rem/1.4 var(--mono); color: var(--mute); }
+  .id-facts { margin: 0; }
   .id-head { margin: 0.4rem 0 0.2rem; font: 700 0.78rem/1.4 var(--mono); color: var(--mute); border-bottom: 1px solid var(--rule); }
 </style>
