@@ -4,7 +4,7 @@
   import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { hpText, startingHp } from "../lib/monster-hp";
-  import { cardBadges, elberethText, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { cardBadges, elberethText, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
@@ -31,6 +31,7 @@
   const badges = $derived(small ? smallCardBadges(monster) : cardBadges(monster));
   const scaredByElbereth = $derived(!ignoresElbereth(monster));
   const lines = $derived(attackLines(monster));
+  const resists = $derived(resistBadges(monster));
   const groupsAndPlacesText = $derived(groupsAndPlaces(monster).map((words) => `, ${words}`).join(""));
   // A part with a tooltip is a button on the full card, so the keyboard reaches the tooltip.
   // The small card is one link, and a link cannot hold buttons.
@@ -76,9 +77,16 @@
   {/each}
 {/snippet}
 
+{#snippet resistIcons()}
+  {#each resists as resist}
+    <span class="mresist b-{resist.color}" data-tip="Not affected by {resist.name}."><Icon name={resist.icon} /><span class="visually-hidden">resists {resist.name}</span></span>
+  {/each}
+{/snippet}
+
 {#snippet badgeRow(shown: Badge[])}
-  {#if shown.length}
+  {#if shown.length || (small && resists.length)}
     <span class="mc-badges">
+      {#if small}{@render resistIcons()}{/if}
       {#each shown as badge}
         <svelte:element this={tipTag} type={tipType} class={["mbadge", `b-${badge.color}`, { passive: badge.outlined }]} data-tip={badge.tip}
           >{badge.label}</svelte:element
@@ -112,6 +120,14 @@
       </div>
     </header>
     <div class="mc-art"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
+    {#if resists.length}
+      <div class="mc-resists">
+        <small>resists</small>
+        {#each resists as resist}
+          <button type="button" class="mresist b-{resist.color}" data-tip="Not affected by {resist.name}."><Icon name={resist.icon} />{resist.name}</button>
+        {/each}
+      </div>
+    {/if}
     <div class="mc-type">
       <span>{capitalize(monster.kind)}</span>
       <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.symbol}">{symbolText(monster.symbol)}</button>
@@ -198,6 +214,12 @@
   .mc-pips .on { background: var(--b); border-color: var(--b); }
 
   article.mcard > :last-child { border-bottom: 0; }
+
+  .mc-resists { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0.35rem 0.55rem 0.35rem 0.7rem; border-bottom: 1px solid var(--rule); }
+  .mresist { --b: var(--ink); display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.35rem 0 0.25rem; border: 1px solid var(--b); color: var(--b); font: 700 0.74rem/1.45 var(--mono); }
+  .mresist :global(.ic) { width: 0.85rem; height: 0.85rem; }
+  .mini .mresist { padding: 0 0.15rem; }
+  .mini .mresist :global(.ic) { width: 0.85rem; height: 0.85rem; }
 
   /* badges on monster cards */
   .mc-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }

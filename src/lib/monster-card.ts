@@ -1,7 +1,7 @@
 // The wording of a monster card's tooltips and of the small card's spoken label
 import { attackEffects, damagePerTurn, damageText, isArmed, rangedAttackTexts, type MonsterEffect } from "./monster-attacks";
 import { hpText, levelRange, startingHp } from "./monster-hp";
-import { isRandomlyGenerated, smallCardBadges, traitEffects } from "./monster-traits";
+import { isRandomlyGenerated, resistBadges, smallCardBadges, traitEffects } from "./monster-traits";
 import { colorWords, displayName, type Monster } from "./monsters";
 import { capitalize, listWithAnd } from "./text";
 
@@ -68,6 +68,7 @@ export function smallCardLabel(monster: Monster): string {
     `damage ${damageText(monster).replace("+", " plus weapon")}`,
     `HP ${hpText(startingHp(monster))}`,
     ...cardEffects(monster).map(({ effect }) => effect.label),
+    ...resistBadges(monster).map((resist) => `resists ${resist.name}`),
     ...smallCardBadges(monster).map((badge) => badge.label),
   ];
   return words.join(", ");

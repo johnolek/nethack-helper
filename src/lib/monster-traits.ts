@@ -1,4 +1,4 @@
-import { attacksFromAfar, neverAttacks, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
+import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
 import { isCovetous, isFoodTameable, isTameable } from "./monster-taming";
 import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
@@ -88,8 +88,6 @@ function traitBadges(monster: Monster): Badge[] {
   add(hasFlag(monster, "undead"), "undead", "Blessed weapons do extra damage. Level drain does not affect it.");
   add(hasFlag(monster, "demon"), "demon", "Blessed weapons do extra damage. Level drain does not affect it.");
   add(hatesSilver(monster), "hates silver", "Silver weapons do extra damage.");
-  const resistances = monster.resists.map(resistanceName).join(", ");
-  add(monster.resists.length > 0, `resists ${resistances}`, `Not affected by ${resistances}.`);
   add(hasFlag(monster, "peaceful"), "peaceful", "It is always peaceful when it is created.");
   return badges;
 }
@@ -138,6 +136,28 @@ export function traitEffects(monster: Monster): MonsterEffect[] {
   add(hasFlag(monster, "were"), grayIcon("changes form", "paw", "Switches between its human and animal forms."));
   add(hasFlag(monster, "regen"), grayIcon("regenerates", "heart-plus", "Regains 1 HP every turn. Other monsters regain 1 every 20 turns."));
   return attributes.map((effect) => ({ effect, passive: false }));
+}
+
+/** A resistance drawn as a badge under the card's art */
+export interface ResistBadge {
+  name: string;
+  icon: EffectIcon;
+  color: string;
+}
+
+const RESIST_LOOKS: Record<string, { icon: EffectIcon; color: string }> = {
+  fire: { icon: "flame", color: "red" },
+  cold: { icon: "snowflake", color: "cyan" },
+  sleep: { icon: "zzz", color: "blue" },
+  disint: { icon: "atom-2", color: "white" },
+  elec: { icon: "bolt", color: "yellow" },
+  poison: { icon: "flask", color: "green" },
+  acid: { icon: "droplet", color: "bright-green" },
+  stone: { icon: "mountain", color: "gray" },
+};
+
+export function resistBadges(monster: Monster): ResistBadge[] {
+  return monster.resists.map((resistance) => ({ name: resistanceName(resistance), ...RESIST_LOOKS[resistance]! }));
 }
 
 /** The badges on the full card */
