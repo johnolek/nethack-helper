@@ -55,6 +55,7 @@
 
 {#snippet cell(item: Item, column: (typeof columns)[number])}
   <ItemCell {item} {column} />
+  {#if column.key === "name" && hasNoteBelow(item)}<ItemSources {item} />{/if}
 {/snippet}
 
 <!-- What the item does and where that comes from -->
@@ -71,7 +72,6 @@
     {/each}
     {#if itemFacts.length}<FactList facts={itemFacts} />{/if}
     {#if item.class === "potion"}<MixingRecipes {item} />{/if}
-    <ItemSources {item} />
   </div>
 {/snippet}
 

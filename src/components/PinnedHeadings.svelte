@@ -1,7 +1,7 @@
 <script lang="ts">
   // Holds copies of the current section's h2, h3 and h4 at the top of the window.
   // position: sticky on the page's own headings would leave an h3 stuck under the next h2, because the headings are siblings.
-  import { headingLevel, sectionHeadings } from "../lib/page-dom";
+  import { headingHtml, headingLevel, sectionHeadings } from "../lib/page-dom";
   import { openSections, pinnedHeading, type HeadingPlace, type PinnedLine } from "../lib/pinned-headings";
 
   interface SectionPlace extends HeadingPlace {
@@ -66,9 +66,9 @@
 <svelte:window onscroll={update} onresize={update} />
 
 <div class="pinned" aria-hidden="true" bind:this={bar}>
-  <h2 class={["no-id", { shown: pinnedH2 }]} bind:this={h2Line}>{@html pinnedH2?.innerHTML ?? ""}</h2>
-  <h3 class={["no-id", { shown: pinnedH3 }]} bind:this={h3Line}>{@html pinnedH3?.innerHTML ?? ""}</h3>
-  <h4 class={["no-id", { shown: pinnedH4 }]} bind:this={h4Line}>{@html pinnedH4?.innerHTML ?? ""}</h4>
+  <h2 class={["no-id", { shown: pinnedH2 }]} bind:this={h2Line}>{@html pinnedH2 ? headingHtml(pinnedH2) : ""}</h2>
+  <h3 class={["no-id", { shown: pinnedH3 }]} bind:this={h3Line}>{@html pinnedH3 ? headingHtml(pinnedH3) : ""}</h3>
+  <h4 class={["no-id", { shown: pinnedH4 }]} bind:this={h4Line}>{@html pinnedH4 ? headingHtml(pinnedH4) : ""}</h4>
 </div>
 
 <style>

@@ -19,7 +19,7 @@ export function assignHeadingIds(view: HTMLElement): void {
   const taken = new Set<string>();
   for (const heading of view.querySelectorAll("h2, h3")) {
     if (heading.id) taken.add(heading.id);
-    else if (!heading.closest(".mcard, .no-id")) heading.id = uniqueId(slug(heading.textContent), taken);
+    else if (!heading.closest(".mcard, .no-id")) heading.id = uniqueId(slug(headingText(heading)), taken);
   }
 }
 
@@ -47,6 +47,22 @@ export function sectionHeadings(view: HTMLElement): HTMLElement[] {
   return [...view.querySelectorAll<HTMLElement>(".prose > h2, .prose > h3, .prose > h4")];
 }
 
+function headingWithoutSourceMarks(heading: Element): Element {
+  const copy = heading.cloneNode(true) as Element;
+  for (const mark of copy.querySelectorAll(".src-mark")) mark.remove();
+  return copy;
+}
+
+export function headingHtml(heading: Element): string {
+  const copy = headingWithoutSourceMarks(heading);
+  return copy.innerHTML;
+}
+
+function headingText(heading: Element): string {
+  const copy = headingWithoutSourceMarks(heading);
+  return copy.textContent;
+}
+
 export function headingLevel(heading: HTMLElement): number {
   return Number(heading.tagName.charAt(1));
 }
@@ -57,7 +73,7 @@ export function contentsEntries(view: HTMLElement): ContentsEntry[] {
   const listed = sectionHeadings(view).filter((heading) => headingLevel(heading) < 4);
   return listed.map((heading) => ({
     id: heading.id,
-    text: heading.textContent,
+    text: headingText(heading),
     sub: headingLevel(heading) === 3,
   }));
 }

@@ -31,12 +31,11 @@
             {@const note = itemNote(item)}
             <tr>
               {#if index === 0}<td class="app" rowspan={items.length}>{look}</td>{/if}
-              <td class="name">{item.name}</td>
+              <td class="name">{item.name}<ItemSources {item} /></td>
               <td class="num">{item.cost}</td>
               <td class="num">{item.weight}</td>
               <td>
                 {#if note}<FactList facts={note.note} />{/if}
-                <ItemSources {item} />
               </td>
             </tr>
           {/each}

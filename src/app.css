@@ -143,6 +143,9 @@ ul.facts li { margin: 0.1rem 0; }
 /* Two lines in a row share one line. A top margin would collapse for only one of them. */
 .src:has(+ .src) { float: left; margin: 0 1rem 0 0; padding-top: 0.3rem; }
 .src + .src { margin-top: 0; padding-top: 0.3rem; }
+.src.src-moved { display: none; }
+td .src { display: inline; margin: 0 0 0 0.5rem; }
+:is(h2, h3, h4) > .src-mark { margin-left: 0.1rem; font: 400 0.72rem/1 var(--mono); vertical-align: middle; }
 /* the padding makes a finger-sized target without moving the text */
 .src-mark, .src-back { padding: 0.6rem 0.4rem; margin: -0.6rem -0.4rem; color: var(--mute); text-decoration: none; }
 .src-mark:hover, .src-back:hover { color: var(--hi); }
