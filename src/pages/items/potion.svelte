@@ -37,7 +37,7 @@
 </ul>
 <h3>Pairs with no recipe</h3>
 <ul>
-<li>A pair with no recipe evaporates 50% of the time, becomes sickness 25%, water 13% and a random potion 13%.</li>
+<li>A pair with no recipe evaporates 50% of the time, becomes sickness 25%, water 12.5% and a random potion 12.5%.</li>
 <li>A diluted potion in a pair with no recipe always becomes water.</li>
 <li>Enlightenment and levitation are a pair with no recipe 33% of the time.</li>
 </ul>

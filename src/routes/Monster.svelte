@@ -98,7 +98,7 @@
         </dl>
         <Sources refs="Domestic animal · src/dog.c tamedog() · src/dog.c dogfood()" />
 
-        <h2>Alignment, traits and where it is created</h2>
+        <h2>Other</h2>
         <dl class="facts">
           <dt>Alignment</dt>
           <dd>{alignmentText(monster.alignment)}</dd>
@@ -108,6 +108,8 @@
           {/if}
           <dt>Created</dt>
           <dd>{appearsText(monster)}</dd>
+          <dt>Difficulty</dt>
+          <dd>{monster.difficulty} of 30</dd>
           <dt>Body</dt>
           <dd>{capitalize(monster.size)}, weight {monster.weight}</dd>
           {#if monster.female && monster.female !== monster.name}
@@ -115,7 +117,7 @@
             <dd>{capitalize(monster.female)}</dd>
           {/if}
         </dl>
-        <Sources refs="src/makemon.c m_initgrp()" />
+        <Sources refs="Monster difficulty · src/makemon.c m_initgrp()" />
         <Sources links={monsterLinks(monster.id, note?.src)} />
 
         {#if encyclopedia.length}

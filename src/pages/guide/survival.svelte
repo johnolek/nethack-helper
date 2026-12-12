@@ -569,7 +569,7 @@
 <li>An amulet of life saving brings you back from one of them.</li>
 </ul>
 <p class="src">src/uhitm.c passive() · src/dokick.c really_kick_object() · src/pickup.c fatal_corpse_mistake() · src/eat.c cprefx()</p>
-<h3>Delayed: the countdown</h3>
+<h3>Gradual stoning</h3>
 <ul>
 <li>A cockatrice hisses on 33% of the hits of its touch attack.</li>
 <li>A hiss starts the countdown 10% of the time, or every time during a new moon.</li>
