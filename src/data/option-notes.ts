@@ -638,6 +638,7 @@ export const OPTION_NOTES: Record<string, OptionNote> = {
     },
   },
   female: { tip: "An old way to write gender:female. Written as male it means gender:male." },
+  timed_delay: { tip: "Uses a timer for the short pauses in explosions and flying objects, in tty and curses." },
   use_truecolor: { tip: "Lets the interface use 24-bit color, in a terminal that supports it." },
 
   align_message: { control: { kind: "choice", values: SIDES } },
