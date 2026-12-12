@@ -1,26 +1,28 @@
 // Checks every Sources reference in the site against the NetHack source and the wiki dump,
 // and writes src/data/generated/source-links.json with the line each one points at.
 // Run: node scripts/build-sources.ts
-import { createReadStream, globSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { lineHasAnchor } from "./cited-code.ts";
 import {
   GENERATED_DIRECTORY,
+  isCodeReference,
   linePerEntry,
   NETHACK_DIRECTORY,
+  pageReferences,
   readSourceFile,
+  referenceAnchor,
+  referencePath,
   ROOT_DIRECTORY,
   runGit,
+  unescapeEntities,
   writeGeneratedFile,
 } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
 import type { GameObject, Monster } from "../src/data/game-data.ts";
 
 const WIKI_DUMP = join(ROOT_DIRECTORY, "nethackwiki_current.xml");
-const SITE_DIRECTORY = join(ROOT_DIRECTORY, "src");
-const HAND_WRITTEN = ["pages/**/*.svelte", "role-notes/**/*.svelte", "components/*.svelte", "routes/*.svelte", "data/*.ts"];
-const CODE_DIRECTORIES = ["src/", "include/", "dat/", "doc/", "win/", "util/", "sys/"];
-const SEPARATOR = " · ";
 
 // The objects.h macro of each class whose names repeat in other classes
 const OBJECT_MACRO: Record<string, string> = {
@@ -39,8 +41,6 @@ const WIKI_OBJECT_PREFIX: Record<string, string> = {
   ring: "Ring of ",
   spellbook: "Spellbook of ",
 };
-
-const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
 interface EntrySource {
   /** The line of the entry in objects.h or monsters.h */
@@ -77,15 +77,6 @@ async function wikiBase(): Promise<string> {
   throw new Error("no <base> in the wiki dump");
 }
 
-/** The XML entities and the numeric character references as the characters they stand for */
-function unescapeEntities(text: string): string {
-  return text.replace(/&(?:(amp|lt|gt|quot|apos)|#(\d+)|#[xX]([0-9a-fA-F]+));/g, (_entity, name, decimal, hexadecimal) => {
-    if (name) return NAMED_ENTITIES[name];
-    const codePoint = decimal ? Number.parseInt(decimal, 10) : Number.parseInt(hexadecimal, 16);
-    return String.fromCodePoint(codePoint);
-  });
-}
-
 async function wikiTitles(): Promise<Set<string>> {
   const titles = new Set<string>();
   for await (const line of wikiLines()) {
@@ -102,12 +93,6 @@ function sourceLines(path: string): string[] | null {
   return readSourceFile(NETHACK_DIRECTORY, path).split("\n");
 }
 
-/** An anchor ending in () is a function, found where its definition starts a line. Any other is a piece of the line's text. */
-function lineHasAnchor(line: string, anchor: string): boolean {
-  if (anchor.endsWith("()")) return line.startsWith(anchor.slice(0, -1));
-  return line.includes(anchor);
-}
-
 /** The 1-based line of the anchor in the file, or null when it is not there */
 function codeLine(path: string, anchor: string): number | null {
   const lines = sourceLines(path);
@@ -116,42 +101,9 @@ function codeLine(path: string, anchor: string): number | null {
   return index === -1 ? null : index + 1;
 }
 
-function references(text: string): string[] {
-  const lists = [
-    // The component that draws the links has markup in its <p class="src">
-    ...text.matchAll(/<p class="src">([^<{]*)<\/p>/g),
-    ...text.matchAll(/\bsrc: '((?:[^'\\]|\\.)*)'/g),
-    ...text.matchAll(/<Sources refs="([^"]*)"/g),
-  ];
-  return lists.flatMap((list) => {
-    const unquoted = list[1].replaceAll("\\'", "'");
-    const unescaped = unescapeEntities(unquoted);
-    return unescaped.split(SEPARATOR).map((reference) => reference.trim());
-  });
-}
-
 function siteReferences(): Set<string> {
-  const found = new Set<string>();
-  for (const path of globSync(HAND_WRITTEN, { cwd: SITE_DIRECTORY })) {
-    const text = readFileSync(join(SITE_DIRECTORY, path), "utf8");
-    for (const reference of references(text)) found.add(reference);
-  }
-  return found;
-}
-
-function isCodeReference(reference: string): boolean {
-  return CODE_DIRECTORIES.some((directory) => reference.startsWith(directory));
-}
-
-function referencePath(reference: string): string {
-  const space = reference.indexOf(" ");
-  return space === -1 ? reference : reference.slice(0, space);
-}
-
-/** What follows the path of a code reference: a function or a piece of the file's text. Empty when it is only a path. */
-function referenceAnchor(reference: string): string {
-  const space = reference.indexOf(" ");
-  return space === -1 ? "" : reference.slice(space + 1);
+  const references = [...pageReferences().values()].flat();
+  return new Set(references);
 }
 
 /** The line of each code reference that has an anchor */
