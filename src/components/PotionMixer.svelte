@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { itemHref, itemsOf, type Item } from "../lib/objects";
+  import { itemsOf, type Item } from "../lib/objects";
   import { allMixes, countPairsWithNoRecipe, mixesAmong, mixesWith, type Mix } from "../lib/potion-mixing";
+  import MixTable from "./MixTable.svelte";
   import MultiSelect, { type Option } from "./MultiSelect.svelte";
   import Sources from "./Sources.svelte";
 
@@ -24,10 +25,6 @@
   }
 </script>
 
-{#snippet itemName(item: Item)}
-  <a href={itemHref(item)}>{item.name}</a>
-{/snippet}
-
 <div class="wide">
   <div class="panel calc">
     <h3 class="no-id">What can your potions make?</h3>
@@ -36,25 +33,7 @@
     </div>
     <div class="out">
       {#if mixes.length}
-        <div class="table-wrap">
-          <table style="max-width:40rem">
-            <thead>
-              <tr><th>Dip</th><th>Into</th><th>Makes</th></tr>
-            </thead>
-            <tbody>
-              {#each mixes as mix}
-                <tr>
-                  <td>{@render itemName(mix.dipped)}</td>
-                  <td>{@render itemName(mix.into)}</td>
-                  <td
-                    >{@render itemName(mix.result)}{#if mix.chanceInThree}
-                      <small>{Math.round((100 * mix.chanceInThree) / 3)}%</small>{/if}</td
-                  >
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
+        <MixTable {mixes} />
       {/if}
       {#if picked.length === 1 && !mixes.length}
         <p>No recipe uses {picked[0].name}.</p>

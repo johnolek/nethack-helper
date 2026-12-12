@@ -9,6 +9,7 @@
   import FactList from "./FactList.svelte";
   import ItemCell from "./ItemCell.svelte";
   import ItemSources from "./ItemSources.svelte";
+  import MixingRecipes from "./MixingRecipes.svelte";
   import Sources from "./Sources.svelte";
   import WandBadges from "./WandBadges.svelte";
 
@@ -69,6 +70,7 @@
       </p>
     {/each}
     {#if itemFacts.length}<FactList facts={itemFacts} />{/if}
+    {#if item.class === "potion"}<MixingRecipes {item} />{/if}
     <ItemSources {item} />
   </div>
 {/snippet}
