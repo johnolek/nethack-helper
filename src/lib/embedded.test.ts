@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressMessage, CLOSE_MESSAGE, isAddressMessage, isShortcutMessage, shortcutMessage } from "./embedded";
+import { addressMessage, CLOSE_MESSAGE, heroMessage, isAddressMessage, isHeroMessage, isShortcutMessage, shortcutMessage } from "./embedded";
 
 describe("the messages between the frame and the page around it", () => {
   it("knows its own address message", () => {
@@ -15,6 +15,15 @@ describe("the messages between the frame and the page around it", () => {
     expect(message.shortcut).toEqual(shortcut);
     expect(isShortcutMessage(message)).toBe(true);
     expect(isAddressMessage(message)).toBe(false);
+  });
+
+  it("knows its own hero message", () => {
+    const message = heroMessage(4, 31);
+    expect(message.armorClass).toBe(4);
+    expect(message.hitPoints).toBe(31);
+    expect(isHeroMessage(message)).toBe(true);
+    expect(isShortcutMessage(message)).toBe(false);
+    expect(isHeroMessage(addressMessage("#/monster/jackal"))).toBe(false);
   });
 
   it("takes no other message for either", () => {

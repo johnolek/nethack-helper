@@ -1,5 +1,6 @@
 // Shows a page of Pocket NetHack in a frame over the game
-import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
+import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, heroMessage, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
+import { armorClass, hitPoints } from "./hero";
 import { closeModal, MODAL, openModal } from "./modal";
 import { savedShortcut } from "./search-shortcut-setting";
 import { shortcutButton } from "./shortcut-button";
@@ -40,6 +41,10 @@ function postToSite(frame: HTMLIFrameElement, message: unknown): void {
   frame.contentWindow?.postMessage(message, SITE_ORIGIN);
 }
 
+function postHero(frame: HTMLIFrameElement): void {
+  postToSite(frame, heroMessage(armorClass(), hitPoints()));
+}
+
 function showSearch(pane: PagePane): void {
   // The site puts the cursor in its search field, and the frame needs the focus for the keys to go there
   pane.frame.focus();
@@ -54,6 +59,7 @@ function noteSiteAddress(pane: PagePane, hash: string): void {
   pane.siteListens = true;
   const shortcut = savedShortcut();
   postToSite(pane.frame, shortcutMessage(shortcut));
+  postHero(pane.frame);
   if (pane.searchWanted) showSearch(pane);
 }
 
@@ -104,6 +110,7 @@ export function openPage(path: string): void {
   pagePane.searchWanted = false;
   // The search box stays open in the frame when the window is closed with the mouse
   postToSite(pagePane.frame, CLOSE_SEARCH_MESSAGE);
+  postHero(pagePane.frame);
   showInFrame(pagePane.frame, address);
   openModal(pagePane.frame, pagePane.bar, COPY.frameTitle);
 }
@@ -115,6 +122,7 @@ export function openSearch(): void {
     pagePane.siteLink.href = `${SITE_URL}/${HOME}`;
     showInFrame(pagePane.frame, pagePane.siteLink.href);
   }
+  postHero(pagePane.frame);
   openModal(pagePane.frame, pagePane.bar, COPY.frameTitle);
   showSearch(pagePane);
 }

@@ -13,6 +13,7 @@ export const CLOSE_SEARCH_MESSAGE = "pocket-nethack-close-search";
 
 const ADDRESS = "pocket-nethack-address";
 const SHORTCUT = "pocket-nethack-shortcut";
+const HERO = "pocket-nethack-hero";
 
 /** Posted by the framed site once it takes messages, and again each time it changes page */
 export interface AddressMessage {
@@ -25,6 +26,14 @@ export interface AddressMessage {
 export interface ShortcutMessage {
   type: typeof SHORTCUT;
   shortcut: Shortcut;
+}
+
+/** Posted by the page around the frame each time it shows a page: the hero of the game it runs */
+export interface HeroMessage {
+  type: typeof HERO;
+  /** Null when the game's status panel shows none */
+  armorClass: number | null;
+  hitPoints: number | null;
 }
 
 function hasType(data: unknown, type: string): boolean {
@@ -45,6 +54,14 @@ export function shortcutMessage(shortcut: Shortcut): ShortcutMessage {
 
 export function isShortcutMessage(data: unknown): data is ShortcutMessage {
   return hasType(data, SHORTCUT);
+}
+
+export function heroMessage(armorClass: number | null, hitPoints: number | null): HeroMessage {
+  return { type: HERO, armorClass, hitPoints };
+}
+
+export function isHeroMessage(data: unknown): data is HeroMessage {
+  return hasType(data, HERO);
 }
 
 export function isEmbedded(): boolean {

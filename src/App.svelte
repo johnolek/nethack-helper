@@ -7,7 +7,8 @@
   import Tooltip from "./components/Tooltip.svelte";
   import UpdateNotice from "./components/UpdateNotice.svelte";
   import { menuItemForKey } from "./lib/menu";
-  import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
+  import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isHeroMessage, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
+  import { setGameHero } from "./lib/game-hero.svelte";
   import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
   import { isApplePlatform, openInNewTab } from "./lib/platform";
@@ -158,6 +159,7 @@
     if (event.data === OPEN_SEARCH_MESSAGE) openSearch();
     else if (event.data === CLOSE_SEARCH_MESSAGE) searchBox.close();
     else if (isShortcutMessage(event.data)) parentShortcut = event.data.shortcut;
+    else if (isHeroMessage(event.data)) setGameHero(event.data);
   }
 
   function onEmbeddedKeydown(event: KeyboardEvent): void {

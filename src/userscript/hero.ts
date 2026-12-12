@@ -40,6 +40,18 @@ function conditions(): string[] {
   return badges.map(conditionName);
 }
 
+export function armorClass(): number | null {
+  return statusNumber("AC");
+}
+
+/** The HP bar reads "31(40)" */
+export function hitPoints(): number | null {
+  const bar = document.querySelector(".stats .meter.hp .meter-text");
+  const barText = bar?.textContent ?? "";
+  const current = Number.parseInt(barText, 10);
+  return Number.isNaN(current) ? null : current;
+}
+
 /** The hero's gold, which the status panel holds and the inventory sidebar leaves out */
 export function goldPieces(): number {
   return statusNumber("$") ?? 0;

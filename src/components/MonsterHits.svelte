@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { gameHero } from "../lib/game-hero.svelte";
   import { attackKind } from "../lib/monster-attacks";
   import { averageDamagePerTurn, averageHitDamage, dependsOnAc, hitChances } from "../lib/monster-hits";
   import type { Monster } from "../lib/monsters";
@@ -9,6 +10,12 @@
   const UNARMORED_AC = 10;
 
   let typedAc: number | null = $state(UNARMORED_AC);
+
+  // The game's AC takes the field each time the game shows a page
+  $effect(() => {
+    const posted = gameHero.posted;
+    if (posted && posted.armorClass !== null) typedAc = posted.armorClass;
+  });
 
   const ac = $derived(typedAc ?? UNARMORED_AC);
   const chances = $derived(hitChances(monster, ac));
