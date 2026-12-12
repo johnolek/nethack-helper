@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { carriedWeight, lineWeight } from "./item-weight";
+import { carriedWeight, lineWeight, listedContainer } from "./item-weight";
 
 test("an identified item weighs what its type weighs, whatever its state", () => {
   expect(lineWeight("a blessed +1 long sword (weapon in hand)")).toEqual({ min: 40, max: 40 });
@@ -78,8 +78,35 @@ test("a name the game gives no item has no weight", () => {
   expect(lineWeight("2 kumquats")).toBeNull();
 });
 
-test("the lines add up, and one open line leaves the total open", () => {
-  expect(carriedWeight(["3 uncursed daggers", "a gray stone", "120 gold pieces"])).toEqual({ min: 41, max: 531 });
-  expect(carriedWeight(["3 uncursed daggers", "a sack containing 3 items"])).toEqual({ min: 45, max: null });
-  expect(carriedWeight(["3 uncursed daggers", "2 kumquats"])).toEqual({ min: 30, max: null });
+test("the weights add up, and one open or missing weight leaves the total open", () => {
+  const daggers = lineWeight("3 uncursed daggers");
+  expect(carriedWeight([daggers, lineWeight("a gray stone"), lineWeight("120 gold pieces")])).toEqual({ min: 41, max: 531 });
+  expect(carriedWeight([daggers, lineWeight("a sack containing 3 items")])).toEqual({ min: 45, max: null });
+  expect(carriedWeight([daggers, lineWeight("2 kumquats")])).toEqual({ min: 30, max: null });
+});
+
+test("a container with its contents listed weighs itself and them", () => {
+  const contents = ["3 uncursed potions of healing", "an uncursed dagger", "30 gold pieces"];
+  // 15 for the sack, 60 for the potions, 10 for the dagger, 1 for gold inside a container
+  expect(lineWeight("an uncursed sack containing 3 items", contents)).toEqual({ min: 86, max: 86 });
+  expect(lineWeight("an uncursed sack containing 1 item", ["a gray stone"])).toEqual({ min: 25, max: 515 });
+  expect(lineWeight("a sack containing 1 item", ["a large box"])).toEqual({ min: 365, max: null });
+  expect(lineWeight("an uncursed dagger", contents)).toEqual({ min: 10, max: 10 });
+});
+
+test("a bag of holding counts its contents at a quarter, a half or double", () => {
+  const contents = ["5 uncursed potions of healing", "an uncursed dagger"];
+  // 110 inside: (110 + 3) / 4 = 28, (110 + 1) / 2 = 55, 220
+  expect(lineWeight("a blessed bag of holding containing 2 items", contents)).toEqual({ min: 43, max: 43 });
+  expect(lineWeight("an uncursed bag of holding containing 2 items", contents)).toEqual({ min: 70, max: 70 });
+  expect(lineWeight("a cursed bag of holding containing 2 items", contents)).toEqual({ min: 235, max: 235 });
+  expect(lineWeight("a bag of holding containing 2 items", contents)).toEqual({ min: 43, max: 235 });
+  // a bag that may be a sack or a bag of holding of any blessing
+  expect(lineWeight("a bag containing 2 items", contents)).toEqual({ min: 43, max: 235 });
+  expect(lineWeight("an uncursed bag containing 2 items", contents)).toEqual({ min: 70, max: 125 });
+});
+
+test("a contents listing's title gives the container's inventory line", () => {
+  expect(listedContainer("Contents of an uncursed sack containing 3 items:")).toBe("an uncursed sack containing 3 items");
+  expect(listedContainer("Take out what?")).toBeNull();
 });

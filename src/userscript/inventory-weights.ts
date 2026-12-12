@@ -1,9 +1,10 @@
 // Each row of the inventory sidebar shows what its item weighs, and a line under the rows shows the total beside the hero's capacity
 import type { Weight } from "../api/weights";
+import { rememberedContents, rememberListedContents } from "./container-contents";
 import { carrier, goldPieces } from "./hero";
 import { ADDED, addStyles, apiAddress, FADE, FADE_KEYFRAMES, rangeText, watchPage } from "./shared";
 
-type WeightsApi = typeof import("../api/weights");
+export type WeightsApi = typeof import("../api/weights");
 
 const ROW_WEIGHT = `${ADDED}-weight`;
 const CARRIED = `${ADDED}-carried`;
@@ -34,10 +35,9 @@ function weightText(weight: Weight | null): string {
   return rangeText({ min: weight.min, max: weight.max });
 }
 
-/** The lines of the inventory sidebar, in order */
-function inventoryLines(): string[] {
-  const texts = [...document.querySelectorAll(".inventory .inv-item .inv-text")];
-  return texts.map((text) => text.textContent ?? "");
+function rowLine(row: Element): string {
+  const lineText = row.querySelector(".inv-text");
+  return lineText?.textContent ?? "";
 }
 
 function addRowWeight(lineText: Element): HTMLElement {
@@ -48,10 +48,10 @@ function addRowWeight(lineText: Element): HTMLElement {
 }
 
 /** The game reuses a row for another item, so a row's weight is checked against its line every time */
-function tidyRow(api: WeightsApi, row: Element): void {
+function tidyRow(row: Element, weight: Weight | null): void {
   const lineText = row.querySelector(".inv-text");
   if (!lineText) return;
-  const wanted = weightText(api.lineWeight(lineText.textContent ?? ""));
+  const wanted = weightText(weight);
   const rowWeight = row.querySelector(`.${ROW_WEIGHT}`);
   if (!wanted) {
     rowWeight?.remove();
@@ -69,10 +69,9 @@ function addCarried(list: Element): HTMLElement {
 }
 
 /** "412 / 875", or the total alone when the status panel doesn't show what the capacity rests on */
-function tidyCarried(api: WeightsApi): void {
+function tidyCarried(api: WeightsApi, total: Weight): void {
   const list = document.querySelector(".inventory .inv-list");
   if (!list) return;
-  const total = api.carriedWeight([...inventoryLines(), `${goldPieces()} gold pieces`]);
   const hero = carrier();
   const capacity = hero ? api.carryingCapacity(hero) : null;
   const wanted = capacity === null ? weightText(total) : `${weightText(total)} / ${capacity}`;
@@ -83,8 +82,13 @@ function tidyCarried(api: WeightsApi): void {
 
 /** Runs after every change to the page, its own included, so it changes nothing once every row and the total are in order */
 function tidyWeights(api: WeightsApi): void {
-  for (const row of document.querySelectorAll(".inventory .inv-item")) tidyRow(api, row);
-  tidyCarried(api);
+  rememberListedContents(api);
+  const rows = [...document.querySelectorAll(".inventory .inv-item")];
+  const lines = rows.map(rowLine);
+  const weights = lines.map((line) => api.lineWeight(line, rememberedContents(line, lines)));
+  rows.forEach((row, index) => tidyRow(row, weights[index]));
+  const gold = api.lineWeight(`${goldPieces()} gold pieces`);
+  tidyCarried(api, api.carriedWeight([...weights, gold]));
 }
 
 export async function startInventoryWeights(): Promise<void> {
