@@ -1,12 +1,13 @@
 <script lang="ts">
   import { itemColumns } from "../lib/item-columns";
   import { itemMessages, messageLabel, messageSources } from "../lib/item-tells";
-  import { CLASS_TITLES, itemNote, itemNoteText, itemsOf, type Item, type ItemClass } from "../lib/objects";
+  import { CLASS_TITLES, itemNote, itemNoteFacts, itemsOf, type Item, type ItemClass } from "../lib/objects";
   import { slug } from "../lib/text";
-  import { wandBadges, wandUseFacts } from "../lib/wand-traits";
+  import { wandBadges } from "../lib/wand-traits";
   import BucText from "./BucText.svelte";
   import DataTable from "./DataTable.svelte";
   import FactList from "./FactList.svelte";
+  import ItemEffects from "./ItemEffects.svelte";
   import ItemCell from "./ItemCell.svelte";
   import ItemSources from "./ItemSources.svelte";
   import MixingRecipes from "./MixingRecipes.svelte";
@@ -32,7 +33,7 @@
 
   function searchedText(item: Item): string {
     const messageTexts = itemMessages(item).map((message) => `${message.msg} ${message.what ?? ""} ${message.identifiesItself ?? ""}`);
-    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteText(item)} ${messageTexts.join(" ")} ${badgeText(item)}`.toLowerCase();
+    return `${item.name} ${item.look ?? ""} ${item.slot ?? ""} ${item.school ?? ""} ${itemNoteFacts(item).join(" ")} ${messageTexts.join(" ")} ${badgeText(item)}`.toLowerCase();
   }
 
   function badgeText(item: Item): string {
@@ -42,9 +43,13 @@
       .join(" ");
   }
 
-  function facts(item: Item): string[] {
-    const noted = itemNote(item)?.note ?? [];
-    return item.class === "wand" ? [...noted, ...wandUseFacts(item)] : noted;
+  function identifyingFacts(item: Item): string[] {
+    const note = itemNote(item);
+    return note?.identifying ?? [];
+  }
+
+  function hasIdentifying(item: Item): boolean {
+    return itemMessages(item).length > 0 || identifyingFacts(item).length > 0;
   }
 
   // Weapons show only their numbers
@@ -58,19 +63,21 @@
   {#if column.key === "name" && hasNoteBelow(item)}<ItemSources {item} />{/if}
 {/snippet}
 
-<!-- What the item does and where that comes from -->
 {#snippet below(item: Item)}
-  {@const itemFacts = facts(item)}
   <div>
     {#if item.class === "wand"}<WandBadges badges={wandBadges(item)} />{/if}
-    {#each itemMessages(item) as message}
-      <p class="tell">
-        <span class="tell-k"><BucText text="{messageLabel(message)}:" /></span>{#if message.msg}{" "}<span class="msg">{message.msg}</span>{/if}{#if message.what}{" "}<BucText
-            text={message.what}
-          />{/if}{#if message.identifiesItself}{" "}{message.identifiesItself}{/if}
-      </p>
-    {/each}
-    {#if itemFacts.length}<FactList facts={itemFacts} />{/if}
+    <ItemEffects {item} />
+    {#if hasIdentifying(item)}
+      <p class="id-head">Identifying</p>
+      {#each itemMessages(item) as message}
+        <p class="tell">
+          <span class="tell-k"><BucText text="{messageLabel(message)}:" /></span>{#if message.msg}{" "}<span class="msg">{message.msg}</span>{/if}{#if message.what}{" "}<BucText
+              text={message.what}
+            />{/if}{#if message.identifiesItself}{" "}{message.identifiesItself}{/if}
+        </p>
+      {/each}
+      {#if identifyingFacts(item).length}<FactList facts={identifyingFacts(item)} />{/if}
+    {/if}
     {#if item.class === "potion"}<MixingRecipes {item} />{/if}
   </div>
 {/snippet}
@@ -84,4 +91,5 @@
 <style>
   p.tell { margin: 0 0 0.2rem; }
   .tell-k { font: 700 0.78rem/1.4 var(--mono); color: var(--mute); }
+  .id-head { margin: 0.4rem 0 0.2rem; font: 700 0.78rem/1.4 var(--mono); color: var(--mute); border-bottom: 1px solid var(--rule); }
 </style>

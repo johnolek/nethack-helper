@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { itemNote, itemsOf, type Item, type ItemClass } from "../lib/objects";
+  import { itemNoteFacts, itemsOf, type Item, type ItemClass } from "../lib/objects";
   import FactList from "./FactList.svelte";
   import ItemSources from "./ItemSources.svelte";
 
@@ -28,14 +28,14 @@
       <tbody>
         {#each lookalikes as { look, items }}
           {#each items as item, index}
-            {@const note = itemNote(item)}
+            {@const facts = itemNoteFacts(item)}
             <tr>
               {#if index === 0}<td class="app" rowspan={items.length}>{look}</td>{/if}
               <td class="name">{item.name}<ItemSources {item} /></td>
               <td class="num">{item.cost}</td>
               <td class="num">{item.weight}</td>
               <td>
-                {#if note}<FactList facts={note.note} />{/if}
+                {#if facts.length}<FactList {facts} />{/if}
               </td>
             </tr>
           {/each}

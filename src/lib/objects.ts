@@ -95,9 +95,26 @@ export function itemNote(item: Item): ItemNote | null {
   return ITEM_NOTES[item.class]?.[item.name] ?? null;
 }
 
+/** Every fact in the item's note, in the order the page shows them */
+export function itemNoteFacts(item: Item): string[] {
+  const note = itemNote(item);
+  if (!note) return [];
+  const lists = [note.effect, note.cursed, note.uncursed, note.blessed, note.confused, note.broken, note.identifying];
+  return lists.flatMap((list) => list ?? []);
+}
+
+/** What an uncursed one does, or what it does whatever its curse status */
+export function plainEffect(item: Item): string[] {
+  const note = itemNote(item);
+  return note?.effect ?? note?.uncursed ?? [];
+}
+
+/** What an uncursed one does, then how to identify it */
 export function itemNoteText(item: Item): string {
   const note = itemNote(item);
-  return note ? note.note.join(" ") : "";
+  const effect = plainEffect(item);
+  const identifying = note?.identifying ?? [];
+  return [...effect, ...identifying].join(" ");
 }
 
 const GENERIC_TILES: Partial<Record<ObjectClass, number>> = {

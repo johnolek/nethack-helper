@@ -167,20 +167,30 @@ export function wandBadges(item: Item): WandBadge[] {
   return badges;
 }
 
-/** The charges a new wand holds. mksobj() in src/mkobj.c */
-function startingCharges(item: Item): string {
-  if (item.name === "wishing") return "1 charge";
-  if (item.name === "stasis") return "3 to 6 charges";
-  if (aimVaries(item)) return "4 to 8 charges in a game where it asks a direction, 11 to 15 where it does not";
-  return item.direction === "nodir" ? "11 to 15 charges" : "4 to 8 charges";
+/** The charges a new wand holds, as a sentence. mksobj() in src/mkobj.c */
+export function startingChargesFact(item: Item): string {
+  if (item.name === "wishing") return "Generated with 1 charge.";
+  if (item.name === "stasis") return "Generated with 3 to 6 charges.";
+  if (aimVaries(item)) return "Generated with 4 to 8 charges in a game where it asks a direction, 11 to 15 where it does not.";
+  return item.direction === "nodir" ? "Generated with 11 to 15 charges." : "Generated with 4 to 8 charges.";
+}
+
+/** The charges each kind of scroll of charging leaves the wand with */
+export interface WandRecharge {
+  cursed: string;
+  uncursed: string;
+  blessed: string;
+  facts: string[];
 }
 
 /** recharge() in src/read.c */
-function rechargeFact(item: Item): string {
-  if (item.name === "wishing") return "A scroll of charging sets it to 1 charge, or adds 1 if it has any. Charged a second time, it explodes.";
-  const roll = aimVaries(item) ? "4 to 8 or 11 to 15" : item.direction === "nodir" ? "11 to 15" : "4 to 8";
-  const ownRange = aimVaries(item) ? ", whichever range it was generated with" : "";
-  return `A blessed scroll of charging sets it to ${roll} charges${ownRange}. An uncursed scroll sets it to 1 up to that. A wand already holding that many gains 1 charge.`;
+export function wandRecharge(item: Item): WandRecharge {
+  const drained = "A cursed scroll of charging does not drain a blessed wand.";
+  if (item.name === "wishing") return { cursed: "0", uncursed: "1", blessed: "1", facts: ["A wand that has charges gains 1.", "Charged a second time, it explodes.", drained] };
+  const facts = ["A wand already holding that many gains 1 charge.", drained];
+  if (aimVaries(item)) return { cursed: "0", uncursed: "1–8 or 1–15", blessed: "4–8 or 11–15", facts: ["The second range is for a game where it does not ask a direction.", ...facts] };
+  if (item.direction === "nodir") return { cursed: "0", uncursed: "1–15", blessed: "11–15", facts };
+  return { cursed: "0", uncursed: "1–8", blessed: "4–8", facts };
 }
 
 // The sides of the dice a wand does when it explodes while engraving. wand_explode() in src/read.c
@@ -197,18 +207,8 @@ const EXPLOSION_DIE: Record<string, number> = {
   nothing: 4,
 };
 
-function cursedFact(item: Item): string {
+export function cursedWandFact(item: Item): string {
   const die = EXPLOSION_DIE[item.name] ?? 6;
   const engraving = die === 6 ? "Engraving with it runs the same risk." : `Engraving with it runs the same risk, with 1d${die} in place of each 1d6.`;
-  return `A cursed wand explodes and is gone on 1% of zaps. You take 1d6 for each charge it had, plus 1d6. ${engraving}`;
-}
-
-/** What holds for every wand, with this wand's numbers */
-export function wandUseFacts(item: Item): string[] {
-  return [
-    `Generated with ${startingCharges(item)}.`,
-    rechargeFact(item),
-    cursedFact(item),
-    "A blessed wand zaps the same as an uncursed one. A cursed scroll of charging does not drain a blessed wand.",
-  ];
+  return `Explodes and is gone on 1% of zaps. You take 1d6 for each charge it had, plus 1d6. ${engraving}`;
 }
