@@ -12,6 +12,10 @@ function rowKeys(item: Item): string[] {
 }
 
 describe("effectRows", () => {
+  test("a scroll lists cursed, uncursed, blessed and confused in that order", () => {
+    expect(rowKeys(itemNamed("scroll", "identify"))).toEqual(["cursed", "uncursed", "blessed", "confused"]);
+  });
+
   test("a ring has one unlabeled row", () => {
     expect(effectRows(itemNamed("ring", "protection"))).toEqual([{ key: "effect", facts: ["Changes AC by its enchantment."] }]);
   });

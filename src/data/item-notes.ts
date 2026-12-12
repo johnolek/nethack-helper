@@ -38,218 +38,374 @@ export interface EngraveTell {
 export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   scroll: {
     'identify': {
-      effect: [
+      cursed: [
         'Identifies one item.',
-        'An uncursed scroll rolls again 20% of the time. The second roll identifies 1 to 4 items, or the whole pack 20% of the time.',
-        'A blessed scroll always rolls again, and identifies at least 2 items while your Luck is positive.',
-        'Read while confused, it identifies only itself.',
-        'A cursed scroll always identifies one item.',
-        'A cursed scroll of a type you do not know yet identifies only itself.',
-        'The most common scroll.',
-        'The only scroll with base price 20.',
+        'A type you do not know yet identifies only itself.',
       ],
+      uncursed: [
+        'Identifies one item.',
+        '20% of the time it rolls again. The second roll identifies 1 to 4 items, or the whole pack 20% of the time.',
+      ],
+      blessed: [
+        'Always rolls again. The second roll identifies 1 to 4 items, or the whole pack 20% of the time.',
+        'Identifies at least 2 items while your Luck is positive.',
+      ],
+      confused: ['Identifies only itself.'],
+      identifying: ['Most common.', 'Only scroll that costs 20.'],
       src: 'src/read.c seffect_identify()',
     },
     'light': {
-      effect: [
-        'Lights the area around you.',
-        'A cursed scroll darkens it.',
-        'Read while confused, it creates 3 or 4 tame yellow lights around you. A blessed scroll creates 5 or 6. A cursed scroll creates black lights in their place.',
-        'The only scroll with base price 50.',
-      ],
+      cursed: ['Darkens the area around you.'],
+      uncursed: ['Lights the area around you.'],
+      blessed: ['Lights the area around you.'],
+      confused: ['Creates 3 or 4 tame yellow lights around you. A blessed scroll creates 5 or 6. A cursed scroll creates black lights in their place.'],
+      identifying: ['Only scroll that costs 50.'],
       src: 'src/read.c seffect_light() · src/read.c litroom()',
     },
     'enchant weapon': {
-      effect: [
+      cursed: [
+        'Takes 1 away from the enchantment of the weapon you are wielding.',
+        'A weapon below -5 evaporates 67% of the time.',
+      ],
+      uncursed: [
         'Adds 1 to the enchantment of the weapon you are wielding.',
-        'A blessed scroll adds 1 to 3, and less once the weapon is +3 or more.',
-        'A cursed scroll takes 1 away.',
+        'At +9 or more it usually adds nothing.',
         'A weapon above +5 evaporates 67% of the time.',
-        'Read while confused, it makes the weapon erodeproof and repairs its erosion instead.',
+      ],
+      blessed: [
+        'Adds 1 to 3 to the enchantment of the weapon you are wielding.',
+        'It adds less once the weapon is +3 or more.',
+        'A weapon above +5 evaporates 67% of the time.',
+      ],
+      confused: [
+        'Makes the weapon erodeproof and repairs its erosion.',
+        'A cursed scroll removes its erodeproofing instead.',
       ],
       src: 'src/read.c seffect_enchant_weapon() · src/wield.c chwepon()',
     },
     'blank paper': {
       effect: [
-        'Always shows as "unlabeled".',
         'Reading it does nothing.',
         'A magic marker writes a new scroll on it.',
       ],
+      identifying: ['Always the unlabeled scroll.'],
       src: 'src/read.c seffect_blank_paper() · src/write.c dowrite()',
     },
     'enchant armor': {
-      effect: [
+      cursed: [
+        'Lowers one worn piece by a roll from 1 up to a limit. The limit is 3 for a piece at +2 or +3, 2 for a piece at +0 or +1, 1 for a piece at -1 or -2 and 0 for a piece at -3 or -4.',
+        'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
+        'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
+        'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
+        'A piece below -3 evaporates 75% of the time at -4 and 80% at -5. Elven armor is safe through -5 and evaporates 83% of the time at -6.',
+        'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
+        'Curses the piece.',
+      ],
+      uncursed: [
         'Adds a roll from 1 up to a limit to one worn piece. The limit is 2 for a piece at +0, 1 for a piece at +1 or +2 and 0 for a piece at +3 or +4.',
-        'The limit is 1 higher for non-magical armor, 1 higher for elven armor or a cornuthaum worn by a Wizard, and 1 higher for a blessed scroll.',
-        'An uncursed scroll on a +0 non-magical piece adds 1 to 3.',
+        'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
+        'On a +0 non-magical piece it adds 1 to 3.',
         'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
         'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
         'A piece above +3 evaporates 75% of the time at +4 and 80% at +5. Elven armor is safe through +5 and evaporates 83% of the time at +6.',
         'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
-        'Read while confused, it makes the piece erodeproof and repairs its erosion instead.',
-        'A cursed scroll subtracts the roll and curses the piece.',
-        'An uncursed scroll uncurses the piece. A blessed scroll blesses it.',
+        'Uncurses the piece.',
+      ],
+      blessed: [
+        'Adds a roll from 1 up to a limit to one worn piece. The limit is 3 for a piece at +0, 2 for a piece at +1 or +2 and 1 for a piece at +3 or +4.',
+        'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
+        'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
+        'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
+        'A piece above +3 evaporates 75% of the time at +4 and 80% at +5. Elven armor is safe through +5 and evaporates 83% of the time at +6.',
+        'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
+        'Blesses the piece.',
+      ],
+      confused: [
+        'Makes the piece erodeproof and repairs its erosion.',
+        'A cursed scroll removes its erodeproofing instead.',
       ],
       src: 'src/read.c seffect_enchant_armor() · src/do_wear.c some_armor()',
     },
     'remove curse': {
-      effect: [
+      cursed: [
+        'Has no effect on your items.',
+        'Removes a ball and chain.',
+      ],
+      uncursed: [
         'Uncurses items you wear or wield, loadstones and a leash in use.',
-        'A blessed scroll uncurses every item you carry.',
+        'Removes a ball and chain.',
+      ],
+      blessed: [
+        'Uncurses every item you carry.',
+        'Removes a ball and chain.',
+      ],
+      confused: [
+        'Blesses or curses each uncursed item it covers 50% of the time.',
         'A cursed scroll has no effect.',
-        'Read while confused, it blesses or curses each uncursed item it covers 50% of the time.',
-        'Read while not confused, it also removes a ball and chain.',
+        'A ball and chain stays on.',
       ],
       src: 'src/read.c seffect_remove_curse() · src/mkobj.c blessorcurse()',
     },
     'confuse monster': {
-      effect: [
+      cursed: ['Confuses you.'],
+      uncursed: [
         'Your hands glow red.',
-        'Your next 4 or 5 melee hits on a monster not yet confused each try to confuse it. A blessed scroll gives 5 to 12 hits.',
+        'Your next 4 or 5 melee hits on a monster not yet confused each try to confuse it.',
         'The monster gets a resistance roll.',
-        'A cursed scroll, or one read while polymorphed into something other than @, confuses you instead.',
+        'Read while polymorphed into something other than @, it confuses you instead.',
+      ],
+      blessed: [
+        'Your hands glow red.',
+        'Your next 5 to 12 melee hits on a monster not yet confused each try to confuse it.',
+        'The monster gets a resistance roll.',
+        'Read while polymorphed into something other than @, it confuses you instead.',
+      ],
+      confused: [
+        'Confuses you for 1 to 100 more turns.',
+        'A blessed scroll cures your confusion.',
       ],
       src: 'src/read.c seffect_confuse_monster() · src/uhitm.c nohandglow()',
     },
     'destroy armor': {
-      effect: [
+      cursed: [
+        'Destroys one worn piece.',
+        'If that piece is cursed, it lowers its enchantment by 1 and stuns you instead.',
+      ],
+      uncursed: [
         'Makes 1 to 4 hits on random worn pieces.',
         'Each hit erodes a piece that is not erodeproof by one step.',
         'A hit on a fully eroded piece destroys it.',
-        'A blessed scroll read with two or more pieces worn lets you choose the piece it destroys.',
-        'A cursed scroll destroys one worn piece.',
-        'A cursed scroll on a cursed piece lowers its enchantment by 1 and stuns you instead.',
-        'Read while confused, it removes a piece\'s erodeproofing. A cursed scroll read while confused makes the piece erodeproof.',
+      ],
+      blessed: [
+        'With two or more pieces worn, you choose the piece it destroys.',
+        'With one piece worn, it destroys that piece if it is cursed. Otherwise it makes 1 to 4 hits on it.',
+        'Each hit erodes a piece that is not erodeproof by one step.',
+        'A hit on a fully eroded piece destroys it.',
+      ],
+      confused: [
+        'Removes a piece\'s erodeproofing.',
+        'A cursed scroll makes the piece erodeproof.',
       ],
       src: 'src/read.c seffect_destroy_armor() · src/do_wear.c destroy_arm() · src/trap.c erode_obj()',
     },
     'fire': {
-      effect: [
-        'Makes a fire explosion centered on you for 2 or 3 damage. A cursed scroll does 1 or 2.',
-        'A blessed scroll does 15 to 25 damage and lets you choose the center.',
+      cursed: [
+        'Makes a fire explosion centered on you for 1 or 2 damage.',
         'Can burn scrolls and boil potions you carry.',
-        'Read while confused, it burns your hands for 1 HP.',
       ],
+      uncursed: [
+        'Makes a fire explosion centered on you for 2 or 3 damage.',
+        'Can burn scrolls and boil potions you carry.',
+      ],
+      blessed: [
+        'Makes a fire explosion for 15 to 25 damage at a spot you choose.',
+        'Can burn scrolls and boil potions you carry.',
+      ],
+      confused: ['Burns your hands for 1 HP.'],
       src: 'src/read.c seffect_fire() · src/explode.c explode()',
     },
     'food detection': {
-      effect: [
+      cursed: ['Shows potions on the level.'],
+      uncursed: ['Shows food on the level.'],
+      blessed: [
         'Shows food on the level.',
-        'A cursed scroll, or one read while confused, shows potions instead.',
-        'A blessed scroll also makes the game warn you before you next eat something harmful.',
+        'Makes the game warn you before you next eat something harmful.',
+      ],
+      confused: [
+        'Shows potions instead of food.',
+        'A blessed scroll still makes the game warn you before you next eat something harmful.',
       ],
       src: 'src/read.c seffect_food_detection() · src/detect.c food_detect()',
     },
     'gold detection': {
-      effect: [
+      cursed: [
+        'Shows traps on the level.',
+        'Draws the traps as gold.',
+      ],
+      uncursed: ['Shows gold on the level.'],
+      blessed: [
         'Shows gold on the level.',
-        'A cursed scroll, or one read while confused, shows traps instead.',
+        'Also shows items made of gold.',
+      ],
+      confused: [
+        'Shows traps instead of gold.',
         'A cursed scroll draws the traps as gold.',
-        'A blessed scroll also shows items made of gold.',
       ],
       src: 'src/read.c seffect_gold_detection() · src/detect.c gold_detect() · src/detect.c trap_detect()',
     },
     'magic mapping': {
-      effect: [
-        'Maps the level, including secret corridors.',
-        'A blessed scroll also turns secret doors into doors.',
-        'A cursed scroll gives a garbled map.',
+      cursed: [
+        'Gives a garbled map of the level.',
         'On a level that cannot be mapped, reading it confuses you.',
       ],
+      uncursed: [
+        'Maps the level, including secret corridors.',
+        'On a level that cannot be mapped, reading it confuses you.',
+      ],
+      blessed: [
+        'Maps the level, including secret corridors.',
+        'Turns secret doors into doors.',
+        'On a level that cannot be mapped, reading it confuses you.',
+      ],
+      confused: ['Gives a garbled map of the level.'],
       src: 'src/read.c seffect_magic_mapping()',
     },
     'scare monster': {
-      effect: [
+      cursed: [
         'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
         'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
-        'Picking up a blessed scroll makes it uncursed.',
-        'An uncursed scroll survives the first time you pick it up and turns to dust the next time.',
-        'Picking up a cursed scroll turns it to dust.',
-        'Reading it makes the monsters you can see flee unless they resist.',
-        'A cursed scroll, or one read while confused, wakes the monsters you can see and stops them fleeing.',
+        'Picking it up turns it to dust.',
+        'Reading it wakes the monsters you can see and stops them fleeing.',
       ],
+      uncursed: [
+        'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
+        'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
+        'It survives the first time you pick it up and turns to dust the next time.',
+        'Reading it makes the monsters you can see flee unless they resist.',
+      ],
+      blessed: [
+        'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
+        'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
+        'Picking it up makes it uncursed.',
+        'Reading it makes the monsters you can see flee unless they resist.',
+      ],
+      confused: ['Wakes the monsters you can see and stops them fleeing.'],
       src: 'src/monmove.c onscary() · src/pickup.c pickup_object() · src/read.c seffect_scare_monster()',
     },
     'teleportation': {
-      effect: [
+      cursed: ['Sends you to another level.'],
+      uncursed: [
         'Teleports you to a random spot on the level.',
-        'With a blessed scroll, or with teleport control, you choose the spot.',
-        'A cursed scroll, or one read while confused, sends you to another level.',
+        'With teleport control, you choose the spot.',
       ],
+      blessed: ['Teleports you to a spot you choose on the level.'],
+      confused: ['Sends you to another level.'],
       src: 'src/read.c seffect_teleportation() · src/teleport.c scrolltele()',
     },
     'amnesia': {
-      effect: [
-        'You may forget some or all of your spells, unless the scroll is blessed.',
-        '1 to 5 of your advanced skills drop a level, or 1 to 3 with a blessed scroll.',
+      cursed: [
+        'You may forget some or all of your spells.',
+        '1 to 5 of your advanced skills drop a level.',
         'Your map and discoveries are not touched.',
       ],
+      uncursed: [
+        'You may forget some or all of your spells.',
+        '1 to 5 of your advanced skills drop a level.',
+        'Your map and discoveries are not touched.',
+      ],
+      blessed: [
+        'Your spells are not touched.',
+        '1 to 3 of your advanced skills drop a level.',
+        'Your map and discoveries are not touched.',
+      ],
+      confused: ['An uncursed or cursed scroll takes the worse of two rolls for the spells you forget.'],
       src: 'src/read.c forget() · src/spell.c losespells() · src/weapon.c drain_weapon_skill()',
     },
     'create monster': {
-      effect: [
+      cursed: [
+        'Creates 13 monsters.',
+        '1.4% of the time it creates another 1 to 4.',
+      ],
+      uncursed: [
         'Creates one monster next to you.',
-        '1.4% of the time it creates another 1 to 4. A blessed scroll never does.',
-        'A cursed scroll, or one read while confused, creates 13 monsters.',
-        'Read while confused, it creates acid blobs.',
+        '1.4% of the time it creates another 1 to 4.',
+      ],
+      blessed: ['Creates exactly one monster next to you.'],
+      confused: [
+        'Creates 13 acid blobs.',
+        '1.4% of the time an uncursed or cursed scroll creates another 1 to 4.',
       ],
       src: 'src/read.c seffect_create_monster()',
     },
     'earth': {
-      effect: [
-        'Drops boulders on the eight squares around you.',
-        'It also drops one on your head unless it is blessed.',
-        'A cursed scroll drops only the one on your head.',
+      cursed: [
+        'Drops one boulder on your head.',
         'It needs a ceiling.',
         'Reading it in Sokoban costs 1 Luck.',
       ],
-      src: 'src/read.c seffect_earth() · src/trap.c sokoban_guilt()',
+      uncursed: [
+        'Drops boulders on the eight squares around you.',
+        'It also drops one on your head.',
+        'It needs a ceiling.',
+        'Reading it in Sokoban costs 1 Luck.',
+      ],
+      blessed: [
+        'Drops boulders on the eight squares around you.',
+        'It needs a ceiling.',
+        'Reading it in Sokoban costs 1 Luck.',
+      ],
+      confused: ['Drops 2 to 6 rocks in place of each boulder.'],
+      src: 'src/read.c seffect_earth() · src/read.c drop_boulder_on_player() · src/trap.c sokoban_guilt()',
     },
     'taming': {
-      effect: [
-        'Tames each monster next to you that fails a resistance roll.',
-        'Read while confused, it reaches 5 squares in every direction.',
-        'A cursed scroll angers them instead.',
+      cursed: ['Angers each monster next to you.'],
+      uncursed: ['Tames each monster next to you that fails a resistance roll.'],
+      blessed: ['Tames each monster next to you that fails a resistance roll.'],
+      confused: [
+        'Reaches 5 squares in every direction.',
+        'Tames each monster it reaches that fails a resistance roll. A cursed scroll angers them instead.',
       ],
       src: 'src/read.c seffect_taming() · src/read.c maybe_tame()',
     },
     'charging': {
-      effect: [
-        'Asks for a wand, tool or ring and recharges it. A cursed scroll drains it.',
-        'Read while confused, it refills your energy instead.',
-        'The refill adds 4d4, or 6d4 with a blessed scroll.',
+      cursed: ['Asks for a wand, tool or ring and drains it.'],
+      uncursed: [
+        'Asks for a wand, tool or ring and recharges it.',
+        'Raises a wand to a random number of charges from 1 up to a cap of 4 to 8, or 11 to 15 for a wand that takes no direction.',
+      ],
+      blessed: [
+        'Asks for a wand, tool or ring and recharges it.',
+        'Raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
+      ],
+      confused: [
+        'Refills your energy.',
+        'The refill adds 4d4. A blessed scroll adds 6d4.',
         'If that passes your maximum, the maximum rises to match.',
-        'A cursed scroll read while confused drains your energy to 0.',
-        'A blessed scroll raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
-        'An uncursed scroll raises it to a random number from 1 up to that.',
+        'A cursed scroll drains your energy to 0 instead.',
       ],
       src: 'src/read.c seffect_charging() · src/read.c recharge()',
     },
     'genocide': {
-      effect: [
-        'Wipes out one species you name.',
-        'A blessed scroll wipes out a whole monster class (one letter).',
-        'A cursed scroll creates 4 to 6 of the named monster around you.',
-        'An uncursed scroll read while confused wipes out your own kind and kills you.',
+      cursed: ['Creates 4 to 6 of the monster you name around you.'],
+      uncursed: ['Wipes out one species you name.'],
+      blessed: ['Wipes out a whole monster class (one letter).'],
+      confused: [
+        'An uncursed scroll wipes out your own kind and kills you.',
+        'A cursed scroll creates 4 to 6 of your own kind around you.',
+        'A blessed scroll still wipes out a whole monster class.',
       ],
       src: 'src/read.c seffect_genocide() · src/read.c do_genocide()',
     },
     'punishment': {
-      effect: [
+      cursed: [
+        'Chains a heavy iron ball to your leg.',
+        'If you are already chained, the ball gets heavier. It gains twice the weight an uncursed scroll adds.',
+      ],
+      uncursed: [
         'Chains a heavy iron ball to your leg.',
         'If you are already chained, the ball gets heavier.',
-        'With a blessed scroll, or one read while confused, you only feel guilty.',
-        'A cursed scroll read while already chained adds twice the weight.',
       ],
+      blessed: ['You only feel guilty.'],
+      confused: ['You only feel guilty.'],
       src: 'src/read.c seffect_punishment() · src/read.c punish()',
     },
     'stinking cloud': {
-      effect: [
+      cursed: [
         'Asks where to put a poison cloud.',
-        'Identifies itself when read.',
-        'The cloud covers up to 15 squares, 25 from a blessed scroll and 5 from a cursed one.',
-        'Each turn inside costs 6 to 13 HP unless you resist poison. A blessed scroll\'s cloud costs 6 to 17 and a cursed scroll\'s 6 to 9.',
+        'The cloud covers up to 5 squares.',
+        'Each turn inside costs 6 to 9 HP unless you resist poison.',
       ],
+      uncursed: [
+        'Asks where to put a poison cloud.',
+        'The cloud covers up to 15 squares.',
+        'Each turn inside costs 6 to 13 HP unless you resist poison.',
+      ],
+      blessed: [
+        'Asks where to put a poison cloud.',
+        'The cloud covers up to 25 squares.',
+        'Each turn inside costs 6 to 17 HP unless you resist poison.',
+      ],
+      identifying: ['Identifies itself when read.'],
       src: 'src/read.c seffect_stinking_cloud() · src/read.c do_stinking_cloud() · src/region.c inside_gas_cloud()',
     }
   },
