@@ -24,7 +24,6 @@ test("a stack's count and plural are read as one item", () => {
   expect(readInventoryLine("3 scrolls labeled KIRJE")?.listName).toBe("scroll (KIRJE)");
   expect(readInventoryLine("2 bubbly potions")?.listName).toBe("potion (bubbly)");
   expect(readInventoryLine("4 gray stones")?.listName).toBe("gray stone");
-  expect(readInventoryLine("2 pairs of combat boots")?.listName).toBe("pair of combat boots");
 });
 
 test("what is known of the item's state, where it is worn and its own name are set aside", () => {

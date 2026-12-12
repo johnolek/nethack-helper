@@ -1,10 +1,12 @@
 // Reads one line of the inventory and works out what an unidentified item on it can be
 import { objectsByLook, readDiscoveries, typesBehind, type Candidates, type DiscoveryLine, type RuledOut } from "./discoveries";
 import type { GameObject, ObjectClass } from "./objects";
+import { plural } from "./plural";
 
 // The names below mirror xname() in src/objnam.c
 
-function inventoryName(object: GameObject): string {
+/** The name of an item whose type the hero doesn't know: "bubbly potion" */
+export function inventoryName(object: GameObject): string {
   const look = object.look!;
   if (object.class === "scroll") return object.magic ? `scroll labeled ${look}` : `${look} scroll`;
   if (object.class === "spellbook") return `${look} ${object.name === "novel" ? "book" : "spellbook"}`;
@@ -24,12 +26,6 @@ export function ownerName(ruledOut: RuledOut): string {
   if (owner.looks) return inventoryName(owner.looks[0]);
   const look = LOOK_IN_BRACKETS.exec(owner.text);
   return look ? inventoryName({ ...ruledOut.item, look: look[1] }) : "";
-}
-
-/** "scrolls labeled KIRJE", "pairs of old gloves", "bubbly potions" */
-function plural(name: string): string {
-  const [, counted, rest] = /^(.*?)( (?:labeled|of) .*)?$/.exec(name)!;
-  return `${counted}s${rest ?? ""}`;
 }
 
 // An item the hero has named shows that name in place of its look: "potion called foo"
@@ -64,7 +60,7 @@ for (const [noun, objectClass] of Object.entries(CLASS_BY_CALLED_NOUN)) {
 
 // What doname() in src/objnam.c puts before the name: a count or an article, then what is known of the item's state
 const BEFORE_NAME =
-  /^(?:(?:an?|the|some|\d+) )?(?:(?:empty|cursed|blessed|uncursed|trapped|locked|unlocked|broken|greased|poisoned|very|thoroughly|rusty|cracked|burnt|corroded|rotted|fixed|rustproof|corrodeproof|fireproof|tempered|rotproof|[+-]\d+|partly used|diluted) )*/;
+  /^(?:(?:an?|the|some|\d+) )?(?:(?:empty|cursed|blessed|uncursed|trapped|locked|unlocked|broken|greased|poisoned|very|thoroughly|rusty|cracked|burnt|corroded|rotted|fixed|rustproof|corrodeproof|fireproof|tempered|rotproof|[+-]\d+|partly used|partly eaten|diluted|historic|moist|wet) )*/;
 // The price_quotes option adds the prices shopkeepers have quoted: " {buy 80 sell 40}"
 const QUOTE = / \{[^}]*\}$/;
 // " (being worn)", " (0:5)", " (unpaid, 80 zorkmids)"
@@ -84,10 +80,14 @@ export interface InventoryItem {
   quote: string;
 }
 
+/** The item's name on the line, without its count, its state, the notes after it and the hero's name for it: "bubbly potions" */
+export function nameOnLine(line: string): string {
+  return line.trim().replace(QUOTE, "").replace(NOTES_IN_BRACKETS, "").replace(CONTENTS, "").replace(OWN_NAME, "").replace(BEFORE_NAME, "");
+}
+
 export function readInventoryLine(line: string): InventoryItem | null {
-  const text = line.trim();
-  const quote = QUOTE.exec(text)?.[0] ?? "";
-  const name = text.replace(QUOTE, "").replace(NOTES_IN_BRACKETS, "").replace(CONTENTS, "").replace(OWN_NAME, "").replace(BEFORE_NAME, "");
+  const quote = QUOTE.exec(line.trim())?.[0] ?? "";
+  const name = nameOnLine(line);
   const [nameForType, called = null] = name.split(/ called (.*)/);
   const listName = listNameByInventoryName.get(nameForType) ?? null;
   if (listName) return { listName, class: objectsByLook.get(listName)![0].class, called, quote };

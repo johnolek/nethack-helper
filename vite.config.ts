@@ -76,6 +76,7 @@ const API_SOURCES = {
   "api/discoveries.js": "src/api/discoveries.ts",
   "api/messages.js": "src/api/messages.ts",
   "api/names.js": "src/api/names.ts",
+  "api/weights.js": "src/api/weights.ts",
 };
 
 /** One API module and everything it imports as a single file */
