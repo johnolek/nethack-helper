@@ -15,7 +15,7 @@ test("an everyday word finds its tool", () => {
   expect(toolsFound("appear")).toEqual(["Monsters on a level"]);
   expect(toolsFound("map")).toEqual(["Dungeon map"]);
   expect(toolsFound("price")).toEqual(["Price identification"]);
-  expect(toolsFound("discoveries")).toEqual(["Discoveries"]);
+  expect(toolsFound("discoveries")).toEqual(["Discoveries ID"]);
   expect(toolsFound("backfire")).toEqual(["Spellbook backfire odds"]);
   expect(toolsFound("sokoban")).toEqual(["Sokoban trainer"]);
 });

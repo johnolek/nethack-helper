@@ -40,7 +40,7 @@
   const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
   const IDENTIFY_TABS = [
     { key: "price", glyph: "$", color: "yellow", title: "Price identification" },
-    { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries" },
+    { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries ID" },
     ...IDENTIFY_CLASSES.map((itemClass) => ITEM_CLASSES.find((info) => info.key === itemClass)!),
   ];
   const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];

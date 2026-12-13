@@ -33,7 +33,7 @@ export const MENU_TOOLS: Tool[] = [
     keywords: ["price", "cost"],
   },
   {
-    title: "Discoveries",
+    title: "Discoveries ID",
     glyph: "\\",
     color: "yellow",
     summary: "What is each item on my discoveries list?",
