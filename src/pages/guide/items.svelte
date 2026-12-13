@@ -7,7 +7,7 @@
   import GuidePage from "../../components/GuidePage.svelte";
 </script>
 
-<GuidePage {title} glyph="(" color="cyan">
+<GuidePage {title} glyph="(" color="brown">
   {#snippet lead()}How curses, weight, containers and shops work, and what the things you find early do.{/snippet}
 
 <h2>Blessed, uncursed, cursed</h2>
