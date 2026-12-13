@@ -1,6 +1,5 @@
 <script lang="ts">
-  // tiles64.png is in tile2bmp order, 40 tiles to a row
-  const SHEET_COLUMNS = 40;
+  import { SHEET_COLUMNS, sheetColumn, sheetRow } from "../lib/tiles";
 
   interface Props {
     /** The tile's index in the sheet */
@@ -13,8 +12,8 @@
 
   let { tile, size, label }: Props = $props();
 
-  const column = $derived(tile % SHEET_COLUMNS);
-  const row = $derived(Math.floor(tile / SHEET_COLUMNS));
+  const column = $derived(sheetColumn(tile));
+  const row = $derived(sheetRow(tile));
 </script>
 
 <span

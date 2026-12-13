@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import sheetUrl from "../assets/tiles64.png";
+  import { sheetColumn, sheetRow } from "../lib/tiles";
 
-  const SHEET_COLUMNS = 40;
   const SHEET_TILE_PX = 64;
   const TILE_PX = 32;
   const MARK_COLORS: Record<MarkKind, string> = { door: "#ef5f5f", spot: "#f5e15a", vary: "#5fd7d7" };
@@ -46,8 +46,8 @@
   const rows = $derived(flipped(levelCells(level), flippedLeftRight, flippedTopBottom));
 
   function drawTile(context: CanvasRenderingContext2D, image: HTMLImageElement, tile: number, x: number, y: number): void {
-    const sheetX = (tile % SHEET_COLUMNS) * SHEET_TILE_PX;
-    const sheetY = Math.floor(tile / SHEET_COLUMNS) * SHEET_TILE_PX;
+    const sheetX = sheetColumn(tile) * SHEET_TILE_PX;
+    const sheetY = sheetRow(tile) * SHEET_TILE_PX;
     context.drawImage(image, sheetX, sheetY, SHEET_TILE_PX, SHEET_TILE_PX, x * TILE_PX, y * TILE_PX, TILE_PX, TILE_PX);
   }
 
