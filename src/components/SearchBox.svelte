@@ -4,8 +4,10 @@
   let dialog: HTMLDialogElement;
   let prompt: SearchPrompt;
 
+  /** Shows the box empty, with the cursor in it */
   export function open(): void {
-    dialog.showModal();
+    // showModal() throws on a dialog that is already open
+    if (!dialog.open) dialog.showModal();
     prompt.start();
   }
 

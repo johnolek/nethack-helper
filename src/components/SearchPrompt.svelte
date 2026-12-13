@@ -35,6 +35,7 @@
     query = "";
     kindKey = "";
     kindMenuOpen = false;
+    active = 0;
     input.focus();
   }
 

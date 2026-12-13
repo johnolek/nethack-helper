@@ -149,14 +149,9 @@
     window.parent.postMessage(message, "*");
   }
 
-  function openSearch(): void {
-    // showModal() throws on a dialog that is already open
-    if (!searchBox.isOpen()) searchBox.open();
-  }
-
   // Any site may frame a page, so a message is taken from whichever one sent it
   function onParentMessage(event: MessageEvent): void {
-    if (event.data === OPEN_SEARCH_MESSAGE) openSearch();
+    if (event.data === OPEN_SEARCH_MESSAGE) searchBox.open();
     else if (event.data === CLOSE_SEARCH_MESSAGE) searchBox.close();
     else if (isShortcutMessage(event.data)) parentShortcut = event.data.shortcut;
     else if (isHeroMessage(event.data)) setGameHero(event.data);
@@ -168,7 +163,7 @@
       if (!event.defaultPrevented) postToParent(CLOSE_MESSAGE);
     } else if (parentShortcut && matchesShortcut(event, parentShortcut)) {
       event.preventDefault();
-      openSearch();
+      searchBox.open();
     }
   }
 
