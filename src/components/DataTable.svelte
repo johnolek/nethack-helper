@@ -45,7 +45,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each ordered as row}
+      {#each ordered as row (row)}
         {@const rowHasBelow = !!below && (!hasBelow || hasBelow(row))}
         <tr id={rowId?.(row)} class={{ "has-below": rowHasBelow }}>
           {#each columns as column (column.key)}
