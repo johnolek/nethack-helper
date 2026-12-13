@@ -7,7 +7,7 @@ import { linkPageNames } from "./src/lib/page-name-links.ts";
 
 // A role note is shown on its role's page, so the role's own name stays plain there
 const ROLE_NOTE = /\/src\/role-notes\/([\w-]+)\.svelte$/;
-const PAGE = /\/src\/pages\//;
+const PAGE = /\/src\/(pages|role-notes\/shared)\//;
 
 /** Links the names in the hand-written pages and role notes */
 function linkNames({ content, filename = "" }: { content: string; filename?: string }) {
