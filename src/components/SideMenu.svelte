@@ -64,14 +64,21 @@
   .menu-btn { display: none; }
 
   @media (max-width: 820px) {
-    #side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
-    .side-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0; }
+    #side {
+      position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: auto; max-height: 100dvh;
+      overscroll-behavior: contain; border-right: 0; padding: 0; background: var(--bg);
+    }
+    .side-top {
+      position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center;
+      height: var(--top-bar-height); padding: 0 1rem; border-bottom: 1px solid var(--rule); background: var(--bg);
+    }
     .menu-btn { display: inline-block; }
     /* the start page is the menu */
     #side.home .menu-btn { display: none; }
     #site-menu, .side-foot { display: none; }
+    #side.open { padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
     #side.open #site-menu, #side.open .side-foot { display: block; }
-    #side.open .side-top { padding-bottom: 0.6rem; }
+    #side.open #site-menu { padding-top: 0.6rem; }
   }
 
   @media print {

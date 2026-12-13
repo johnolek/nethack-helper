@@ -229,7 +229,7 @@
 <style>
   .search-bar {
     display: flex; gap: 0.7rem; align-items: center; position: fixed; z-index: 40; top: 0; left: var(--side); right: 0;
-    height: var(--search-bar-height); padding: 0 var(--gutter); border: 0; border-bottom: 1px solid var(--rule-hi); background: var(--bg);
+    height: var(--top-bar-height); padding: 0 var(--gutter); border: 0; border-bottom: 1px solid var(--rule-hi); background: var(--bg);
     font: 0.9rem var(--mono); color: var(--ink); text-align: left; cursor: pointer;
   }
   .search-bar:hover { color: var(--hi); }

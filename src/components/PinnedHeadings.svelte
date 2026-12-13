@@ -33,7 +33,7 @@
     pinnedH4 = headingHeldBy(h4Line, places);
   }
 
-  /** The height of the search bar plus the bar's lines for the sections the target is inside */
+  /** The height of the top bar plus the pinned lines for the sections the target is inside */
   export function heightAbove(target: HTMLElement): number {
     const headings = pinnableHeadings(bar.parentElement!);
     const above = headings.filter((heading) => heading !== target && heading.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -44,8 +44,8 @@
     const lines = [h1Line, h2Line, h3Line, h4Line].map(lineOf);
     const linesAbove = lines.filter((line) => levels.includes(line.level));
     const bottoms = linesAbove.map((line) => line.bottom);
-    const searchBarHeight = parseFloat(getComputedStyle(bar).top);
-    return searchBarHeight + Math.max(0, ...bottoms);
+    const topBarHeight = parseFloat(getComputedStyle(bar).top);
+    return topBarHeight + Math.max(0, ...bottoms);
   }
 
   function headingHeldBy(lineElement: HTMLElement, places: SectionPlace[]): HTMLElement | undefined {
@@ -77,7 +77,7 @@
 
 <style>
   /* height 0 keeps the page's text in place when a line shows */
-  .pinned { position: sticky; top: var(--search-bar-height); z-index: 6; height: 0; max-width: none; margin: 0 calc(-1 * var(--gutter)); }
+  .pinned { position: sticky; top: var(--top-bar-height); z-index: 6; height: 0; max-width: none; margin: 0 calc(-1 * var(--gutter)); }
   h1, h2, h3, h4 {
     visibility: hidden; margin: 0; background: var(--bg); border-bottom: 1px solid var(--rule-hi);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
