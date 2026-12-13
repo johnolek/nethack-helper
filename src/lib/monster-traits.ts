@@ -1,13 +1,13 @@
 import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseSentences, corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse, unbadgedCorpseEffects } from "./monster-corpse";
 import { foodTamingFacts, isCovetous, isFoodTameable, isTameable, throwingFoods } from "./monster-taming";
-import { generatedAs, hasFlag, resistanceName, type Monster } from "./monsters";
+import { generatedAs, hasFlag, isLawful, resistanceName, type Monster } from "./monsters";
 import { capitalize, percent } from "./text";
 
 /** onscary() in src/monmove.c. Shopkeepers and guards are @, and the Riders are unique. */
 export function ignoresElbereth(monster: Monster): boolean {
   if (monster.symbol === "@" || monster.id === "MINOTAUR" || monster.id === "ANGEL" || generatedAs(monster, "uniq")) return true;
-  return hasFlag(monster, "minion") && typeof monster.alignment === "number" && monster.alignment > 0;
+  return hasFlag(monster, "minion") && isLawful(monster);
 }
 
 export function elberethText(monster: Monster): string {
@@ -189,7 +189,7 @@ const FREQUENCY_WORDS = ["never created at random", "very rare", "rare", "uncomm
 
 // uncommon() in src/makemon.c leaves lawful monsters out in Gehennom and Gehennom-only monsters out everywhere else
 function isLawfulAndOnlyInGehennom(monster: Monster): boolean {
-  return generatedAs(monster, "hell") && monster.alignment !== "unaligned" && monster.alignment > 0;
+  return generatedAs(monster, "hell") && isLawful(monster);
 }
 
 export function isRandomlyGenerated(monster: Monster): boolean {

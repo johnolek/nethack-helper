@@ -11,7 +11,7 @@
   import Tile from "../components/Tile.svelte";
   import { LEVEL_NOTES } from "../data/level-notes";
   import { STARTING_KIT_EXTRAS, type KitExtra } from "../data/starting-kit-extras";
-  import { monsterByName, monsterHref } from "../lib/monsters";
+  import { femaleTile, monsterByName, monsterHref } from "../lib/monsters";
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
   import { roleNotes } from "../lib/role-notes";
   import { RACE_INTRINSICS, roleBySlug, type KitItem, type Role } from "../lib/roles";
@@ -122,7 +122,7 @@
   {@const extras = STARTING_KIT_EXTRAS[role.name] ?? []}
   <PageTitle title={role.name} />
   <h1 class="role-heading">
-    {#if monster}<Tile tile={monster.tile} size={48} /><Tile tile={monster.tile + 1} size={48} />{/if}
+    {#if monster}<Tile tile={monster.tile} size={48} /><Tile tile={femaleTile(monster)} size={48} />{/if}
     {role.name}{role.female ? ` / ${role.female}` : ""}
   </h1>
   {#if notes?.summary}<p class="intro">{notes.summary}</p>{/if}

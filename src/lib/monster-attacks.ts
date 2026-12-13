@@ -123,13 +123,17 @@ export interface Damage {
   average: number;
 }
 
+export function averageRoll(dice: number, sides: number): number {
+  return (dice * (sides + 1)) / 2;
+}
+
 /** HP lost in one turn next to it if every attack hits */
 export function damagePerTurn(monster: Monster): Damage {
   const damage = { min: 0, max: 0, average: 0 };
   for (const { dice, sides } of monster.attacks.filter(takesHpAdjacent)) {
     damage.min += dice;
     damage.max += dice * sides;
-    damage.average += (dice * (sides + 1)) / 2;
+    damage.average += averageRoll(dice, sides);
   }
   return damage;
 }

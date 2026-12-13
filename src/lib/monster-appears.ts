@@ -1,4 +1,4 @@
-import { generatedAs, MONSTERS, type Monster } from "./monsters";
+import { generatedAs, isLawful, MONSTERS, type Monster } from "./monsters";
 
 export interface Place {
   experienceLevel: number;
@@ -20,7 +20,7 @@ function highestDifficulty(place: Place): number {
 function leftOutOfRandomCreation(monster: Monster, place: Place): boolean {
   if (generatedAs(monster, "nogen")) return true;
   if (generatedAs(monster, "uniq")) return true;
-  if (place.gehennom) return monster.alignment !== "unaligned" && monster.alignment > 0;
+  if (place.gehennom) return isLawful(monster);
   return generatedAs(monster, "hell");
 }
 

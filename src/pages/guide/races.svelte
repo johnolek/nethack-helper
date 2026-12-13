@@ -6,13 +6,13 @@
 <script lang="ts">
   import GuidePage from "../../components/GuidePage.svelte";
   import Tile from "../../components/Tile.svelte";
-  import { monsterByName } from "../../lib/monsters";
+  import { femaleTile, monsterByName } from "../../lib/monsters";
   import { capitalize } from "../../lib/text";
 </script>
 
 {#snippet race(name: string)}
   {@const monster = monsterByName(name)}
-  <span class="race">{#if monster}<Tile tile={monster.tile} size={32} /><Tile tile={monster.tile + 1} size={32} />{/if}{capitalize(name)}</span>
+  <span class="race">{#if monster}<Tile tile={monster.tile} size={32} /><Tile tile={femaleTile(monster)} size={32} />{/if}{capitalize(name)}</span>
 {/snippet}
 
 <GuidePage {title} glyph="h" color="red">

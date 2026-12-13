@@ -18,6 +18,14 @@ export function hasFlag(monster: Monster, flag: string): boolean {
   return monster.flags.includes(flag);
 }
 
+export function isLawful(monster: Monster): boolean {
+  return monster.alignment !== "unaligned" && monster.alignment > 0;
+}
+
+export function femaleTile(monster: Monster): number {
+  return monster.tile + 1;
+}
+
 export function generatedAs(monster: Monster, flag: string): boolean {
   return monster.generationFlags.includes(flag);
 }

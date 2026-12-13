@@ -1,5 +1,5 @@
 // What a monster next to you does at your armor class: mattacku() and hitmu() in src/mhitu.c
-import { takesHpAdjacent } from "./monster-attacks";
+import { averageRoll, takesHpAdjacent } from "./monster-attacks";
 import type { Attack, Monster } from "./monsters";
 
 const ROLLED_KINDS = ["claw", "kick", "bite", "stng", "tuch", "butt", "tent", "weap", "engl"];
@@ -109,7 +109,7 @@ export function averageHitDamage(attack: Attack, ac: number): number {
   if (!dependsOnAc(attack) || !takesHpWhenItHits(attack)) return 0;
   // mhitm_ad_drin() in src/uhitm.c takes the damage itself, before AC lowers it
   const loweredByAc = ac < 0 && attack.effect !== "drin";
-  const average = loweredByAc ? averageAfterAc(attack.dice, attack.sides, ac) : (attack.dice * (attack.sides + 1)) / 2;
+  const average = loweredByAc ? averageAfterAc(attack.dice, attack.sides, ac) : averageRoll(attack.dice, attack.sides);
   // mhitm_ad_acid() does its damage on 1 hit in 3
   return attack.effect === "acid" ? average / 3 : average;
 }

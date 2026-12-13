@@ -8,7 +8,7 @@
   import Sources from "../components/Sources.svelte";
   import Tile from "../components/Tile.svelte";
   import { isTameable } from "../lib/monster-taming";
-  import { colorClass, displayName, encyclopediaText, monsterBySlug, monsterHref, MONSTERS, symbolText } from "../lib/monsters";
+  import { colorClass, displayName, encyclopediaText, femaleTile, monsterBySlug, monsterHref, MONSTERS, symbolText } from "../lib/monsters";
   import { monsterLinks } from "../lib/sources";
   import { capitalize } from "../lib/text";
 
@@ -36,7 +36,7 @@
       <div class="mdetail-card">
         <MonsterCard {monster} />
         {#if monster.male && monster.female}
-          <p class="alt"><Tile tile={monster.tile + 1} size={48} /><span>{capitalize(monster.female)}</span></p>
+          <p class="alt"><Tile tile={femaleTile(monster)} size={48} /><span>{capitalize(monster.female)}</span></p>
         {/if}
       </div>
       <div class="mdetail-body">
