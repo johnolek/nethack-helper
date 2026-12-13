@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { VitePWA } from "vite-plugin-pwa";
-import { build, type Plugin, type Rolldown } from "vite";
+import { build, type InlineConfig, type Plugin, type Rolldown } from "vite";
 import { defineConfig } from "vitest/config";
 import { linkPageNames } from "./src/lib/page-name-links.ts";
 
@@ -47,20 +47,19 @@ function userscriptHeader(): string {
 `;
 }
 
-/** The userscript and what it imports as one plain script */
-async function bundledUserscript(): Promise<string> {
-  const built = await build({
-    configFile: false,
-    logLevel: "warn",
-    define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL), BUILD_VERSION: JSON.stringify(BUILD_VERSION) },
-    build: {
-      write: false,
-      minify: false,
-      lib: { entry: USERSCRIPT_SOURCE, formats: ["iife"], name: "PocketNetHack" },
-    },
-  });
+/** The code of a library build that bundles its entry into one file */
+async function bundledCode(config: InlineConfig): Promise<string> {
+  const built = await build({ configFile: false, logLevel: "warn", ...config, build: { ...config.build, write: false } });
   const [{ output }] = built as Rolldown.RolldownOutput[];
   return output[0].code;
+}
+
+/** The userscript and what it imports as one plain script */
+function bundledUserscript(): Promise<string> {
+  return bundledCode({
+    define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL), BUILD_VERSION: JSON.stringify(BUILD_VERSION) },
+    build: { minify: false, lib: { entry: USERSCRIPT_SOURCE, formats: ["iife"], name: "PocketNetHack" } },
+  });
 }
 
 /** Publishes the userscript at the site's root under its header */
@@ -83,17 +82,8 @@ const API_SOURCES = {
 };
 
 /** One API module and everything it imports as a single file */
-async function bundledApi(source: string): Promise<string> {
-  const built = await build({
-    configFile: false,
-    logLevel: "warn",
-    build: {
-      write: false,
-      lib: { entry: source, formats: ["es"] },
-    },
-  });
-  const [{ output }] = built as Rolldown.RolldownOutput[];
-  return output[0].code;
+function bundledApi(source: string): Promise<string> {
+  return bundledCode({ build: { lib: { entry: source, formats: ["es"] } } });
 }
 
 /**
