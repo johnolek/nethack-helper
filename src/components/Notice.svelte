@@ -20,6 +20,7 @@
   .notice :global(button) {
     flex: none; padding: 0.15rem 0.6rem; border: 1px solid var(--sel-bg); background: var(--sel-bg); font: inherit; color: var(--sel-ink); cursor: pointer;
   }
+  .notice :global(button:disabled) { cursor: default; }
   .notice :global(button.quiet) { border-color: var(--rule-hi); background: none; color: var(--ink); }
 
   @media (max-width: 820px) {
