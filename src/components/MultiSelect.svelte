@@ -10,6 +10,7 @@
 <script lang="ts">
   // A text box that offers matching options as you type and keeps the ones you pick as removable chips
   import type { Snippet } from "svelte";
+  import { scrollIntoNearest } from "../lib/attachments";
 
   interface Props {
     options: Option[];
@@ -29,7 +30,6 @@
 
   const listId = $props.id();
   let input: HTMLInputElement;
-  let list: HTMLElement;
   let typed = $state("");
   let open = $state(false);
   let active = $state(0);
@@ -71,10 +71,6 @@
       toggle(selected[selected.length - 1]);
     }
   }
-
-  $effect(() => {
-    if (open) list.children[active]?.scrollIntoView({ block: "nearest" });
-  });
 </script>
 
 {#snippet content(option: Option)}
@@ -122,7 +118,7 @@
     }}
     {onkeydown}
   />
-  <ul class="ms-list" role="listbox" id={listId} aria-label={label} hidden={!open} bind:this={list}>
+  <ul class="ms-list" role="listbox" id={listId} aria-label={label} hidden={!open}>
     {#if open}
       {#each offered as option, index (option.value)}
         <!-- the press must not take focus from the text box, or the list closes before the click lands -->
@@ -131,6 +127,7 @@
           id="{listId}-{index}"
           aria-selected={selected.includes(option.value)}
           class:active={index === active}
+          {@attach index === active && scrollIntoNearest}
           onmousedown={(event) => {
             event.preventDefault();
             toggle(option.value);

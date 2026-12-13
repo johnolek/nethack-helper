@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { scrollIntoNearest } from "../lib/attachments";
   import { MENU } from "../lib/menu";
 
   interface Props {
@@ -16,7 +17,7 @@
       {#each section.items as item}
         {@const current = !!item.path && item.path === currentPath}
         <li>
-          <a href={item.href ?? `#/${item.path}`} target={item.href ? "_blank" : undefined} rel={item.href ? "noopener" : undefined} aria-keyshortcuts={item.key} aria-current={current ? "page" : undefined}
+          <a href={item.href ?? `#/${item.path}`} target={item.href ? "_blank" : undefined} rel={item.href ? "noopener" : undefined} aria-keyshortcuts={item.key} aria-current={current ? "page" : undefined} {@attach current && scrollIntoNearest}
             ><span class="key" aria-hidden="true">{item.key}</span><span class="sel" aria-hidden="true">{current ? "+" : "-"}</span><span
               class="g c-{item.color}"
               aria-hidden="true">{item.glyph}</span

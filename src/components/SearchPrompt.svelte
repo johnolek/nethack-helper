@@ -5,6 +5,7 @@
   import { ITEM_CLASSES } from "../lib/objects";
   import { openInNewTab } from "../lib/platform";
   import { prefixedSearch, searchKind, SEARCH_KINDS, type SearchKind } from "../lib/search-kinds";
+  import { scrollIntoNearest } from "../lib/attachments";
   import BucText from "./BucText.svelte";
 
   interface Props {
@@ -17,7 +18,6 @@
   let { id, onopened }: Props = $props();
 
   let input: HTMLInputElement;
-  let list: HTMLElement;
   let kindButton: HTMLButtonElement;
   let kindMenu: HTMLElement | undefined = $state();
   let query = $state("");
@@ -103,11 +103,6 @@
     if (result) open(result.href);
     onopened?.();
   }
-
-  $effect(() => {
-    void [active, results];
-    list.querySelector("a.active")?.scrollIntoView({ block: "nearest" });
-  });
 </script>
 
 <form class="prompt" role="search" onsubmit={openActive}>
@@ -149,11 +144,11 @@
     m: monsters, wa: wands, we: weapons. Backspace clears it.
   </p>
 </form>
-<ul class="results" aria-live="polite" bind:this={list} hidden={kindMenuOpen}>
+<ul class="results" aria-live="polite" hidden={kindMenuOpen}>
   {#if wanted.length >= 2}
     {#each results as result, index}
       <li>
-        <a href={result.href} target={result.href.startsWith("#/") ? undefined : "_blank"} rel="noopener" class:active={index === active} onclick={onopened}
+        <a href={result.href} target={result.href.startsWith("#/") ? undefined : "_blank"} rel="noopener" class:active={index === active} {@attach index === active && scrollIntoNearest} onclick={onopened}
           ><span class="kind">{result.kind}</span><span class="t" class:msg={result.kind === "message"}>{result.title}</span>{#if result.detail}<span class="s"
               ><BucText text={result.detail} /></span
             >{/if}</a

@@ -16,15 +16,9 @@
   const THEME_KEY = "nethack-helper.theme";
 
   // index.html sets the saved theme on the page before the first paint
-  let siteMenu: HTMLElement;
   let theme = $state(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 
   const currentPath = $derived(menuPathFor(router.path));
-
-  $effect(() => {
-    void currentPath;
-    siteMenu.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
-  });
 
   function switchTheme(): void {
     theme = theme === "light" ? "dark" : "light";
@@ -38,7 +32,7 @@
     <a class="brand" href="#/"><span class="mark">?</span> Pocket NetHack</a>
     <button class="menu-btn" type="button" aria-expanded={open} aria-controls="site-menu" onclick={() => (open = !open)}>Menu</button>
   </div>
-  <nav id="site-menu" aria-label="Site" bind:this={siteMenu}>
+  <nav id="site-menu" aria-label="Site">
     <MenuSections {currentPath} />
   </nav>
   <div class="side-foot">
