@@ -219,7 +219,6 @@
   .mresist { --b: var(--ink); display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.35rem 0 0.25rem; border: 1px solid var(--b); color: var(--b); font: 700 0.74rem/1.45 var(--mono); }
   .mresist :global(.ic) { width: 0.85rem; height: 0.85rem; }
   .mini .mresist { padding: 0 0.15rem; }
-  .mini .mresist :global(.ic) { width: 0.85rem; height: 0.85rem; }
 
   /* badges on monster cards */
   .mc-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
@@ -228,11 +227,10 @@
   a.mcard.mini { width: auto; text-decoration: none; container-type: inline-size; }
   a.mcard.mini:hover { border-color: var(--hi); }
   a.mcard.mini:hover .mc-name { text-decoration: underline; }
-  .mini .mc-head { padding: 0.25rem 0.3rem 0.25rem 0.5rem; }
+  .mini .mc-head { gap: 0.2rem; padding: 0.25rem 0.3rem 0.25rem 0.5rem; }
   .mini .mc-name { font-size: 0.82rem; }
   .mini .mc-lvl { width: 1.45rem; height: 1.45rem; font-size: 0.74rem; border-width: 1px; }
   .mini .mc-art { height: 4.9rem; }
-  .mini .mc-head { gap: 0.2rem; }
   .mini .mc-level-row { gap: 0.3rem; }
   .mini .mc-effects { gap: 0.15rem; }
   .mini .mc-effect { width: 1.1rem; height: 1.1rem; padding: 0.12rem; }
