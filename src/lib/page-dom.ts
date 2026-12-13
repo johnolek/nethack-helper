@@ -47,6 +47,14 @@ export function sectionHeadings(view: HTMLElement): HTMLElement[] {
   return [...view.querySelectorAll<HTMLElement>(".prose > h2, .prose > h3, .prose > h4")];
 }
 
+/** The page's h1 on a page with sections, then its section headings */
+export function pinnableHeadings(view: HTMLElement): HTMLElement[] {
+  const sections = sectionHeadings(view);
+  const prose = view.querySelector(":scope > .prose");
+  const title = prose ? view.querySelector<HTMLElement>(":scope > h1") : null;
+  return title ? [title, ...sections] : sections;
+}
+
 function headingWithoutSourceMarks(heading: Element): Element {
   const copy = heading.cloneNode(true) as Element;
   for (const mark of copy.querySelectorAll(".src-mark")) mark.remove();
