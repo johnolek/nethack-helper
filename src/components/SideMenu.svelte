@@ -35,7 +35,7 @@
 
 <aside id="side" class={{ open, home: router.path === "" }}>
   <div class="side-top">
-    <a class="brand" href="#/"><span class="at">@</span> Pocket NetHack</a>
+    <a class="brand" href="#/"><span class="mark">?</span> Pocket NetHack</a>
     <button class="menu-btn" type="button" aria-expanded={open} aria-controls="site-menu" onclick={() => (open = !open)}>Menu</button>
   </div>
   <nav id="site-menu" aria-label="Site" bind:this={siteMenu}>
@@ -59,7 +59,7 @@
   }
   .side-top { padding: 0 1rem 0.8rem; }
   .brand { color: var(--hi); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-  .brand .at { color: var(--c-white); }
+  .brand .mark { color: var(--c-white); }
   .side-foot { padding: 1.2rem 1rem 0; color: var(--mute); font-size: 0.76rem; }
   .side-foot p { margin: 0.5rem 0 0; }
   .side-foot button, .menu-btn {
