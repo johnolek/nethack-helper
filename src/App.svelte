@@ -6,10 +6,9 @@
   import SideMenu from "./components/SideMenu.svelte";
   import Tooltip from "./components/Tooltip.svelte";
   import UpdateNotice from "./components/UpdateNotice.svelte";
-  import { menuItemForKey } from "./lib/menu";
+  import { IDENTIFY_TABS, ITEM_TABS, menuItemForKey } from "./lib/menu";
   import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isHeroMessage, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
   import { setGameHero } from "./lib/game-hero.svelte";
-  import { ITEM_CLASSES } from "./lib/objects";
   import { pageContents } from "./lib/page-contents.svelte";
   import { isApplePlatform, openInNewTab } from "./lib/platform";
   import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
@@ -37,13 +36,6 @@
     tool: "tools/:id",
     role: "role/:slug",
   };
-  const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
-  const IDENTIFY_TABS = [
-    { key: "price", glyph: "$", color: "yellow", title: "Price identification" },
-    { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries ID" },
-    ...IDENTIFY_CLASSES.map((itemClass) => ITEM_CLASSES.find((info) => info.key === itemClass)!),
-  ];
-  const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
   const SEARCH_KEY = isApplePlatform() ? "⌘K" : "ctrl+K";
@@ -213,16 +205,10 @@
       <ItemClasses base="identify" title="Identify" glyph="?" color="white" tabs={IDENTIFY_TABS} tab={route.params.tab} />
     {:else if route.name === "items"}
       <ItemClasses base="items" title="Items" glyph=")" color="cyan" tabs={ITEM_TABS} tab={route.params.tab} />
-    {:else if route.name === "guide"}
-      <Guide route="guide/{route.params.id}" />
-    {:else if route.name === "commands"}
-      <Guide route="commands" />
-    {:else if route.name === "options"}
-      <Guide route="options" />
-    {:else if route.name === "tool"}
-      <Guide route="tools/{route.params.id}" />
     {:else if route.name === "role"}
       <Role slug={route.params.slug} />
+    {:else}
+      <Guide route={route.base} />
     {/if}
   {/key}
 </main>

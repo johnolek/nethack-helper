@@ -1,4 +1,5 @@
 // The site menu. It is lettered in order like an in-game menu, and pressing a letter opens that page.
+import { ITEM_CLASSES } from "./objects";
 import { ROLES, roleSlug } from "./roles";
 import { MENU_TOOLS } from "./tools";
 
@@ -21,6 +22,16 @@ export interface MenuSection {
   title: string;
   items: MenuItem[];
 }
+
+const IDENTIFY_CLASSES = ["scroll", "potion", "ring", "wand", "spellbook", "amulet", "armor", "tool", "gem"];
+
+export const IDENTIFY_TABS = [
+  { key: "price", glyph: "$", color: "yellow", title: "Price identification" },
+  { key: "discoveries", glyph: "\\", color: "yellow", title: "Discoveries ID" },
+  ...IDENTIFY_CLASSES.map((itemClass) => ITEM_CLASSES.find((info) => info.key === itemClass)!),
+];
+
+export const ITEM_TABS = [{ key: "all", glyph: "*", color: "gray", title: "All" }, ...ITEM_CLASSES];
 
 const KEYS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 

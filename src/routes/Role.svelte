@@ -265,16 +265,14 @@
       {/if}
     </dl>
     <Sources refs="Quest · dat/dungeon.lua The Quest · include/quest.h MIN_QUEST_LEVEL · src/quest.c ok_to_quest()" />
-    {#key role.code}
-      <Tabs label="Quest levels">
-        {#each questMaps as stage}
-          <TabPanel name={stage.title}>
-            <h4>{stage.title}</h4>
-            <LevelMap level={stage.level} label="Map of the {role.name} quest's {stage.title.toLowerCase()}" />
-          </TabPanel>
-        {/each}
-      </Tabs>
-    {/key}
+    <Tabs label="Quest levels">
+      {#each questMaps as stage}
+        <TabPanel name={stage.title}>
+          <h4>{stage.title}</h4>
+          <LevelMap level={stage.level} label="Map of the {role.name} quest's {stage.title.toLowerCase()}" />
+        </TabPanel>
+      {/each}
+    </Tabs>
     <FactList facts={["The levels between these three are random."]} />
 
     <h2>Rank titles</h2>
