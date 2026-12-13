@@ -8,7 +8,7 @@ export interface PriceSettings {
   sucker: boolean;
 }
 
-/** What the price calculators assume about you. Shared by every calculator on the site. */
+/** What the price calculators assume about you */
 export const priceSettings: PriceSettings = $state(loadSaved<PriceSettings | null>(KEY, null) ?? { cha: 11, sucker: false });
 
 export function setPriceSettings(settings: PriceSettings): void {

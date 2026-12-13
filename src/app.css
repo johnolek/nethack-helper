@@ -1,9 +1,3 @@
-/* Two voices: everything you operate (menu, buttons, tables, cards) looks
-   like the game screen, monospaced with the game's sixteen colors and
-   inverse-video headings; everything you read is set like the printed
-   Guidebook, in a book serif.  Square corners, one-pixel rules, no shadows
-   or gradients.  "Dark screen" is the default; "Paper" is the light theme. */
-
 :root {
   --bg: #000;
   --ink: #c8c8c8;

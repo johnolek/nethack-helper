@@ -9,7 +9,6 @@ export function lineHasAnchor(line: string, anchor: string): boolean {
 /**
  * The code a reference covers, without comments or whitespace.
  * @param text the whole file
- * @param path
  * @param anchor what follows the path in the reference, empty for the whole file
  * @return null when the anchor is not in the file
  */
