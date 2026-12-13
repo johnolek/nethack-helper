@@ -2,7 +2,7 @@
   import { zapType } from "../lib/item-columns";
   import { CLASS_TITLES, isItemClass, isListedItem, itemHref, itemTile, OBJECTS, type Item, type ObjectClass } from "../lib/objects";
   import { cellText, type Column } from "../lib/table";
-  import { slug } from "../lib/text";
+  import { signed, slug } from "../lib/text";
   import DataTable from "./DataTable.svelte";
   import ItemName from "./ItemName.svelte";
 
@@ -32,7 +32,7 @@
 
   function stats(item: Item): string {
     if (item.class === "weapon" || item.weaponTool) {
-      const toHit = item.toHit ? `, to-hit ${item.toHit > 0 ? "+" : ""}${item.toHit}` : "";
+      const toHit = item.toHit ? `, to-hit ${signed(item.toHit)}` : "";
       return `d${item.smallDamage} small / d${item.largeDamage} large${toHit}${item.twoHanded ? ", two-handed" : ""}${item.skill ? `, ${item.skill} skill` : ""}`;
     }
     if (item.class === "armor") return `${item.slot}, AC ${item.ac}${item.magicCancellation ? `, MC ${item.magicCancellation}` : ""}`;

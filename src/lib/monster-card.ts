@@ -3,11 +3,7 @@ import { attackEffects, damagePerTurn, damageText, isArmed, rangedAttackTexts, t
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { isRandomlyGenerated, resistBadges, smallCardBadges, traitEffects } from "./monster-traits";
 import { colorWords, displayName, type Monster } from "./monsters";
-import { capitalize, listWithAnd } from "./text";
-
-function lowerFirst(text: string): string {
-  return text.charAt(0).toLowerCase() + text.slice(1);
-}
+import { capitalize, listWithAnd, lowerFirst } from "./text";
 
 /** The icons at the top of the card: what its attacks do, then its traits */
 export function cardEffects(monster: Monster): MonsterEffect[] {

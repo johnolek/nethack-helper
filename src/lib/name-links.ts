@@ -3,7 +3,7 @@ import { UNLINKED_NAMES } from "../data/unlinked-names.ts";
 import { MONSTERS, monsterHref, monsterSummary } from "./monsters.ts";
 import { fullName, isListedItem, itemHref, itemSummary, OBJECTS, type Item } from "./objects.ts";
 import { roleHref, ROLE_SUMMARY, ROLES } from "./roles.ts";
-import { oneLine, shortened } from "./text.ts";
+import { escapeRegExp, oneLine, shortened } from "./text.ts";
 
 const TIP_LENGTH = 160;
 
@@ -54,14 +54,10 @@ function nameLinks(): Map<string, NameLink | null> {
   return links;
 }
 
-function escaped(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 /** Finds any of the names. A name ends at a letter, digit or hyphen boundary, and may carry a plural s or es. */
 export function namesPattern(names: string[]): RegExp {
   const longestFirst = names.toSorted((a, b) => b.length - a.length);
-  const alternatives = longestFirst.map((name) => escaped(name).replaceAll(" ", "\\s+")).join("|");
+  const alternatives = longestFirst.map((name) => escapeRegExp(name).replaceAll(" ", "\\s+")).join("|");
   return new RegExp(`(?<![\\w-])(?:${alternatives})(?:e?s)?(?![\\w-])`, "gi");
 }
 

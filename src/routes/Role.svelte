@@ -15,7 +15,7 @@
   import { isListedItem, itemHref, itemTile, OBJECTS, type Item } from "../lib/objects";
   import { roleNotes } from "../lib/role-notes";
   import { RACE_INTRINSICS, roleBySlug, type KitItem, type Role } from "../lib/roles";
-  import { capitalize, listWithAnd, percent } from "../lib/text";
+  import { capitalize, listWithAnd, percent, signed } from "../lib/text";
 
   let { slug }: { slug: string } = $props();
 
@@ -51,7 +51,7 @@
 
   function kitName(kitItem: KitItem): string {
     if (!kitItem.enchantment) return kitItem.name;
-    return `${kitItem.enchantment > 0 ? "+" : ""}${kitItem.enchantment} ${kitItem.name}`;
+    return `${signed(kitItem.enchantment)} ${kitItem.name}`;
   }
 
   /** The skills of a group, the ones that go highest first */
@@ -232,7 +232,7 @@
       <dt>Any shield</dt>
       <dd>+{role.spell.shield}</dd>
       <dt>Healing spells</dt>
-      <dd>{role.spell.heal ? `${role.spell.heal > 0 ? "+" : ""}${role.spell.heal}` : "no change"}</dd>
+      <dd>{role.spell.heal ? signed(role.spell.heal) : "no change"}</dd>
       <dt>{capitalize(role.spell.special)}</dt>
       <dd>{role.spell.specialBonus}</dd>
     </dl>

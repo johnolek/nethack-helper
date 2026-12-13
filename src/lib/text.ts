@@ -9,6 +9,19 @@ export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+export function lowerFirst(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1);
+}
+
+/** "+2", "0" or "-1" */
+export function signed(value: number): string {
+  return value > 0 ? `+${value}` : `${value}`;
+}
+
+export function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 /** One decimal below 10%, none from 10% up */
 export function percent(value: number): string {
   return value >= 10 ? `${Math.round(value)}%` : `${Math.round(value * 10) / 10}%`;

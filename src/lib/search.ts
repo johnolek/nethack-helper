@@ -71,7 +71,7 @@ export interface SearchResult {
 }
 
 export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult[] {
-  const query = rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
+  const query = oneLine(rawQuery).toLowerCase();
   if (query.length < 2) return [];
   sections ??= PAGES.flatMap(pageSections);
   const words = query.split(" ");

@@ -1,5 +1,6 @@
 // Tells whether a line the game printed is a message written in the item data
 import { wordsOf } from "./message-score";
+import { escapeRegExp, oneLine } from "./text";
 
 // A remark the data adds after a whole message: "The sink glows silver for a moment. (Black if the ring is negative.)"
 const REMARK = /(?<=[.!?]) \([^()]*\)$/;
@@ -71,15 +72,6 @@ export interface LinePattern {
   fixedWords: number;
 }
 
-/** The game puts two spaces after a sentence inside one message, and the data puts one */
-function singleSpaced(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
-}
-
-function escaped(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 function isList(filledIn: string): boolean {
   return filledIn.includes(" or ");
 }
@@ -93,13 +85,13 @@ function anyPlace(fixed: string): string {
 }
 
 function listPattern(filledIn: string): string {
-  const choices = filledIn.split(LIST_SEPARATOR).map(escaped);
+  const choices = filledIn.split(LIST_SEPARATOR).map(escapeRegExp);
   return `(?:${choices.join("|")})`;
 }
 
 /** @param open A plural item can stand in the message, so its verbs take either form */
 function fixedPattern(fixed: string, open: boolean): string {
-  const anywhere = anyPlace(escaped(fixed));
+  const anywhere = anyPlace(escapeRegExp(fixed));
   return open ? eitherVerb(anywhere) : anywhere;
 }
 
@@ -108,7 +100,8 @@ function fixedPattern(fixed: string, open: boolean): string {
  * @returns null for a message with no text, and for one with too few words of its own to tell a line by
  */
 export function linePattern(message: string): LinePattern | null {
-  const printed = singleSpaced(message).replace(REMARK, "");
+  // The game puts two spaces after a sentence inside one message, and the data puts one
+  const printed = oneLine(message).replace(REMARK, "");
   // split() puts the fixed text at the even places and the filled-in parts at the odd ones
   const parts = printed.split(FILLED_IN);
   const fixedParts = parts.filter((_, index) => index % 2 === 0);
@@ -133,7 +126,7 @@ function strictness(pattern: LinePattern): number {
  * "This tastes like water." is the water message and not "This tastes like (your fruit)."
  */
 export function closestPatterns(line: string, patterns: LinePattern[]): LinePattern[] {
-  const printed = singleSpaced(line);
+  const printed = oneLine(line);
   const fitting = patterns.filter((pattern) => pattern.line.test(printed));
   const strictest = Math.max(...fitting.map(strictness));
   return fitting.filter((pattern) => strictness(pattern) === strictest);
