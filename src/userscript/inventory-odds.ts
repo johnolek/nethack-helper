@@ -1,10 +1,10 @@
 // Each unidentified item in the inventory sidebar gets a button that lists what the item can be
-import type { ItemOdds, ItemType, PriceRange, RuledOutType } from "../api/discoveries";
+import type { ItemOdds, ItemType, RuledOutType } from "../api/discoveries";
 import { leftOutText, shareText } from "./discoveries-button";
 import { readDiscoveriesList } from "./discoveries-list";
-import { discoveriesApi, hero, type DiscoveriesApi } from "./hero";
+import { hero } from "./hero";
 import { openModal } from "./modal";
-import { ADDED, addStyles, FADE, FADE_KEYFRAMES, rangeText, SITE_URL, watchPage } from "./shared";
+import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, inventoryLine, loaded, rangeText, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
 
 const COPY = {
   button: "?",
@@ -128,11 +128,6 @@ async function showOdds(api: DiscoveriesApi, inventoryLine: string): Promise<voi
   openModal(oddsPane, element("div", `${ODDS}-heading`, inventoryLine), inventoryLine);
 }
 
-function inventoryLine(row: Element): string {
-  const text = row.querySelector(".inv-text");
-  return text?.textContent ?? "";
-}
-
 /** The row is the game's own button, so its button here is a span and the click is caught on the way down to it */
 function addButton(row: Element): void {
   const button = element("span", `${ADDED} ${BUTTON}`, COPY.button);
@@ -161,13 +156,8 @@ function showClickedRowOdds(api: DiscoveriesApi, event: MouseEvent): void {
 }
 
 export async function startInventoryOdds(): Promise<void> {
-  let api: DiscoveriesApi;
-  try {
-    api = await discoveriesApi();
-  } catch (error) {
-    console.error(error);
-    return;
-  }
+  const api = await loaded(discoveriesApi);
+  if (!api) return;
   addStyles(STYLES);
   watchPage(() => tidyRows(api));
   document.addEventListener("click", (event) => showClickedRowOdds(api, event), true);

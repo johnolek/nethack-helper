@@ -2,8 +2,8 @@
 // The button writes under each such line what it can still be.
 import type { LineOdds, PossibleType } from "../api/discoveries";
 import { discoveriesDialog, lineElements, listText } from "./discoveries-list";
-import { discoveriesApi, hero, type DiscoveriesApi } from "./hero";
-import { ADDED, addStyles, FADE, FADE_KEYFRAMES, SITE_URL, watchPage } from "./shared";
+import { hero } from "./hero";
+import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
 
 const COPY = {
   button: "Analyze items",

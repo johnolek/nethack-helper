@@ -1,7 +1,7 @@
 // Remembers what the game listed inside a container when the player looked into it
 import type { ListedContents } from "../api/weights";
 import { lineElements } from "./discoveries-list";
-import type { WeightsApi } from "./inventory-weights";
+import type { WeightsApi } from "./shared";
 
 // The latest list for each container name
 const listedByContainer = new Map<string, ListedContents>();

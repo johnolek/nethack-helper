@@ -2,10 +2,9 @@
 import type { Weight } from "../api/weights";
 import { listedContents, rememberListedContents } from "./container-contents";
 import { keepListCurrent, latestList } from "./discovered-types";
-import { carrier, discoveriesApi, goldPieces, hero, type DiscoveriesApi } from "./hero";
-import { ADDED, addStyles, apiAddress, FADE, FADE_KEYFRAMES, rangeText, watchPage } from "./shared";
+import { carrier, goldPieces, hero } from "./hero";
+import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, inventoryLine, loaded, rangeText, watchPage, weightsApi, type DiscoveriesApi, type WeightsApi } from "./shared";
 
-export type WeightsApi = typeof import("../api/weights");
 
 const ROW_WEIGHT = `${ADDED}-weight`;
 const CARRIED = `${ADDED}-carried`;
@@ -34,11 +33,6 @@ function weightText(weight: Weight | null): string {
   if (!weight) return "";
   if (weight.max === null) return `${weight.min}+`;
   return rangeText({ min: weight.min, max: weight.max });
-}
-
-function rowLine(row: Element): string {
-  const lineText = row.querySelector(".inv-text");
-  return lineText?.textContent ?? "";
 }
 
 function addRowWeight(lineText: Element): HTMLElement {
@@ -104,7 +98,7 @@ function typeNames(apis: Apis, line: string): string[] | null {
 function tidyWeights(apis: Apis): void {
   rememberListedContents(apis.weights);
   const rows = [...document.querySelectorAll(".inventory .inv-item")];
-  const lines = rows.map(rowLine);
+  const lines = rows.map(inventoryLine);
   // Any change to the inventory can come with a discovery
   const wantsList = lines.some((line) => hasWeightRange(apis, line));
   keepListCurrent(wantsList ? lines : [], () => tidyWeights(apis));
@@ -116,14 +110,9 @@ function tidyWeights(apis: Apis): void {
 }
 
 export async function startInventoryWeights(): Promise<void> {
-  let apis: Apis;
-  try {
-    const [weights, discoveries] = await Promise.all([import(apiAddress("weights")), discoveriesApi()]);
-    apis = { weights, discoveries };
-  } catch (error) {
-    console.error(error);
-    return;
-  }
+  const [weights, discoveries] = await Promise.all([loaded(weightsApi), loaded(discoveriesApi)]);
+  if (!weights || !discoveries) return;
+  const apis: Apis = { weights, discoveries };
   addStyles(STYLES);
   watchPage(() => tidyWeights(apis));
 }

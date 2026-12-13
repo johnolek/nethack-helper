@@ -2,7 +2,8 @@
 import { itemUsesUnderWay, startFollowingItemUses } from "./item-use";
 import { messageText, nextMessageText, watchMessageNotes } from "./message-notes";
 import { openPage } from "./page-modal";
-import { ADDED, addStyles, apiAddress } from "./shared";
+import type { ItemPrinting } from "../api/messages";
+import { ADDED, addStyles, loaded, messagesApi, type MessagesApi } from "./shared";
 
 const COPY = {
   /** Between the names of items that print the line the same way: "wand of sleep, wand of death" */
@@ -18,8 +19,6 @@ const STYLES = `
 .${ITEM_LINK} { text-decoration: underline; cursor: pointer; }
 `;
 
-type MessagesApi = typeof import("../api/messages");
-type ItemPrinting = ReturnType<MessagesApi["itemsPrinting"]>[number];
 
 // The name takes no keyboard focus, so the Return key stays with the game
 function itemLink(printing: ItemPrinting): HTMLElement {
@@ -72,13 +71,8 @@ function openClickedItem(event: MouseEvent): void {
 
 export async function startItemMessageNotes(): Promise<void> {
   startFollowingItemUses();
-  let api: MessagesApi;
-  try {
-    api = await import(apiAddress("messages"));
-  } catch (error) {
-    console.error(error);
-    return;
-  }
+  const api = await loaded(messagesApi);
+  if (!api) return;
   addStyles(STYLES);
   watchMessageNotes(ITEM_NOTE, (message) => noteParts(message, api));
   document.addEventListener("click", openClickedItem, true);

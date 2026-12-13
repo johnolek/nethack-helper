@@ -17,8 +17,39 @@ export function apiAddress(name: string): string {
 
 export type NamesApi = typeof import("../api/names");
 
+export type DiscoveriesApi = typeof import("../api/discoveries");
+export type MessagesApi = typeof import("../api/messages");
+export type WeightsApi = typeof import("../api/weights");
+
 export function namesApi(): Promise<NamesApi> {
   return import(apiAddress("names"));
+}
+
+export function discoveriesApi(): Promise<DiscoveriesApi> {
+  return import(apiAddress("discoveries"));
+}
+
+export function messagesApi(): Promise<MessagesApi> {
+  return import(apiAddress("messages"));
+}
+
+export function weightsApi(): Promise<WeightsApi> {
+  return import(apiAddress("weights"));
+}
+
+/** Null when the module fails to load */
+export async function loaded<T>(load: () => Promise<T>): Promise<T | null> {
+  try {
+    return await load();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+export function inventoryLine(row: Element): string {
+  const text = row.querySelector(".inv-text");
+  return text?.textContent ?? "";
 }
 
 // Every element this script adds to the page carries this class

@@ -1,6 +1,6 @@
 // Underlines the monster names in the message feed. A click on one opens that monster's page over the game.
 import { openPage } from "./page-modal";
-import { ADDED, addStyles, gameTexts, namesApi, watchPage, type NamesApi } from "./shared";
+import { ADDED, addStyles, gameTexts, loaded, namesApi, watchPage, type NamesApi } from "./shared";
 
 const HIGHLIGHT = `${ADDED}-monster`;
 const OVER_NAME = `${ADDED}-over-name`;
@@ -68,13 +68,8 @@ function showPointerOverName(event: MouseEvent): void {
 
 export async function startMonsterNames(): Promise<void> {
   if (!("highlights" in CSS)) return;
-  let api: NamesApi;
-  try {
-    api = await namesApi();
-  } catch (error) {
-    console.error(error);
-    return;
-  }
+  const api = await loaded(namesApi);
+  if (!api) return;
   addStyles(STYLES);
   watchPage(() => markNames(api));
   document.addEventListener("click", openClickedName, true);
