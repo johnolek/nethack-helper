@@ -1,5 +1,5 @@
 // Reads the game's discoveries list (the \ command) and works out what each unidentified line can still be
-import { itemsOf, OBJECTS, type GameObject, type Item } from "./objects";
+import { itemsOf, OBJECTS, totalProbability, type GameObject, type Item } from "./objects";
 import { buyPrice, CHARISMA_BANDS, sellPrice } from "./shop-prices";
 
 const HEADINGS = [
@@ -380,7 +380,4 @@ export function mostLikelyFirst(items: Item[]): Item[] {
   return items.toSorted((a, b) => b.probability - a.probability);
 }
 
-export function totalProbability(items: Item[]): number {
-  return items.reduce((sum, item) => sum + item.probability, 0);
-}
 

@@ -1,6 +1,6 @@
 import { artifactRole, hasArtifactFlag, type Artifact } from "./artifacts";
 import { fullName, type Item } from "./objects";
-import { capitalize, percent } from "./text";
+import { capitalize, percentOf } from "./text";
 
 export type Buc = "blessed" | "uncursed" | "cursed";
 
@@ -190,10 +190,6 @@ function itemNote(item: Item): WishNote | null {
   return null;
 }
 
-/** "60%" for 3 chances in 5 */
-function percentOf(chances: number, rolls: number): string {
-  return percent((100 * chances) / rolls);
-}
 
 function quantityNote(wish: Wish): WishNote | null {
   const quantity = wish.quantity;

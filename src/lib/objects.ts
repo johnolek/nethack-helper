@@ -86,6 +86,10 @@ export function fullName(item: Item): string {
   return prefix + item.name;
 }
 
+export function totalProbability(objects: GameObject[]): number {
+  return objects.reduce((sum, object) => sum + object.probability, 0);
+}
+
 export function itemHref(item: Item): string {
   const tab = isItemClass(item.class) ? item.class : "all";
   return `#/items/${tab}/${slug(item.name)}`;

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { itemHref, type Item } from "../lib/objects";
+  import { percentOf } from "../lib/text";
   import type { Mix } from "../lib/potion-mixing";
 
   let { mixes }: { mixes: Mix[] } = $props();
@@ -21,7 +22,7 @@
           <td>{@render itemName(mix.into)}</td>
           <td
             >{@render itemName(mix.result)}{#if mix.chanceInThree}
-              <small>{Math.round((100 * mix.chanceInThree) / 3)}%</small>{/if}</td
+              <small>{percentOf(mix.chanceInThree, 3)}</small>{/if}</td
           >
         </tr>
       {/each}

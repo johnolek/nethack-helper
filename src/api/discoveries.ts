@@ -1,7 +1,7 @@
 // Published at api/discoveries.js for pages on other sites to import
-import { leanOf, mostLikelyFirst, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut, type PriceRange, type RuledOut } from "../lib/discoveries";
+import { leanOf, mostLikelyFirst, readDiscoveries, type Candidates, type Lean, type LeftOut, type PriceRange, type RuledOut } from "../lib/discoveries";
 import { itemCandidates, ownerName, readInventoryLine } from "../lib/inventory-line";
-import { itemHref, plainEffect, type Item } from "../lib/objects";
+import { itemHref, plainEffect, totalProbability, type Item } from "../lib/objects";
 
 export { chargedAsSucker, type Shopper } from "../lib/sucker";
 export type { Lean, LeftOut, PriceRange };

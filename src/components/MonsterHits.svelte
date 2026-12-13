@@ -22,7 +22,7 @@
   const damagePerTurn = $derived(averageDamagePerTurn(monster, ac));
   const turns = $derived(typedHp === null ? null : turnsSurvived(monster, ac, typedHp));
 
-  function percent(chance: number): string {
+  function chanceText(chance: number): string {
     return `${Math.round(chance * 100)}%`;
   }
 
@@ -33,7 +33,7 @@
   function attackLines(): string[] {
     const chances = hitChances(monster, ac);
     return monster.attacks.flatMap((attack, index) =>
-      dependsOnAc(attack) ? [`${attackKind(attack)}: chance to hit ${percent(chances[index]!)}, damage ${hitDamageText(averageHitDamage(attack, ac))}`] : [],
+      dependsOnAc(attack) ? [`${attackKind(attack)}: chance to hit ${chanceText(chances[index]!)}, damage ${hitDamageText(averageHitDamage(attack, ac))}`] : [],
     );
   }
 

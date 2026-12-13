@@ -27,6 +27,11 @@ export function percent(value: number): string {
   return value >= 10 ? `${Math.round(value)}%` : `${Math.round(value * 10) / 10}%`;
 }
 
+/** "60%" for 3 chances in 5 */
+export function percentOf(chances: number, rolls: number): string {
+  return percent((100 * chances) / rolls);
+}
+
 /** "a", "a and b", "a, b and c" */
 export function listWithAnd(words: string[]): string {
   if (words.length < 2) return words.join("");

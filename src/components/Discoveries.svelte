@@ -4,11 +4,11 @@
 </script>
 
 <script lang="ts">
-  import { leanOf, lineWithQuote, quoteText, readDiscoveries, totalProbability, type Candidates, type Lean, type LeftOut } from "../lib/discoveries";
-  import { itemHref, itemNoteText } from "../lib/objects";
+  import { leanOf, lineWithQuote, quoteText, readDiscoveries, type Candidates, type Lean, type LeftOut } from "../lib/discoveries";
+  import { itemHref, itemNoteText, totalProbability } from "../lib/objects";
   import { priceSettings } from "../lib/price-settings.svelte";
   import { charismaBandText } from "../lib/shop-prices";
-  import { percent } from "../lib/text";
+  import { percentOf } from "../lib/text";
   import Sources from "./Sources.svelte";
   import SuckerField from "./SuckerField.svelte";
 
@@ -31,11 +31,11 @@
   {@const total = totalProbability(candidates.types)}
   {#if types.length}
     <div class="lean {lean}">
-      <span class="lean-head">{title}{total && types.length < candidates.types.length ? ` ${percent((100 * totalProbability(types)) / total)}` : ""}</span>
+      <span class="lean-head">{title}{total && types.length < candidates.types.length ? ` ${percentOf(totalProbability(types), total)}` : ""}</span>
       <span class="chips">
         {#each types as item}
           <a class="chip" href={itemHref(item)} data-tip={itemNoteText(item) || undefined}
-            >{item.name}{#if total && candidates.types.length > 1}<small>{percent((100 * item.probability) / total)}</small>{/if}</a
+            >{item.name}{#if total && candidates.types.length > 1}<small>{percentOf(item.probability, total)}</small>{/if}</a
           >
         {/each}
       </span>

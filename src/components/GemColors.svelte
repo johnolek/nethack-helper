@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { OBJECTS, type GameObject } from "../lib/objects";
-  import { percent } from "../lib/text";
+  import { OBJECTS, totalProbability, type GameObject } from "../lib/objects";
+  import { percentOf } from "../lib/text";
 
   // HARDGEM() in include/objects.h
   const HARD_MOHS = 8;
@@ -16,11 +16,11 @@
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([color, stones]) => {
         const glass = stones.find((stone) => stone.material === "glass");
-        const total = stones.reduce((sum, stone) => sum + stone.probability, 0);
+        const total = totalProbability(stones);
         return {
           color,
           gems: stones.filter((stone) => stone.material !== "glass").sort((a, b) => b.cost - a.cost),
-          glassChance: glass ? percent((100 * glass.probability) / total) : "0%",
+          glassChance: glass ? percentOf(glass.probability, total) : "0%",
         };
       });
   }

@@ -1,7 +1,7 @@
 import { markerInk } from "./item-tells";
-import type { Item, ItemClass } from "./objects";
+import { totalProbability, type Item, type ItemClass } from "./objects";
 import type { Column } from "./table";
-import { percent } from "./text";
+import { percentOf } from "./text";
 
 const ZAP_TYPES: Record<string, string> = { nodir: "no direction", immediate: "beam", ray: "ray" };
 
@@ -20,13 +20,13 @@ const LOOK: Column<Item> = { key: "look", label: "Unidentified look", cellClass:
 
 /** How often the item turns up, as its share of the items given. An item that is never random shows no number. */
 export function chanceColumn(items: Item[]): Column<Item> {
-  const total = items.reduce((sum, item) => sum + item.probability, 0);
+  const total = totalProbability(items);
   return {
     key: "probability",
     label: "How common",
     numeric: true,
     value: (item) => item.probability,
-    text: (item) => (item.probability ? percent((100 * item.probability) / total) : ""),
+    text: (item) => (item.probability ? percentOf(item.probability, total) : ""),
   };
 }
 
