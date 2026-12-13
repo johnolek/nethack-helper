@@ -1,5 +1,5 @@
 // Reads the game's discoveries list (the \ command) and works out what each unidentified line can still be
-import { itemsOf, OBJECTS, totalProbability, type GameObject, type Item } from "./objects";
+import { itemsOf, OBJECTS, type GameObject, type Item } from "./objects";
 import { buyPrice, CHARISMA_BANDS, sellPrice } from "./shop-prices";
 
 const HEADINGS = [
