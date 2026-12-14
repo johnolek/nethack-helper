@@ -1,5 +1,6 @@
 // Key presses on nethack.app that open Pocket NetHack's search, or the page of the newest name in the message feed, over the game
 import { matchesShortcut } from "../lib/shortcut";
+import { isOn } from "./feature-switches";
 import { newestNameLink } from "./newest-name";
 import { openPage, openSearch } from "./page-modal";
 import { savedShortcut } from "./shortcut-settings";
@@ -20,10 +21,10 @@ function onKeydown(event: KeyboardEvent): void {
     takeShortcut(event);
     return;
   }
-  if (matchesShortcut(event, savedShortcut("search"))) {
+  if (isOn("searchShortcut") && matchesShortcut(event, savedShortcut("search"))) {
     keepFromGame(event);
     openSearch();
-  } else if (matchesShortcut(event, savedShortcut("newestName"))) {
+  } else if (isOn("newestNameShortcut") && matchesShortcut(event, savedShortcut("newestName"))) {
     keepFromGame(event);
     openNewestName();
   }

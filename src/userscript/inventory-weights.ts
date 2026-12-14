@@ -3,6 +3,7 @@
 import type { Weight } from "../api/weights";
 import { listedContents, rememberListedContents } from "./container-contents";
 import { keepListCurrent, latestList, tidyOnListRead } from "./discovered-types";
+import { isOn } from "./feature-switches";
 import { carrier, goldPieces, hero } from "./hero";
 import { inventoryFooter } from "./inventory-footer";
 import { dialogLists, sidebarRows, textLineStyles, type ItemRow } from "./item-rows";
@@ -107,9 +108,17 @@ function tidyCarried(apis: Apis, rows: ItemRow[]): void {
   carried.classList.toggle(OVER, capacity !== null && total.min > capacity);
 }
 
+function removeWeights(): void {
+  for (const added of document.querySelectorAll(`.${ROW_WEIGHT}, .${CARRIED}`)) added.remove();
+}
+
 /** Runs after every change to the page, its own included, so it changes nothing once every row and the total are in order */
 function tidyWeights(apis: Apis): void {
   rememberListedContents(apis.weights);
+  if (!isOn("inventoryWeights")) {
+    removeWeights();
+    return;
+  }
   const rows = sidebarRows();
   const lines = rows.map((row) => row.line);
   // Any change to the inventory can come with a discovery

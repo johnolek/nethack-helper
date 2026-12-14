@@ -1,4 +1,5 @@
 // Underlines the monster names in the message feed. A click on one opens that monster's page over the game.
+import { isOn } from "./feature-switches";
 import { openPage } from "./page-modal";
 import { ADDED, addStyles, gameTexts, loaded, namesApi, watchPage, type NameLink, type NamesApi } from "./shared";
 
@@ -29,7 +30,8 @@ function nameRangesIn(text: Text, api: NamesApi): NameLink[] {
 }
 
 function markNames(api: NamesApi): void {
-  nameRanges = messageTexts().flatMap((text) => nameRangesIn(text, api));
+  const texts = isOn("monsterNames") ? messageTexts() : [];
+  nameRanges = texts.flatMap((text) => nameRangesIn(text, api));
   const ranges = nameRanges.map((name) => name.range);
   CSS.highlights.set(HIGHLIGHT, new Highlight(...ranges));
 }

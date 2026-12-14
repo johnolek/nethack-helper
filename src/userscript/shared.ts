@@ -82,14 +82,25 @@ export function gameTexts(root: Element): Text[] {
   return texts;
 }
 
+export function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
+  const made = document.createElement(tag);
+  made.className = className;
+  made.textContent = text;
+  return made;
+}
+
 export function addStyles(styles: string): void {
   const style = document.createElement("style");
   style.textContent = styles;
   document.head.append(style);
 }
 
-/** Runs the callback now and after every change to the page. A change the callback makes runs it again. */
+// Sent when the player turns a feature on or off
+export const SWITCHED = `${ADDED}-switched`;
+
+/** Runs the callback now, after every change to the page and after each feature switch. A change the callback makes runs it again. */
 export function watchPage(tidy: () => void): void {
   tidy();
   new MutationObserver(tidy).observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.addEventListener(SWITCHED, tidy);
 }

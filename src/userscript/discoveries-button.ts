@@ -2,6 +2,7 @@
 // The button writes under each such line what it can still be.
 import type { LineOdds, PossibleType } from "../api/discoveries";
 import { discoveriesDialog, lineElements, listText } from "./discoveries-list";
+import { isOn } from "./feature-switches";
 import { hero } from "./hero";
 import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
 
@@ -128,7 +129,7 @@ function addButton(dialog: HTMLElement): void {
 
 /** Runs after every change to the page, its own included, so it changes nothing once the dialog is in order */
 function tidyPage(): void {
-  const dialog = discoveriesDialog();
+  const dialog = isOn("discoveriesButton") ? discoveriesDialog() : null;
   for (const added of document.querySelectorAll(`.${IN_DIALOG}`)) {
     if (!dialog?.contains(added)) added.remove();
   }

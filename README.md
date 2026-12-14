@@ -104,6 +104,13 @@ The same line starts with the number of inventory letters still free, as in `12 
 The hero has 52, a to z and A to Z, and gold takes none. The count turns red at 0. The game
 then still picks up an item that stacks with one the hero carries.
 
+A button with the site's `?` mark sits beside the gear under the map. It opens
+nethack.app's settings panel on a Pocket NetHack tab, which the panel also shows when the
+gear opens it. The tab has a switch for each feature, and a change shows at once. The
+script keeps the features that are off in nethack.app's `localStorage` under
+`pocket-nethack-features-off`. The tab lives in the game's own panel. A change to that
+panel's markup in nethack-web can break it.
+
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
 the script a higher `@version`, taken from the build's time.

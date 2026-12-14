@@ -8,9 +8,11 @@ import { startItemMessageNotes } from "./item-message-notes";
 import { startKeyboardShortcuts } from "./keyboard-shortcuts";
 import { startModalKeyGuard } from "./modal";
 import { startMonsterNames } from "./monster-names";
+import { startSettingsTab } from "./settings-tab";
 
 startKeyboardShortcuts();
 startModalKeyGuard();
+startSettingsTab();
 startDiscoveriesButton();
 void startInventoryOdds();
 void startInventoryWeights();

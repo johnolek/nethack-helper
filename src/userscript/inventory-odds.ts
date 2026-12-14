@@ -3,10 +3,11 @@ import type { ItemOdds, ItemType, RuledOutType } from "../api/discoveries";
 import { leftOutText, shareText } from "./discoveries-button";
 import { keepListCurrent, latestList, tidyOnListRead } from "./discovered-types";
 import { readDiscoveriesList } from "./discoveries-list";
+import { isOn } from "./feature-switches";
 import { hero } from "./hero";
 import { itemRows, sidebarRows, textLineStyles } from "./item-rows";
 import { openModal } from "./modal";
-import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, loaded, rangeText, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
+import { ADDED, addStyles, discoveriesApi, element, FADE, FADE_KEYFRAMES, loaded, rangeText, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
 
 const COPY = {
   button: "?",
@@ -51,13 +52,6 @@ const STYLES = `
 ${FADE_KEYFRAMES}
 ${textLineStyles(BUTTON)}
 `;
-
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
-  const made = document.createElement(tag);
-  made.className = className;
-  made.textContent = text;
-  return made;
-}
 
 function pricesText(odds: ItemOdds): string {
   const prices: string[] = [];
@@ -143,6 +137,10 @@ function addButton(row: Element): void {
 
 /** Runs after every change to the page, its own included, so it changes nothing once every row is in order */
 function tidyRows(api: DiscoveriesApi): void {
+  if (!isOn("inventoryOdds")) {
+    for (const button of document.querySelectorAll(`.${BUTTON}`)) button.remove();
+    return;
+  }
   const lines = sidebarRows().map((row) => row.line);
   // Any change to the inventory can come with a discovery. A ? button in a menu shows odds from this copy.
   keepListCurrent(lines);

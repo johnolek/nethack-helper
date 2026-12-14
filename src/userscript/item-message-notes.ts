@@ -1,4 +1,5 @@
 // Under each message in the feed that the player's use of an item prints, names the items that print it that way
+import { isOn } from "./feature-switches";
 import { itemUsesUnderWay, startFollowingItemUses } from "./item-use";
 import { messageText, nextMessageText, watchMessageNotes } from "./message-notes";
 import { openPage } from "./page-modal";
@@ -52,6 +53,7 @@ const usesWhenPrinted = new WeakMap<Element, string[]>();
 function noteParts(message: Element, api: MessagesApi): NotePart[] {
   if (!usesWhenPrinted.has(message)) usesWhenPrinted.set(message, itemUsesUnderWay());
   const uses = usesWhenPrinted.get(message) ?? [];
+  if (!isOn("itemMessageNotes")) return [];
   if (EXERCISE_REASON.test(nextMessageText(message))) return [];
   const text = messageText(message);
   const printings = api.itemsPrinting(text).filter((printing) => uses.includes(printing.use));

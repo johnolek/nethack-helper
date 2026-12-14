@@ -1,4 +1,5 @@
 // The line under the inventory sidebar shows how many inventory letters are free
+import { isOn } from "./feature-switches";
 import { inventoryFooter } from "./inventory-footer";
 import { ADDED, addStyles, FADE, FADE_KEYFRAMES, watchPage } from "./shared";
 
@@ -40,6 +41,10 @@ function addSlots(footer: Element): HTMLElement {
 function tidySlots(): void {
   const footer = inventoryFooter();
   if (!footer) return;
+  if (!isOn("inventorySlots")) {
+    footer.querySelector(`.${SLOTS}`)?.remove();
+    return;
+  }
   const free = Math.max(0, LETTER_COUNT - usedLetters());
   const slots = footer.querySelector<HTMLElement>(`.${SLOTS}`) ?? addSlots(footer);
   const wanted = COPY.slots(free);
