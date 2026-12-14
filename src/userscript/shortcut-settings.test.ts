@@ -1,16 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubScriptGlobals } from "./stub-script-globals";
 
-const stored = new Map<string, string>();
+let stored = new Map<string, string>();
 
 beforeEach(() => {
-  stored.clear();
-  vi.stubGlobal("localStorage", {
-    getItem: (key: string) => stored.get(key) ?? null,
-    setItem: (key: string, value: string) => stored.set(key, value),
-  });
-  // The build puts values in place of these names
-  vi.stubGlobal("POCKET_NETHACK_URL", "https://site.test");
-  vi.stubGlobal("BUILD_VERSION", "1");
+  stored = stubScriptGlobals();
 });
 
 afterEach(() => vi.unstubAllGlobals());

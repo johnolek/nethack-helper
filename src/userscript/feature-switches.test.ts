@@ -1,19 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubScriptGlobals } from "./stub-script-globals";
 
-const stored = new Map<string, string>();
 const dispatched: string[] = [];
 
 beforeEach(() => {
-  stored.clear();
   dispatched.length = 0;
-  vi.stubGlobal("localStorage", {
-    getItem: (key: string) => stored.get(key) ?? null,
-    setItem: (key: string, value: string) => stored.set(key, value),
-  });
+  stubScriptGlobals();
   vi.stubGlobal("window", { dispatchEvent: (event: Event) => dispatched.push(event.type) });
-  // The build puts values in place of these names
-  vi.stubGlobal("POCKET_NETHACK_URL", "https://site.test");
-  vi.stubGlobal("BUILD_VERSION", "1");
 });
 
 afterEach(() => vi.unstubAllGlobals());
