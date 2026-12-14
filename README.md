@@ -71,7 +71,9 @@ the script runs the game's Discoveries command from the Info menu with the menu 
 list hidden, reads the list and closes it. That takes no game time. The button does
 nothing while the game is waiting for an answer to something else.
 
-Each row of the inventory sidebar shows what its item or stack weighs. An item that can
+Each row of the inventory sidebar shows what its item or stack weighs. So does each row
+of a game menu that lists items and each line of the window that lists a container's
+contents. An item that can
 be several types shows its lightest and heaviest, as in `10-500` for a gray stone. For
 such an item the script runs the game's Discoveries command with the menu and the list
 hidden, as the `?` button does, and leaves out the types the list rules out. While the inventory

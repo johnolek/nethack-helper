@@ -1,10 +1,12 @@
-// Each row of the inventory sidebar shows what its item weighs, and a line under the rows shows the total beside the hero's capacity
+// Each item row in the inventory sidebar and the game's item lists shows what its item weighs
+// A line under the sidebar shows the total beside the hero's capacity
 import type { Weight } from "../api/weights";
 import { listedContents, rememberListedContents } from "./container-contents";
 import { keepListCurrent, latestList } from "./discovered-types";
 import { carrier, goldPieces, hero } from "./hero";
 import { inventoryFooter } from "./inventory-footer";
-import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, inventoryLine, loaded, rangeText, watchPage, weightsApi, type DiscoveriesApi, type WeightsApi } from "./shared";
+import { dialogLists, sidebarRows, textLineStyles, type ItemRow } from "./item-rows";
+import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, loaded, rangeText, watchPage, weightsApi, type DiscoveriesApi, type WeightsApi } from "./shared";
 
 
 const ROW_WEIGHT = `${ADDED}-weight`;
@@ -24,6 +26,7 @@ const STYLES = `
   .${ROW_WEIGHT}, .${CARRIED} { animation: ${FADE} 0.2s ease-out; }
 }
 ${FADE_KEYFRAMES}
+${textLineStyles(ROW_WEIGHT)}
 `;
 
 /** "20", "10-500", or "15+" when nothing limits it. Empty for no weight. */
@@ -33,24 +36,22 @@ function weightText(weight: Weight | null): string {
   return rangeText({ min: weight.min, max: weight.max });
 }
 
-function addRowWeight(lineText: Element): HTMLElement {
+function addRowWeight(text: ChildNode): HTMLElement {
   const rowWeight = document.createElement("span");
   rowWeight.className = `${ADDED} ${ROW_WEIGHT}`;
-  lineText.after(rowWeight);
+  text.after(rowWeight);
   return rowWeight;
 }
 
 /** The game reuses a row for another item, so a row's weight is checked against its line every time */
-function tidyRow(row: Element, weight: Weight | null): void {
-  const lineText = row.querySelector(".inv-text");
-  if (!lineText) return;
+function tidyRow(itemRow: ItemRow, weight: Weight | null): void {
   const wanted = weightText(weight);
-  const rowWeight = row.querySelector(`.${ROW_WEIGHT}`);
+  const rowWeight = itemRow.row.querySelector(`.${ROW_WEIGHT}`);
   if (!wanted) {
     rowWeight?.remove();
     return;
   }
-  const shown = rowWeight ?? addRowWeight(lineText);
+  const shown = rowWeight ?? addRowWeight(itemRow.text);
   if (shown.textContent !== wanted) shown.textContent = wanted;
 }
 
@@ -59,18 +60,6 @@ function addCarried(footer: Element): HTMLElement {
   carried.className = `${ADDED} ${CARRIED}`;
   footer.append(carried);
   return carried;
-}
-
-/** "412 / 875", or the total alone when the status panel doesn't show what the capacity rests on */
-function tidyCarried(api: WeightsApi, total: Weight): void {
-  const footer = inventoryFooter();
-  if (!footer) return;
-  const hero = carrier();
-  const capacity = hero ? api.carryingCapacity(hero) : null;
-  const wanted = capacity === null ? weightText(total) : `${weightText(total)} / ${capacity}`;
-  const carried = footer.querySelector<HTMLElement>(`.${CARRIED}`) ?? addCarried(footer);
-  if (carried.textContent !== wanted) carried.textContent = wanted;
-  carried.classList.toggle(OVER, capacity !== null && total.min > capacity);
 }
 
 interface Apis {
@@ -92,19 +81,42 @@ function typeNames(apis: Apis, line: string): string[] | null {
   return odds ? odds.types.map((type) => type.name) : null;
 }
 
+/** What each row's item weighs. A container's contents are looked for among the lines of its own list. */
+function listWeights(apis: Apis, rows: ItemRow[]): (Weight | null)[] {
+  const lines = rows.map((row) => row.line);
+  const listed = listedContents();
+  return lines.map((line) => apis.weights.lineWeight(line, { contents: apis.weights.contentsFor(line, lines, listed), typeNames: typeNames(apis, line) }));
+}
+
+function tidyList(apis: Apis, rows: ItemRow[]): void {
+  const weights = listWeights(apis, rows);
+  rows.forEach((row, index) => tidyRow(row, weights[index]));
+}
+
+/** "412 / 875", or the total alone when the status panel doesn't show what the capacity rests on */
+function tidyCarried(apis: Apis, rows: ItemRow[]): void {
+  const footer = inventoryFooter();
+  if (!footer) return;
+  const gold = apis.weights.lineWeight(`${goldPieces()} gold pieces`);
+  const total = apis.weights.totalWeight([...listWeights(apis, rows), gold]);
+  const hero = carrier();
+  const capacity = hero ? apis.weights.carryingCapacity(hero) : null;
+  const wanted = capacity === null ? weightText(total) : `${weightText(total)} / ${capacity}`;
+  const carried = footer.querySelector<HTMLElement>(`.${CARRIED}`) ?? addCarried(footer);
+  if (carried.textContent !== wanted) carried.textContent = wanted;
+  carried.classList.toggle(OVER, capacity !== null && total.min > capacity);
+}
+
 /** Runs after every change to the page, its own included, so it changes nothing once every row and the total are in order */
 function tidyWeights(apis: Apis): void {
   rememberListedContents(apis.weights);
-  const rows = [...document.querySelectorAll(".inventory .inv-item")];
-  const lines = rows.map(inventoryLine);
+  const rows = sidebarRows();
+  const lines = rows.map((row) => row.line);
   // Any change to the inventory can come with a discovery
   const wantsList = lines.some((line) => hasWeightRange(apis, line));
   keepListCurrent(wantsList ? lines : [], () => tidyWeights(apis));
-  const listed = listedContents();
-  const weights = lines.map((line) => apis.weights.lineWeight(line, { contents: apis.weights.contentsFor(line, lines, listed), typeNames: typeNames(apis, line) }));
-  rows.forEach((row, index) => tidyRow(row, weights[index]));
-  const gold = apis.weights.lineWeight(`${goldPieces()} gold pieces`);
-  tidyCarried(apis.weights, apis.weights.totalWeight([...weights, gold]));
+  for (const list of [rows, ...dialogLists()]) tidyList(apis, list);
+  tidyCarried(apis, rows);
 }
 
 export async function startInventoryWeights(): Promise<void> {
