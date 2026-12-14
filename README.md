@@ -89,6 +89,10 @@ or in another form, and while the status panel shows wounded legs. The game leav
 legs off the panel unless its `woundedlegs` condition is turned on. Hurt legs then lower
 the real capacity by 100 each without changing the line.
 
+The same line starts with the number of inventory letters still free, as in `12 slots`.
+The hero has 52, a to z and A to Z, and gold takes none. The count turns red at 0. The game
+then still picks up an item that stacks with one the hero carries.
+
 To install it, open `pocket-nethack.user.js` at the root of the online copy in a browser
 that has Violentmonkey. Violentmonkey updates it from the same address. Each build gives
 the script a higher `@version`, taken from the build's time.

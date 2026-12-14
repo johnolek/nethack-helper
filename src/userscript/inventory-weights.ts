@@ -3,6 +3,7 @@ import type { Weight } from "../api/weights";
 import { listedContents, rememberListedContents } from "./container-contents";
 import { keepListCurrent, latestList } from "./discovered-types";
 import { carrier, goldPieces, hero } from "./hero";
+import { inventoryFooter } from "./inventory-footer";
 import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, inventoryLine, loaded, rangeText, watchPage, weightsApi, type DiscoveriesApi, type WeightsApi } from "./shared";
 
 
@@ -10,17 +11,14 @@ const ROW_WEIGHT = `${ADDED}-weight`;
 const CARRIED = `${ADDED}-carried`;
 const OVER = `${CARRIED}-over`;
 
-// --muted, --mono, --border and --danger are nethack.app's own
+// --muted, --mono and --danger are nethack.app's own
 const STYLES = `
 .${ROW_WEIGHT} {
   flex: none; margin-left: auto; padding-left: 1ch;
   font: calc(11px * var(--text-scale, 1)) var(--mono, monospace); color: var(--muted, #9a9a9a);
 }
 .${ROW_WEIGHT} + .${ADDED} { margin-left: 0; }
-.${CARRIED} {
-  flex: none; padding: 4px 12px; border-top: 1px solid var(--border, #3a3a3a); text-align: right;
-  font: calc(11px * var(--text-scale, 1)) var(--mono, monospace); color: var(--muted, #9a9a9a);
-}
+.${CARRIED} { margin-left: auto; }
 .${OVER} { color: var(--danger, #e5534b); }
 @media (prefers-reduced-motion: no-preference) {
   .${ROW_WEIGHT}, .${CARRIED} { animation: ${FADE} 0.2s ease-out; }
@@ -56,21 +54,21 @@ function tidyRow(row: Element, weight: Weight | null): void {
   if (shown.textContent !== wanted) shown.textContent = wanted;
 }
 
-function addCarried(list: Element): HTMLElement {
-  const carried = document.createElement("div");
+function addCarried(footer: Element): HTMLElement {
+  const carried = document.createElement("span");
   carried.className = `${ADDED} ${CARRIED}`;
-  list.after(carried);
+  footer.append(carried);
   return carried;
 }
 
 /** "412 / 875", or the total alone when the status panel doesn't show what the capacity rests on */
 function tidyCarried(api: WeightsApi, total: Weight): void {
-  const list = document.querySelector(".inventory .inv-list");
-  if (!list) return;
+  const footer = inventoryFooter();
+  if (!footer) return;
   const hero = carrier();
   const capacity = hero ? api.carryingCapacity(hero) : null;
   const wanted = capacity === null ? weightText(total) : `${weightText(total)} / ${capacity}`;
-  const carried = document.querySelector<HTMLElement>(`.${CARRIED}`) ?? addCarried(list);
+  const carried = footer.querySelector<HTMLElement>(`.${CARRIED}`) ?? addCarried(footer);
   if (carried.textContent !== wanted) carried.textContent = wanted;
   carried.classList.toggle(OVER, capacity !== null && total.min > capacity);
 }
