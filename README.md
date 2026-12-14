@@ -62,22 +62,25 @@ combination changes the shortcut. The combination has Ctrl, Alt or Cmd in it, or
 function key. The script keeps it in nethack.app's `localStorage` under
 `pocket-nethack-search-shortcut`.
 
-Each unidentified item in the inventory sidebar gets a `?` button. Clicking it opens a
+Each unidentified item in the inventory sidebar gets a `?` button. So does each one in a
+game menu that lists items, such as the `i` inventory or the menu of what to put in a
+sack, and in the window that lists a container's contents. Clicking it opens a
 window over the game that lists the types the item can be, most likely first, each with
 its chance, its base price and a line about it, linked to its page here. Below them,
 crossed off, come the types that fit the item's prices but are another look, each with the
 name of that look. For each click
 the script runs the game's Discoveries command from the Info menu with the menu and the
-list hidden, reads the list and closes it. That takes no game time. The button does
-nothing while the game is waiting for an answer to something else.
+list hidden, reads the list and closes it. That takes no game time. The game won't run the
+command while a menu or a question waits for an answer. The button then uses the list the
+script read last.
 
 Each row of the inventory sidebar shows what its item or stack weighs. So does each row
 of a game menu that lists items and each line of the window that lists a container's
 contents. An item that can
-be several types shows its lightest and heaviest, as in `10-500` for a gray stone. For
-such an item the script runs the game's Discoveries command with the menu and the list
-hidden, as the `?` button does, and leaves out the types the list rules out. While the inventory
-holds such an item it runs the command again each time a row changes. A
+be several types shows its lightest and heaviest, as in `10-500` for a gray stone. The
+script leaves out the types the discoveries list rules out. It runs the game's Discoveries
+command with the menu and the list hidden, as the `?` button does, each time a row of the
+sidebar changes. When the game refuses, it tries again two seconds later. A
 container counts without what it holds and shows `15+`. Once the player looks inside
 one, the script remembers the list the game shows and counts it, so the row reads `75`.
 The list counts while the row still says it holds that many items, and until the page

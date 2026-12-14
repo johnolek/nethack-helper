@@ -2,7 +2,7 @@
 // A line under the sidebar shows the total beside the hero's capacity
 import type { Weight } from "../api/weights";
 import { listedContents, rememberListedContents } from "./container-contents";
-import { keepListCurrent, latestList } from "./discovered-types";
+import { keepListCurrent, latestList, tidyOnListRead } from "./discovered-types";
 import { carrier, goldPieces, hero } from "./hero";
 import { inventoryFooter } from "./inventory-footer";
 import { dialogLists, sidebarRows, textLineStyles, type ItemRow } from "./item-rows";
@@ -114,7 +114,7 @@ function tidyWeights(apis: Apis): void {
   const lines = rows.map((row) => row.line);
   // Any change to the inventory can come with a discovery
   const wantsList = lines.some((line) => hasWeightRange(apis, line));
-  keepListCurrent(wantsList ? lines : [], () => tidyWeights(apis));
+  keepListCurrent(wantsList ? lines : []);
   for (const list of [rows, ...dialogLists()]) tidyList(apis, list);
   tidyCarried(apis, rows);
 }
@@ -124,5 +124,6 @@ export async function startInventoryWeights(): Promise<void> {
   if (!weights || !discoveries) return;
   const apis: Apis = { weights, discoveries };
   addStyles(STYLES);
+  tidyOnListRead(() => tidyWeights(apis));
   watchPage(() => tidyWeights(apis));
 }

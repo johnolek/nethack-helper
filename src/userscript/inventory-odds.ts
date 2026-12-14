@@ -1,10 +1,12 @@
-// Each unidentified item in the inventory sidebar gets a button that lists what the item can be
+// Each unidentified item in the inventory sidebar and the game's item lists gets a button that lists what the item can be
 import type { ItemOdds, ItemType, RuledOutType } from "../api/discoveries";
 import { leftOutText, shareText } from "./discoveries-button";
+import { keepListCurrent, latestList, tidyOnListRead } from "./discovered-types";
 import { readDiscoveriesList } from "./discoveries-list";
 import { hero } from "./hero";
+import { itemRows, sidebarRows, textLineStyles } from "./item-rows";
 import { openModal } from "./modal";
-import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, inventoryLine, loaded, rangeText, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
+import { ADDED, addStyles, discoveriesApi, FADE, FADE_KEYFRAMES, loaded, rangeText, SITE_URL, watchPage, type DiscoveriesApi } from "./shared";
 
 const COPY = {
   button: "?",
@@ -28,6 +30,8 @@ const STYLES = `
   font-family: var(--mono, monospace); color: var(--muted, #9a9a9a);
 }
 .${BUTTON}:hover { border-color: var(--border-hover, #555); color: inherit; }
+/* A text window's line is only as tall as its text. The button's border would touch the next line's. */
+.text-body .${BUTTON} { line-height: 1; margin-block: 1px; }
 .${ODDS} { display: flex; flex-direction: column; gap: 10px; min-width: 320px; max-width: 900px; min-height: 0; overflow: auto; }
 .${ODDS}-heading { font-weight: 600; }
 .${ODDS} table { border-collapse: collapse; font: calc(12px * var(--text-scale, 1))/1.35 var(--mono, monospace); }
@@ -45,6 +49,7 @@ const STYLES = `
   .${BUTTON} { animation: ${FADE} 0.2s ease-out; }
 }
 ${FADE_KEYFRAMES}
+${textLineStyles(BUTTON)}
 `;
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
@@ -120,7 +125,8 @@ function oddsElements(odds: ItemOdds | null): HTMLElement[] {
 }
 
 async function showOdds(api: DiscoveriesApi, inventoryLine: string): Promise<void> {
-  const list = await readDiscoveriesList();
+  // The game won't run Discoveries while a menu or a question waits for an answer
+  const list = (await readDiscoveriesList()) ?? latestList();
   if (list === null) return;
   const odds = api.itemOdds(inventoryLine, list, hero(api));
   oddsPane ??= element("div", ODDS, "");
@@ -128,7 +134,7 @@ async function showOdds(api: DiscoveriesApi, inventoryLine: string): Promise<voi
   openModal(oddsPane, element("div", `${ODDS}-heading`, inventoryLine), inventoryLine);
 }
 
-/** The row is the game's own button, so its button here is a span and the click is caught on the way down to it */
+/** A sidebar or menu row is the game's own button and can't hold another button. The click is caught on the way down to the row. */
 function addButton(row: Element): void {
   const button = element("span", `${ADDED} ${BUTTON}`, COPY.button);
   button.title = COPY.buttonTitle;
@@ -137,9 +143,12 @@ function addButton(row: Element): void {
 
 /** Runs after every change to the page, its own included, so it changes nothing once every row is in order */
 function tidyRows(api: DiscoveriesApi): void {
-  for (const row of document.querySelectorAll(".inventory .inv-item")) {
+  const lines = sidebarRows().map((row) => row.line);
+  // Any change to the inventory can come with a discovery. A ? button in a menu shows odds from this copy.
+  keepListCurrent(lines);
+  for (const { row, line } of itemRows()) {
     const button = row.querySelector(`.${BUTTON}`);
-    const wanted = api.isUnidentified(inventoryLine(row));
+    const wanted = api.isUnidentified(line);
     if (wanted && !button) addButton(row);
     if (!wanted && button) button.remove();
   }
@@ -147,18 +156,20 @@ function tidyRows(api: DiscoveriesApi): void {
 
 function showClickedRowOdds(api: DiscoveriesApi, event: MouseEvent): void {
   const button = event.target instanceof Element ? event.target.closest(`.${BUTTON}`) : null;
-  const row = button?.closest(".inv-item");
-  if (!row) return;
-  // The game opens the item's menu on a click anywhere in the row
+  if (!button) return;
+  const itemRow = itemRows().find(({ row }) => row.contains(button));
+  if (!itemRow) return;
+  // The game acts on a click anywhere in a sidebar or menu row
   event.stopPropagation();
   event.preventDefault();
-  void showOdds(api, inventoryLine(row));
+  void showOdds(api, itemRow.line);
 }
 
 export async function startInventoryOdds(): Promise<void> {
   const api = await loaded(discoveriesApi);
   if (!api) return;
   addStyles(STYLES);
+  tidyOnListRead(() => tidyRows(api));
   watchPage(() => tidyRows(api));
   document.addEventListener("click", (event) => showClickedRowOdds(api, event), true);
 }

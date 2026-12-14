@@ -73,3 +73,7 @@ function contentsRows(): ItemRow[] {
 export function dialogLists(): ItemRow[][] {
   return [menuRows(), contentsRows()];
 }
+
+export function itemRows(): ItemRow[] {
+  return [sidebarRows(), ...dialogLists()].flat();
+}
