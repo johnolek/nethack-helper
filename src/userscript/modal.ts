@@ -97,9 +97,16 @@ function buildModal(): Modal {
   built.backdrop.addEventListener("click", closeOnBackdropClick);
   document.body.append(built.backdrop);
   addStyles(STYLES);
+  return built;
+}
+
+/**
+ * Must run before the game opens a dialog. A dialog also listens for keys on the window.
+ * Listeners on one target run in the order they were added.
+ */
+export function startModalKeyGuard(): void {
   for (const type of ["keydown", "keyup", "keypress"] as const) window.addEventListener(type, keepKeyFromGame, true);
   document.addEventListener("focusin", keepFocusInModal);
-  return built;
 }
 
 function showOnly(pane: HTMLElement, panel: HTMLElement): void {
