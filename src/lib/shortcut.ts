@@ -18,11 +18,15 @@ const FUNCTION_KEY = /^F\d+$/;
 const APPLE_SIGNS = { ctrl: "⌃", alt: "⌥", shift: "⇧", meta: "⌘" };
 const NAMES = { ctrl: "Ctrl", alt: "Alt", shift: "Shift", meta: "Win" };
 const MODIFIERS = ["ctrl", "alt", "shift", "meta"] as const;
+const PUNCTUATION: Record<string, string> = {
+  Slash: "/", Backslash: "\\", Period: ".", Comma: ",", Semicolon: ";", Quote: "'",
+  BracketLeft: "[", BracketRight: "]", Minus: "-", Equal: "=", Backquote: "`",
+};
 
-/** Cmd+K where the keyboard has a Command key, Ctrl+K elsewhere */
-export function defaultSearchShortcut(): Shortcut {
+/** The key with Cmd where the keyboard has a Command key, with Ctrl elsewhere */
+export function commandShortcut(code: string): Shortcut {
   const apple = isApplePlatform();
-  return { code: "KeyK", meta: apple, ctrl: !apple, alt: false, shift: false };
+  return { code, meta: apple, ctrl: !apple, alt: false, shift: false };
 }
 
 /**
@@ -46,9 +50,9 @@ export function matchesShortcut(press: KeyPress, shortcut: Shortcut): boolean {
   );
 }
 
-/** "KeyK" is "K" and "Digit1" is "1". Any other key keeps its name: "F2", "Slash". */
+/** "KeyK" is "K", "Digit1" is "1" and "Slash" is "/". Any other key keeps its name: "F2", "Enter". */
 function keyName(code: string): string {
-  return code.replace(/^(Key|Digit)(?=.$)/, "");
+  return PUNCTUATION[code] ?? code.replace(/^(Key|Digit)(?=.$)/, "");
 }
 
 /** "⌥⌘K" where the keyboard has a Command key, "Ctrl+Alt+K" elsewhere */

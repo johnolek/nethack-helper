@@ -1,7 +1,7 @@
 // The button in the page window's bar that shows the search shortcut and takes a new one
 import { isApplePlatform } from "../lib/platform";
 import { shortcutFrom, shortcutText, type Shortcut } from "../lib/shortcut";
-import { savedShortcut, saveShortcut } from "./search-shortcut-setting";
+import { savedShortcut, saveShortcut } from "./shortcut-settings";
 
 const COPY = {
   shortcut: (keys: string) => `Search: ${keys}`,
@@ -22,7 +22,7 @@ let control: ShortcutControl | null = null;
 
 function setWaiting(shown: ShortcutControl, waiting: boolean): void {
   shown.waiting = waiting;
-  const keys = shortcutText(savedShortcut());
+  const keys = shortcutText(savedShortcut("search"));
   shown.button.textContent = waiting ? COPY.waiting : COPY.shortcut(keys);
   shown.button.title = waiting ? COPY.rule() : COPY.change;
 }
@@ -43,7 +43,7 @@ export function takeShortcut(event: KeyboardEvent): void {
   }
   const shortcut = shortcutFrom(event);
   if (!shortcut) return;
-  saveShortcut(shortcut);
+  saveShortcut("search", shortcut);
   setWaiting(control, false);
   control.onsaved(shortcut);
 }

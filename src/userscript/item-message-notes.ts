@@ -3,7 +3,7 @@ import { itemUsesUnderWay, startFollowingItemUses } from "./item-use";
 import { messageText, nextMessageText, watchMessageNotes } from "./message-notes";
 import { openPage } from "./page-modal";
 import type { ItemPrinting } from "../api/messages";
-import { ADDED, addStyles, loaded, messagesApi, type MessagesApi } from "./shared";
+import { ADDED, addStyles, loaded, messagesApi, type MessagesApi, type NameLink } from "./shared";
 
 const COPY = {
   /** Between the names of items that print the line the same way: "wand of sleep, wand of death" */
@@ -67,6 +67,17 @@ function openClickedItem(event: MouseEvent): void {
   // The game handles a click on a pinned message itself
   event.stopPropagation();
   openPage(path);
+}
+
+function nameLink(link: HTMLElement): NameLink {
+  const range = new Range();
+  range.selectNodeContents(link);
+  return { range, path: link.dataset.path ?? "" };
+}
+
+export function itemNameLinks(): NameLink[] {
+  const links = document.querySelectorAll<HTMLElement>(`.messages .${ITEM_LINK}`);
+  return [...links].map(nameLink);
 }
 
 export async function startItemMessageNotes(): Promise<void> {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { defaultSearchShortcut, matchesShortcut, shortcutFrom, shortcutText, type KeyPress } from "./shortcut";
+import { commandShortcut, matchesShortcut, shortcutFrom, shortcutText, type KeyPress } from "./shortcut";
 
 function press(code: string, held: Partial<KeyPress> = {}): KeyPress {
   return { code, metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, ...held };
@@ -11,15 +11,15 @@ function onPlatform(platform: string): void {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("defaultSearchShortcut", () => {
-  it("is Cmd+K on a Mac", () => {
+describe("commandShortcut", () => {
+  it("holds Cmd on a Mac", () => {
     onPlatform("MacIntel");
-    expect(defaultSearchShortcut()).toEqual({ code: "KeyK", meta: true, ctrl: false, alt: false, shift: false });
+    expect(commandShortcut("KeyK")).toEqual({ code: "KeyK", meta: true, ctrl: false, alt: false, shift: false });
   });
 
-  it("is Ctrl+K elsewhere", () => {
+  it("holds Ctrl elsewhere", () => {
     onPlatform("Win32");
-    expect(defaultSearchShortcut()).toEqual({ code: "KeyK", meta: false, ctrl: true, alt: false, shift: false });
+    expect(commandShortcut("Slash")).toEqual({ code: "Slash", meta: false, ctrl: true, alt: false, shift: false });
   });
 });
 
@@ -70,7 +70,7 @@ describe("shortcutText", () => {
   it("spells the modifiers out elsewhere", () => {
     onPlatform("Win32");
     expect(shortcutText({ code: "KeyK", meta: false, ctrl: true, alt: false, shift: false })).toBe("Ctrl+K");
-    expect(shortcutText({ code: "Slash", meta: false, ctrl: true, alt: true, shift: false })).toBe("Ctrl+Alt+Slash");
+    expect(shortcutText({ code: "Slash", meta: false, ctrl: true, alt: true, shift: false })).toBe("Ctrl+Alt+/");
     expect(shortcutText({ code: "F2", meta: false, ctrl: false, alt: false, shift: false })).toBe("F2");
   });
 });

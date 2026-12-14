@@ -5,12 +5,12 @@ import { startInventoryOdds } from "./inventory-odds";
 import { startInventorySlots } from "./inventory-slots";
 import { startInventoryWeights } from "./inventory-weights";
 import { startItemMessageNotes } from "./item-message-notes";
+import { startKeyboardShortcuts } from "./keyboard-shortcuts";
 import { startModalKeyGuard } from "./modal";
 import { startMonsterNames } from "./monster-names";
-import { startSearchShortcut } from "./search-shortcut";
 
+startKeyboardShortcuts();
 startModalKeyGuard();
-startSearchShortcut();
 startDiscoveriesButton();
 void startInventoryOdds();
 void startInventoryWeights();

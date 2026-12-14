@@ -1,6 +1,6 @@
 // Underlines the monster names in the message feed. A click on one opens that monster's page over the game.
 import { openPage } from "./page-modal";
-import { ADDED, addStyles, gameTexts, loaded, namesApi, watchPage, type NamesApi } from "./shared";
+import { ADDED, addStyles, gameTexts, loaded, namesApi, watchPage, type NameLink, type NamesApi } from "./shared";
 
 const HIGHLIGHT = `${ADDED}-monster`;
 const OVER_NAME = `${ADDED}-over-name`;
@@ -10,22 +10,16 @@ const STYLES = `
 .${OVER_NAME} .messages { cursor: pointer; }
 `;
 
-interface NameRange {
-  range: Range;
-  /** The monster's address on the site, from "#/" on */
-  path: string;
-}
-
 // The game's framework owns the feed's nodes and stops updating one that was replaced,
 // so a name is a range over the game's own text
-let nameRanges: NameRange[] = [];
+let nameRanges: NameLink[] = [];
 
 function messageTexts(): Text[] {
   const feed = document.querySelector(".messages");
   return feed ? gameTexts(feed) : [];
 }
 
-function nameRangesIn(text: Text, api: NamesApi): NameRange[] {
+function nameRangesIn(text: Text, api: NamesApi): NameLink[] {
   return api.monsterNamesIn(text.data).map((name) => {
     const range = new Range();
     range.setStart(text, name.start);
@@ -47,7 +41,7 @@ function isUnderPointer(range: Range, event: MouseEvent): boolean {
   return false;
 }
 
-function nameUnderPointer(event: MouseEvent): NameRange | null {
+function nameUnderPointer(event: MouseEvent): NameLink | null {
   const message = event.target instanceof Element ? event.target.closest(".messages .message") : null;
   if (!message) return null;
   const inMessage = nameRanges.filter((name) => message.contains(name.range.startContainer));
@@ -64,6 +58,10 @@ function openClickedName(event: MouseEvent): void {
 
 function showPointerOverName(event: MouseEvent): void {
   document.documentElement.classList.toggle(OVER_NAME, nameUnderPointer(event) !== null);
+}
+
+export function monsterNameLinks(): NameLink[] {
+  return nameRanges;
 }
 
 export async function startMonsterNames(): Promise<void> {

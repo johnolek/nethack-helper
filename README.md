@@ -62,6 +62,12 @@ combination changes the shortcut. The combination has Ctrl, Alt or Cmd in it, or
 function key. The script keeps it in nethack.app's `localStorage` under
 `pocket-nethack-search-shortcut`.
 
+Cmd+/ on a Mac, or Ctrl+/ elsewhere, opens the page of the newest name the script links
+in the message feed. It counts the underlined monster names and the item names in the
+notes under messages, and takes the one furthest down the feed. After "The giant ant
+bites!" and "You miss it." it opens the giant ant. With no linked name in the feed the key
+does nothing.
+
 Each unidentified item in the inventory sidebar gets a `?` button. So does each one in a
 game menu that lists items, such as the `i` inventory or the menu of what to put in a
 sack, and in the window that lists a container's contents. Clicking it opens a

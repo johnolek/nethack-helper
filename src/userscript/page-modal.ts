@@ -2,7 +2,7 @@
 import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, heroMessage, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
 import { armorClass, hitPoints } from "./hero";
 import { closeModal, MODAL, openModal } from "./modal";
-import { savedShortcut } from "./search-shortcut-setting";
+import { savedShortcut } from "./shortcut-settings";
 import { shortcutButton } from "./shortcut-button";
 import { addStyles, SITE_URL } from "./shared";
 
@@ -57,7 +57,7 @@ function noteSiteAddress(pane: PagePane, hash: string): void {
   pane.siteLink.href = `${SITE_URL}/${hash}`;
   if (pane.siteListens) return;
   pane.siteListens = true;
-  const shortcut = savedShortcut();
+  const shortcut = savedShortcut("search");
   postToSite(pane.frame, shortcutMessage(shortcut));
   postHero(pane.frame);
   if (pane.searchWanted) showSearch(pane);

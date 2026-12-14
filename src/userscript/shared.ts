@@ -47,6 +47,13 @@ export async function loaded<T>(load: () => Promise<T>): Promise<T | null> {
   }
 }
 
+/** A name in the message feed that opens a page of the site */
+export interface NameLink {
+  range: Range;
+  /** The page's address on the site, from "#/" on */
+  path: string;
+}
+
 export function inventoryLine(row: Element): string {
   const text = row.querySelector(".inv-text");
   return text?.textContent ?? "";
