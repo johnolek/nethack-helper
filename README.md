@@ -57,16 +57,19 @@ in parentheses.
 Cmd+K on a Mac, or Ctrl+K elsewhere, opens this site's search in the same frame with the
 cursor in the search field. Picking a result shows its page there, and the shortcut opens
 the search again from any page. The frame's "Open in a new tab" link follows the page it
-shows. The button beside that link shows the shortcut. Clicking it and pressing another
-combination changes the shortcut. The combination has Ctrl, Alt or Cmd in it, or is a
-function key. The script keeps it in nethack.app's `localStorage` under
-`pocket-nethack-search-shortcut`.
+shows.
 
 Cmd+/ on a Mac, or Ctrl+/ elsewhere, opens the page of the newest name the script links
 in the message feed. It counts the underlined monster names and the item names in the
 notes under messages, and takes the one furthest down the feed. After "The giant ant
 bites!" and "You miss it." it opens the giant ant. With no linked name in the feed the key
 does nothing.
+
+The Pocket NetHack settings tab shows each shortcut on a button. Clicking the button and
+pressing another combination changes that shortcut. The combination has Ctrl, Alt or Cmd
+in it, or is a function key. The script keeps the shortcuts in nethack.app's
+`localStorage` under `pocket-nethack-search-shortcut` and
+`pocket-nethack-newest-name-shortcut`.
 
 Each unidentified item in the inventory sidebar gets a `?` button. So does each one in a
 game menu that lists items, such as the `i` inventory or the menu of what to put in a

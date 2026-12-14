@@ -1,6 +1,8 @@
 // A Pocket NetHack tab in nethack.app's settings panel, and a button beside the gear that opens the panel on that tab
 import { isOn, setOn, type Feature } from "./feature-switches";
 import { ADDED, addStyles, element, watchPage } from "./shared";
+import { shortcutButton } from "./shortcut-button";
+import type { ShortcutName } from "./shortcut-settings";
 
 const COPY = {
   opener: "Pocket NetHack settings",
@@ -39,6 +41,7 @@ const STYLES = `
   background: none !important; border-color: transparent !important;
 }
 .${SECTION}[hidden] { display: none !important; }
+.settings-panel .${SECTION} .settings-volume { grid-template-columns: 1fr 8em; }
 `;
 
 const TAB_KEYS = ["ArrowLeft", "ArrowRight", "Home", "End"];
@@ -101,6 +104,12 @@ function featureSwitch(feature: Feature): HTMLLabelElement {
   return label;
 }
 
+function shortcutRow(feature: Feature, name: ShortcutName): HTMLElement {
+  const row = element("div", "settings-volume", "");
+  row.append(featureSwitch(feature), shortcutButton(name));
+  return row;
+}
+
 function fieldset(legend: string, rows: HTMLElement[]): HTMLFieldSetElement {
   const built = document.createElement("fieldset");
   built.append(element("legend", "", legend), ...rows);
@@ -125,7 +134,7 @@ function tabSection(): HTMLElement {
     fieldset(COPY.messages, [featureSwitch("monsterNames"), featureSwitch("corpseNotes"), featureSwitch("itemMessageNotes")]),
     fieldset(COPY.inventory, [featureSwitch("inventoryOdds"), featureSwitch("inventoryWeights"), featureSwitch("inventorySlots")]),
     fieldset(COPY.discoveries, [featureSwitch("discoveriesButton")]),
-    fieldset(COPY.shortcuts, [featureSwitch("searchShortcut"), featureSwitch("newestNameShortcut")]),
+    fieldset(COPY.shortcuts, [shortcutRow("searchShortcut", "search"), shortcutRow("newestNameShortcut", "newestName")]),
   );
   return section;
 }

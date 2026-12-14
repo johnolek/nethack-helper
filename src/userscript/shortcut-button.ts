@@ -1,10 +1,9 @@
-// The button in the page window's bar that shows the search shortcut and takes a new one
+// A button that shows a saved shortcut and takes a new one
 import { isApplePlatform } from "../lib/platform";
-import { shortcutFrom, shortcutText, type Shortcut } from "../lib/shortcut";
-import { savedShortcut, saveShortcut } from "./shortcut-settings";
+import { shortcutFrom, shortcutText } from "../lib/shortcut";
+import { savedShortcut, saveShortcut, type ShortcutName } from "./shortcut-settings";
 
 const COPY = {
-  shortcut: (keys: string) => `Search: ${keys}`,
   change: "Change shortcut",
   waiting: "Press the new shortcut",
   rule: () => `Hold ${isApplePlatform() ? "⌘, Ctrl or Option" : "Ctrl or Alt"} with a key, or press a function key. Escape cancels.`,
@@ -12,51 +11,57 @@ const COPY = {
 
 interface ShortcutControl {
   button: HTMLButtonElement;
-  /** Called with each shortcut saved */
-  onsaved: (shortcut: Shortcut) => void;
-  /** The next key press with a modifier becomes the shortcut */
-  waiting: boolean;
+  name: ShortcutName;
 }
 
-let control: ShortcutControl | null = null;
+// The button whose next key press with a modifier becomes its shortcut
+let waitingControl: ShortcutControl | null = null;
 
-function setWaiting(shown: ShortcutControl, waiting: boolean): void {
-  shown.waiting = waiting;
-  const keys = shortcutText(savedShortcut("search"));
-  shown.button.textContent = waiting ? COPY.waiting : COPY.shortcut(keys);
-  shown.button.title = waiting ? COPY.rule() : COPY.change;
+function showShortcut(control: ShortcutControl): void {
+  control.button.textContent = shortcutText(savedShortcut(control.name));
+  control.button.title = COPY.change;
 }
 
+function stopWaiting(control: ShortcutControl): void {
+  if (waitingControl === control) waitingControl = null;
+  showShortcut(control);
+}
+
+function startWaiting(control: ShortcutControl): void {
+  if (waitingControl) stopWaiting(waitingControl);
+  waitingControl = control;
+  control.button.textContent = COPY.waiting;
+  control.button.title = COPY.rule();
+}
+
+/** A button removed along with the settings panel gets no blur event */
 export function isWaitingForShortcut(): boolean {
-  return control !== null && control.waiting;
+  return waitingControl !== null && waitingControl.button.isConnected;
 }
 
 /** Takes the key press as the new shortcut. Escape keeps the old one, and a plain key leaves the button waiting. */
 export function takeShortcut(event: KeyboardEvent): void {
+  const control = waitingControl;
   if (!control) return;
   event.preventDefault();
-  // The window over the game closes on Escape
+  // The settings panel closes on Escape
   event.stopImmediatePropagation();
   if (event.key === "Escape") {
-    setWaiting(control, false);
+    stopWaiting(control);
     return;
   }
   const shortcut = shortcutFrom(event);
   if (!shortcut) return;
-  saveShortcut("search", shortcut);
-  setWaiting(control, false);
-  control.onsaved(shortcut);
+  saveShortcut(control.name, shortcut);
+  stopWaiting(control);
 }
 
-/** @param onsaved Called with each shortcut saved */
-export function shortcutButton(onsaved: (shortcut: Shortcut) => void): HTMLButtonElement {
+export function shortcutButton(name: ShortcutName): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
-  const built: ShortcutControl = { button, onsaved, waiting: false };
-  setWaiting(built, false);
-  button.addEventListener("click", () => setWaiting(built, !built.waiting));
-  // A click in the frame gives the site the keys
-  button.addEventListener("blur", () => setWaiting(built, false));
-  control = built;
+  const control: ShortcutControl = { button, name };
+  showShortcut(control);
+  button.addEventListener("click", () => (waitingControl === control ? stopWaiting(control) : startWaiting(control)));
+  button.addEventListener("blur", () => stopWaiting(control));
   return button;
 }
