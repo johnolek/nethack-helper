@@ -48,9 +48,9 @@ test("a resistance that lasts only a few turns stays in the corpse line", () => 
   expect(offCardCorpseText(monsterBySlug("acid-blob")!)).toBe("Can give acid resistance (for a few turns), stoning resistance (for a few turns). Never rots.");
 });
 
-test("a floating eye's portrait shows its alignment, size, genocide and amphibious badges", () => {
+test("a floating eye's portrait shows its alignment, size, genocide, flying and amphibious badges", () => {
   const labels = portraitBadges(monsterBySlug("floating-eye")!).map((badge) => badge.label);
-  expect(labels).toEqual(["neutral", "small", "can be genocided", "amphibious"]);
+  expect(labels).toEqual(["neutral", "small", "can be genocided", "flies", "amphibious"]);
 });
 
 test("a human-sized monster's size badge says medium", () => {

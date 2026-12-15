@@ -102,14 +102,23 @@ function grayIcon(label: string, icon: SpecialAttribute["icon"], tip: string): S
   return { label, icon, color: "gray", tip };
 }
 
-/** The traits drawn as icons at the top of the card */
-export function traitEffects(monster: Monster): MonsterEffect[] {
+/** How it attacks, drawn as icons at the top of the card */
+export function attackTraitEffects(monster: Monster): MonsterEffect[] {
   const attributes: SpecialAttribute[] = [];
   const add = (applies: boolean, attribute: SpecialAttribute) => {
     if (applies) attributes.push(attribute);
   };
   add(neverAttacks(monster), { label: "doesn't attack", icon: "sword-off", color: "bright-green", tip: "It does nothing to you on its own turn." });
   add(attacksFromAfar(monster), grayIcon("ranged", "target-arrow", "Attacks from a distance."));
+  return attributes.map((effect) => ({ effect, passive: false }));
+}
+
+/** How it moves, hides and heals */
+export function habitEffects(monster: Monster): MonsterEffect[] {
+  const attributes: SpecialAttribute[] = [];
+  const add = (applies: boolean, attribute: SpecialAttribute) => {
+    if (applies) attributes.push(attribute);
+  };
   add(isCovetous(monster) || hasFlag(monster, "wantsarti"), grayIcon("covetous", "magnet", "Teleports next to you. When it is hurt, it teleports to the stairs and heals."));
   add(hasFlag(monster, "tport"), grayIcon("teleports", "arrows-random", "Moves around the level by teleporting."));
   add(hasFlag(monster, "wallwalk"), grayIcon("through walls", "wall", "Moves through walls and solid rock."));
@@ -189,7 +198,8 @@ function portraitTraitBadges(monster: Monster): Badge[] {
 
 /** The facts along the bottom of the full card's portrait, after its resistances */
 export function portraitBadges(monster: Monster): Badge[] {
-  return [alignmentBadge(monster), ...sizeBadges(monster), genocideBadge(monster), ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
+  const habits = habitEffects(monster).map(({ effect }) => ({ label: effect.label, icon: effect.icon, tip: `${capitalize(effect.label)}. ${effect.tip}`, color: effect.color }));
+  return [alignmentBadge(monster), ...sizeBadges(monster), genocideBadge(monster), ...habits, ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
 }
 
 /** The badges on the full card */

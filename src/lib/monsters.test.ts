@@ -3,7 +3,7 @@ import { attackEffectColor, attackEffectLabels, attackEffects, attackKind, attac
 import { corpseEatingTurns, corpseGifts, corpseText, giftChance, givesForGood, lastingGiftNames } from "./monster-corpse";
 import { hpText, levelRange, startingHp } from "./monster-hp";
 import { foodTamingFacts, isTameable } from "./monster-taming";
-import { cardEffects } from "./monster-card";
+import { cardEffects, smallCardEffects } from "./monster-card";
 import { fillColor, frequencyWord, ignoresElbereth, isRandomlyGenerated, speedColor } from "./monster-traits";
 import { monsterBySlug, monsterSlug, MONSTERS } from "./monsters";
 
@@ -103,9 +103,13 @@ test("a monster with only passive attacks never attacks", () => {
   expect(neverAttacks(monster("soldier-ant"))).toBe(false);
 });
 
-test("a card's icons are its attack effects, then its traits", () => {
-  expect(cardEffects(monster("floating-eye")).map((found) => found.effect.label)).toEqual(["paralysis", "doesn't attack", "flies"]);
-  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels", "flies", "shapeshifter", "regenerates"]);
+test("the full card's top icons are its attack effects and leave its habits to the portrait", () => {
+  expect(cardEffects(monster("floating-eye")).map((found) => found.effect.label)).toEqual(["paralysis", "doesn't attack"]);
+  expect(cardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels"]);
+});
+
+test("the small card's top icons are its attack effects, then its habits", () => {
+  expect(smallCardEffects(monster("vampire")).map((found) => found.effect.label)).toEqual(["drains levels", "flies", "shapeshifter", "regenerates"]);
 });
 
 test("a minotaur ignores Elbereth", () => {

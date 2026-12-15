@@ -1,13 +1,18 @@
 // The wording of a monster card's tooltips and of the small card's spoken label
 import { attackEffects, damagePerTurn, damageText, isArmed, rangedAttackTexts, type MonsterEffect } from "./monster-attacks";
 import { hpText, levelRange, startingHp } from "./monster-hp";
-import { isRandomlyGenerated, resistBadges, smallCardBadges, traitEffects } from "./monster-traits";
+import { attackTraitEffects, habitEffects, isRandomlyGenerated, resistBadges, smallCardBadges } from "./monster-traits";
 import { colorWords, displayName, type Monster } from "./monsters";
 import { capitalize, listWithAnd, lowerFirst } from "./text";
 
-/** The icons at the top of the card: what its attacks do, then its traits */
+/** The icons at the top of the full card: what its attacks do */
 export function cardEffects(monster: Monster): MonsterEffect[] {
-  return [...attackEffects(monster), ...traitEffects(monster)];
+  return [...attackEffects(monster), ...attackTraitEffects(monster)];
+}
+
+/** The icons at the top of the small card: its attacks and its habits */
+export function smallCardEffects(monster: Monster): MonsterEffect[] {
+  return [...cardEffects(monster), ...habitEffects(monster)];
 }
 
 export function effectTip({ effect, passive }: MonsterEffect): string {
@@ -70,7 +75,7 @@ export function smallCardLabel(monster: Monster): string {
     `level ${monster.level}`,
     `damage ${damageText(monster).replace("+", " plus weapon")}`,
     `HP ${hpText(startingHp(monster))}`,
-    ...cardEffects(monster).map(({ effect }) => effect.label),
+    ...smallCardEffects(monster).map(({ effect }) => effect.label),
     ...resistBadges(monster).map((resist) => `resists ${resist.name}`),
     ...smallCardBadges(monster).map((badge) => badge.label),
   ];

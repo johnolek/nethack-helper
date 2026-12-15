@@ -2,7 +2,7 @@
   // A monster's card: the game's own data and what its attacks do.
   // The small card is a link to the monster's page and leaves out the list of attacks.
   import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
-  import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpAverageText, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
+  import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpAverageText, hpLabel, hpTip, levelTip, smallCardEffects, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { cardBadges, elberethText, portraitBadges, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
@@ -26,7 +26,7 @@
   const FRAMED_ART_SIZE = 128;
 
   const name = $derived(displayName(monster));
-  const effects = $derived(cardEffects(monster));
+  const effects = $derived(small ? smallCardEffects(monster) : cardEffects(monster));
   const badges = $derived(small ? smallCardBadges(monster) : cardBadges(monster));
   const scaredByElbereth = $derived(!ignoresElbereth(monster));
   const lines = $derived(attackLines(monster));
