@@ -6,6 +6,11 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./pwa-192x192.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Tiles are drawn from the sheet as a CSS background
+      The browser requests a CSS background only once an element on the page uses it
+    -->
+    <link rel="preload" as="image" href="/src/assets/tiles64.png" />
     <title>Pocket NetHack</title>
     <!-- Sets the saved theme before the first paint -->
     <script>
