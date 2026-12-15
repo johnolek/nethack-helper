@@ -161,9 +161,13 @@ export function resistBadges(monster: Monster): ResistBadge[] {
 
 const ALIGNMENT_COLORS: Record<string, string> = { lawful: "cyan", neutral: "green", chaotic: "red", unaligned: "gray" };
 
-function alignmentBadge(monster: Monster): Badge {
+// priestini() in src/priest.c and makemon() in src/makemon.c give each priest the alignment of its temple
+const TEMPLE_ALIGNED_IDS = ["ALIGNED_CLERIC", "HIGH_CLERIC"];
+
+function alignmentBadges(monster: Monster): Badge[] {
+  if (TEMPLE_ALIGNED_IDS.includes(monster.id)) return [];
   const word = alignmentWord(monster);
-  return { label: word, tip: `${alignmentText(monster.alignment)}. ${peaceText(monster)}`, color: ALIGNMENT_COLORS[word]! };
+  return [{ label: word, tip: `${alignmentText(monster.alignment)}. ${peaceText(monster)}`, color: ALIGNMENT_COLORS[word]! }];
 }
 
 // MZ_HUMAN is MZ_MEDIUM in include/monflag.h
@@ -206,7 +210,7 @@ function portraitTraitBadges(monster: Monster): Badge[] {
 /** The facts along the bottom of the full card's portrait, after its resistances */
 export function portraitBadges(monster: Monster): Badge[] {
   const habits = habitEffects(monster).map(({ effect }) => ({ label: effect.label, icon: effect.icon, tip: `${capitalize(effect.label)}. ${effect.tip}`, color: effect.color }));
-  return [alignmentBadge(monster), ...sizeBadges(monster), genocideBadge(monster), ...habits, ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
+  return [...alignmentBadges(monster), ...sizeBadges(monster), genocideBadge(monster), ...habits, ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
 }
 
 /** The badges on the full card. Its danger lines say what a deadly corpse or a corpse's gifts do. */
