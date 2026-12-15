@@ -40,7 +40,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'identify': {
       cursed: [
         'A type you do not know yet identifies only itself.',
-        'No chance to roll again.',
+        'Never gets a second roll.',
       ],
       uncursed: [
         'Identifies one item.',
@@ -108,7 +108,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Adds a roll from 1 up to a limit to one worn piece. The limit is 3 for a piece at +0, 2 for a piece at +1 or +2 and 1 for a piece at +3 or +4.',
-        'On a +0 non-magical piece it adds 1 to 4.',
+        'Adds 1 to 4 to a +0 non-magical piece.',
         'Blesses the piece.',
       ],
       confused: [
@@ -263,14 +263,14 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_create_monster()',
     },
     'earth': {
-      cursed: ['No boulders around you.'],
+      cursed: ['Drops a single boulder on your head.'],
       uncursed: [
         'Drops boulders on the eight squares around you.',
         'It also drops one on your head.',
         'It needs a ceiling.',
         'Reading it in Sokoban costs 1 Luck.',
       ],
-      blessed: ['No boulder on your head.'],
+      blessed: ['Doesn\'t drop a boulder on your head.'],
       confused: ['Drops 2 to 6 rocks in place of each boulder.'],
       src: 'src/read.c seffect_earth() · src/read.c drop_boulder_on_player() · src/trap.c sokoban_guilt()',
     },
@@ -313,7 +313,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'punishment': {
       cursed: [
-        'If you are already chained, the ball gains twice the weight an uncursed scroll adds.',
+        'The ball gains 320 weight instead of 160 if you are already chained.',
       ],
       uncursed: [
         'Chains a heavy iron ball to your leg.',
@@ -346,7 +346,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'water': {
       cursed: [
         'Dipping an item into it unblesses a blessed item and curses an uncursed one.',
-        'No nutrition from drinking it.',
+        'Doesn\'t provide any nutrition.',
         'Drinking it turns a lycanthrope into the animal.',
         'Drinking it while lawful does 2d6 damage.',
         'Drinking it while chaotic, undead or a demon heals 2d6 HP.',
@@ -357,7 +357,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Dipping an item into it uncurses a cursed item and blesses an uncursed one.',
-        'No nutrition from drinking it.',
+        'Doesn\'t provide any nutrition.',
         'Drinking it cures sickness and lycanthropy.',
         'Drinking it while chaotic, undead or a demon cures only lycanthropy and does 2d6 damage.',
       ],
@@ -371,8 +371,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'healing': {
       cursed: [
         'Heals 8+2d4 HP.',
-        'No chance to increase your maximum HP.',
-        'No cure for blindness.',
+        'Never increases your maximum HP.',
+        'Never cures blindness.',
       ],
       uncursed: [
         'Heals 8+4d4 HP.',
@@ -403,7 +403,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/potion.c peffect_see_invisible()',
     },
     'see invisible': {
-      cursed: ['No cure for blindness.'],
+      cursed: ['Never cures blindness.'],
       uncursed: [
         'Gives see invisible for 750 to 849 turns.',
         'Cures blindness.',
@@ -425,7 +425,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Costs 1 HP.',
-        'No stat loss.',
+        'Doesn\'t lower any stats.',
       ],
       src: 'src/potion.c peffect_sickness() · src/potion.c potion_dip()',
     },
@@ -438,7 +438,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'extra healing': {
       cursed: [
         'Heals 16+2d8 HP.',
-        'No chance to increase your maximum HP.',
+        'Never increases your maximum HP.',
         'Cures blindness and hallucination.',
       ],
       uncursed: [
@@ -456,7 +456,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'hallucination': {
       cursed: [
         'You see random monsters and items for 900 to 1099 turns.',
-        'No chance of the enlightenment screen.',
+        'Never shows the enlightenment screen.',
       ],
       uncursed: [
         'You see random monsters and items for 600 to 799 turns.',
@@ -542,9 +542,9 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'full healing': {
       cursed: [
-        'No chance to increase your maximum HP.',
+        'Never increases your maximum HP.',
         'Cures blindness and hallucination.',
-        'No healing for wounded legs.',
+        'Does not heal wounded legs.',
       ],
       uncursed: [
         'Heals 400 HP.',
@@ -590,8 +590,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'speed': {
       cursed: [
         'Makes you very fast for 40 to 49 turns.',
-        'No intrinsic speed.',
-        'No healing for wounded legs.',
+        'Never grants intrinsic speed.',
+        'Speeds you up but doesn\'t heal wounded legs.',
       ],
       uncursed: [
         'Makes you very fast for 100 to 109 turns.',
@@ -632,7 +632,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'gain level': {
       cursed: [
-        'Instead of gaining a level, you rise through the ceiling to the level above.',
+        'Lifts you up one dungeon level instead of increasing your character level.',
       ],
       uncursed: ['You gain an experience level.'],
       blessed: ['You start partway into the new level.'],
