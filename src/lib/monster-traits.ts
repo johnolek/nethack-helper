@@ -72,30 +72,37 @@ function tamingBadges(monster: Monster): Badge[] {
   return badges;
 }
 
+function deadlyCorpseBadges(monster: Monster): Badge[] {
+  if (!leavesCorpse(monster) || !hasDeadlyCorpse(monster)) return [];
+  return [{ label: "deadly corpse", tip: corpseText(monster), color: "red" }];
+}
+
 function corpseBadges(monster: Monster): Badge[] {
-  if (!leavesCorpse(monster)) return [];
-  if (hasDeadlyCorpse(monster)) return [{ label: "deadly corpse", tip: corpseText(monster), color: "red" }];
+  if (!leavesCorpse(monster) || hasDeadlyCorpse(monster)) return [];
   const badges: Badge[] = [];
   if (hasFlag(monster, "were")) badges.push({ label: "lycanthropy corpse", tip: "Eating it gives you lycanthropy.", color: "magenta" });
   if (hasFlag(monster, "pois")) badges.push({ label: "poisonous corpse", tip: "Eating it usually costs Strength and HP. Poison resistance stops it.", color: "green" });
   if (hasFlag(monster, "acid")) badges.push({ label: "acidic corpse", tip: "Eating it does a little acid damage. It cures stoning.", color: "white" });
-  const gifts = lastingGifts(monster);
-  if (gifts.length) {
-    const chances = gifts.map(({ gift, chance }) => `${gift.name} ${percent(chance)}`).join(", ");
-    const names = gifts.map(({ gift }) => gift.shortName).join(", ");
-    badges.push({ label: `gives ${names}`, tip: `Chance that eating one corpse gives you: ${chances}.`, color: "bright-cyan" });
-  }
   return badges;
 }
 
-/** What eating it does beyond its card's corpse badges, or "" when the badges say it all */
+function giftBadges(monster: Monster): Badge[] {
+  const gifts = lastingGifts(monster);
+  if (!gifts.length) return [];
+  const chances = gifts.map(({ gift, chance }) => `${gift.name} ${percent(chance)}`).join(", ");
+  const names = gifts.map(({ gift }) => gift.shortName).join(", ");
+  return [{ label: `gives ${names}`, tip: `Chance that eating one corpse gives you: ${chances}.`, color: "bright-cyan" }];
+}
+
+/** What eating it does beyond its card's corpse badges and danger lines, or "" when those say it all */
 export function offCardCorpseText(monster: Monster): string {
   if (!leavesCorpse(monster)) return "Leaves no corpse.";
   // A corpse that kills is worth saying twice
   if (hasDeadlyCorpse(monster)) return corpseText(monster);
   const effects = unbadgedCorpseEffects(monster);
   if (effects.length) return corpseSentences(effects);
-  return corpseBadges(monster).length ? "" : "No effect when eaten fresh.";
+  const said = corpseBadges(monster).length || lastingGifts(monster).length;
+  return said ? "" : "No effect when eaten fresh.";
 }
 
 function grayIcon(label: string, icon: SpecialAttribute["icon"], tip: string): SpecialAttribute {
@@ -202,7 +209,7 @@ export function portraitBadges(monster: Monster): Badge[] {
   return [alignmentBadge(monster), ...sizeBadges(monster), genocideBadge(monster), ...habits, ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
 }
 
-/** The badges on the full card */
+/** The badges on the full card. Its danger lines say what a deadly corpse or a corpse's gifts do. */
 export function cardBadges(monster: Monster): Badge[] {
   return [...traitBadges(monster), ...tamingBadges(monster), ...corpseBadges(monster)];
 }
@@ -210,7 +217,7 @@ export function cardBadges(monster: Monster): Badge[] {
 /** The badges on the small card. Only a monster that ignores Elbereth gets a badge for it. */
 export function smallCardBadges(monster: Monster): Badge[] {
   const elbereth: Badge[] = ignoresElbereth(monster) ? [{ label: "no Elbereth", tip: elberethText(monster), color: "red", outlined: true }] : [];
-  return [...elbereth, ...cardBadges(monster)];
+  return [...elbereth, ...cardBadges(monster), ...deadlyCorpseBadges(monster), ...giftBadges(monster)];
 }
 
 const FREQUENCY_WORDS = ["never created at random", "very rare", "rare", "uncommon", "common", "very common", "very common", "very common"];

@@ -4,6 +4,7 @@
   import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpAverageText, hpLabel, hpTip, levelTip, smallCardEffects, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { cardBadges, elberethText, portraitBadges, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { dangerLines } from "../lib/monster-dangers";
   import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
@@ -32,6 +33,7 @@
   const lines = $derived(attackLines(monster));
   const resists = $derived(resistBadges(monster));
   const portrait = $derived(portraitBadges(monster));
+  const dangers = $derived(dangerLines(monster));
   const groupsAndPlacesText = $derived(groupsAndPlaces(monster).map((words) => `, ${words}`).join(""));
   // A part with a tooltip is a button on the full card, so the keyboard reaches the tooltip.
   // The small card is one link, and a link cannot hold buttons.
@@ -121,6 +123,11 @@
         {@render effectIcons()}
       </div>
     </header>
+    {#if dangers.length}
+      <ul class="mc-dangers" aria-label="Dangers">
+        {#each dangers as danger}<li class="c-{danger.color}"><Icon name={danger.icon} /><span>{danger.text}</span></li>{/each}
+      </ul>
+    {/if}
     <div class="mc-art dark-screen">
       <div class="mc-portrait"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
       <div class="mc-traits">
@@ -189,6 +196,10 @@
   .mc-type > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-sym { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #000; border: 1px solid var(--rule-hi); font-weight: 700; font-size: 1.05rem; }
   :global(:root[data-theme="light"]) .mc-sym { background: #fff; }
+  .mc-dangers { list-style: none; margin: 0; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--rule); font: 700 0.82rem/1.35 var(--mono); }
+  .mc-dangers li { display: flex; align-items: start; gap: 0.5rem; margin: 0; }
+  .mc-dangers li + li { margin-top: 0.3rem; }
+  .mc-dangers :global(.ic) { width: 1.1rem; height: 1.1rem; }
   .mc-level-row { display: flex; align-items: center; gap: 0.5rem; }
   .mc-effects { display: flex; flex-wrap: wrap; gap: 0.25rem; }
   .mc-effect { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0.2rem; background: var(--b); color: var(--bg); }
