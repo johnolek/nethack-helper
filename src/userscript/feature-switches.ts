@@ -3,6 +3,7 @@ import { ADDED, SWITCHED } from "./shared";
 
 export type Feature =
   | "discoveriesButton"
+  | "discoveriesFilter"
   | "monsterNames"
   | "corpseNotes"
   | "itemMessageNotes"

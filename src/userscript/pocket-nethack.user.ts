@@ -1,6 +1,7 @@
 // Runs on nethack.app. The build bundles this file and what it imports into one plain script.
 import { startCorpseNotes } from "./corpse-notes";
 import { startDiscoveriesButton } from "./discoveries-button";
+import { startDiscoveriesFilter } from "./discoveries-filter";
 import { startInventoryOdds } from "./inventory-odds";
 import { startInventorySlots } from "./inventory-slots";
 import { startInventoryWeights } from "./inventory-weights";
@@ -14,6 +15,7 @@ startKeyboardShortcuts();
 startModalKeyGuard();
 startSettingsTab();
 startDiscoveriesButton();
+startDiscoveriesFilter();
 void startInventoryOdds();
 void startInventoryWeights();
 startInventorySlots();

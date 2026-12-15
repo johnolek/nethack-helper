@@ -18,6 +18,11 @@ const ANSWER_TIMEOUT_MS = 3000;
 let reading = false;
 let stylesAdded = false;
 
+/** True while the script reads the list behind the player's back */
+export function isReadingList(): boolean {
+  return reading;
+}
+
 /** Every NetHack text window is a .text-dialog. The discoveries list is told apart by its first line. */
 export function discoveriesDialog(): HTMLElement | null {
   for (const dialog of document.querySelectorAll<HTMLElement>(".dialog.text-dialog")) {

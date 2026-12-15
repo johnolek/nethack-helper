@@ -19,6 +19,7 @@ const COPY = {
     inventoryWeights: "Show weights and capacity",
     inventorySlots: "Show free inventory slots",
     discoveriesButton: "Add button to analyze all items in the discoveries tab",
+    discoveriesFilter: "Allow filtering the discoveries list",
     searchShortcut: "Search",
     newestNameShortcut: "Open the most recently linked thing from the feed",
   } satisfies Record<Feature, string>,
@@ -133,7 +134,7 @@ function tabSection(): HTMLElement {
   section.append(
     fieldset(COPY.messages, [featureSwitch("monsterNames"), featureSwitch("corpseNotes"), featureSwitch("itemMessageNotes")]),
     fieldset(COPY.inventory, [featureSwitch("inventoryOdds"), featureSwitch("inventoryWeights"), featureSwitch("inventorySlots")]),
-    fieldset(COPY.discoveries, [featureSwitch("discoveriesButton")]),
+    fieldset(COPY.discoveries, [featureSwitch("discoveriesButton"), featureSwitch("discoveriesFilter")]),
     fieldset(COPY.shortcuts, [shortcutRow("searchShortcut", "search"), shortcutRow("newestNameShortcut", "newestName")]),
   );
   return section;
