@@ -39,8 +39,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
   scroll: {
     'identify': {
       cursed: [
-        'Identifies one item.',
         'A type you do not know yet identifies only itself.',
+        'No chance to roll again.',
       ],
       uncursed: [
         'Identifies one item.',
@@ -57,7 +57,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'light': {
       cursed: ['Darkens the area around you.'],
       uncursed: ['Lights the area around you.'],
-      blessed: ['Lights the area around you.'],
       confused: ['Creates 3 or 4 tame yellow lights around you. A blessed scroll creates 5 or 6. A cursed scroll creates black lights in their place.'],
       identifying: ['Only scroll that costs 50.'],
       src: 'src/read.c seffect_light() · src/read.c litroom()',
@@ -75,8 +74,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Adds 1 to 3 to the enchantment of the weapon you are wielding.',
         'It adds less once the weapon is +3 or more.',
-        'At +9 or more it usually adds nothing.',
-        'A weapon above +5 evaporates 67% of the time.',
       ],
       confused: [
         'Makes the weapon erodeproof and repairs its erosion.',
@@ -95,11 +92,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'enchant armor': {
       cursed: [
         'Lowers one worn piece by a roll from 1 up to a limit. The limit is 3 for a piece at +2 or +3, 2 for a piece at +0 or +1, 1 for a piece at -1 or -2 and 0 for a piece at -3 or -4.',
-        'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
-        'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
-        'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
         'A piece below -3 evaporates 75% of the time at -4 and 80% at -5. Elven armor is safe through -5 and evaporates 83% of the time at -6.',
-        'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
         'Curses the piece.',
       ],
       uncursed: [
@@ -115,12 +108,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Adds a roll from 1 up to a limit to one worn piece. The limit is 3 for a piece at +0, 2 for a piece at +1 or +2 and 1 for a piece at +3 or +4.',
-        'Where the limit is 0, a piece at +N still gains 1 one time in N.',
-        'The limit is 1 higher for non-magical armor and 1 higher for elven armor or a cornuthaum worn by a Wizard.',
-        'The piece is your cloak. Without a cloak it is your body armor, and without either it is your shirt.',
-        'A helmet, gloves, boots and a shield then each take its place 25% of the time.',
-        'A piece above +3 evaporates 75% of the time at +4 and 80% at +5. Elven armor is safe through +5 and evaporates 83% of the time at +6.',
-        'A piece that ends above +3 (+5 for elven) vibrates 14% of the time. Elven armor always does.',
+        'On a +0 non-magical piece it adds 1 to 4.',
         'Blesses the piece.',
       ],
       confused: [
@@ -130,18 +118,12 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_enchant_armor() · src/do_wear.c some_armor()',
     },
     'remove curse': {
-      cursed: [
-        'Has no effect on your items.',
-        'Removes a ball and chain.',
-      ],
+      cursed: ['Has no effect on your items.'],
       uncursed: [
         'Uncurses items you wear or wield, loadstones and a leash in use.',
         'Removes a ball and chain.',
       ],
-      blessed: [
-        'Uncurses every item you carry.',
-        'Removes a ball and chain.',
-      ],
+      blessed: ['Uncurses every item you carry.'],
       confused: [
         'Blesses or curses each uncursed item it covers 50% of the time.',
         'A cursed scroll has no effect.',
@@ -150,7 +132,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_remove_curse() · src/mkobj.c blessorcurse()',
     },
     'confuse monster': {
-      cursed: ['Confuses you.'],
+      cursed: ['Confuses you instead.'],
       uncursed: [
         'Your hands glow red.',
         'Your next 4 or 5 melee hits on a monster not yet confused each try to confuse it.',
@@ -158,10 +140,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Read while polymorphed into something other than @, it confuses you instead.',
       ],
       blessed: [
-        'Your hands glow red.',
         'Your next 5 to 12 melee hits on a monster not yet confused each try to confuse it.',
-        'The monster gets a resistance roll.',
-        'Read while polymorphed into something other than @, it confuses you instead.',
       ],
       confused: [
         'Confuses you for 1 to 100 more turns.',
@@ -182,8 +161,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'With two or more pieces worn, you choose the piece it destroys.',
         'With one piece worn, it destroys that piece if it is cursed. Otherwise it makes 1 to 4 hits on it.',
-        'Each hit erodes a piece that is not erodeproof by one step.',
-        'A hit on a fully eroded piece destroys it.',
       ],
       confused: [
         'Removes a piece\'s erodeproofing.',
@@ -192,28 +169,19 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_destroy_armor() · src/do_wear.c destroy_arm() · src/trap.c erode_obj()',
     },
     'fire': {
-      cursed: [
-        'Makes a fire explosion centered on you for 1 or 2 damage.',
-        'Can burn scrolls and boil potions you carry.',
-      ],
+      cursed: ['Makes a fire explosion centered on you for 1 or 2 damage.'],
       uncursed: [
         'Makes a fire explosion centered on you for 2 or 3 damage.',
         'Can burn scrolls and boil potions you carry.',
       ],
-      blessed: [
-        'Makes a fire explosion for 15 to 25 damage at a spot you choose.',
-        'Can burn scrolls and boil potions you carry.',
-      ],
+      blessed: ['Makes a fire explosion for 15 to 25 damage at a spot you choose.'],
       confused: ['Burns your hands for 1 HP.'],
       src: 'src/read.c seffect_fire() · src/explode.c explode()',
     },
     'food detection': {
-      cursed: ['Shows potions on the level.'],
+      cursed: ['Shows potions instead of food.'],
       uncursed: ['Shows food on the level.'],
-      blessed: [
-        'Shows food on the level.',
-        'Makes the game warn you before you next eat something harmful.',
-      ],
+      blessed: ['Makes the game warn you before you next eat something harmful.'],
       confused: [
         'Shows potions instead of food.',
         'A blessed scroll still makes the game warn you before you next eat something harmful.',
@@ -222,14 +190,11 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'gold detection': {
       cursed: [
-        'Shows traps on the level.',
+        'Shows traps instead of gold.',
         'Draws the traps as gold.',
       ],
       uncursed: ['Shows gold on the level.'],
-      blessed: [
-        'Shows gold on the level.',
-        'Also shows items made of gold.',
-      ],
+      blessed: ['Also shows items made of gold.'],
       confused: [
         'Shows traps instead of gold.',
         'A cursed scroll draws the traps as gold.',
@@ -237,28 +202,19 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_gold_detection() · src/detect.c gold_detect() · src/detect.c trap_detect()',
     },
     'magic mapping': {
-      cursed: [
-        'Gives a garbled map of the level.',
-        'On a level that cannot be mapped, reading it confuses you.',
-      ],
+      cursed: ['Gives a garbled map of the level.'],
       uncursed: [
         'Maps the level, including secret corridors.',
         'On a level that cannot be mapped, reading it confuses you.',
       ],
-      blessed: [
-        'Maps the level, including secret corridors.',
-        'Turns secret doors into doors.',
-        'On a level that cannot be mapped, reading it confuses you.',
-      ],
+      blessed: ['Turns secret doors into doors.'],
       confused: ['Gives a garbled map of the level.'],
       src: 'src/read.c seffect_magic_mapping()',
     },
     'scare monster': {
       cursed: [
-        'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
-        'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
         'Picking it up turns it to dust.',
-        'Reading it wakes the monsters you can see and stops them fleeing.',
+        'Reading it wakes the monsters you can see and stops them from fleeing.',
       ],
       uncursed: [
         'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
@@ -266,13 +222,8 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'It survives the first time you pick it up and turns to dust the next time.',
         'Reading it makes the monsters you can see flee unless they resist.',
       ],
-      blessed: [
-        'While it lies on the floor, most monsters will not move onto its square or attack you in melee there.',
-        'It does not scare humans (@), unique monsters, lawful minions, Angels, the Riders, or shopkeepers and priests inside their own shop or temple.',
-        'Picking it up makes it uncursed.',
-        'Reading it makes the monsters you can see flee unless they resist.',
-      ],
-      confused: ['Wakes the monsters you can see and stops them fleeing.'],
+      blessed: ['Picking it up makes it uncursed.'],
+      confused: ['Wakes the monsters you can see and stops them from fleeing.'],
       src: 'src/monmove.c onscary() · src/pickup.c pickup_object() · src/read.c seffect_scare_monster()',
     },
     'teleportation': {
@@ -286,11 +237,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_teleportation() · src/teleport.c scrolltele()',
     },
     'amnesia': {
-      cursed: [
-        'You may forget some or all of your spells.',
-        '1 to 5 of your advanced skills drop a level.',
-        'Your map and discoveries are not touched.',
-      ],
       uncursed: [
         'You may forget some or all of your spells.',
         '1 to 5 of your advanced skills drop a level.',
@@ -299,16 +245,12 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Your spells are not touched.',
         '1 to 3 of your advanced skills drop a level.',
-        'Your map and discoveries are not touched.',
       ],
       confused: ['An uncursed or cursed scroll takes the worse of two rolls for the spells you forget.'],
       src: 'src/read.c forget() · src/spell.c losespells() · src/weapon.c drain_weapon_skill()',
     },
     'create monster': {
-      cursed: [
-        'Creates 13 monsters.',
-        '1.4% of the time it creates another 1 to 4.',
-      ],
+      cursed: ['Creates 13 monsters.'],
       uncursed: [
         'Creates one monster next to you.',
         '1.4% of the time it creates another 1 to 4.',
@@ -321,29 +263,20 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/read.c seffect_create_monster()',
     },
     'earth': {
-      cursed: [
-        'Drops one boulder on your head.',
-        'It needs a ceiling.',
-        'Reading it in Sokoban costs 1 Luck.',
-      ],
+      cursed: ['No boulders around you.'],
       uncursed: [
         'Drops boulders on the eight squares around you.',
         'It also drops one on your head.',
         'It needs a ceiling.',
         'Reading it in Sokoban costs 1 Luck.',
       ],
-      blessed: [
-        'Drops boulders on the eight squares around you.',
-        'It needs a ceiling.',
-        'Reading it in Sokoban costs 1 Luck.',
-      ],
+      blessed: ['No boulder on your head.'],
       confused: ['Drops 2 to 6 rocks in place of each boulder.'],
       src: 'src/read.c seffect_earth() · src/read.c drop_boulder_on_player() · src/trap.c sokoban_guilt()',
     },
     'taming': {
       cursed: ['Angers each monster next to you.'],
       uncursed: ['Tames each monster next to you that fails a resistance roll.'],
-      blessed: ['Tames each monster next to you that fails a resistance roll.'],
       confused: [
         'Reaches 5 squares in every direction.',
         'Tames each monster it reaches that fails a resistance roll. A cursed scroll angers them instead.',
@@ -357,7 +290,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Raises a wand to a random number of charges from 1 up to a cap of 4 to 8, or 11 to 15 for a wand that takes no direction.',
       ],
       blessed: [
-        'Asks for a wand, tool or ring and recharges it.',
         'Raises a wand to 4 to 8 charges, or 11 to 15 for a wand that takes no direction.',
       ],
       confused: [
@@ -381,8 +313,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'punishment': {
       cursed: [
-        'Chains a heavy iron ball to your leg.',
-        'If you are already chained, the ball gets heavier. It gains twice the weight an uncursed scroll adds.',
+        'If you are already chained, the ball gains twice the weight an uncursed scroll adds.',
       ],
       uncursed: [
         'Chains a heavy iron ball to your leg.',
@@ -394,7 +325,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     },
     'stinking cloud': {
       cursed: [
-        'Asks where to put a poison cloud.',
         'The cloud covers up to 5 squares.',
         'Each turn inside costs 6 to 9 HP unless you resist poison.',
       ],
@@ -404,7 +334,6 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Each turn inside costs 6 to 13 HP unless you resist poison.',
       ],
       blessed: [
-        'Asks where to put a poison cloud.',
         'The cloud covers up to 25 squares.',
         'Each turn inside costs 6 to 17 HP unless you resist poison.',
       ],
@@ -417,6 +346,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'water': {
       cursed: [
         'Dipping an item into it unblesses a blessed item and curses an uncursed one.',
+        'No nutrition from drinking it.',
         'Drinking it turns a lycanthrope into the animal.',
         'Drinking it while lawful does 2d6 damage.',
         'Drinking it while chaotic, undead or a demon heals 2d6 HP.',
@@ -427,6 +357,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Dipping an item into it uncurses a cursed item and blesses an uncursed one.',
+        'No nutrition from drinking it.',
         'Drinking it cures sickness and lycanthropy.',
         'Drinking it while chaotic, undead or a demon cures only lycanthropy and does 2d6 damage.',
       ],
@@ -438,7 +369,11 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/potion.c H2Opotion_dip() · src/potion.c peffect_water()',
     },
     'healing': {
-      cursed: ['Heals 8+2d4 HP.'],
+      cursed: [
+        'Heals 8+2d4 HP.',
+        'No chance to increase your maximum HP.',
+        'No cure for blindness.',
+      ],
       uncursed: [
         'Heals 8+4d4 HP.',
         'Healing past your maximum raises the maximum by 1.',
@@ -446,28 +381,18 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Heals 8+6d4 HP.',
-        'Healing past your maximum raises the maximum by 1.',
         'Cures blindness and sickness.',
       ],
       src: 'src/potion.c peffect_healing() · src/potion.c healup()',
     },
     'booze': {
-      cursed: [
-        'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
-        'Heals 1 HP if it is not diluted.',
-        'Gives a little nutrition.',
-        'Makes you pass out for 1 to 15 turns.',
-      ],
+      cursed: ['Makes you pass out for 1 to 15 turns.'],
       uncursed: [
         'Confuses you for 2d8 turns when Satiated, plus 1d8 for each hunger state below that.',
         'Heals 1 HP if it is not diluted.',
         'Gives a little nutrition.',
       ],
-      blessed: [
-        'Does not confuse you.',
-        'Heals 1 HP if it is not diluted.',
-        'Gives a little nutrition.',
-      ],
+      blessed: ['Does not confuse you.'],
       src: 'src/potion.c peffect_booze()',
     },
     'fruit juice': {
@@ -478,27 +403,19 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/potion.c peffect_see_invisible()',
     },
     'see invisible': {
-      cursed: ['Gives see invisible for 750 to 849 turns.'],
+      cursed: ['No cure for blindness.'],
       uncursed: [
         'Gives see invisible for 750 to 849 turns.',
         'Cures blindness.',
       ],
       blessed: [
-        'Gives see invisible for 750 to 849 turns.',
         '10% of the time it makes it permanent.',
         'The chance is higher if you are invisible or already see invisible.',
-        'Cures blindness.',
       ],
       src: 'src/potion.c peffect_see_invisible()',
     },
     'sickness': {
-      cursed: [
-        'Lowers a random stat by 3 to 6.',
-        'Costs 1d10+5 HP.',
-        'With poison resistance it costs 1 stat point and 1 or 2 HP.',
-        'Healers are unaffected.',
-        'Dipping darts, arrows and other poisonable weapons into it poisons them.',
-      ],
+      cursed: ['Costs 1d10+5 HP.'],
       uncursed: [
         'Lowers a random stat by 3 to 6.',
         'Costs 1d10 HP.',
@@ -508,8 +425,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       ],
       blessed: [
         'Costs 1 HP.',
-        'Healers are unaffected.',
-        'Dipping darts, arrows and other poisonable weapons into it poisons them.',
+        'No stat loss.',
       ],
       src: 'src/potion.c peffect_sickness() · src/potion.c potion_dip()',
     },
@@ -522,6 +438,7 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
     'extra healing': {
       cursed: [
         'Heals 16+2d8 HP.',
+        'No chance to increase your maximum HP.',
         'Cures blindness and hallucination.',
       ],
       uncursed: [
@@ -532,13 +449,15 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Heals 16+6d8 HP.',
         'Healing past your maximum raises the maximum by 5.',
-        'Cures blindness, hallucination and sickness.',
         'Heals wounded legs.',
       ],
       src: 'src/potion.c peffect_extra_healing() · src/potion.c healup()',
     },
     'hallucination': {
-      cursed: ['You see random monsters and items for 900 to 1099 turns.'],
+      cursed: [
+        'You see random monsters and items for 900 to 1099 turns.',
+        'No chance of the enlightenment screen.',
+      ],
       uncursed: [
         'You see random monsters and items for 600 to 799 turns.',
         'Shows the enlightenment screen 17% of the time.',
@@ -562,18 +481,12 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/potion.c peffect_restore_ability()',
     },
     'sleeping': {
-      cursed: [
-        'You fall asleep for 37 to 46 turns.',
-        'With sleep resistance or free action you only yawn.',
-      ],
+      cursed: ['You fall asleep for 37 to 46 turns.'],
       uncursed: [
         'You fall asleep for 25 to 34 turns.',
         'With sleep resistance or free action you only yawn.',
       ],
-      blessed: [
-        'You fall asleep for 13 to 22 turns.',
-        'With sleep resistance or free action you only yawn.',
-      ],
+      blessed: ['You fall asleep for 13 to 22 turns.'],
       src: 'src/potion.c peffect_sleeping()',
     },
     'blindness': {
@@ -591,17 +504,13 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Raises maximum energy by 2d6.',
         'Raises current energy by three times that.',
       ],
-      blessed: [
-        'Raises maximum energy by 3d6.',
-        'Raises current energy by three times that.',
-      ],
+      blessed: ['Raises maximum energy by 3d6.'],
       src: 'src/potion.c peffect_gain_energy()',
     },
     'invisibility': {
       cursed: [
         'Makes you invisible for 9d100+100 turns.',
         'Aggravates monsters and removes permanent invisibility.',
-        'A shopkeeper blocks the door to an invisible customer.',
       ],
       uncursed: [
         'Makes you invisible for 6d100+100 turns.',
@@ -610,47 +519,32 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       blessed: [
         'Makes you invisible for 3d100+100 turns.',
         '3.3% of the time it makes it permanent. The chance is 6.7% if a potion or intrinsic already makes you invisible.',
-        'A shopkeeper blocks the door to an invisible customer.',
       ],
       src: 'src/potion.c peffect_invisibility() · src/shk.c u_entered_shop()',
     },
     'monster detection': {
-      cursed: [
-        'Shows the monsters on the level.',
-        'Wakes sleeping and paralyzed monsters.',
-      ],
+      cursed: ['Wakes sleeping and paralyzed monsters.'],
       uncursed: ['Shows the monsters on the level.'],
-      blessed: [
-        'Shows the monsters on the level.',
-        'You keep sensing them for 100 to 199 turns.',
-      ],
+      blessed: ['You keep sensing them for 100 to 199 turns.'],
       src: 'src/potion.c peffect_monster_detection() · src/detect.c monster_detect()',
     },
     'object detection': {
-      cursed: [
-        'Shows the objects on the level.',
-        'Shows mimics posing as objects.',
-      ],
+      cursed: ['Shows mimics posing as objects.'],
       uncursed: ['Shows the objects on the level.'],
-      blessed: [
-        'Shows the objects on the level.',
-        'Shows each object as if you had seen it up close.',
-      ],
+      blessed: ['Shows each object as if you had seen it up close.'],
       src: 'src/potion.c peffect_object_detection() · src/detect.c object_detect()',
     },
     'enlightenment': {
       cursed: ['Has no effect.'],
       uncursed: ['Shows your intrinsics, Luck and alignment standing.'],
-      blessed: [
-        'Shows your intrinsics, Luck and alignment standing.',
-        'Raises Intelligence and Wisdom by 1.',
-      ],
+      blessed: ['Raises Intelligence and Wisdom by 1.'],
       src: 'src/potion.c peffect_enlightenment()',
     },
     'full healing': {
       cursed: [
-        'Heals 400 HP.',
+        'No chance to increase your maximum HP.',
         'Cures blindness and hallucination.',
+        'No healing for wounded legs.',
       ],
       uncursed: [
         'Heals 400 HP.',
@@ -659,17 +553,13 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Heals wounded legs.',
       ],
       blessed: [
-        'Heals 400 HP.',
         'Healing past your maximum raises the maximum by 8.',
         'Restores one lost experience level.',
-        'Cures blindness, hallucination and sickness.',
-        'Heals wounded legs.',
       ],
       src: 'src/potion.c peffect_full_healing() · src/potion.c healup()',
     },
     'levitation': {
       cursed: [
-        'You float. You cannot reach the floor or go down stairs.',
         'Drunk on up stairs, it takes you up them.',
         'Drunk anywhere else, it makes you hit your head on the ceiling.',
         'You come down on the next turn.',
@@ -679,17 +569,12 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'Lasts 11 to 150 turns.',
       ],
       blessed: [
-        'You float. You cannot reach the floor or go down stairs.',
         'Lasts 251 to 300 turns.',
         'Pressing > ends it early.',
       ],
       src: 'src/potion.c peffect_levitation() · src/do.c dodown() · src/engrave.c can_reach_floor()',
     },
     'polymorph': {
-      cursed: [
-        'Turns you into a random monster.',
-        'Armor that does not fit the new form can break or fall off.',
-      ],
       uncursed: [
         'Turns you into a random monster.',
         'Armor that does not fit the new form can break or fall off.',
@@ -699,58 +584,38 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
         'That form lasts 10 to 24 turns at most.',
         'You get no choice while you wear dragon scales or dragon scale mail, or are a lycanthrope.',
         'Drunk while polymorphed, it turns you into a random monster.',
-        'Armor that does not fit the new form can break or fall off.',
       ],
       src: 'src/potion.c peffect_polymorph() · src/polyself.c polyself() · src/polyself.c break_armor()',
     },
     'speed': {
-      cursed: ['Makes you very fast for 40 to 49 turns.'],
+      cursed: [
+        'Makes you very fast for 40 to 49 turns.',
+        'No intrinsic speed.',
+        'No healing for wounded legs.',
+      ],
       uncursed: [
         'Makes you very fast for 100 to 109 turns.',
         'Gives intrinsic speed for good ("Your quickness feels very natural.").',
         'Drunk with wounded legs, it only heals them.',
       ],
-      blessed: [
-        'Makes you very fast for 160 to 169 turns.',
-        'Gives intrinsic speed for good ("Your quickness feels very natural.").',
-        'Drunk with wounded legs, it only heals them.',
-      ],
+      blessed: ['Makes you very fast for 160 to 169 turns.'],
       src: 'src/potion.c peffect_speed() · src/potion.c speed_up()',
     },
     'acid': {
-      cursed: [
-        'Does 2d8 damage unless you resist acid.',
-        'Cures stoning.',
-        'A potion of acid that gets wet explodes.',
-      ],
+      cursed: ['Does 2d8 damage unless you resist acid.'],
       uncursed: [
         'Does 1d8 damage unless you resist acid.',
         'Cures stoning.',
         'A potion of acid that gets wet explodes.',
       ],
-      blessed: [
-        'Does 1d4 damage unless you resist acid.',
-        'Cures stoning.',
-        'A potion of acid that gets wet explodes.',
-      ],
+      blessed: ['Does 1d4 damage unless you resist acid.'],
       src: 'src/potion.c peffect_acid() · src/trap.c water_damage()',
     },
     'oil': {
       cursed: [
-        'Drinking it unlit does nothing.',
-        'Drinking it lit burns your face for 4d4.',
-        'Fire resistance without cold resistance cuts that to 2d4.',
-        'Applying it lights it.',
         'Dipping an item into it spills the oil and makes your fingers slippery.',
       ],
       uncursed: [
-        'Drinking it unlit does nothing.',
-        'Drinking it lit burns your face for 4d4.',
-        'Fire resistance without cold resistance cuts that to 2d4.',
-        'Applying it lights it.',
-        'Dipping an oil lamp into it refills the lamp.',
-      ],
-      blessed: [
         'Drinking it unlit does nothing.',
         'Drinking it lit burns your face for 4d4.',
         'Fire resistance without cold resistance cuts that to 2d4.',
@@ -766,27 +631,20 @@ export const ITEM_NOTES: Record<string, Record<string, ItemNote>> = {
       src: 'src/potion.c peffect_gain_ability()',
     },
     'gain level': {
-      cursed: ['You rise through the ceiling to the level above.'],
-      uncursed: ['You gain an experience level.'],
-      blessed: [
-        'You gain an experience level.',
-        'You start partway into the new level.',
+      cursed: [
+        'Instead of gaining a level, you rise through the ceiling to the level above.',
       ],
+      uncursed: ['You gain an experience level.'],
+      blessed: ['You start partway into the new level.'],
       src: 'src/potion.c peffect_gain_level()',
     },
     'paralysis': {
-      cursed: [
-        'You cannot move for 37 to 46 turns.',
-        'Free action protects you.',
-      ],
+      cursed: ['You cannot move for 37 to 46 turns.'],
       uncursed: [
         'You cannot move for 25 to 34 turns.',
         'Free action protects you.',
       ],
-      blessed: [
-        'You cannot move for 13 to 22 turns.',
-        'Free action protects you.',
-      ],
+      blessed: ['You cannot move for 13 to 22 turns.'],
       src: 'src/potion.c peffect_paralysis()',
     }
   },

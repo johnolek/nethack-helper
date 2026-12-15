@@ -13,8 +13,8 @@ export function effectRows(item: Item): EffectRow[] {
   const note = itemNote(item);
   const rows: EffectRow[] = [
     { key: "effect", facts: note?.effect ?? [] },
-    { key: "cursed", facts: cursedFacts(item) },
     { key: "uncursed", facts: note?.uncursed ?? [] },
+    { key: "cursed", facts: cursedFacts(item) },
     { key: "blessed", facts: note?.blessed ?? [] },
     { key: "confused", facts: note?.confused ?? [] },
     { key: "broken", facts: note?.broken ?? [] },

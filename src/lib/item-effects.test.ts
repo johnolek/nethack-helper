@@ -12,8 +12,8 @@ function rowKeys(item: Item): string[] {
 }
 
 describe("effectRows", () => {
-  test("a scroll lists cursed, uncursed, blessed and confused in that order", () => {
-    expect(rowKeys(itemNamed("scroll", "identify"))).toEqual(["cursed", "uncursed", "blessed", "confused"]);
+  test("a scroll lists uncursed, cursed, blessed and confused in that order", () => {
+    expect(rowKeys(itemNamed("scroll", "identify"))).toEqual(["uncursed", "cursed", "blessed", "confused"]);
   });
 
   test("a ring has one unlabeled row", () => {

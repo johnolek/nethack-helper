@@ -4,6 +4,7 @@
   import type { Item } from "../lib/objects";
   import { wandRecharge } from "../lib/wand-traits";
   import BucText from "./BucText.svelte";
+  import FactList from "./FactList.svelte";
 
   let { item }: { item: Item } = $props();
 
@@ -24,10 +25,10 @@
 <div class="effects">
   {#each rows as row}
     {#if row.key === "effect"}
-      <p class="plain"><BucText text={row.facts.join(" ")} /></p>
+      <div class="plain"><FactList facts={row.facts} /></div>
     {:else}
       <span class={["label", row.key]}>{LABELS[row.key]}</span>
-      <p><BucText text={row.facts.join(" ")} /></p>
+      <FactList facts={row.facts} />
     {/if}
   {/each}
   {#if recharge}
@@ -46,8 +47,9 @@
   .label { font: 700 0.78rem/1.6 var(--mono); color: var(--mute); }
   .label.cursed { color: var(--c-red); }
   .label.blessed { color: var(--c-green); }
+  .label.confused { color: var(--c-magenta); }
   @media (max-width: 34rem) {
     .effects { grid-template-columns: 1fr; gap: 0; }
-    .effects p + .label { margin-top: 0.25rem; }
+    .label:not(:first-child) { margin-top: 0.25rem; }
   }
 </style>
