@@ -2,8 +2,7 @@
   // A monster's card: the game's own data and what its attacks do.
   // The small card is a link to the monster's page and leaves out the list of attacks.
   import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
-  import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
-  import { hpText, startingHp } from "../lib/monster-hp";
+  import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpAverageText, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
   import { cardBadges, elberethText, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
@@ -61,7 +60,7 @@
     ><Icon name="sword" /><b>{damageText(monster)}</b><small>{damageLabel(monster)}</small></svelte:element
   >
   <svelte:element this={tipTag} type={tipType} data-tip={hpTip(monster)}
-    ><Icon name="heart" /><b>{hpText(startingHp(monster))}</b><small>{hpLabel(monster)}</small></svelte:element
+    ><Icon name="heart" /><b>{hpAverageText(monster)}</b><small>{hpLabel(monster)}</small></svelte:element
   >
 {/snippet}
 

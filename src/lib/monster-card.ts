@@ -35,9 +35,16 @@ export function hpTip(monster: Monster): string {
   return `Created at level ${monster.level}, it has ${hp.min} to ${hp.max} HP. The average is ${Math.round(hp.average)}.`;
 }
 
+/** "≈9", or "20" for a monster that always has the same HP */
+export function hpAverageText(monster: Monster): string {
+  const hp = startingHp(monster);
+  return "fixed" in hp ? String(hp.fixed) : `≈${Math.round(hp.average)}`;
+}
+
+/** "HP 3–16", or "HP" for a monster that always has the same HP */
 export function hpLabel(monster: Monster): string {
   const hp = startingHp(monster);
-  return "fixed" in hp ? "HP" : `HP ≈${Math.round(hp.average)}`;
+  return "fixed" in hp ? "HP" : `HP ${hpText(hp)}`;
 }
 
 export function levelTip(monster: Monster): string {
