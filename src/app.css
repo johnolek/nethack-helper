@@ -1,4 +1,16 @@
 :root {
+  --mono: "SF Mono", ui-monospace, Menlo, "DejaVu Sans Mono", Consolas, monospace;
+  --serif: "Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --side: 15.5rem;
+  --gutter: 2.6rem;
+  --pinned-h1-height: 1.9rem;
+  --pinned-h2-height: 1.9rem;
+  --pinned-h3-height: 1.6rem;
+  --top-bar-height: 2.4rem;
+  --pinned-h4-height: 1.45rem;
+}
+/* .dark-screen keeps the dark colors on a panel that stays black in the light theme */
+:root, .dark-screen {
   --bg: #000;
   --ink: #c8c8c8;
   --hi: #fff;
@@ -15,16 +27,6 @@
   --c-magenta: #d77fd7; --c-cyan: #5fd7d7; --c-gray: #c0c0c0;   --c-orange: #ff9f5f;
   --c-yellow: #f5e15a; --c-white: #fff;    --c-black: #7a7aa0;
   --c-bright-green: #87ff87; --c-bright-blue: #8fb0ff; --c-bright-magenta: #ff87ff; --c-bright-cyan: #87ffff;
-
-  --mono: "SF Mono", ui-monospace, Menlo, "DejaVu Sans Mono", Consolas, monospace;
-  --serif: "Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Palatino, Georgia, serif;
-  --side: 15.5rem;
-  --gutter: 2.6rem;
-  --pinned-h1-height: 1.9rem;
-  --pinned-h2-height: 1.9rem;
-  --pinned-h3-height: 1.6rem;
-  --top-bar-height: 2.4rem;
-  --pinned-h4-height: 1.45rem;
   color-scheme: dark;
 }
 :root[data-theme="light"] {

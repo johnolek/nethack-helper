@@ -79,7 +79,9 @@
 
 {#snippet resistIcons()}
   {#each resists as resist}
-    <span class="mresist b-{resist.color}" data-tip="Not affected by {resist.name}."><Icon name={resist.icon} /><span class="visually-hidden">resists {resist.name}</span></span>
+    <svelte:element this={tipTag} type={tipType} class="mresist b-{resist.color}" data-tip="Not affected by {resist.name}."
+      ><Icon name={resist.icon} /><span class="visually-hidden">resists {resist.name}</span></svelte:element
+    >
   {/each}
 {/snippet}
 
@@ -119,15 +121,10 @@
         {@render effectIcons()}
       </div>
     </header>
-    <div class="mc-art"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
-    {#if resists.length}
-      <div class="mc-resists">
-        <small>resists</small>
-        {#each resists as resist}
-          <button type="button" class="mresist b-{resist.color}" data-tip="Not affected by {resist.name}."><Icon name={resist.icon} />{resist.name}</button>
-        {/each}
-      </div>
-    {/if}
+    <div class="mc-art dark-screen">
+      <div class="mc-portrait"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
+      {#if resists.length}<div class="mc-traits">{@render resistIcons()}</div>{/if}
+    </div>
     <div class="mc-type">
       <span>{capitalize(monster.kind)}</span>
       <button type="button" class="mc-sym {colorClass(monster.color)}" data-tip={symbolTip(monster)} aria-label="Map symbol {monster.symbol}">{symbolText(monster.symbol)}</button>
@@ -173,7 +170,10 @@
     border: 1.5px solid var(--hi); border-radius: 50%; font: 700 0.92rem var(--mono); color: var(--hi);
   }
   .mc-art { display: grid; place-items: center; height: 13.5rem; background: #000; border-bottom: 1px solid var(--rule); }
-  :global(:root.embedded) article > .mc-art { height: 9.5rem; }
+  article > .mc-art { display: flex; flex-direction: column; height: auto; min-height: 13.5rem; }
+  :global(:root.embedded) article > .mc-art { min-height: 9.5rem; }
+  .mc-portrait { flex: 1; display: grid; place-items: center; padding: 0.4rem 0; }
+  .mc-traits { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0 0.55rem 0.5rem 0.7rem; }
   .mc-type { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.3rem 0.55rem 0.3rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; }
   .mc-type > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-sym { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #000; border: 1px solid var(--rule-hi); font-weight: 700; font-size: 1.05rem; }
@@ -215,10 +215,10 @@
 
   article.mcard > :last-child { border-bottom: 0; }
 
-  .mc-resists { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0.35rem 0.55rem 0.35rem 0.7rem; border-bottom: 1px solid var(--rule); }
-  .mresist { --b: var(--ink); display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.35rem 0 0.25rem; border: 1px solid var(--b); color: var(--b); font: 700 0.74rem/1.45 var(--mono); }
-  .mresist :global(.ic) { width: 0.85rem; height: 0.85rem; }
-  .mini .mresist { padding: 0 0.15rem; }
+  /* the attack icons are filled squares that use some of the same icons */
+  .mresist { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0.2rem; border: 1px solid var(--b); color: var(--b); }
+  .mresist :global(.ic) { width: 100%; height: 100%; }
+  .mini .mresist { width: 0.95rem; height: 0.95rem; padding: 0.08rem; }
 
   /* badges on monster cards */
   .mc-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
