@@ -10,6 +10,7 @@ export type Feature =
   | "inventoryOdds"
   | "inventoryWeights"
   | "inventorySlots"
+  | "xpBar"
   | "searchShortcut"
   | "newestNameShortcut";
 

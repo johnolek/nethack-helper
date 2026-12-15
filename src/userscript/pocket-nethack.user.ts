@@ -10,6 +10,7 @@ import { startKeyboardShortcuts } from "./keyboard-shortcuts";
 import { startModalKeyGuard } from "./modal";
 import { startMonsterNames } from "./monster-names";
 import { startSettingsTab } from "./settings-tab";
+import { startXpBar } from "./xp-bar";
 
 startKeyboardShortcuts();
 startModalKeyGuard();
@@ -22,3 +23,4 @@ startInventorySlots();
 void startMonsterNames();
 void startCorpseNotes();
 void startItemMessageNotes();
+startXpBar();

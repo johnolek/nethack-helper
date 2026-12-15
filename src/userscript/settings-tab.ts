@@ -1,6 +1,6 @@
 // A Pocket NetHack tab in nethack.app's settings panel, and a button beside the gear that opens the panel on that tab
 import { isOn, setOn, type Feature } from "./feature-switches";
-import { ADDED, addStyles, element, watchPage } from "./shared";
+import { ADDED, addStyles, element, scopeAll, scopeOf, watchPage } from "./shared";
 import { shortcutButton } from "./shortcut-button";
 import type { ShortcutName } from "./shortcut-settings";
 
@@ -10,6 +10,7 @@ const COPY = {
   messages: "Message feed",
   inventory: "Items",
   discoveries: "Discoveries",
+  hero: "Hero",
   shortcuts: "Keyboard shortcuts",
   switches: {
     monsterNames: "Link monster names",
@@ -20,6 +21,7 @@ const COPY = {
     inventorySlots: "Show free inventory slots",
     discoveriesButton: "Add button to analyze all items in the discoveries tab",
     discoveriesFilter: "Allow filtering the discoveries list",
+    xpBar: "Show progress to the next level",
     searchShortcut: "Search",
     newestNameShortcut: "Open the most recently linked thing from the feed",
   } satisfies Record<Feature, string>,
@@ -50,17 +52,6 @@ const TAB_KEYS = ["ArrowLeft", "ArrowRight", "Home", "End"];
 let tabChosen = false;
 // The next panel to open starts on this tab
 let openingOnTab = false;
-
-/** The data-v- attribute Vue gives each element of a component that has scoped styles */
-function scopeOf(component: Element): string | null {
-  return component.getAttributeNames().find((name) => name.startsWith("data-v-")) ?? null;
-}
-
-/** Elements carrying the component's data-v- attribute take its scoped styles */
-function scopeAll(root: Element, scope: string | null): void {
-  if (!scope) return;
-  for (const added of [root, ...root.querySelectorAll("*")]) added.setAttribute(scope, "");
-}
 
 function focusTab(): void {
   document.querySelector<HTMLElement>(`.${TAB}`)?.focus();
@@ -135,6 +126,7 @@ function tabSection(): HTMLElement {
     fieldset(COPY.messages, [featureSwitch("monsterNames"), featureSwitch("corpseNotes"), featureSwitch("itemMessageNotes")]),
     fieldset(COPY.inventory, [featureSwitch("inventoryOdds"), featureSwitch("inventoryWeights"), featureSwitch("inventorySlots")]),
     fieldset(COPY.discoveries, [featureSwitch("discoveriesButton"), featureSwitch("discoveriesFilter")]),
+    fieldset(COPY.hero, [featureSwitch("xpBar")]),
     fieldset(COPY.shortcuts, [shortcutRow("searchShortcut", "search"), shortcutRow("newestNameShortcut", "newestName")]),
   );
   return section;

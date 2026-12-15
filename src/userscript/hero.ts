@@ -34,6 +34,16 @@ function conditions(): string[] {
   return badges.map(conditionName);
 }
 
+/** Null while the hero is in another form: the panel shows HD in place of XL */
+export function experienceLevel(): number | null {
+  return statusNumber("XL");
+}
+
+/** Null when the panel has no Exp */
+export function experiencePoints(): number | null {
+  return statusNumber("Exp");
+}
+
 export function armorClass(): number | null {
   return statusNumber("AC");
 }

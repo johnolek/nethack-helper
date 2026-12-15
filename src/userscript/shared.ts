@@ -89,6 +89,17 @@ export function element<K extends keyof HTMLElementTagNameMap>(tag: K, className
   return made;
 }
 
+/** The data-v- attribute Vue gives each element of a component that has scoped styles */
+export function scopeOf(component: Element): string | null {
+  return component.getAttributeNames().find((name) => name.startsWith("data-v-")) ?? null;
+}
+
+/** Elements carrying the component's data-v- attribute take its scoped styles */
+export function scopeAll(root: Element, scope: string | null): void {
+  if (!scope) return;
+  for (const added of [root, ...root.querySelectorAll("*")]) added.setAttribute(scope, "");
+}
+
 export function addStyles(styles: string): void {
   const style = document.createElement("style");
   style.textContent = styles;

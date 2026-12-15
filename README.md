@@ -35,6 +35,11 @@ Each time the script shows a page it posts the hero's AC and HP from the status 
 the frame. A monster's page starts its "Your AC" and "Your HP" fields from them, so its
 table of attacks and the turns the HP lasts are worked out for the hero in the game.
 
+An XP bar under the Pw bar shows the hero's experience points and, in parentheses, the
+points that reach the next level: "123(160)". It fills from the current level's threshold
+to the next. At level 30 it is grey and shows only the points. The bar is hidden while the
+hero is in another form.
+
 The `;` command and "Look here" in the map's right-click menu write what they find into
 the feed, where a monster's name is underlined as in any other message. In "d        a dog
 or other canine (fox)" only "fox" is underlined.
