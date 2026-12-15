@@ -3,10 +3,9 @@
   import { corpseEatingTurns, corpseText, hasDeadlyCorpse, leavesCorpse } from "../lib/monster-corpse";
   import { dependsOnAc } from "../lib/monster-hits";
   import { foodTamingFacts, isMagicTameable, magicTamingColor, magicTamingFacts, tamingResistChance, throwingFoods } from "../lib/monster-taming";
-  import { alignmentText, offCardCorpseText, offCardTraits } from "../lib/monster-traits";
-  import { generatedAs, type Monster } from "../lib/monsters";
+  import { offCardCorpseText } from "../lib/monster-traits";
+  import type { Monster } from "../lib/monsters";
   import { itemsByName, itemTile } from "../lib/objects";
-  import { capitalize } from "../lib/text";
   import Icon from "./Icon.svelte";
   import MonsterHits from "./MonsterHits.svelte";
   import Sources from "./Sources.svelte";
@@ -17,7 +16,6 @@
   const corpseLine = $derived(offCardCorpseText(monster));
   const corpseNotes = $derived(corpseNoteText(monster));
   const foods = $derived(itemsByName(throwingFoods(monster)));
-  const traits = $derived(offCardTraits(monster));
 
   function corpseNoteText(shown: Monster): string {
     const corpse = corpseText(shown);
@@ -64,17 +62,6 @@
         <b class="c-{magicTamingColor(monster)}"><Icon name={isMagicTameable(monster) ? "wand" : "wand-off"} /></b><small>{magicLabel()}</small>
       </button>
     </div>
-  </section>
-
-  <section class="mbox">
-    <h2>Other</h2>
-    <ul>
-      <li>{alignmentText(monster.alignment)}</li>
-      <li>{capitalize(monster.size)}, weight {monster.weight}</li>
-      <li>{generatedAs(monster, "geno") ? "Can be genocided" : "Cannot be genocided"}</li>
-      {#if traits.length}<li>{capitalize(traits.join(", "))}</li>{/if}
-      {#if monster.female && monster.female !== monster.name && !monster.male}<li>Female: {monster.female}</li>{/if}
-    </ul>
   </section>
 
   {#if monster.attacks.some(dependsOnAc)}

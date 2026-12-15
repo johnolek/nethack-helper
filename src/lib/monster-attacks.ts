@@ -216,7 +216,12 @@ export type EffectIcon =
   | "transform"
   | "paw"
   | "spy"
-  | "heart-plus";
+  | "heart-plus"
+  | "radioactive"
+  | "radioactive-off"
+  | "backpack"
+  | "swimming"
+  | "arrows-exchange";
 
 /** A fact about a monster drawn as an icon at the top of its card */
 export interface SpecialAttribute {

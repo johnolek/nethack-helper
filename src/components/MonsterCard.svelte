@@ -3,7 +3,7 @@
   // The small card is a link to the monster's page and leaves out the list of attacks.
   import { attackEffect, attackEffectColor, attackLineName, attackLines, attackNotes, damageText } from "../lib/monster-attacks";
   import { cardEffects, damageLabel, damageTip, effectTip, frequencyTip, hpAverageText, hpLabel, hpTip, levelTip, smallCardLabel, symbolTip } from "../lib/monster-card";
-  import { cardBadges, elberethText, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
+  import { cardBadges, elberethText, portraitBadges, resistBadges, frequencyWord, groupsAndPlaces, ignoresElbereth, isRandomlyGenerated, rarityColor, smallCardBadges, statBars, type Badge } from "../lib/monster-traits";
   import { isEmbedded } from "../lib/embedded";
   import { colorClass, displayName, monsterHref, symbolText, type Attack, type Monster } from "../lib/monsters";
   import { capitalize } from "../lib/text";
@@ -31,6 +31,7 @@
   const scaredByElbereth = $derived(!ignoresElbereth(monster));
   const lines = $derived(attackLines(monster));
   const resists = $derived(resistBadges(monster));
+  const portrait = $derived(portraitBadges(monster));
   const groupsAndPlacesText = $derived(groupsAndPlaces(monster).map((words) => `, ${words}`).join(""));
   // A part with a tooltip is a button on the full card, so the keyboard reaches the tooltip.
   // The small card is one link, and a link cannot hold buttons.
@@ -122,7 +123,16 @@
     </header>
     <div class="mc-art dark-screen">
       <div class="mc-portrait"><Tile tile={monster.tile} size={isEmbedded() ? FRAMED_ART_SIZE : ART_SIZE} label={capitalize(monster.name)} /></div>
-      {#if resists.length}<div class="mc-traits">{@render resistIcons()}</div>{/if}
+      <div class="mc-traits">
+        {@render resistIcons()}
+        {#each portrait as badge}
+          {#if badge.icon}
+            <button type="button" class="mc-trait c-{badge.color}" data-tip={badge.tip}><Icon name={badge.icon} /><span class="visually-hidden">{badge.label}</span></button>
+          {:else}
+            <button type="button" class={["mbadge", `b-${badge.color}`, { passive: badge.outlined }]} data-tip={badge.tip}>{badge.label}</button>
+          {/if}
+        {/each}
+      </div>
     </div>
     <div class="mc-type">
       <span>{capitalize(monster.kind)}</span>
@@ -172,7 +182,9 @@
   article > .mc-art { display: flex; flex-direction: column; height: auto; min-height: 13.5rem; }
   :global(:root.embedded) article > .mc-art { min-height: 9.5rem; }
   .mc-portrait { flex: 1; display: grid; place-items: center; padding: 0.4rem 0; }
-  .mc-traits { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0 0.55rem 0.5rem 0.7rem; }
+  .mc-traits { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem; padding: 0 0.55rem 0.5rem 0.7rem; }
+  .mc-trait { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0.15rem; }
+  .mc-trait :global(.ic) { width: 100%; height: 100%; }
   .mc-type { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.3rem 0.55rem 0.3rem 0.7rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; }
   .mc-type > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mc-sym { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #000; border: 1px solid var(--rule-hi); font-weight: 700; font-size: 1.05rem; }

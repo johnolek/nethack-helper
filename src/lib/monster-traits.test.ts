@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cardBadges, offCardCorpseText, offCardTraits, resistBadges } from "./monster-traits";
+import { cardBadges, offCardCorpseText, portraitBadges, resistBadges } from "./monster-traits";
 import { MONSTERS, monsterBySlug } from "./monsters";
 
 test("each resistance gets its own badge with an icon and a color", () => {
@@ -48,8 +48,14 @@ test("a resistance that lasts only a few turns stays in the corpse line", () => 
   expect(offCardCorpseText(monsterBySlug("acid-blob")!)).toBe("Can give acid resistance (for a few turns), stoning resistance (for a few turns). Never rots.");
 });
 
-test("the traits list leaves out what the card shows as an icon or badge", () => {
-  expect(offCardTraits(monsterBySlug("floating-eye")!)).toEqual(["amphibious", "always hostile", "visible by infravision"]);
+test("a floating eye's portrait shows its alignment, size, genocide and amphibious badges", () => {
+  const labels = portraitBadges(monsterBySlug("floating-eye")!).map((badge) => badge.label);
+  expect(labels).toEqual(["neutral", "small", "can be genocided", "amphibious"]);
+});
+
+test("a human-sized monster's size badge says medium", () => {
+  const sizes = portraitBadges(monsterBySlug("dwarf")!).filter((badge) => badge.outlined);
+  expect(sizes.map((badge) => badge.label)).toEqual(["medium"]);
 });
 
 test("a deadly corpse is said again beside its badge", () => {

@@ -32,10 +32,19 @@ export function percentOf(chances: number, rolls: number): string {
   return percent((100 * chances) / rolls);
 }
 
+function listJoined(words: string[], conjunction: string): string {
+  if (words.length < 2) return words.join("");
+  return `${words.slice(0, -1).join(", ")} ${conjunction} ${words[words.length - 1]}`;
+}
+
 /** "a", "a and b", "a, b and c" */
 export function listWithAnd(words: string[]): string {
-  if (words.length < 2) return words.join("");
-  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+  return listJoined(words, "and");
+}
+
+/** "a", "a or b", "a, b or c" */
+export function listWithOr(words: string[]): string {
+  return listJoined(words, "or");
 }
 
 export function oneLine(text: string): string {

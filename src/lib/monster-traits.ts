@@ -1,8 +1,9 @@
 import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseSentences, corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse, unbadgedCorpseEffects } from "./monster-corpse";
 import { foodTamingFacts, isCovetous, isFoodTameable, isTameable, throwingFoods } from "./monster-taming";
+import { alignmentWord, peaceText } from "./monster-peace";
 import { generatedAs, hasFlag, isLawful, resistanceName, type Monster } from "./monsters";
-import { capitalize, percent } from "./text";
+import { capitalize, listWithAnd, percent } from "./text";
 
 /** onscary() in src/monmove.c. Shopkeepers and guards are @, and the Riders are unique. */
 export function ignoresElbereth(monster: Monster): boolean {
@@ -26,46 +27,14 @@ export function alignmentText(alignment: Monster["alignment"]): string {
   return alignment < 0 ? `Chaotic (${alignment})` : "Neutral";
 }
 
-const TRAIT_WORDS: [flag: string, words: string][] = [
-  ["fly", "flies"],
-  ["swim", "swims"],
-  ["amphibious", "amphibious"],
-  ["wallwalk", "walks through walls"],
-  ["tunnel", "digs"],
-  ["see_invis", "sees invisible"],
-  ["regen", "regenerates"],
-  ["hide", "hides under items"],
-  ["conceal", "hides"],
-  ["undead", "undead"],
-  ["demon", "demon"],
-  ["peaceful", "always peaceful"],
-  ["hostile", "always hostile"],
-  ["domestic", "can be a pet"],
-  ["wander", "wanders"],
-  ["stalk", "follows you up and down stairs"],
-  ["collect", "picks up items"],
-  ["greedy", "picks up gold"],
-  ["jewels", "picks up gems"],
-  ["magic", "picks up magic items"],
-  ["infravisible", "visible by infravision"],
-  ["displaces", "swaps places with other monsters"],
-];
-
-
-// The card already shows these as an icon or a badge
-const FLAGS_ON_CARD = ["fly", "swim", "wallwalk", "tunnel", "see_invis", "regen", "hide", "conceal", "undead", "demon", "peaceful", "domestic", "stalk"];
-
-/** Its traits the card leaves out */
-export function offCardTraits(monster: Monster): string[] {
-  return TRAIT_WORDS.filter(([flag]) => hasFlag(monster, flag) && !FLAGS_ON_CARD.includes(flag)).map(([, words]) => words);
-}
-
 /** A fact shown as a small label on a monster card */
 export interface Badge {
   label: string;
   tip: string;
   color: string;
   outlined?: boolean;
+  /** Drawn instead of the label */
+  icon?: EffectIcon;
 }
 
 function gray(label: string, tip: string): Badge {
@@ -172,6 +141,55 @@ const RESIST_LOOKS: Record<string, { icon: EffectIcon; color: string }> = {
 
 export function resistBadges(monster: Monster): ResistBadge[] {
   return monster.resists.map((resistance) => ({ name: resistanceName(resistance), ...RESIST_LOOKS[resistance]! }));
+}
+
+const ALIGNMENT_COLORS: Record<string, string> = { lawful: "cyan", neutral: "green", chaotic: "red", unaligned: "gray" };
+
+function alignmentBadge(monster: Monster): Badge {
+  const word = alignmentWord(monster);
+  return { label: word, tip: `${alignmentText(monster.alignment)}. ${peaceText(monster)}`, color: ALIGNMENT_COLORS[word]! };
+}
+
+// MZ_HUMAN is MZ_MEDIUM in include/monflag.h
+const SIZE_WORDS: Record<string, string> = { tiny: "tiny", small: "small", medium: "medium", human: "medium", large: "large", huge: "huge", gigantic: "gigantic" };
+// bigmonst() in include/mondata.h
+const BIG_SIZES = ["large", "huge", "gigantic"];
+
+function sizeBadges(monster: Monster): Badge[] {
+  const word = SIZE_WORDS[monster.size];
+  if (!word) return [];
+  const weapons = BIG_SIZES.includes(monster.size) ? " Counts as large for weapon damage." : "";
+  return [{ label: word, tip: `Weight ${monster.weight}.${weapons}`, color: "gray", outlined: true }];
+}
+
+function genocideBadge(monster: Monster): Badge {
+  if (generatedAs(monster, "geno")) return { label: "can be genocided", icon: "radioactive", tip: "Can be genocided.", color: "green" };
+  return { label: "cannot be genocided", icon: "radioactive-off", tip: "Cannot be genocided.", color: "gray" };
+}
+
+const PICKS_UP: [flag: string, words: string][] = [
+  ["collect", "items"],
+  ["greedy", "gold"],
+  ["jewels", "gems"],
+  ["magic", "magic items"],
+];
+
+function pickUpBadges(monster: Monster): Badge[] {
+  const things = PICKS_UP.filter(([flag]) => hasFlag(monster, flag)).map(([, words]) => words);
+  if (!things.length) return [];
+  return [{ label: "picks up items", icon: "backpack", tip: `Picks up ${listWithAnd(things)}.`, color: "gray" }];
+}
+
+function portraitTraitBadges(monster: Monster): Badge[] {
+  const badges: Badge[] = [];
+  if (hasFlag(monster, "amphibious")) badges.push({ label: "amphibious", icon: "swimming", tip: "Breathes underwater.", color: "gray" });
+  if (hasFlag(monster, "displaces")) badges.push({ label: "swaps places", icon: "arrows-exchange", tip: "Swaps places with other monsters.", color: "gray" });
+  return badges;
+}
+
+/** The facts along the bottom of the full card's portrait, after its resistances */
+export function portraitBadges(monster: Monster): Badge[] {
+  return [alignmentBadge(monster), ...sizeBadges(monster), genocideBadge(monster), ...pickUpBadges(monster), ...portraitTraitBadges(monster)];
 }
 
 /** The badges on the full card */
