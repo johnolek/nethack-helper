@@ -17,6 +17,10 @@ const STYLES = `
 .${BAR} .meter-fill { background: #a371f7; }
 .${TOP_LEVEL} .meter-fill { background: var(--badge, #444); }
 .${TOP_LEVEL} .meter-text { color: var(--muted, #9a9a9a); }
+/* nethack.app's .top is 186px tall above 900px wide and clips the panel. The bar is a 15.4px line under a 3px gap. */
+@media (min-width: 901px) {
+  .top:has(.${BAR}) { height: calc(186px * var(--text-scale) + 15.4px * var(--text-scale) + 3px); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .${BAR} { animation: ${FADE} 0.2s ease-out; }
 }
