@@ -155,7 +155,7 @@
         >
       </li>
     {:else}
-      <li class="empty">Nothing matches. One word, or part of a name, finds more.</li>
+      <li class="empty">No results. Try a shorter search.</li>
     {/each}
   {/if}
 </ul>

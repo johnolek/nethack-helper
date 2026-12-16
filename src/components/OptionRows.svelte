@@ -155,14 +155,14 @@
         {/if}
         {#if importedSettings[name] === undefined}
           {#if optionSettings[name] !== undefined}
-            <button type="button" class="reset" data-tip="Back to what the game starts with" onclick={() => unsetOption(name)}>reset</button>
+            <button type="button" class="reset" data-tip="Revert to the default setting. The option will not show up in your config." onclick={() => unsetOption(name)}>reset</button>
           {/if}
         {:else if writeSameLines(row, optionSettings[name], importedSettings[name])}
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <small class="imported" tabindex="0" data-tip={configLines(row, importedSettings[name]).join("\n")}>imported</small>
-          <button type="button" class="reset" data-tip="Back to what the game starts with" onclick={() => unsetOption(name)}>reset</button>
+          <button type="button" class="reset" data-tip="Revert to the default setting. The option will not show up in your config." onclick={() => unsetOption(name)}>reset</button>
         {:else}
-          <button type="button" class="reset" data-tip="Revert to the value from your imported config" onclick={() => restoreImported(name)}>revert</button>
+          <button type="button" class="reset" data-tip="Restore the imported setting" onclick={() => restoreImported(name)}>revert</button>
         {/if}
       </div>
     </div>

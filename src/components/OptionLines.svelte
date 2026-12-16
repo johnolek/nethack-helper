@@ -74,7 +74,7 @@
     spellcheck="false"
     {rows}
     aria-label="Config file lines"
-    placeholder="Set an option and its line shows here"
+    placeholder="Options you set show up here as config lines"
     value={text}
     bind:this={box}
     onclick={() => box?.select()}

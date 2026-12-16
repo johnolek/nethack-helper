@@ -37,7 +37,7 @@
   </nav>
   <div class="side-foot">
     <button type="button" onclick={switchTheme}>{theme === "light" ? "Dark screen" : "Paper"}</button>
-    <p>Letters open pages. / searches.</p>
+    <p>Press a menu letter to open its page. Press / to search.</p>
     <p>Data from NetHack {nethackSource.version}, {nethackSource.commit}.</p>
     <p>Game data and tiles are under the <a href={codeHref("dat/license")} target="_blank" rel="noopener">NetHack General Public License</a>.</p>
     <p>Tiles by Kevin Tam, from <a href="https://github.com/glorat/nethack-cocoa" target="_blank" rel="noopener">nethack-cocoa</a>.</p>

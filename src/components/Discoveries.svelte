@@ -8,7 +8,7 @@
   import { itemHref, itemNoteText, totalProbability } from "../lib/objects";
   import { priceSettings } from "../lib/price-settings.svelte";
   import { charismaBandText } from "../lib/shop-prices";
-  import { percentOf } from "../lib/text";
+  import { listWithAnd, percentOf } from "../lib/text";
   import Sources from "./Sources.svelte";
   import SuckerField from "./SuckerField.svelte";
 
@@ -52,16 +52,16 @@
       {#if reading && !reading.candidates.length && !reading.known.length}
         <p>No line here looks like a discovery.</p>
       {:else if reading}
-        {@const evidence = reading.evidence.map(lineWithQuote).join(", ")}
-        {@const bands = reading.fitting.map((terms) => charismaBandText(terms.cha)).join(", ")}
+        {@const evidence = listWithAnd(reading.evidence.map(lineWithQuote))}
+        {@const bands = listWithAnd(reading.fitting.map((terms) => charismaBandText(terms.cha)))}
         {#if !reading.evidence.length}
-          <p>No identified potion, scroll, ring, wand, spellbook or amulet here has a buy price. Every Charisma was tried.</p>
+          <p>Unable to infer your Charisma because no identified item has a buy price.</p>
         {:else if reading.misfits.length}
-          <p>No Charisma fits all of these identified items: {evidence}. Every Charisma was tried.</p>
+          <p>These prices don't fit a single Charisma value: {evidence}. Some prices may have come from when you had a different Charisma value.</p>
         {:else if reading.fitting.length === 1}
           <p>{bands} fits {evidence}.</p>
         {:else}
-          <p>More than one Charisma fits {evidence}: {bands}. Each was tried.</p>
+          <p>{evidence} {reading.evidence.length > 1 ? "fit" : "fits"} {bands}</p>
         {/if}
         {#if reading.candidates.length}
           <div class="table-wrap">

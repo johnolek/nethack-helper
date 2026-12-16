@@ -38,11 +38,11 @@
       {#if picked.length === 1 && !mixes.length}
         <p>No recipe uses {picked[0].name}.</p>
       {:else if picked.length > 1 && !mixes.length}
-        <p>No pair of these has a recipe. Each gives a random result.</p>
+        <p>No recipes for the selected potions. Mixing any two will create a random result.</p>
       {:else if pairsWithNoRecipe === 1}
-        <p>1 other pair has no recipe. It gives a random result.</p>
+        <p>1 other pair has no recipe. Mixing it will create a random result.</p>
       {:else if pairsWithNoRecipe > 1}
-        <p>{pairsWithNoRecipe} other pairs have no recipe. Each gives a random result.</p>
+        <p>{pairsWithNoRecipe} other pairs have no recipe. Mixing any of them will create a random result.</p>
       {/if}
     </div>
     <Sources refs="src/potion.c mixtype() · src/potion.c potion_dip()" />

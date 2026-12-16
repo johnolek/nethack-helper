@@ -52,7 +52,7 @@
           <tr>
             <td>
               {#if group.key === "auto"}
-                <span>The game names the wand: <span class="msg">This is a wand of digging!</span> Or its effect is plain to see.</span>
+                <span>The game names the wand, e.g. <span class="msg">This is a wand of digging!</span> or its effect is obvious.</span>
               {:else if group.key === "nothing"}
                 <span>No message. The game asks what to write.</span>
               {:else if group.key === "needs"}
