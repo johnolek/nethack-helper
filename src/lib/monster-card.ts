@@ -28,10 +28,19 @@ export function damageTip(monster: Monster): string {
   return (armed ? "Its damage (dmg) comes from the weapon it is wielding." : "None of its attacks does damage (dmg) when it is next to you.") + fromAfar;
 }
 
-/** "dmg ≈7", or "dmg" when it does no damage next to you */
+/** "≈7", with a "+" when a wielded weapon adds more, or the damage itself when it never varies */
+export function damageAverageText(monster: Monster): string {
+  const damage = damagePerTurn(monster);
+  if (damage.min === damage.max) return damageText(monster);
+  const plus = isArmed(monster) ? "+" : "";
+  return `≈${Math.round(damage.average)}${plus}`;
+}
+
+/** "dmg 2–12", or "dmg" when its damage never varies */
 export function damageLabel(monster: Monster): string {
   const damage = damagePerTurn(monster);
-  return damage.max ? `dmg ≈${Math.round(damage.average)}` : "dmg";
+  if (damage.min === damage.max) return "dmg";
+  return `dmg ${damage.min}–${damage.max}`;
 }
 
 export function hpTip(monster: Monster): string {
