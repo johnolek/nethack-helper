@@ -5,18 +5,23 @@ import type { HeroStatus } from "../lib/embedded";
 import { depthFrom, isGehennom } from "./level-line";
 import type { DiscoveriesApi } from "./shared";
 
-/** A value from the status panel, by its label there: "Ch" or "XL". Null when the panel has no such label. */
-function statusText(label: string): string | null {
-  for (const stat of document.querySelectorAll(".stats .stat")) {
+/** A cell of the status panel, by its label there: "Ch" or "XL". Null when the panel has no such label. */
+export function statusCell(label: string): HTMLElement | null {
+  for (const stat of document.querySelectorAll<HTMLElement>(".stats .stat")) {
     const labelElement = stat.querySelector(".stat-label");
     const labelText = labelElement?.textContent ?? "";
-    if (labelText.trim() !== label) continue;
-    // An arrow that marks a change follows the value in an element of its own
-    const valueElement = stat.querySelector(".stat-value");
-    const valueText = valueElement?.firstChild?.textContent ?? "";
-    return valueText.trim();
+    if (labelText.trim() === label) return stat;
   }
   return null;
+}
+
+function statusText(label: string): string | null {
+  const stat = statusCell(label);
+  if (!stat) return null;
+  // An arrow that marks a change follows the value in an element of its own
+  const valueElement = stat.querySelector(".stat-value");
+  const valueText = valueElement?.firstChild?.textContent ?? "";
+  return valueText.trim();
 }
 
 function statusNumber(label: string): number | null {

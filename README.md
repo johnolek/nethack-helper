@@ -42,10 +42,10 @@ the Planes. It is also left out in Sokoban and Vlad's Tower. The game treats tho
 deeper than the line says. The experience level is left out while the hero is in another
 form.
 
-An XP bar under the Pw bar shows the hero's experience points and, in parentheses, the
-points that reach the next level: "123(160)". It fills from the current level's threshold
-to the next. At level 30 it is grey and shows only the points. The bar is hidden while the
-hero is in another form.
+The status panel's Exp cell fills with purple from the current level's threshold to the
+next. Hovering it shows the points still needed: "79076 more for level 15". At level 30
+the fill is gray and has no hover text. The cell has no fill while the hero is in another
+form.
 
 The `;` command and "Look here" in the map's right-click menu write what they find into
 the feed, where a monster's name is underlined as in any other message. In "d        a dog
