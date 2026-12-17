@@ -47,6 +47,7 @@ let box: AskBox | null = null;
 let stopAsking: (() => void) | null = null;
 // Set by the New conversation button and cleared once a question is sent
 let freshNext = false;
+let readingState = false;
 
 function questionField(): HTMLTextAreaElement {
   const field = document.createElement("textarea");
@@ -118,13 +119,20 @@ export function isQuestionField(target: EventTarget | null): boolean {
   return box !== null && target === box.question;
 }
 
+/** Sends the question with the game's state. A second Enter while the state is read does nothing. */
 export async function sendQuestion(): Promise<void> {
-  if (!box) return;
+  if (!box || readingState) return;
   const question = box.question.value.trim();
   if (!question) return;
   stopAsking?.();
   showAnswer(COPY.asking);
-  const state = await gameState();
+  readingState = true;
+  let state: string;
+  try {
+    state = await gameState();
+  } finally {
+    readingState = false;
+  }
   const fresh = freshNext;
   freshNext = false;
   stopAsking = ask({ question, state, character: character(), turn: turnCount(), fresh }, {

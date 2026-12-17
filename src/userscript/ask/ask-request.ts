@@ -58,5 +58,5 @@ export function ask(question: Question, handlers: AskHandlers): () => void {
     },
     onerror: () => handlers.onFailure("unreachable"),
   });
-  return request.abort;
+  return () => request.abort();
 }

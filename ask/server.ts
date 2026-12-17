@@ -149,6 +149,12 @@ function answerText(line: StreamLine, answerStarted: boolean): string {
   return "";
 }
 
+/** A run that wrote no answer is an error the box reports. Claude Code's own output is in this terminal. */
+function endAnswer(response: ServerResponse): void {
+  if (!response.headersSent) response.writeHead(502);
+  response.end();
+}
+
 function streamAnswer(question: Question, response: ServerResponse): void {
   const resumed = resumedConversation(question);
   console.log(resumed ? `Continuing conversation ${resumed.sessionId}` : "Starting a new conversation");
@@ -157,18 +163,20 @@ function streamAnswer(question: Question, response: ServerResponse): void {
     env: { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1" },
     stdio: ["pipe", "pipe", "inherit"],
   });
-  response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
   response.on("close", () => claude.kill());
-  let answerStarted = false;
   createInterface({ input: claude.stdout }).on("line", (text) => {
     const line: StreamLine = JSON.parse(text);
     if (line.type === "result") recordConversation(line, question);
-    const piece = answerText(line, answerStarted);
+    const piece = answerText(line, response.headersSent);
     if (!piece) return;
-    answerStarted = true;
+    if (!response.headersSent) response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
     response.write(piece);
   });
-  claude.on("close", () => response.end());
+  claude.on("error", (error) => {
+    console.error(error);
+    endAnswer(response);
+  });
+  claude.on("close", () => endAnswer(response));
   claude.stdin.end(promptText(question));
 }
 
