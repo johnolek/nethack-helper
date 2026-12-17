@@ -14,24 +14,6 @@ export function saveToken(token: string): void {
 
 export type AskFailure = "unreachable" | "token" | "refused";
 
-export interface AskHandlers {
-  /** Gets the whole answer so far each time more arrives */
-  onText: (answer: string) => void;
-  onDone: () => void;
-  onFailure: (failure: AskFailure) => void;
-}
-
-function failure(status: number): AskFailure | null {
-  if (status === 200) return null;
-  return status === 401 ? "token" : "refused";
-}
-
-function finish(status: number, handlers: AskHandlers): void {
-  const failed = failure(status);
-  if (failed) handlers.onFailure(failed);
-  else handlers.onDone();
-}
-
 /** What ask/server.ts reads from the request */
 export interface Question {
   question: string;
@@ -42,21 +24,30 @@ export interface Question {
   fresh: boolean;
 }
 
-/** @returns Stops the request */
-export function ask(question: Question, handlers: AskHandlers): () => void {
-  const request = GM_xmlhttpRequest({
-    method: "POST",
-    url: ASK_URL,
-    headers: { "Content-Type": "application/json", "X-Ask-Token": savedToken() },
-    data: JSON.stringify(question),
-    onprogress: (response) => {
-      if (response.status === 200) handlers.onText(response.responseText);
-    },
-    onload: (response) => {
-      if (response.status === 200) handlers.onText(response.responseText);
-      finish(response.status, handlers);
-    },
-    onerror: () => handlers.onFailure("unreachable"),
+function failure(status: number): AskFailure | null {
+  if (status === 200) return null;
+  return status === 401 ? "token" : "refused";
+}
+
+/**
+ * @param onText Gets the whole answer so far each time more arrives
+ * @returns Null once the answer is complete
+ */
+export function ask(question: Question, onText: (answer: string) => void): Promise<AskFailure | null> {
+  return new Promise((resolve) => {
+    GM_xmlhttpRequest({
+      method: "POST",
+      url: ASK_URL,
+      headers: { "Content-Type": "application/json", "X-Ask-Token": savedToken() },
+      data: JSON.stringify(question),
+      onprogress: (response) => {
+        if (response.status === 200) onText(response.responseText);
+      },
+      onload: (response) => {
+        if (response.status === 200) onText(response.responseText);
+        resolve(failure(response.status));
+      },
+      onerror: () => resolve("unreachable"),
+    });
   });
-  return () => request.abort();
 }

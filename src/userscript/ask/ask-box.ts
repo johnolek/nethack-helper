@@ -1,6 +1,6 @@
-// The box over the game where the player asks Claude a question and reads the answer
+// The box over the game where the player asks Claude questions and reads the conversation
 import { openModal } from "../modal";
-import { ADDED, addStyles, element } from "../shared";
+import { ADDED, addStyles, element, FADE } from "../shared";
 import { shortcutButton } from "../shortcut-button";
 import { ask, saveToken, savedToken, type AskFailure } from "./ask-request";
 import { character, turnCount } from "./character";
@@ -28,26 +28,34 @@ const STYLES = `
   font: inherit; color: inherit; background: var(--bg, #000); border: 1px solid var(--border, #3a3a3a); border-radius: 0; padding: 6px;
 }
 .${BOX} textarea { resize: vertical; }
+.${BOX} textarea:disabled { opacity: 0.5; }
 .${BOX}-heading { display: flex; align-items: center; gap: 12px; }
-.${BOX}-answer { white-space: pre-wrap; overflow-y: auto; max-height: 55vh; }
-.${BOX}-answer:empty { display: none; }
+.${BOX}-thread { overflow-y: auto; max-height: 60vh; }
+.${BOX}-thread:empty { display: none; }
+.${BOX}-turn + .${BOX}-turn { border-top: 1px solid var(--border, #3a3a3a); margin-top: 10px; padding-top: 10px; }
+.${BOX}-asked { font-weight: 700; white-space: pre-wrap; margin-bottom: 6px; }
+.${BOX}-answer { white-space: pre-wrap; }
 .${BOX}-failure { color: var(--danger, #ef4444); }
 .${BOX}-settings { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border, #3a3a3a); padding-top: 8px; }
 .${BOX}-settings input { flex: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .${BOX}-turn { animation: ${FADE} 0.2s ease-out; }
+}
 `;
 
 interface AskBox {
   pane: HTMLElement;
   heading: HTMLElement;
+  /** Each question and its answer, oldest first */
+  thread: HTMLElement;
   question: HTMLTextAreaElement;
-  answer: HTMLElement;
+  newConversation: HTMLButtonElement;
 }
 
 let box: AskBox | null = null;
-let stopAsking: (() => void) | null = null;
 // Set by the New conversation button and cleared once a question is sent
 let freshNext = false;
-let readingState = false;
+let waitingForAnswer = false;
 
 function questionField(): HTMLTextAreaElement {
   const field = document.createElement("textarea");
@@ -74,10 +82,8 @@ function settingsRow(): HTMLElement {
 
 function startNewConversation(): void {
   if (!box) return;
-  stopAsking?.();
-  stopAsking = null;
   freshNext = true;
-  box.answer.textContent = "";
+  box.thread.replaceChildren();
   box.question.value = "";
   box.question.focus();
 }
@@ -93,58 +99,76 @@ function buildBox(): AskBox {
   const built: AskBox = {
     pane: element("div", BOX, ""),
     heading: element("div", `${BOX}-heading`, ""),
+    thread: element("div", `${BOX}-thread`, ""),
     question: questionField(),
-    answer: element("div", `${BOX}-answer`, ""),
+    newConversation: newConversationButton(),
   };
-  built.heading.append(element("strong", "", COPY.heading), newConversationButton());
-  built.pane.append(built.question, built.answer, settingsRow());
+  built.heading.append(element("strong", "", COPY.heading), built.newConversation);
+  built.pane.append(built.thread, built.question, settingsRow());
   addStyles(STYLES);
   return built;
 }
 
-function showAnswer(text: string): void {
-  if (!box) return;
-  box.answer.classList.remove(`${BOX}-failure`);
-  box.answer.textContent = text;
-  box.answer.scrollTop = box.answer.scrollHeight;
+/** @returns The element the answer goes into */
+function addTurn(thread: HTMLElement, question: string): HTMLElement {
+  const turn = element("div", `${BOX}-turn`, "");
+  const answer = element("div", `${BOX}-answer`, COPY.asking);
+  turn.append(element("div", `${BOX}-asked`, question), answer);
+  thread.append(turn);
+  thread.scrollTop = thread.scrollHeight;
+  return answer;
 }
 
-function showFailure(failure: AskFailure): void {
-  if (!box) return;
-  box.answer.classList.add(`${BOX}-failure`);
-  box.answer.textContent = COPY.failures[failure];
+function showAnswer(thread: HTMLElement, answer: HTMLElement, text: string): void {
+  answer.textContent = text;
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function showFailure(answer: HTMLElement, failure: AskFailure): void {
+  answer.classList.add(`${BOX}-failure`);
+  answer.textContent = COPY.failures[failure];
+}
+
+/** The question field and the New conversation button are off until the answer is complete */
+function lockQuestion(current: AskBox, locked: boolean): void {
+  waitingForAnswer = locked;
+  current.question.disabled = locked;
+  current.newConversation.disabled = locked;
+  if (!locked) current.question.focus();
 }
 
 export function isQuestionField(target: EventTarget | null): boolean {
   return box !== null && target === box.question;
 }
 
-/** Sends the question with the game's state. A second Enter while the state is read does nothing. */
-export async function sendQuestion(): Promise<void> {
-  if (!box || readingState) return;
-  const question = box.question.value.trim();
-  if (!question) return;
-  stopAsking?.();
-  showAnswer(COPY.asking);
-  readingState = true;
-  let state: string;
-  try {
-    state = await gameState();
-  } finally {
-    readingState = false;
-  }
+async function askWithState(current: AskBox, question: string, answer: HTMLElement): Promise<void> {
+  const state = await gameState();
   const fresh = freshNext;
   freshNext = false;
-  stopAsking = ask({ question, state, character: character(), turn: turnCount(), fresh }, {
-    onText: showAnswer,
-    onDone: () => (stopAsking = null),
-    onFailure: showFailure,
-  });
+  const failure = await ask({ question, state, character: character(), turn: turnCount(), fresh }, (text) =>
+    showAnswer(current.thread, answer, text),
+  );
+  if (failure) showFailure(answer, failure);
+}
+
+/** Moves the question into the conversation and sends it with the game's state */
+export async function sendQuestion(): Promise<void> {
+  const current = box;
+  if (!current || waitingForAnswer) return;
+  const question = current.question.value.trim();
+  if (!question) return;
+  current.question.value = "";
+  const answer = addTurn(current.thread, question);
+  lockQuestion(current, true);
+  try {
+    await askWithState(current, question, answer);
+  } finally {
+    lockQuestion(current, false);
+  }
 }
 
 export function openAskBox(): void {
   box ??= buildBox();
   openModal(box.pane, box.heading, COPY.heading);
-  box.question.focus();
-  box.question.select();
+  if (!waitingForAnswer) box.question.focus();
 }
