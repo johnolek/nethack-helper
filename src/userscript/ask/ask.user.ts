@@ -33,7 +33,7 @@ function onKeydown(event: KeyboardEvent): void {
   // Shift+Enter starts a new line in the question
   if (event.key === "Enter" && !event.shiftKey && isQuestionField(event.target)) {
     keepFromGame(event);
-    sendQuestion();
+    void sendQuestion();
   }
 }
 

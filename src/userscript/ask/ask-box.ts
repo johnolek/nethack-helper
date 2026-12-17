@@ -95,13 +95,14 @@ export function isQuestionField(target: EventTarget | null): boolean {
   return box !== null && target === box.question;
 }
 
-export function sendQuestion(): void {
+export async function sendQuestion(): Promise<void> {
   if (!box) return;
   const question = box.question.value.trim();
   if (!question) return;
   stopAsking?.();
   showAnswer(COPY.asking);
-  stopAsking = ask(question, gameState(), {
+  const state = await gameState();
+  stopAsking = ask(question, state, {
     onText: showAnswer,
     onDone: () => (stopAsking = null),
     onFailure: showFailure,

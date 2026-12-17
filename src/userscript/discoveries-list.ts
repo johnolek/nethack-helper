@@ -1,4 +1,4 @@
-// Finds the game's discoveries list (the \ command) on the page, and reads it without showing it
+// Finds the game's discoveries list (the \ command) on the page, and reads it or another Info window without showing it
 import { ADDED, addStyles } from "./shared";
 
 // On <html> while the list is read, so the game's menu and the list's dialog are never seen
@@ -14,6 +14,8 @@ const DISCOVERIES_KEY = "\\";
 // Printed in place of the list by dodiscovered() in src/o_init.c
 const NOTHING_DISCOVERED = "You haven't discovered anything yet...";
 const ANSWER_TIMEOUT_MS = 3000;
+// The game's menu entries stay off until it waits for a command again, a moment after a window closes
+const COMMAND_WAIT_MS = 500;
 
 let reading = false;
 let stylesAdded = false;
@@ -32,8 +34,9 @@ export function discoveriesDialog(): HTMLElement | null {
   return null;
 }
 
+/** A text window's lines, or a read-only menu's. The game shows ^O and ^X as read-only menus. */
 export function lineElements(dialog: HTMLElement): HTMLElement[] {
-  return [...dialog.querySelectorAll<HTMLElement>(".text-body > div")];
+  return [...dialog.querySelectorAll<HTMLElement>(".text-body > div, .menu-items.readonly > div")];
 }
 
 export function listText(dialog: HTMLElement): string {
@@ -45,9 +48,9 @@ export function listText(dialog: HTMLElement): string {
 /**
  * Waits for the game to redraw the page in answer to a click this script made.
  * A MutationObserver runs find() after every change to the page until it returns something.
- * @returns What find() returned, or null when ANSWER_TIMEOUT_MS passed first
+ * @returns What find() returned, or null when the timeout passed first
  */
-function answer<T>(find: () => T | null): Promise<T | null> {
+function answer<T>(find: () => T | null, timeoutMs = ANSWER_TIMEOUT_MS): Promise<T | null> {
   return new Promise((resolve) => {
     const settle = (found: T | null) => {
       observer.disconnect();
@@ -59,8 +62,9 @@ function answer<T>(find: () => T | null): Promise<T | null> {
       if (found !== null) settle(found);
     };
     const observer = new MutationObserver(check);
-    const timeout = setTimeout(() => settle(null), ANSWER_TIMEOUT_MS);
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const timeout = setTimeout(() => settle(null), timeoutMs);
+    // A menu entry turning on changes only its disabled attribute
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributeFilter: ["disabled"] });
     check();
   });
 }
@@ -75,10 +79,15 @@ function pressMenuTitle(title: HTMLElement): void {
   title.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
 }
 
-function discoveriesMenuItem(): HTMLButtonElement | null {
+/**
+ * @param key The entry's key as the menu shows it: "\\" or "^O"
+ * @returns Null while the menu is closed or the entry is off
+ */
+function enabledMenuItem(key: string): HTMLButtonElement | null {
   const keys = [...document.querySelectorAll(".menubar-list .menubar-key")];
-  const key = keys.find((element) => element.textContent === DISCOVERIES_KEY);
-  return key?.closest("button") ?? null;
+  const keyElement = keys.find((element) => element.textContent === key);
+  const item = keyElement?.closest("button");
+  return item && !item.disabled ? item : null;
 }
 
 function nothingDiscovered(): boolean {
@@ -86,25 +95,31 @@ function nothingDiscovered(): boolean {
   return message?.textContent === NOTHING_DISCOVERED;
 }
 
-/** The dialog, or true when the game says there is nothing to list */
-function listOrNothing(): HTMLElement | true | null {
-  return discoveriesDialog() ?? (nothingDiscovered() ? true : null);
+/** No dialog is open when the read starts, so the first window is the one it opened */
+function infoDialog(): HTMLElement | null {
+  return document.querySelector<HTMLElement>(".dialog.text-dialog, .dialog.menu-dialog:has(.menu-items.readonly)");
 }
 
+/** The window, or true when the game printed that there is nothing to list */
+function windowOrNothing(): HTMLElement | true | null {
+  return infoDialog() ?? (nothingDiscovered() ? true : null);
+}
+
+/** The backdrop stays a moment after the window goes. A read starts only when no backdrop is left. */
 function dialogClosed(): true | null {
-  return discoveriesDialog() ? null : true;
+  return document.querySelector(".dialog-backdrop") ? null : true;
 }
 
-async function readThroughMenu(title: HTMLElement): Promise<string | null> {
+async function readThroughMenu(title: HTMLElement, key: string): Promise<string | null> {
   pressMenuTitle(title);
-  const item = await answer(discoveriesMenuItem);
-  // The game disables the entry while it waits for an answer to something else
-  if (!item || item.disabled) {
-    if (item) pressMenuTitle(title);
+  const item = await answer(() => enabledMenuItem(key), COMMAND_WAIT_MS);
+  // The game turns the entry off while it waits for an answer to something else
+  if (!item) {
+    if (document.querySelector(".menubar-list")) pressMenuTitle(title);
     return null;
   }
   item.click();
-  const list = await answer(listOrNothing);
+  const list = await answer(windowOrNothing);
   if (list === null) return null;
   if (list === true) return "";
   const text = listText(list);
@@ -114,11 +129,12 @@ async function readThroughMenu(title: HTMLElement): Promise<string | null> {
 }
 
 /**
- * Runs the game's Discoveries command from its menu bar with the menu and the list hidden, then closes the list.
- * The command takes no game time.
- * @returns The list, one line per row, empty when nothing is discovered. Null when the game is busy with a dialog or a question.
+ * Runs a command from the game's Info menu with the menu and its window hidden, then closes the window.
+ * The Info commands this is used for take no game time.
+ * @param key The entry's key as the menu shows it: "\\" or "^O"
+ * @returns The window, one line per row, empty when the game printed that it has nothing to list. Null when the game is busy with a dialog or a question.
  */
-export async function readDiscoveriesList(): Promise<string | null> {
+export async function readInfoWindow(key: string): Promise<string | null> {
   const title = menuTitle();
   if (reading || !title || document.querySelector(".dialog-backdrop")) return null;
   if (!stylesAdded) addStyles(STYLES);
@@ -126,9 +142,14 @@ export async function readDiscoveriesList(): Promise<string | null> {
   reading = true;
   document.documentElement.classList.add(READING);
   try {
-    return await readThroughMenu(title);
+    return await readThroughMenu(title, key);
   } finally {
     document.documentElement.classList.remove(READING);
     reading = false;
   }
+}
+
+/** The discoveries list, as readInfoWindow() returns it */
+export function readDiscoveriesList(): Promise<string | null> {
+  return readInfoWindow(DISCOVERIES_KEY);
 }

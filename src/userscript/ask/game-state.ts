@@ -1,4 +1,5 @@
 // The game as the player's screen shows it, written out as text for Claude
+import { readInfoWindow } from "../discoveries-list";
 import { gameTexts } from "../shared";
 
 const MESSAGES_SENT = 40;
@@ -70,10 +71,26 @@ function section(heading: string, lines: string[]): string {
   return `## ${heading}\n${body}`;
 }
 
-export function gameState(): string {
-  return [
+/** Null when the game was busy with a dialog or a question */
+function windowSection(heading: string, text: string | null): string {
+  if (text === null) return section(heading, ["(not read: the game was waiting for an answer)"]);
+  return section(heading, text ? [text] : ["(nothing yet)"]);
+}
+
+/** Reads the Info windows one at a time, since each opens and closes a game window */
+async function windowSections(): Promise<string[]> {
+  const discoveries = await readInfoWindow("\\");
+  const overview = await readInfoWindow("^O");
+  const attributes = await readInfoWindow("^X");
+  return [windowSection("Discoveries", discoveries), windowSection("Dungeon overview", overview), windowSection("Attributes", attributes)];
+}
+
+export async function gameState(): Promise<string> {
+  const screenSections = [
     section("Status", statusLines()),
     section("Inventory", inventoryLines()),
     section(`Last ${MESSAGES_SENT} messages, oldest first`, messageLines()),
-  ].join("\n\n");
+  ];
+  const windows = await windowSections();
+  return [...screenSections, ...windows].join("\n\n");
 }
