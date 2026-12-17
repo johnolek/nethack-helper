@@ -21,8 +21,38 @@ const CLAUDE_FOLDER = fileURLToPath(new URL(".claude", import.meta.url));
 
 // Where the userscript finds this site. A local build can point it at a local server.
 const POCKET_NETHACK_URL = process.env.POCKET_NETHACK_URL ?? "https://nethack.inimical.dev";
-const USERSCRIPT_SOURCE = "src/userscript/pocket-nethack.user.ts";
-const USERSCRIPT_FILE = "pocket-nethack.user.js";
+
+interface Userscript {
+  name: string;
+  description: string;
+  /** The @grant and @connect lines the script's manager reads */
+  permissions: string[];
+  source: string;
+  fileName: string;
+  /** The name the bundle's code runs under */
+  bundleName: string;
+}
+
+const USERSCRIPTS: Userscript[] = [
+  {
+    name: "Pocket NetHack",
+    description:
+      "On nethack.app, opens a monster's page from the message feed, shows what each unidentified item can be and opens the search with Cmd+K or Ctrl+K",
+    permissions: ["@grant       none"],
+    source: "src/userscript/pocket-nethack.user.ts",
+    fileName: "pocket-nethack.user.js",
+    bundleName: "PocketNetHack",
+  },
+  {
+    name: "Pocket NetHack: Ask",
+    description: "On nethack.app, sends a question and the game's state to Claude running on this computer",
+    // ask/server.ts listens on this address
+    permissions: ["@grant       GM_xmlhttpRequest", "@grant       GM_getValue", "@grant       GM_setValue", "@connect     127.0.0.1"],
+    source: "src/userscript/ask/ask.user.ts",
+    fileName: "pocket-nethack-ask.user.js",
+    bundleName: "PocketNetHackAsk",
+  },
+];
 
 /** "2026.1211.1045": the build's time in UTC, so a later build always has a higher version */
 function buildVersion(): string {
@@ -32,16 +62,16 @@ function buildVersion(): string {
 
 const BUILD_VERSION = buildVersion();
 
-function userscriptHeader(): string {
-  const address = `${POCKET_NETHACK_URL}/${USERSCRIPT_FILE}`;
+function userscriptHeader(script: Userscript): string {
+  const address = `${POCKET_NETHACK_URL}/${script.fileName}`;
+  const permissions = script.permissions.map((line) => `// ${line}\n`).join("");
   return `// ==UserScript==
-// @name        Pocket NetHack
+// @name        ${script.name}
 // @namespace   ${POCKET_NETHACK_URL}
-// @description On nethack.app, opens a monster's page from the message feed, shows what each unidentified item can be and opens the search with Cmd+K or Ctrl+K
+// @description ${script.description}
 // @match       https://nethack.app/*
 // @version     ${BUILD_VERSION}
-// @grant       none
-// @updateURL   ${address}
+${permissions}// @updateURL   ${address}
 // @downloadURL ${address}
 // ==/UserScript==
 `;
@@ -55,20 +85,22 @@ async function bundledCode(config: InlineConfig): Promise<string> {
 }
 
 /** The userscript and what it imports as one plain script */
-function bundledUserscript(): Promise<string> {
+function bundledUserscript(script: Userscript): Promise<string> {
   return bundledCode({
     define: { POCKET_NETHACK_URL: JSON.stringify(POCKET_NETHACK_URL), BUILD_VERSION: JSON.stringify(BUILD_VERSION) },
-    build: { minify: false, lib: { entry: USERSCRIPT_SOURCE, formats: ["iife"], name: "PocketNetHack" } },
+    build: { minify: false, lib: { entry: script.source, formats: ["iife"], name: script.bundleName } },
   });
 }
 
-/** Publishes the userscript at the site's root under its header */
-function userscript(): Plugin {
+/** Publishes each userscript at the site's root under its header */
+function userscripts(): Plugin {
   return {
-    name: "userscript",
+    name: "userscripts",
     apply: "build",
     async generateBundle() {
-      this.emitFile({ type: "asset", fileName: USERSCRIPT_FILE, source: userscriptHeader() + (await bundledUserscript()) });
+      for (const script of USERSCRIPTS) {
+        this.emitFile({ type: "asset", fileName: script.fileName, source: userscriptHeader(script) + (await bundledUserscript(script)) });
+      }
     },
   };
 }
@@ -104,7 +136,7 @@ function api(): Plugin {
 
 export default defineConfig({
   plugins: [
-    userscript(),
+    userscripts(),
     api(),
     svelte({ preprocess: { markup: linkNames } }),
     VitePWA({
