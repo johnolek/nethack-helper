@@ -18,9 +18,10 @@ describe("the messages between the frame and the page around it", () => {
   });
 
   it("knows its own hero message", () => {
-    const message = heroMessage(4, 31);
+    const message = heroMessage({ armorClass: 4, hitPoints: 31, experienceLevel: 7, depth: 12, gehennom: false });
     expect(message.armorClass).toBe(4);
     expect(message.hitPoints).toBe(31);
+    expect(message.depth).toBe(12);
     expect(isHeroMessage(message)).toBe(true);
     expect(isShortcutMessage(message)).toBe(false);
     expect(isHeroMessage(addressMessage("#/monster/jackal"))).toBe(false);

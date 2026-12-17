@@ -28,12 +28,21 @@ export interface ShortcutMessage {
   shortcut: Shortcut;
 }
 
-/** Posted by the page around the frame each time it shows a page: the hero of the game it runs */
-export interface HeroMessage {
-  type: typeof HERO;
+/** The hero of the game, as its status panel shows it */
+export interface HeroStatus {
   /** Null when the game's status panel shows none */
   armorClass: number | null;
   hitPoints: number | null;
+  /** Null while the hero is in another form */
+  experienceLevel: number | null;
+  /** The depth that sets which monsters are created. Null where the status panel doesn't show that depth. */
+  depth: number | null;
+  gehennom: boolean;
+}
+
+/** Posted by the page around the frame each time it shows a page: the hero of the game it runs */
+export interface HeroMessage extends HeroStatus {
+  type: typeof HERO;
 }
 
 function hasType(data: unknown, type: string): boolean {
@@ -56,8 +65,8 @@ export function isShortcutMessage(data: unknown): data is ShortcutMessage {
   return hasType(data, SHORTCUT);
 }
 
-export function heroMessage(armorClass: number | null, hitPoints: number | null): HeroMessage {
-  return { type: HERO, armorClass, hitPoints };
+export function heroMessage(heroStatus: HeroStatus): HeroMessage {
+  return { type: HERO, ...heroStatus };
 }
 
 export function isHeroMessage(data: unknown): data is HeroMessage {

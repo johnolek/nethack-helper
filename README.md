@@ -35,6 +35,13 @@ Each time the script shows a page it posts the hero's AC and HP from the status 
 the frame. A monster's page starts its "Your AC" and "Your HP" fields from them, so its
 table of attacks and the turns the HP lasts are worked out for the hero in the game.
 
+The same post carries the hero's experience level, the depth from the status panel's level
+line and whether the hero is in Gehennom. "Monsters on a level" starts its fields from
+them. The depth is left out where the level line shows none: in the Quest, Fort Ludios and
+the Planes. It is also left out in Sokoban and Vlad's Tower. The game treats those levels as
+deeper than the line says. The experience level is left out while the hero is in another
+form.
+
 An XP bar under the Pw bar shows the hero's experience points and, in parentheses, the
 points that reach the next level: "123(160)". It fills from the current level's threshold
 to the next. At level 30 it is grey and shows only the points. The bar is hidden while the

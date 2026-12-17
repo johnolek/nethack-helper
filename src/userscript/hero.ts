@@ -1,6 +1,8 @@
 // Reads the hero from the game's status panel and inventory sidebar
 import type { Hero, Shopper } from "../api/discoveries";
 import type { Carrier } from "../api/weights";
+import type { HeroStatus } from "../lib/embedded";
+import { depthFrom, isGehennom } from "./level-line";
 import type { DiscoveriesApi } from "./shared";
 
 /** A value from the status panel, by its label there: "Ch" or "XL". Null when the panel has no such label. */
@@ -44,16 +46,34 @@ export function experiencePoints(): number | null {
   return statusNumber("Exp");
 }
 
-export function armorClass(): number | null {
+function armorClass(): number | null {
   return statusNumber("AC");
 }
 
 /** The HP bar reads "31(40)" */
-export function hitPoints(): number | null {
+function hitPoints(): number | null {
   const bar = document.querySelector(".stats .meter.hp .meter-text");
   const barText = bar?.textContent ?? "";
   const current = Number.parseInt(barText, 10);
   return Number.isNaN(current) ? null : current;
+}
+
+/** "The Gnomish Mines 3: level 5" */
+function levelLine(): string {
+  const line = document.querySelector(".stats .stats-level span");
+  const lineText = line?.textContent ?? "";
+  return lineText.trim();
+}
+
+export function heroStatus(): HeroStatus {
+  const line = levelLine();
+  return {
+    armorClass: armorClass(),
+    hitPoints: hitPoints(),
+    experienceLevel: experienceLevel(),
+    depth: depthFrom(line),
+    gehennom: isGehennom(line),
+  };
 }
 
 /** The hero's gold, which the status panel holds and the inventory sidebar leaves out */

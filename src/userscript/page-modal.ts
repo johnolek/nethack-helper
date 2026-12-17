@@ -1,6 +1,6 @@
 // Shows a page of Pocket NetHack in a frame over the game
 import { CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, heroMessage, isAddressMessage, OPEN_SEARCH_MESSAGE, shortcutMessage } from "../lib/embedded";
-import { armorClass, hitPoints } from "./hero";
+import { heroStatus } from "./hero";
 import { closeModal, MODAL, openModal } from "./modal";
 import { savedShortcut } from "./shortcut-settings";
 import { addStyles, SITE_URL } from "./shared";
@@ -39,7 +39,8 @@ function postToSite(frame: HTMLIFrameElement, message: unknown): void {
 
 /** The hero's numbers, and the search shortcut the site opens search on */
 function postGameState(frame: HTMLIFrameElement): void {
-  postToSite(frame, heroMessage(armorClass(), hitPoints()));
+  const status = heroStatus();
+  postToSite(frame, heroMessage(status));
   postToSite(frame, shortcutMessage(savedShortcut("search")));
 }
 

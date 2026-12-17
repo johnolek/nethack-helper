@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { gameHero } from "../lib/game-hero.svelte";
   import { appearances } from "../lib/monster-appears";
   import { colorClass, monsterHref, symbolText } from "../lib/monsters";
   import Sources from "./Sources.svelte";
@@ -6,6 +7,15 @@
   let experienceLevel: number | null = $state(1);
   let depth: number | null = $state(1);
   let gehennom = $state(false);
+
+  // The game's level and place take the fields each time the game shows a page
+  $effect(() => {
+    const posted = gameHero.posted;
+    if (!posted) return;
+    if (posted.experienceLevel !== null) experienceLevel = posted.experienceLevel;
+    if (posted.depth !== null) depth = posted.depth;
+    gehennom = posted.gehennom;
+  });
 
   const found = $derived(appearances({ experienceLevel: experienceLevel || 1, depth: depth || 1, gehennom }));
 </script>
