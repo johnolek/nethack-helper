@@ -23,6 +23,9 @@ const CLAUDE_ARGUMENTS = [
   "stream-json",
   "--include-partial-messages",
   "--verbose",
+  // Default effort took 52 seconds on one broad question. Low effort checked the source only twice.
+  "--effort",
+  "medium",
   "--tools",
   "Read,Grep,Glob",
   "--strict-mcp-config",

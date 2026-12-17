@@ -180,7 +180,7 @@ function toolStatus(name: string, input: Record<string, unknown>): string {
   return COPY.listing(inputText(input, "pattern"));
 }
 
-function showEvent(thread: HTMLElement, turn: Turn, event: AnswerEvent): void {
+function showEvent(turn: Turn, event: AnswerEvent): void {
   if (event.type === "text") {
     turn.text += event.text;
     turn.status.textContent = "";
@@ -191,7 +191,6 @@ function showEvent(thread: HTMLElement, turn: Turn, event: AnswerEvent): void {
     turn.status.textContent = toolStatus(event.name, event.input);
   }
   turn.answer.innerHTML = markdownHtml(turn.text);
-  scrollToEnd(thread);
 }
 
 function showFailure(turn: Turn, failure: AskFailure): void {
@@ -199,15 +198,14 @@ function showFailure(turn: Turn, failure: AskFailure): void {
   turn.answer.textContent = COPY.failures[failure];
 }
 
-async function answerTurn(current: AskBox, turn: Turn): Promise<void> {
+async function answerTurn(turn: Turn): Promise<void> {
   turn.asked.classList.remove(`${BOX}-queued`);
   turn.status.textContent = COPY.asking;
   const state = await gameState();
   const fresh = freshNext;
   freshNext = false;
-  const failure = await ask({ question: turn.question, state, character: character(), turn: turnCount(), fresh }, (event) =>
-    showEvent(current.thread, turn, event),
-  );
+  const question = { question: turn.question, state, character: character(), turn: turnCount(), fresh };
+  const failure = await ask(question, (event) => showEvent(turn, event));
   turn.status.textContent = "";
   // A run that ended without writing anything failed on the server
   const failed = failure ?? (turn.text.trim() ? null : "refused");
@@ -222,7 +220,7 @@ async function answerQueue(current: AskBox): Promise<void> {
   try {
     let turn = queue.shift();
     while (turn) {
-      await answerTurn(current, turn);
+      await answerTurn(turn);
       turn = queue.shift();
     }
   } finally {
