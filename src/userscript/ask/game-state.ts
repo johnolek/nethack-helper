@@ -1,6 +1,5 @@
 // The game as the player's screen shows it, written out as text for Claude
 import { readInfoWindow } from "../discoveries-list";
-import { roleName, statusNumber } from "../hero";
 import { gameTexts } from "../shared";
 import { containerLooks, type ContainerLook } from "./container-looks";
 
@@ -88,7 +87,8 @@ async function windowSections(): Promise<string[]> {
 }
 
 function containerLines(look: ContainerLook): string[] {
-  return [look.container, ...look.contents.map((line) => `  ${line.trim()}`)];
+  const heading = look.earlier ? `${look.container} (the player's last look, which may be out of date)` : look.container;
+  return [heading, ...look.contents.map((line) => `  ${line.trim()}`)];
 }
 
 async function containersSection(): Promise<string> {
@@ -105,17 +105,4 @@ export async function gameState(): Promise<string> {
   const windows = await windowSections();
   const containers = await containersSection();
   return [...screenSections, ...windows, containers].join("\n\n");
-}
-
-/** "Tester samurai": the name from "Tester the Hatamoto", whose rank changes with level, and the role */
-export function character(): string {
-  const title = document.querySelector(".stats .stats-title");
-  const titleText = text(title);
-  const [name] = titleText.split(" the ");
-  return `${name} ${roleName()}`;
-}
-
-/** Null when the status panel doesn't show the turn */
-export function turnCount(): number | null {
-  return statusNumber("T");
 }

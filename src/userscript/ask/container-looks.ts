@@ -2,6 +2,7 @@
 import { dialogClosed, isReadingList, lineElements, pageAnswer, readHidden } from "../discoveries-list";
 import { lineText } from "../item-rows";
 import { watchPage } from "../shared";
+import { character } from "./character";
 
 // xname() in src/objnam.c adds this once the hero knows what a container holds. A look then takes no time.
 const KNOWN_CONTENTS = / containing \d+ items?\b/;
@@ -19,10 +20,17 @@ export interface ContainerLook {
   /** The container's line in the inventory, or the heading of the player's own look */
   container: string;
   contents: string[];
+  /** The player's own look, from before the question */
+  earlier: boolean;
+}
+
+interface PlayerLook {
+  character: string;
+  contents: string[];
 }
 
 // The player's own looks, by their window's heading
-const playerLooks = new Map<string, string[]>();
+const playerLooks = new Map<string, PlayerLook>();
 
 /**
  * Opening a cursed bag of holding destroys some of what it holds, even just to look (boh_loss() in
@@ -81,42 +89,40 @@ function contentsDialog(): HTMLElement | null {
   return null;
 }
 
-/** Leaves the game as it was when a step gets no answer */
-function cancelOpenDialog(): void {
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".dialog .dialog-buttons button")];
-  const cancel = buttons.find((button) => button.textContent === "Cancel") ?? buttons.find((button) => button.classList.contains("primary"));
+/** Closes the item or container menu this look opened when a later step gets no answer */
+function cancelOpenMenu(): null {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".dialog.menu-dialog .dialog-buttons button")];
+  const cancel = buttons.find((button) => button.textContent === "Cancel");
   cancel?.click();
+  return null;
 }
 
 /** Each step clicks what the game shows and waits for the next window */
 async function lookThroughMenus(row: HTMLElement): Promise<string[] | null> {
   row.click();
   const open = await pageAnswer(openEntry);
-  if (!open) return null;
+  if (!open) return cancelOpenMenu();
   open.click();
   const look = await pageAnswer(lookEntry);
-  if (!look) return null;
+  if (!look) return cancelOpenMenu();
   look.click();
   const dialog = await pageAnswer(contentsDialog);
-  if (!dialog) return null;
+  if (!dialog) return cancelOpenMenu();
   const contents = contentsLines(dialog).slice(1).filter((line) => line.trim());
   dialog.querySelector<HTMLButtonElement>(".dialog-buttons button.primary")?.click();
   // use_container() asks again after a look
   const quit = await pageAnswer(quitEntry);
-  if (!quit) return null;
+  if (!quit) return cancelOpenMenu();
   quit.click();
   await pageAnswer(dialogClosed);
   return contents;
 }
 
-async function lookInside(row: HTMLElement): Promise<string[] | null> {
-  const contents = await readHidden(() => lookThroughMenus(row));
-  if (contents === null) cancelOpenDialog();
-  return contents;
-}
-
+/** Only this hero's looks: a new game may carry a container with the same name */
 function playerLooksList(): ContainerLook[] {
-  return [...playerLooks].map(([container, contents]) => ({ container, contents }));
+  const hero = character();
+  const looks = [...playerLooks].filter(([, look]) => look.character === hero);
+  return looks.map(([container, look]) => ({ container, contents: look.contents, earlier: true }));
 }
 
 /**
@@ -128,8 +134,8 @@ export async function containerLooks(): Promise<ContainerLook[]> {
   let leftShut = false;
   for (const row of containerRows()) {
     const line = rowLine(row);
-    const contents = mayDestroyContents(line) ? null : await lookInside(row);
-    if (contents) looks.push({ container: line, contents });
+    const contents = mayDestroyContents(line) ? null : await readHidden(() => lookThroughMenus(row));
+    if (contents) looks.push({ container: line, contents, earlier: false });
     else leftShut = true;
   }
   return leftShut ? [...looks, ...playerLooksList()] : looks;
@@ -139,7 +145,7 @@ function rememberPlayerLook(): void {
   const dialog = contentsDialog();
   if (!dialog || isReadingList()) return;
   const [heading, ...contents] = contentsLines(dialog);
-  playerLooks.set(heading, contents.filter((line) => line.trim()));
+  playerLooks.set(heading, { character: character(), contents: contents.filter((line) => line.trim()) });
 }
 
 export function startRememberingLooks(): void {

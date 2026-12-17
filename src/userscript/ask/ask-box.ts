@@ -3,7 +3,8 @@ import { openModal } from "../modal";
 import { ADDED, addStyles, element } from "../shared";
 import { shortcutButton } from "../shortcut-button";
 import { ask, saveToken, savedToken, type AskFailure } from "./ask-request";
-import { character, gameState, turnCount } from "./game-state";
+import { character, turnCount } from "./character";
+import { gameState } from "./game-state";
 
 const COPY = {
   heading: "Ask Claude",
