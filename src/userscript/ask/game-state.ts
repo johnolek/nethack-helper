@@ -1,6 +1,7 @@
 // The game as the player's screen shows it, written out as text for Claude
 import { readInfoWindow } from "../discoveries-list";
 import { gameTexts } from "../shared";
+import { containerLooks, type ContainerLook } from "./container-looks";
 
 const MESSAGES_SENT = 40;
 
@@ -85,6 +86,15 @@ async function windowSections(): Promise<string[]> {
   return [windowSection("Discoveries", discoveries), windowSection("Dungeon overview", overview), windowSection("Attributes", attributes)];
 }
 
+function containerLines(look: ContainerLook): string[] {
+  return [look.container, ...look.contents.map((line) => `  ${line.trim()}`)];
+}
+
+async function containersSection(): Promise<string> {
+  const looks = await containerLooks();
+  return section("Containers", looks.flatMap(containerLines));
+}
+
 export async function gameState(): Promise<string> {
   const screenSections = [
     section("Status", statusLines()),
@@ -92,5 +102,6 @@ export async function gameState(): Promise<string> {
     section(`Last ${MESSAGES_SENT} messages, oldest first`, messageLines()),
   ];
   const windows = await windowSections();
-  return [...screenSections, ...windows].join("\n\n");
+  const containers = await containersSection();
+  return [...screenSections, ...windows, containers].join("\n\n");
 }

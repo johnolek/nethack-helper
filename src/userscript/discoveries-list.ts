@@ -1,7 +1,7 @@
-// Finds the game's discoveries list (the \ command) on the page, and reads it or another Info window without showing it
+// Finds the game's discoveries list (the \ command) on the page, and reads it or another game window without showing it
 import { ADDED, addStyles } from "./shared";
 
-// On <html> while the list is read, so the game's menu and the list's dialog are never seen
+// On <html> during a hidden read, so the game's menu and dialogs are never seen
 const READING = `${ADDED}-reading-list`;
 
 const STYLES = `
@@ -20,7 +20,7 @@ const COMMAND_WAIT_MS = 500;
 let reading = false;
 let stylesAdded = false;
 
-/** True while the script reads the list behind the player's back */
+/** True while the script reads a window behind the player's back */
 export function isReadingList(): boolean {
   return reading;
 }
@@ -50,7 +50,7 @@ export function listText(dialog: HTMLElement): string {
  * A MutationObserver runs find() after every change to the page until it returns something.
  * @returns What find() returned, or null when the timeout passed first
  */
-function answer<T>(find: () => T | null, timeoutMs = ANSWER_TIMEOUT_MS): Promise<T | null> {
+export function pageAnswer<T>(find: () => T | null, timeoutMs = ANSWER_TIMEOUT_MS): Promise<T | null> {
   return new Promise((resolve) => {
     const settle = (found: T | null) => {
       observer.disconnect();
@@ -63,8 +63,8 @@ function answer<T>(find: () => T | null, timeoutMs = ANSWER_TIMEOUT_MS): Promise
     };
     const observer = new MutationObserver(check);
     const timeout = setTimeout(() => settle(null), timeoutMs);
-    // A menu entry turning on changes only its disabled attribute
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributeFilter: ["disabled"] });
+    // The game waiting for a command again changes only attributes
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributeFilter: ["disabled", "data-commanding"] });
     check();
   });
 }
@@ -106,47 +106,62 @@ function windowOrNothing(): HTMLElement | true | null {
 }
 
 /** The backdrop stays a moment after the window goes. A read starts only when no backdrop is left. */
-function dialogClosed(): true | null {
+export function dialogClosed(): true | null {
   return document.querySelector(".dialog-backdrop") ? null : true;
 }
 
 async function readThroughMenu(title: HTMLElement, key: string): Promise<string | null> {
   pressMenuTitle(title);
-  const item = await answer(() => enabledMenuItem(key), COMMAND_WAIT_MS);
+  const item = await pageAnswer(() => enabledMenuItem(key), COMMAND_WAIT_MS);
   // The game turns the entry off while it waits for an answer to something else
   if (!item) {
     if (document.querySelector(".menubar-list")) pressMenuTitle(title);
     return null;
   }
   item.click();
-  const list = await answer(windowOrNothing);
+  const list = await pageAnswer(windowOrNothing);
   if (list === null) return null;
   if (list === true) return "";
   const text = listText(list);
   list.querySelector<HTMLButtonElement>(".dialog-buttons button.primary")?.click();
-  await answer(dialogClosed);
+  await pageAnswer(dialogClosed);
   return text;
 }
 
 /**
- * Runs a command from the game's Info menu with the menu and its window hidden, then closes the window.
- * The Info commands this is used for take no game time.
- * @param key The entry's key as the menu shows it: "\\" or "^O"
- * @returns The window, one line per row, empty when the game printed that it has nothing to list. Null when the game is busy with a dialog or a question.
+ * Runs read() with the game's menus and dialogs hidden
+ * @returns Null without running read() when the game is busy with a dialog or a question
  */
-export async function readInfoWindow(key: string): Promise<string | null> {
-  const title = menuTitle();
-  if (reading || !title || document.querySelector(".dialog-backdrop")) return null;
+/** App.vue in nethack-web marks its .app element while the game waits for a command */
+function waitingForCommand(): true | null {
+  return document.querySelector(".app[data-commanding]") ? true : null;
+}
+
+export async function readHidden<T>(read: () => Promise<T | null>): Promise<T | null> {
+  if (reading || document.querySelector(".dialog-backdrop")) return null;
+  if (!(await pageAnswer(waitingForCommand, COMMAND_WAIT_MS))) return null;
   if (!stylesAdded) addStyles(STYLES);
   stylesAdded = true;
   reading = true;
   document.documentElement.classList.add(READING);
   try {
-    return await readThroughMenu(title, key);
+    return await read();
   } finally {
     document.documentElement.classList.remove(READING);
     reading = false;
   }
+}
+
+/**
+ * Runs a command from the game's Info menu hidden, then closes its window.
+ * The Info commands this is used for take no game time.
+ * @param key The entry's key as the menu shows it: "\\" or "^O"
+ * @returns The window, one line per row, empty when the game printed that it has nothing to list. Null when the game is busy with a dialog or a question.
+ */
+export function readInfoWindow(key: string): Promise<string | null> {
+  const title = menuTitle();
+  if (!title) return Promise.resolve(null);
+  return readHidden(() => readThroughMenu(title, key));
 }
 
 /** The discoveries list, as readInfoWindow() returns it */

@@ -5,6 +5,7 @@ import { ADDED, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
 import { savedShortcut } from "../shortcut-settings";
 import { isQuestionField, openAskBox, sendQuestion } from "./ask-box";
+import { startRememberingLooks } from "./container-looks";
 
 const COPY = {
   opener: "Ask Claude",
@@ -62,3 +63,4 @@ function tidyOpener(): void {
 window.addEventListener("keydown", onKeydown, true);
 startModalKeyGuard();
 watchPage(tidyOpener);
+startRememberingLooks();
