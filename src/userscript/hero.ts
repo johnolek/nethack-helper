@@ -24,7 +24,7 @@ function statusText(label: string): string | null {
   return valueText.trim();
 }
 
-function statusNumber(label: string): number | null {
+export function statusNumber(label: string): number | null {
   const value = Number.parseInt(statusText(label) ?? "", 10);
   return Number.isNaN(value) ? null : value;
 }
@@ -104,7 +104,7 @@ export function carrier(): Carrier | null {
 }
 
 /** The last word of the status panel's "Neutral human wizard" */
-function roleName(): string {
+export function roleName(): string {
   const summaryElement = document.querySelector(".stats .stats-sub");
   const summary = summaryElement?.textContent ?? "";
   const words = summary.trim().split(" ");

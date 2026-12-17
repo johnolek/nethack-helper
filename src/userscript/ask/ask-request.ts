@@ -32,13 +32,23 @@ function finish(status: number, handlers: AskHandlers): void {
   else handlers.onDone();
 }
 
+/** What ask/server.ts reads from the request */
+export interface Question {
+  question: string;
+  state: string;
+  character: string;
+  turn: number | null;
+  /** Starts a new conversation */
+  fresh: boolean;
+}
+
 /** @returns Stops the request */
-export function ask(question: string, state: string, handlers: AskHandlers): () => void {
+export function ask(question: Question, handlers: AskHandlers): () => void {
   const request = GM_xmlhttpRequest({
     method: "POST",
     url: ASK_URL,
     headers: { "Content-Type": "application/json", "X-Ask-Token": savedToken() },
-    data: JSON.stringify({ question, state }),
+    data: JSON.stringify(question),
     onprogress: (response) => {
       if (response.status === 200) handlers.onText(response.responseText);
     },

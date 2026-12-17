@@ -3,12 +3,13 @@ import { openModal } from "../modal";
 import { ADDED, addStyles, element } from "../shared";
 import { shortcutButton } from "../shortcut-button";
 import { ask, saveToken, savedToken, type AskFailure } from "./ask-request";
-import { gameState } from "./game-state";
+import { character, gameState, turnCount } from "./game-state";
 
 const COPY = {
   heading: "Ask Claude",
   question: "Ask Claude a question about NetHack",
   asking: "Asking Claude…",
+  newConversation: "New conversation",
   token: "Token",
   shortcut: "Keyboard shortcut",
   failures: {
@@ -26,6 +27,7 @@ const STYLES = `
   font: inherit; color: inherit; background: var(--bg, #000); border: 1px solid var(--border, #3a3a3a); border-radius: 0; padding: 6px;
 }
 .${BOX} textarea { resize: vertical; }
+.${BOX}-heading { display: flex; align-items: center; gap: 12px; }
 .${BOX}-answer { white-space: pre-wrap; overflow-y: auto; max-height: 55vh; }
 .${BOX}-answer:empty { display: none; }
 .${BOX}-failure { color: var(--danger, #ef4444); }
@@ -42,6 +44,8 @@ interface AskBox {
 
 let box: AskBox | null = null;
 let stopAsking: (() => void) | null = null;
+// Set by the New conversation button and cleared once a question is sent
+let freshNext = false;
 
 function questionField(): HTMLTextAreaElement {
   const field = document.createElement("textarea");
@@ -66,13 +70,31 @@ function settingsRow(): HTMLElement {
   return row;
 }
 
+function startNewConversation(): void {
+  if (!box) return;
+  stopAsking?.();
+  stopAsking = null;
+  freshNext = true;
+  box.answer.textContent = "";
+  box.question.value = "";
+  box.question.focus();
+}
+
+function newConversationButton(): HTMLButtonElement {
+  const button = element("button", "", COPY.newConversation);
+  button.type = "button";
+  button.addEventListener("click", startNewConversation);
+  return button;
+}
+
 function buildBox(): AskBox {
   const built: AskBox = {
     pane: element("div", BOX, ""),
-    heading: element("strong", "", COPY.heading),
+    heading: element("div", `${BOX}-heading`, ""),
     question: questionField(),
     answer: element("div", `${BOX}-answer`, ""),
   };
+  built.heading.append(element("strong", "", COPY.heading), newConversationButton());
   built.pane.append(built.question, built.answer, settingsRow());
   addStyles(STYLES);
   return built;
@@ -102,7 +124,9 @@ export async function sendQuestion(): Promise<void> {
   stopAsking?.();
   showAnswer(COPY.asking);
   const state = await gameState();
-  stopAsking = ask(question, state, {
+  const fresh = freshNext;
+  freshNext = false;
+  stopAsking = ask({ question, state, character: character(), turn: turnCount(), fresh }, {
     onText: showAnswer,
     onDone: () => (stopAsking = null),
     onFailure: showFailure,

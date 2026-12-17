@@ -35,16 +35,43 @@ const CLAUDE_ARGUMENTS = [
   dirname(WIKI_FILE),
 ];
 
+// A conversation this long starts over, since every question carries the whole game again
+const CONTEXT_LIMIT_TOKENS = 100_000;
+
 interface Question {
   question: string;
   state: string;
+  /** The hero's name and role: "Tester samurai" */
+  character: string;
+  /** Null when the status panel doesn't show the turn */
+  turn: number | null;
+  /** The player pressed New conversation */
+  fresh: boolean;
+}
+
+interface Conversation {
+  sessionId: string;
+  character: string;
+  turn: number | null;
+  contextTokens: number;
+}
+
+interface TokenCounts {
+  input_tokens: number;
+  cache_read_input_tokens: number;
+  cache_creation_input_tokens: number;
 }
 
 /** One line of Claude Code's stream-json output, with only the fields read here */
 interface StreamLine {
   type: string;
+  subtype?: string;
+  session_id?: string;
+  usage?: { iterations?: TokenCounts[] };
   event?: { type: string; content_block?: { type: string }; delta?: { type: string; text?: string } };
 }
+
+let conversation: Conversation | null = null;
 
 function savedToken(): string {
   if (existsSync(TOKEN_FILE)) return readFileSync(TOKEN_FILE, "utf8").trim();
@@ -66,11 +93,47 @@ function parsedQuestion(body: string): Question | null {
   try {
     const parsed = JSON.parse(body);
     if (typeof parsed.question !== "string" || typeof parsed.state !== "string") return null;
-    if (!parsed.question.trim()) return null;
-    return { question: parsed.question, state: parsed.state };
+    if (!parsed.question.trim() || typeof parsed.character !== "string") return null;
+    const turn = typeof parsed.turn === "number" ? parsed.turn : null;
+    return { question: parsed.question, state: parsed.state, character: parsed.character, turn, fresh: parsed.fresh === true };
   } catch {
     return null;
   }
+}
+
+/** A new game shows another character, or the same one back at an earlier turn */
+function isNewGame(question: Question, previous: Conversation): boolean {
+  if (question.character !== previous.character) return true;
+  return question.turn !== null && previous.turn !== null && question.turn < previous.turn;
+}
+
+/** @returns Null when the question starts a new conversation */
+function resumedConversation(question: Question): Conversation | null {
+  if (!conversation || question.fresh || isNewGame(question, conversation)) return null;
+  if (conversation.contextTokens > CONTEXT_LIMIT_TOKENS) return null;
+  return conversation;
+}
+
+function claudeArguments(resumed: Conversation | null): string[] {
+  if (!resumed) return CLAUDE_ARGUMENTS;
+  return ["--resume", resumed.sessionId, ...CLAUDE_ARGUMENTS];
+}
+
+/** The last request of the turn sent the whole conversation */
+function contextTokens(line: StreamLine): number {
+  const iterations = line.usage?.iterations ?? [];
+  const last = iterations[iterations.length - 1];
+  if (!last) return 0;
+  return last.input_tokens + last.cache_read_input_tokens + last.cache_creation_input_tokens;
+}
+
+/** Keeps the conversation a finished answer belongs to, or forgets it when Claude Code failed */
+function recordConversation(line: StreamLine, question: Question): void {
+  if (line.subtype !== "success" || !line.session_id) {
+    conversation = null;
+    return;
+  }
+  conversation = { sessionId: line.session_id, character: question.character, turn: question.turn, contextTokens: contextTokens(line) };
 }
 
 function promptText(question: Question): string {
@@ -87,7 +150,9 @@ function answerText(line: StreamLine, answerStarted: boolean): string {
 }
 
 function streamAnswer(question: Question, response: ServerResponse): void {
-  const claude = spawn("claude", CLAUDE_ARGUMENTS, {
+  const resumed = resumedConversation(question);
+  console.log(resumed ? `Continuing conversation ${resumed.sessionId}` : "Starting a new conversation");
+  const claude = spawn("claude", claudeArguments(resumed), {
     cwd: ROOT_DIRECTORY,
     env: { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1" },
     stdio: ["pipe", "pipe", "inherit"],
@@ -97,6 +162,7 @@ function streamAnswer(question: Question, response: ServerResponse): void {
   let answerStarted = false;
   createInterface({ input: claude.stdout }).on("line", (text) => {
     const line: StreamLine = JSON.parse(text);
+    if (line.type === "result") recordConversation(line, question);
     const piece = answerText(line, answerStarted);
     if (!piece) return;
     answerStarted = true;
