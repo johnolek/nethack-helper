@@ -1,26 +1,23 @@
-// The key presses that open search, the newest name and the Ask box, kept in nethack.app's storage in the browser
-import { isApplePlatform } from "../lib/platform";
-import { commandShortcut, type Shortcut } from "../lib/shortcut";
+// The shortcuts the player can change, kept in nethack.app's storage in the browser
+import { commandShortcut, controlCommandShortcut, type Shortcut } from "../lib/shortcut";
 import { ADDED } from "./shared";
 
-export type ShortcutName = "search" | "newestName" | "ask";
+export type ShortcutName = "search" | "newestName" | "ask" | "ascii";
 
 const STORAGE_KEYS: Record<ShortcutName, string> = {
   search: `${ADDED}-search-shortcut`,
   newestName: `${ADDED}-newest-name-shortcut`,
   ask: `${ADDED}-ask-shortcut`,
+  ascii: `${ADDED}-ascii-shortcut`,
 };
-
-/** Ctrl+Cmd+K on a Mac and Ctrl+Alt+K elsewhere, where Ctrl+K is search */
-function askShortcut(): Shortcut {
-  const apple = isApplePlatform();
-  return { code: "KeyK", meta: apple, ctrl: true, alt: !apple, shift: false };
-}
 
 const DEFAULT_SHORTCUTS: Record<ShortcutName, () => Shortcut> = {
   search: () => commandShortcut("KeyK"),
   newestName: () => commandShortcut("Slash"),
-  ask: askShortcut,
+  // Ctrl+K is search off the Mac
+  ask: () => controlCommandShortcut("KeyK"),
+  // Ctrl+A is the game's repeat command
+  ascii: () => controlCommandShortcut("KeyA"),
 };
 
 export function savedShortcut(name: ShortcutName): Shortcut {

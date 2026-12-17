@@ -12,7 +12,8 @@ export type Feature =
   | "inventorySlots"
   | "xpBar"
   | "searchShortcut"
-  | "newestNameShortcut";
+  | "newestNameShortcut"
+  | "asciiShortcut";
 
 const STORAGE_KEY = `${ADDED}-features-off`;
 

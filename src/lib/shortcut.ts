@@ -29,6 +29,12 @@ export function commandShortcut(code: string): Shortcut {
   return { code, meta: apple, ctrl: !apple, alt: false, shift: false };
 }
 
+/** The key with Ctrl+Cmd on a Mac and Ctrl+Alt elsewhere */
+export function controlCommandShortcut(code: string): Shortcut {
+  const apple = isApplePlatform();
+  return { code, meta: apple, ctrl: true, alt: !apple, shift: false };
+}
+
 /**
  * @returns null for a press that can't be a shortcut: a modifier key on its own, or a key the game
  *   takes as a command. Shift with a letter is a command, so Shift doesn't count as a modifier here.

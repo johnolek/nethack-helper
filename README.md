@@ -77,11 +77,14 @@ notes under messages, and takes the one furthest down the feed. After "The giant
 bites!" and "You miss it." it opens the giant ant. With no linked name in the feed the key
 does nothing.
 
+Ctrl+Cmd+A on a Mac, or Ctrl+Alt+A elsewhere, presses the `@` button under the map that
+switches ASCII mode. While that button is greyed out the key does nothing.
+
 The Pocket NetHack settings tab shows each shortcut on a button. Clicking the button and
 pressing another combination changes that shortcut. The combination has Ctrl, Alt or Cmd
 in it, or is a function key. The script keeps the shortcuts in nethack.app's
-`localStorage` under `pocket-nethack-search-shortcut` and
-`pocket-nethack-newest-name-shortcut`.
+`localStorage` under `pocket-nethack-search-shortcut`,
+`pocket-nethack-newest-name-shortcut` and `pocket-nethack-ascii-shortcut`.
 
 Each unidentified item in the inventory sidebar gets a `?` button. So does each one in a
 game menu that lists items, such as the `i` inventory or the menu of what to put in a

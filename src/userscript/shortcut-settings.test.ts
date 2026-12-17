@@ -17,6 +17,14 @@ describe("a saved shortcut", () => {
     expect(savedShortcut("newestName")).toEqual({ code: "Slash", meta: true, ctrl: false, alt: false, shift: false });
   });
 
+  it("is Ctrl+Cmd+A for ASCII mode on a Mac and Ctrl+Alt+A elsewhere until one is saved", async () => {
+    vi.stubGlobal("navigator", { platform: "MacIntel" });
+    const { savedShortcut } = await import("./shortcut-settings");
+    expect(savedShortcut("ascii")).toEqual({ code: "KeyA", meta: true, ctrl: true, alt: false, shift: false });
+    vi.stubGlobal("navigator", { platform: "Win32" });
+    expect(savedShortcut("ascii")).toEqual({ code: "KeyA", meta: false, ctrl: true, alt: true, shift: false });
+  });
+
   it("is the one saved for that name, under the key search has always used", async () => {
     const { savedShortcut, saveShortcut } = await import("./shortcut-settings");
     const shortcut = { code: "KeyJ", meta: false, ctrl: true, alt: true, shift: false };

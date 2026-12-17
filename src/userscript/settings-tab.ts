@@ -24,6 +24,7 @@ const COPY = {
     xpBar: "Show progress to the next level",
     searchShortcut: "Search",
     newestNameShortcut: "Open the most recently linked thing from the feed",
+    asciiShortcut: "Toggle ASCII mode",
   } satisfies Record<Feature, string>,
 };
 
@@ -127,7 +128,11 @@ function tabSection(): HTMLElement {
     fieldset(COPY.inventory, [featureSwitch("inventoryOdds"), featureSwitch("inventoryWeights"), featureSwitch("inventorySlots")]),
     fieldset(COPY.discoveries, [featureSwitch("discoveriesButton"), featureSwitch("discoveriesFilter")]),
     fieldset(COPY.hero, [featureSwitch("xpBar")]),
-    fieldset(COPY.shortcuts, [shortcutRow("searchShortcut", "search"), shortcutRow("newestNameShortcut", "newestName")]),
+    fieldset(COPY.shortcuts, [
+      shortcutRow("searchShortcut", "search"),
+      shortcutRow("newestNameShortcut", "newestName"),
+      shortcutRow("asciiShortcut", "ascii"),
+    ]),
   );
   return section;
 }

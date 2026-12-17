@@ -1,4 +1,4 @@
-// Key presses on nethack.app that open Pocket NetHack's search, or the page of the newest name in the message feed, over the game
+// Key presses on nethack.app that open Pocket NetHack's search, open the newest name's page or switch ASCII mode
 import { matchesShortcut } from "../lib/shortcut";
 import { isOn } from "./feature-switches";
 import { newestNameLink } from "./newest-name";
@@ -9,6 +9,11 @@ import { isWaitingForShortcut, takeShortcut } from "./shortcut-button";
 function openNewestName(): void {
   const link = newestNameLink();
   if (link) openPage(link.path);
+}
+
+/** The game turns its button off before it has read its options and in a replay. A click on it then does nothing. */
+function toggleAscii(): void {
+  document.querySelector<HTMLButtonElement>(".map-zoom .ascii-toggle")?.click();
 }
 
 function keepFromGame(event: KeyboardEvent): void {
@@ -27,6 +32,9 @@ function onKeydown(event: KeyboardEvent): void {
   } else if (isOn("newestNameShortcut") && matchesShortcut(event, savedShortcut("newestName"))) {
     keepFromGame(event);
     openNewestName();
+  } else if (isOn("asciiShortcut") && matchesShortcut(event, savedShortcut("ascii"))) {
+    keepFromGame(event);
+    toggleAscii();
   }
 }
 
