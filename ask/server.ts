@@ -62,13 +62,31 @@ interface TokenCounts {
   cache_creation_input_tokens: number;
 }
 
+interface ToolUse {
+  type: string;
+  name?: string;
+  input?: Record<string, unknown>;
+}
+
 /** One line of Claude Code's stream-json output, with only the fields read here */
 interface StreamLine {
   type: string;
   subtype?: string;
   session_id?: string;
   usage?: { iterations?: TokenCounts[] };
+  message?: { content?: ToolUse[] };
   event?: { type: string; content_block?: { type: string }; delta?: { type: string; text?: string } };
+}
+
+/** What the box shows while an answer comes in. The browser words each one. */
+type AnswerEvent =
+  | { type: "text"; text: string }
+  | { type: "thinking" }
+  | { type: "tool"; name: string; input: Record<string, unknown> };
+
+interface AnswerProgress {
+  /** Text went out since the last tool call, so the next text block starts a new paragraph */
+  textSinceTool: boolean;
 }
 
 let conversation: Conversation | null = null;
@@ -140,16 +158,35 @@ function promptText(question: Question): string {
   return `The game right now:\n\n${question.state}\n\nThe question:\n\n${question.question}`;
 }
 
-/** The text a line adds to the answer: a piece of text, or a blank line before each text block after the first */
-function answerText(line: StreamLine, answerStarted: boolean): string {
-  if (line.type !== "stream_event" || !line.event) return "";
-  const { event } = line;
-  if (event.type === "content_block_start" && event.content_block?.type === "text" && answerStarted) return "\n\n";
-  if (event.type === "content_block_delta" && event.delta?.type === "text_delta") return event.delta.text ?? "";
-  return "";
+/** Claude Code sends each finished tool call as an assistant line of its own */
+function toolEvents(line: StreamLine): AnswerEvent[] {
+  const content = line.message?.content ?? [];
+  const tools = content.filter((block) => block.type === "tool_use" && block.name);
+  return tools.map((block) => ({ type: "tool", name: block.name ?? "", input: block.input ?? {} }));
 }
 
-/** A run that wrote no answer is an error the box reports. Claude Code's own output is in this terminal. */
+function streamEvents(line: StreamLine, progress: AnswerProgress): AnswerEvent[] {
+  const event = line.event;
+  if (!event) return [];
+  const blockType = event.content_block?.type;
+  if (event.type === "content_block_start" && blockType === "thinking") return [{ type: "thinking" }];
+  if (event.type === "content_block_start" && blockType === "text" && progress.textSinceTool) return [{ type: "text", text: "\n\n" }];
+  if (event.type === "content_block_delta" && event.delta?.type === "text_delta") return [{ type: "text", text: event.delta.text ?? "" }];
+  return [];
+}
+
+function answerEvents(line: StreamLine, progress: AnswerProgress): AnswerEvent[] {
+  if (line.type === "assistant") return toolEvents(line);
+  if (line.type === "stream_event") return streamEvents(line, progress);
+  return [];
+}
+
+function trackProgress(event: AnswerEvent, progress: AnswerProgress): void {
+  if (event.type === "text") progress.textSinceTool = true;
+  if (event.type === "tool") progress.textSinceTool = false;
+}
+
+/** A run that sent nothing is an error the box reports. Claude Code's own output is in this terminal. */
 function endAnswer(response: ServerResponse): void {
   if (!response.headersSent) response.writeHead(502);
   response.end();
@@ -164,13 +201,15 @@ function streamAnswer(question: Question, response: ServerResponse): void {
     stdio: ["pipe", "pipe", "inherit"],
   });
   response.on("close", () => claude.kill());
+  const progress: AnswerProgress = { textSinceTool: false };
   createInterface({ input: claude.stdout }).on("line", (text) => {
     const line: StreamLine = JSON.parse(text);
     if (line.type === "result") recordConversation(line, question);
-    const piece = answerText(line, response.headersSent);
-    if (!piece) return;
-    if (!response.headersSent) response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
-    response.write(piece);
+    for (const event of answerEvents(line, progress)) {
+      trackProgress(event, progress);
+      if (!response.headersSent) response.writeHead(200, { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" });
+      response.write(`${JSON.stringify(event)}\n`);
+    }
   });
   claude.on("error", (error) => {
     console.error(error);

@@ -24,16 +24,32 @@ export interface Question {
   fresh: boolean;
 }
 
+/** One line of the server's answer, as ask/server.ts sends it */
+export type AnswerEvent =
+  | { type: "text"; text: string }
+  | { type: "thinking" }
+  | { type: "tool"; name: string; input: Record<string, unknown> };
+
 function failure(status: number): AskFailure | null {
   if (status === 200) return null;
   return status === 401 ? "token" : "refused";
 }
 
-/**
- * @param onText Gets the whole answer so far each time more arrives
- * @returns Null once the answer is complete
- */
-export function ask(question: Question, onText: (answer: string) => void): Promise<AskFailure | null> {
+/** Each progress call has the whole response so far. Only complete lines are read, once each. */
+function lineReader(onEvent: (event: AnswerEvent) => void): (responseText: string) => void {
+  let readUpTo = 0;
+  return (responseText) => {
+    const end = responseText.lastIndexOf("\n") + 1;
+    if (end <= readUpTo) return;
+    const lines = responseText.slice(readUpTo, end).split("\n").filter(Boolean);
+    readUpTo = end;
+    for (const line of lines) onEvent(JSON.parse(line));
+  };
+}
+
+/** @returns Null once the answer is complete */
+export function ask(question: Question, onEvent: (event: AnswerEvent) => void): Promise<AskFailure | null> {
+  const readLines = lineReader(onEvent);
   return new Promise((resolve) => {
     GM_xmlhttpRequest({
       method: "POST",
@@ -41,10 +57,10 @@ export function ask(question: Question, onText: (answer: string) => void): Promi
       headers: { "Content-Type": "application/json", "X-Ask-Token": savedToken() },
       data: JSON.stringify(question),
       onprogress: (response) => {
-        if (response.status === 200) onText(response.responseText);
+        if (response.status === 200) readLines(response.responseText);
       },
       onload: (response) => {
-        if (response.status === 200) onText(response.responseText);
+        if (response.status === 200) readLines(response.responseText);
         resolve(failure(response.status));
       },
       onerror: () => resolve("unreachable"),

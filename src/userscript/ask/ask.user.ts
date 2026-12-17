@@ -4,7 +4,7 @@ import { startModalKeyGuard } from "../modal";
 import { ADDED, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
 import { savedShortcut } from "../shortcut-settings";
-import { isQuestionField, openAskBox, sendQuestion } from "./ask-box";
+import { isQuestionField, openAskBox, submitQuestion } from "./ask-box";
 import { startRememberingLooks } from "./container-looks";
 
 const COPY = {
@@ -31,11 +31,16 @@ function onKeydown(event: KeyboardEvent): void {
     openAskBox();
     return;
   }
-  // Shift+Enter starts a new line in the question
-  if (event.key === "Enter" && !event.shiftKey && isQuestionField(event.target)) {
-    keepFromGame(event);
-    void sendQuestion();
-  }
+  if (event.key !== "Enter" || !isQuestionField(event.target)) return;
+  // Shift+Enter starts a new line on its own
+  if (event.shiftKey) return;
+  keepFromGame(event);
+  if (event.metaKey || event.ctrlKey) startNewLine(event.target as HTMLTextAreaElement);
+  else submitQuestion();
+}
+
+function startNewLine(field: HTMLTextAreaElement): void {
+  field.setRangeText("\n", field.selectionStart, field.selectionEnd, "end");
 }
 
 function addOpener(gear: HTMLButtonElement): void {
