@@ -219,6 +219,31 @@ around it and never saves it.
 `POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
 of the site served from that address.
 
+## Asking Claude from the game
+
+A second userscript, `pocket-nethack-ask.user.js`, sends a question about the game in
+progress to Claude Code running on this computer. It needs Violentmonkey or another
+manager that grants `GM_xmlhttpRequest`. It runs beside the Pocket NetHack script.
+
+1. `npm run ask` starts the server on 127.0.0.1:3590. Its first start writes a token to
+   `ask/.token`, which git ignores. Every start prints it.
+2. Ctrl+Cmd+K, or the button left of the gear under the map, opens the box. Paste the
+   token into its Token field once.
+3. Type a question and press Enter. Shift+Enter starts a new line.
+
+Each question carries the status panel, the inventory, the last 40 messages, the
+discoveries list, the dungeon overview (`^O`) and the attributes screen (`^X`). The
+script also looks into each carried container whose line says "containing N items",
+which takes no game time. A bag that may be a cursed bag of holding stays shut, because
+opening one destroys some of what it holds. The player's own last look at it goes
+instead.
+
+The server runs `claude --print` with only the Read, Grep and Glob tools, with the
+prompt in `ask/answerer.md`, and without the user's CLAUDE.md files, memory or MCP
+servers. Questions continue one conversation. A new one starts for another character,
+a turn counter that went backward, a conversation past 100k tokens, or the box's New
+conversation button.
+
 ## Development
 
 ```sh
@@ -243,6 +268,7 @@ npm run build    # the published site, in dist/
       api/                  modules published without a hash for other sites to import
       userscript/           the nethack.app userscript, one file per feature, published as one
                             script, pocket-nethack.user.js
+        ask/                the Ask userscript, published as pocket-nethack-ask.user.js
       pages/                hand-written pages, one Svelte file each. A file's path is its
                             address: pages/guide/basics.svelte is #/guide/basics
       role-notes/           hand-written notes for each role, shown on the role's page
@@ -259,6 +285,7 @@ npm run build    # the published site, in dist/
         generated/          GENERATED JSON: objects, monsters, roles, artifacts, options, encyclopedia
                             text, level maps, dungeons, and the line behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
+    ask/                    the server the Ask userscript talks to (npm run ask), and its prompt
     scripts/                the data tools, run with node
       build-data.ts         regenerates the item, monster, role, artifact, encyclopedia, level map and dungeon data
       build-sources.ts      checks every Sources line and writes data/generated/source-links.json
