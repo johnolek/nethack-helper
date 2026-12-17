@@ -11,3 +11,6 @@ site-backup-*/
 # The Svelte build
 node_modules
 dist
+
+# The Ask server's token, made on its first start
+ask/.token
