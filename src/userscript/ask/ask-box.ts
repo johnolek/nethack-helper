@@ -26,6 +26,9 @@ const COPY = {
 };
 
 const BOX = `${ADDED}-ask`;
+// On <html> while Claude works on a question, and once an answer comes in while the box is closed
+export const ANSWERING = `${BOX}-answering`;
+export const ANSWER_READY = `${BOX}-answer-ready`;
 // The book serif the reference site sets its prose in
 const SERIF = `"Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Palatino, Georgia, serif`;
 // Claude Code names the files it reads by their full path. Under the source folder the rest is enough.
@@ -198,7 +201,7 @@ function showFailure(turn: Turn, failure: AskFailure): void {
   turn.answer.textContent = COPY.failures[failure];
 }
 
-async function answerTurn(turn: Turn): Promise<void> {
+async function answerTurn(current: AskBox, turn: Turn): Promise<void> {
   turn.asked.classList.remove(`${BOX}-queued`);
   turn.status.textContent = COPY.asking;
   const state = await gameState();
@@ -210,6 +213,7 @@ async function answerTurn(turn: Turn): Promise<void> {
   // A run that ended without writing anything failed on the server
   const failed = failure ?? (turn.text.trim() ? null : "refused");
   if (failed) showFailure(turn, failed);
+  if (!current.pane.checkVisibility()) document.documentElement.classList.add(ANSWER_READY);
 }
 
 /** Answers the queued questions one at a time. New conversation stays off until the queue is empty. */
@@ -217,15 +221,17 @@ async function answerQueue(current: AskBox): Promise<void> {
   if (answering) return;
   answering = true;
   current.newConversation.disabled = true;
+  document.documentElement.classList.add(ANSWERING);
   try {
     let turn = queue.shift();
     while (turn) {
-      await answerTurn(turn);
+      await answerTurn(current, turn);
       turn = queue.shift();
     }
   } finally {
     answering = false;
     current.newConversation.disabled = false;
+    document.documentElement.classList.remove(ANSWERING);
   }
 }
 
@@ -247,5 +253,6 @@ export function submitQuestion(): void {
 export function openAskBox(): void {
   box ??= buildBox();
   openModal(box.pane, box.heading, COPY.heading);
+  document.documentElement.classList.remove(ANSWER_READY);
   box.question.focus();
 }

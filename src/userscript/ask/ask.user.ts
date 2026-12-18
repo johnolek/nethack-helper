@@ -1,10 +1,10 @@
 // Runs on nethack.app beside the Pocket NetHack script. The build bundles this file and what it imports into one plain script.
 import { matchesShortcut } from "../../lib/shortcut";
 import { startModalKeyGuard } from "../modal";
-import { ADDED, element, scopeAll, scopeOf, watchPage } from "../shared";
+import { ADDED, addStyles, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
 import { savedShortcut } from "../shortcut-settings";
-import { isQuestionField, openAskBox, submitQuestion } from "./ask-box";
+import { ANSWER_READY, ANSWERING, isQuestionField, openAskBox, submitQuestion } from "./ask-box";
 import { startRememberingLooks } from "./container-looks";
 
 const COPY = {
@@ -12,6 +12,22 @@ const COPY = {
 };
 
 const OPENER = `${ADDED}-ask-opener`;
+
+// The icon pulses while Claude works. A red dot marks an answer that came in while the box was closed.
+const STYLES = `
+.${OPENER} { position: relative; }
+.${ANSWERING} .${OPENER} svg { opacity: 0.6; }
+.${ANSWER_READY} .${OPENER}::after {
+  content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--danger, #ef4444);
+}
+@keyframes ${OPENER}-pulse { 50% { opacity: 0.25; } }
+@keyframes ${OPENER}-dot { from { transform: scale(0); } 70% { transform: scale(1.4); } }
+@media (prefers-reduced-motion: no-preference) {
+  .${ANSWERING} .${OPENER} svg { opacity: 1; animation: ${OPENER}-pulse 1.4s ease-in-out infinite; }
+  .${ANSWER_READY} .${OPENER}::after { animation: ${OPENER}-dot 0.35s ease-out; }
+}
+`;
 
 // Tabler's message-question icon, at the size of the gear beside it
 const ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5"/><path d="M19 22v.01"/><path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></svg>`;
@@ -67,5 +83,6 @@ function tidyOpener(): void {
 // The box's key guard stops every key in a listener of its own, so this one goes first.
 window.addEventListener("keydown", onKeydown, true);
 startModalKeyGuard();
+addStyles(STYLES);
 watchPage(tidyOpener);
 startRememberingLooks();
