@@ -4,7 +4,7 @@ import { startModalKeyGuard } from "../modal";
 import { ADDED, addStyles, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
 import { savedShortcut } from "../shortcut-settings";
-import { ANSWER_READY, ANSWERING, isQuestionField, openAskBox, submitQuestion } from "./ask-box";
+import { ANSWER_READY, ANSWERING, HOP, HOP_KEYFRAMES, isQuestionField, openAskBox, submitQuestion } from "./ask-box";
 import { startRememberingLooks } from "./container-looks";
 
 const COPY = {
@@ -18,14 +18,14 @@ const STYLES = `
 .${OPENER} { position: relative; }
 .${ANSWERING} .${OPENER} svg { opacity: 0.6; }
 .${ANSWER_READY} .${OPENER}::after {
-  content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--danger, #ef4444);
+  content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--danger, #ef4444); border: 2px solid var(--panel, #262626);
 }
 @keyframes ${OPENER}-pulse { 50% { opacity: 0.25; } }
-@keyframes ${OPENER}-dot { from { transform: scale(0); } 70% { transform: scale(1.4); } }
+${HOP_KEYFRAMES}
 @media (prefers-reduced-motion: no-preference) {
   .${ANSWERING} .${OPENER} svg { opacity: 1; animation: ${OPENER}-pulse 1.4s ease-in-out infinite; }
-  .${ANSWER_READY} .${OPENER}::after { animation: ${OPENER}-dot 0.35s ease-out; }
+  .${ANSWER_READY} .${OPENER} { animation: ${HOP} 0.55s 3; }
 }
 `;
 

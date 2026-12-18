@@ -26,6 +26,6 @@ nethack.app's address. The offline game has none and uses the hero's name and ro
 chat is a JSON file in `ask/chats/`, which git ignores, and keeps its own Claude session
 until it passes 100k tokens. Chats answer at the same time, and their reads of the game
 take turns. A chat that is answering pulses in the list, and one with an answer the player
-hasn't seen gets a red dot. The button under the map does the same for all chats.
-Archiving a chat moves it to the Archived section at the bottom of the list and keeps its
-file.
+hasn't seen gets a red dot. The dot hops three times when the answer comes in. The button
+under the map does the same for all chats. Archiving a chat moves it to the Archived
+section at the bottom of the list and keeps its file.

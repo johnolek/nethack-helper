@@ -36,6 +36,11 @@ const BOX = `${ADDED}-ask`;
 // On <html> while Claude works on any chat, and while a chat has an answer the player hasn't seen
 export const ANSWERING = `${BOX}-answering`;
 export const ANSWER_READY = `${BOX}-answer-ready`;
+export const HOP = `${BOX}-hop`;
+export const HOP_KEYFRAMES = `@keyframes ${HOP} {
+  0%, 100% { transform: translateY(0); animation-timing-function: ease-out; }
+  40% { transform: translateY(-7px); animation-timing-function: ease-in; }
+}`;
 
 // Tabler's archive and restore icons
 const ARCHIVE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10"/><path d="M10 12l4 0"/></svg>`;
@@ -66,13 +71,15 @@ const STYLES = `
 .${BOX}-archived .${BOX}-row-title { color: var(--muted, #9ca3af); }
 .${BOX}-current { background: rgba(255, 255, 255, 0.1); }
 .${BOX}-unseen::after {
-  content: ""; position: absolute; top: 50%; right: 6px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  content: ""; position: absolute; top: 50%; right: 5px; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%;
   background: var(--danger, #ef4444);
 }
 .${BOX}-working { opacity: 0.6; }
 @keyframes ${BOX}-pulse { 50% { opacity: 0.3; } }
+${HOP_KEYFRAMES}
 @media (prefers-reduced-motion: no-preference) {
   .${BOX}-working { opacity: 1; animation: ${BOX}-pulse 1.4s ease-in-out infinite; }
+  .${BOX}-arrived::after { animation: ${HOP} 0.55s 3; }
 }
 .${BOX}-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
 .${BOX}-chat { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -202,6 +209,7 @@ function rowAction(chat: Chat): HTMLButtonElement {
 
 function chatRow(chat: Chat): HTMLElement {
   const row = element("div", `${BOX}-row`, "");
+  row.dataset.chat = chat.id;
   row.classList.toggle(`${BOX}-current`, chat === openChat);
   row.classList.toggle(`${BOX}-working`, chat.answering);
   row.classList.toggle(`${BOX}-unseen`, chat.unseen);
@@ -235,6 +243,13 @@ function renderList(): void {
   box.list.replaceChildren(...rows);
   if (archived.length) box.list.append(archivedSection(archived));
   updateSignals();
+}
+
+/** Rows from a later redraw of the list come without the hop */
+function hopDot(chat: Chat): void {
+  if (!box) return;
+  const row = box.list.querySelector(`[data-chat="${chat.id}"]`);
+  if (row) row.classList.add(`${BOX}-arrived`);
 }
 
 function openChatInBox(chat: Chat): void {
@@ -326,6 +341,7 @@ async function answerQueue(chat: Chat): Promise<void> {
   } finally {
     chat.answering = false;
     renderList();
+    if (chat.unseen) hopDot(chat);
   }
 }
 
