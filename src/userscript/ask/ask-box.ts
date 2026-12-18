@@ -3,7 +3,7 @@ import { chatTitle } from "../../lib/chat-title";
 import { openModal } from "../modal";
 import { ADDED, addStyles, element } from "../shared";
 import { shortcutButton } from "../shortcut-button";
-import { ask, listChats, saveToken, savedToken, type SavedChat } from "./ask-request";
+import { archiveChat, ask, listChats, saveToken, savedToken, type SavedChat } from "./ask-request";
 import { gameId } from "./character";
 import {
   addSavedTurn,
@@ -24,6 +24,9 @@ const COPY = {
   heading: "Ask Claude",
   question: "Ask Claude a question about NetHack",
   newChat: "New chat",
+  archive: "Archive",
+  restore: "Restore",
+  archived: (count: number) => `Archived (${count})`,
   token: "Token",
   shortcut: "Keyboard shortcut",
 };
@@ -32,6 +35,10 @@ const BOX = `${ADDED}-ask`;
 // On <html> while Claude works on any chat, and while a chat has an answer the player hasn't seen
 export const ANSWERING = `${BOX}-answering`;
 export const ANSWER_READY = `${BOX}-answer-ready`;
+
+// Tabler's archive and restore icons
+const ARCHIVE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10"/><path d="M10 12l4 0"/></svg>`;
+const RESTORE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.06 13a9 9 0 1 0 .49 -4.087"/><path d="M3 4.001v5h5"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg>`;
 
 const STYLES = `
 .${BOX} { display: grid; grid-template-columns: 190px 1fr; gap: 14px; width: min(860px, 94vw); height: min(72vh, 720px); }
@@ -42,11 +49,20 @@ const STYLES = `
 .${BOX} textarea { resize: vertical; }
 .${BOX}-heading { display: flex; align-items: center; gap: 12px; }
 .${BOX}-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; border-right: 1px solid var(--border, #3a3a3a); padding-right: 8px; }
-.${BOX}-row {
-  position: relative; text-align: left; font: 13px/1.35 ${SERIF}; color: inherit; background: none; border: 0; border-radius: 0;
+.${BOX}-row { position: relative; display: flex; align-items: center; }
+.${BOX}-row:hover { background: rgba(255, 255, 255, 0.05); }
+.${BOX}-row-title {
+  flex: 1; min-width: 0; text-align: left; font: 13px/1.35 ${SERIF}; color: inherit; background: none; border: 0; border-radius: 0;
   padding: 6px 18px 6px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
 }
-.${BOX}-row:hover { background: rgba(255, 255, 255, 0.05); }
+.${BOX}-row-action {
+  position: absolute; right: 2px; display: none; padding: 3px; color: inherit; background: var(--panel, #262626);
+  border: 1px solid var(--border, #3a3a3a); border-radius: 0; cursor: pointer;
+}
+.${BOX}-row:hover .${BOX}-row-action, .${BOX}-row-action:focus-visible { display: flex; }
+.${BOX}-archived { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border, #3a3a3a); }
+.${BOX}-archived summary { font: 12px var(--mono, monospace); color: var(--muted, #9ca3af); cursor: pointer; padding: 4px 8px; }
+.${BOX}-archived .${BOX}-row-title { color: var(--muted, #9ca3af); }
 .${BOX}-current { background: rgba(255, 255, 255, 0.1); }
 .${BOX}-unseen::after {
   content: ""; position: absolute; top: 50%; right: 6px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
@@ -96,6 +112,8 @@ let chats: Chat[] = [];
 let openChat: Chat | null = null;
 // The game whose chats are in the list
 let listedGame: string | null = null;
+// The player opened the Archived section, which stays open as the list redraws
+let archivedOpen = false;
 // Each read of the game's windows opens and closes them, so chats asking at once take turns
 let stateReads: Promise<unknown> = Promise.resolve();
 
@@ -170,23 +188,51 @@ function updateSignals(): void {
   root.classList.toggle(ANSWER_READY, chats.some((chat) => chat.unseen));
 }
 
-function chatRow(chat: Chat): HTMLButtonElement {
-  const row = element("button", `${BOX}-row`, chat.title);
-  row.type = "button";
-  row.title = chat.title;
+function rowAction(chat: Chat): HTMLButtonElement {
+  const label = chat.archived ? COPY.restore : COPY.archive;
+  const button = element("button", `${BOX}-row-action`, "");
+  button.type = "button";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.innerHTML = chat.archived ? RESTORE_ICON : ARCHIVE_ICON;
+  button.addEventListener("click", () => void setArchived(chat, !chat.archived));
+  return button;
+}
+
+function chatRow(chat: Chat): HTMLElement {
+  const row = element("div", `${BOX}-row`, "");
   row.classList.toggle(`${BOX}-current`, chat === openChat);
   row.classList.toggle(`${BOX}-working`, chat.answering);
   row.classList.toggle(`${BOX}-unseen`, chat.unseen);
-  row.addEventListener("click", () => openChatInBox(chat));
+  const title = element("button", `${BOX}-row-title`, chat.title);
+  title.type = "button";
+  title.title = chat.title;
+  title.addEventListener("click", () => openChatInBox(chat));
+  row.append(title, rowAction(chat));
   return row;
 }
 
-/** Chats show in the list from their first question on */
+function archivedSection(archived: Chat[]): HTMLElement {
+  const section = element("details", `${BOX}-archived`, "");
+  section.open = archivedOpen;
+  section.addEventListener("toggle", () => (archivedOpen = section.open));
+  section.append(element("summary", "", COPY.archived(archived.length)), ...archived.map(chatRow));
+  return section;
+}
+
+function newestFirst(listed: Chat[]): Chat[] {
+  return listed.sort((first, second) => second.lastAskedAt - first.lastAskedAt);
+}
+
+/** Chats show in the list from their first question on. Archived ones wait in a section of their own at the bottom. */
 function renderList(): void {
   if (!box) return;
-  const listed = chats.filter((chat) => chat.title && !chat.archived);
-  const newestFirst = listed.sort((first, second) => second.lastAskedAt - first.lastAskedAt);
-  box.list.replaceChildren(...newestFirst.map(chatRow));
+  const asked = chats.filter((chat) => chat.title);
+  const active = newestFirst(asked.filter((chat) => !chat.archived));
+  const archived = newestFirst(asked.filter((chat) => chat.archived));
+  const rows = active.map(chatRow);
+  box.list.replaceChildren(...rows);
+  if (archived.length) box.list.append(archivedSection(archived));
   updateSignals();
 }
 
@@ -209,6 +255,24 @@ function startNewChat(): void {
   openChatInBox(chat);
 }
 
+/** The newest chat still in the list, or a new chat when every chat is archived */
+function openLatestChat(): void {
+  const latest = newestFirst(chats.filter((chat) => chat.title && !chat.archived))[0];
+  if (latest) openChatInBox(latest);
+  else startNewChat();
+}
+
+/** Moves the chat at once and moves it back if the server refuses */
+async function setArchived(chat: Chat, archived: boolean): Promise<void> {
+  chat.archived = archived;
+  if (archived && chat === openChat) openLatestChat();
+  else renderList();
+  const saved = await archiveChat(chat.id, archived);
+  if (typeof saved !== "string") return;
+  chat.archived = !archived;
+  renderList();
+}
+
 function showListFailure(message: string): void {
   if (!box) return;
   box.chatHolder.replaceChildren(element("div", `${BOX}-failure`, message));
@@ -227,9 +291,7 @@ async function loadChats(game: string): Promise<void> {
     return;
   }
   chats = saved.map((chat, index) => savedChatView(chat, saved.length - index));
-  const latest = chats.find((chat) => !chat.archived);
-  if (latest) openChatInBox(latest);
-  else startNewChat();
+  openLatestChat();
 }
 
 function readGameState(): Promise<string> {
