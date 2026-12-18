@@ -1,10 +1,8 @@
 # Pocket NetHack
 
-This is my own almost entirely vibe coded reference and helper for NetHack. If you find it useful that's great, but
-it's mainly meant for me.
+This is a quick reference I created for NetHack 5.0.0. It's mainly intended for me but if you find it useful that's great!
 
-A reference site for NetHack 5.0, built with Vite, Svelte 5 and TypeScript. The online
-copy is at https://nethack.inimical.dev/. A push to `main` builds and publishes it.
+The online copy is at https://nethack.inimical.dev/.
 
 It is one page, and every view has its own address after `#/`, so links, bookmarks and
 the back button work.
@@ -48,7 +46,7 @@ the script a higher `@version`, taken from the build's time.
 ## Asking Claude from the game
 
 A second userscript, `pocket-nethack-ask.user.js`, sends a question about the game in
-progress to Claude Code running on this computer. `npm run ask` starts its server.
+progress to Claude Code running on your local computer. `npm run ask` starts its server.
 [docs/ask.md](docs/ask.md) covers the setup and what each question carries.
 
 ## Development
