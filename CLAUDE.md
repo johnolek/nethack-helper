@@ -1,6 +1,6 @@
 # Pocket NetHack
 
-A local NetHack 5.0 reference site; see README.md for the layout.
+A local NetHack 5.0 reference site; see docs/development.md for the layout.
 
 ## Workflow
 - Work in `.claude/worktrees/<topic>` on a branch named for the topic, then fast-forward `main` locally. No PRs. John pushes.
