@@ -25,6 +25,8 @@ const SOURCE_FOLDER = "nethack-git/";
 export const THREAD_STYLES = `
 .${THREAD} { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 0; flex: 1; padding-right: 4px; }
 .${THREAD}:empty { display: none; }
+.${THREAD}-turn { display: flex; flex-direction: column; gap: 14px; }
+.${THREAD}-turn:last-child { min-height: 100%; }
 .${THREAD}-asked {
   align-self: flex-end; max-width: 85%; padding: 8px 12px; white-space: pre-wrap; font: 15px/1.5 ${SERIF};
   color: #cfe3ff; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.45);
@@ -46,6 +48,8 @@ export const THREAD_STYLES = `
 `;
 
 export interface Turn {
+  /** Holds the question, the status and the answer */
+  element: HTMLElement;
   question: string;
   asked: HTMLElement;
   /** What Claude is doing while the answer isn't in yet */
@@ -59,13 +63,21 @@ export function threadElement(): HTMLElement {
   return element("div", THREAD, "");
 }
 
-export function scrollToEnd(thread: HTMLElement): void {
-  thread.scrollTop = thread.scrollHeight;
+/** Scrolls the thread so the turn's question is the first thing in view */
+export function scrollToTurn(thread: HTMLElement, turn: Element): void {
+  const offset = turn.getBoundingClientRect().top - thread.getBoundingClientRect().top;
+  thread.scrollTop += offset;
+}
+
+export function scrollToLatestTurn(thread: HTMLElement): void {
+  const latest = thread.lastElementChild;
+  if (latest) scrollToTurn(thread, latest);
 }
 
 /** @param queued The question waits for the answers before it, dimmed */
 export function addTurn(thread: HTMLElement, question: string, queued: boolean): Turn {
   const turn: Turn = {
+    element: element("div", `${THREAD}-turn`, ""),
     question,
     asked: element("div", `${THREAD}-asked`, question),
     status: element("div", `${THREAD}-status`, ""),
@@ -73,7 +85,8 @@ export function addTurn(thread: HTMLElement, question: string, queued: boolean):
     text: "",
   };
   if (queued) turn.asked.classList.add(`${THREAD}-queued`);
-  thread.append(turn.asked, turn.status, turn.answer);
+  turn.element.append(turn.asked, turn.status, turn.answer);
+  thread.append(turn.element);
   return turn;
 }
 

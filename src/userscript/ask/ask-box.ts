@@ -10,7 +10,8 @@ import {
   addTurn,
   failureText,
   finishAnswer,
-  scrollToEnd,
+  scrollToLatestTurn,
+  scrollToTurn,
   SERIF,
   showEvent,
   startAnswer,
@@ -241,6 +242,7 @@ function openChatInBox(chat: Chat): void {
   openChat = chat;
   chat.unseen = false;
   box.chatHolder.replaceChildren(chat.thread);
+  scrollToLatestTurn(chat.thread);
   renderList();
   box.question.focus();
 }
@@ -302,6 +304,7 @@ function readGameState(): Promise<string> {
 
 async function answerTurn(chat: Chat, turn: Turn): Promise<void> {
   startAnswer(turn);
+  scrollToTurn(chat.thread, turn.element);
   const state = await readGameState();
   const question = { chatId: chat.id, game: chat.game, question: turn.question, state };
   const failure = await ask(question, (event) => showEvent(turn, event));
@@ -341,7 +344,6 @@ export function submitQuestion(): void {
   chat.title ||= chatTitle(question);
   chat.lastAskedAt = Date.now();
   chat.queue.push(addTurn(chat.thread, question, chat.answering));
-  scrollToEnd(chat.thread);
   void answerQueue(chat);
 }
 
