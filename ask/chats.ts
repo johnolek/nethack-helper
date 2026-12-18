@@ -1,11 +1,11 @@
 // Each chat of the Ask box as a JSON file in ask/chats/, so chats survive a page reload and a server restart
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { chatTitle } from "../src/lib/chat-title.ts";
 
 const CHATS_DIRECTORY = join(import.meta.dirname, "chats");
 // The browser names a chat with crypto.randomUUID(), and the name becomes a file name
 const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const TITLE_LENGTH = 60;
 
 export interface ChatTurn {
   question: string;
@@ -41,12 +41,6 @@ export function savedChat(id: string): Chat | null {
   const file = chatFile(id);
   if (!existsSync(file)) return null;
   return JSON.parse(readFileSync(file, "utf8"));
-}
-
-/** The question's first line, cut to fit the chat list */
-function chatTitle(question: string): string {
-  const [firstLine] = question.trim().split("\n");
-  return firstLine.length > TITLE_LENGTH ? `${firstLine.slice(0, TITLE_LENGTH - 1)}…` : firstLine;
 }
 
 export function newChat(id: string, game: string, question: string): Chat {

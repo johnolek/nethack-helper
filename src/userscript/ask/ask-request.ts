@@ -1,6 +1,6 @@
-// Sends a question to the Ask server on this computer and streams its answer back
+// Talks to the Ask server on this computer: sends questions and streams their answers back, and lists and archives chats
 // The address the server in ask/server.ts listens on
-const ASK_URL = "http://127.0.0.1:3590/ask";
+const SERVER_URL = "http://127.0.0.1:3590";
 const TOKEN_KEY = "token";
 
 /** Violentmonkey keeps it in its own storage, which nethack.app's scripts can't read */
@@ -23,6 +23,22 @@ export interface Question {
   state: string;
 }
 
+/** A question and its answer, as ask/chats.ts saves them */
+export interface SavedTurn {
+  question: string;
+  answer: string;
+  failed: boolean;
+}
+
+/** A chat as ask/chats.ts saves it, with only the fields the box reads */
+export interface SavedChat {
+  id: string;
+  game: string;
+  title: string;
+  archived: boolean;
+  turns: SavedTurn[];
+}
+
 /** One line of the server's answer, as ask/server.ts sends it */
 export type AnswerEvent =
   | { type: "text"; text: string }
@@ -32,6 +48,33 @@ export type AnswerEvent =
 function failure(status: number): AskFailure | null {
   if (status === 200) return null;
   return status === 401 ? "token" : "refused";
+}
+
+function requestHeaders(): Record<string, string> {
+  return { "Content-Type": "application/json", "X-Ask-Token": savedToken() };
+}
+
+/** A request whose whole answer is one JSON value */
+function jsonRequest<T>(method: string, path: string, body?: unknown): Promise<T | AskFailure> {
+  return new Promise((resolve) => {
+    GM_xmlhttpRequest({
+      method,
+      url: `${SERVER_URL}${path}`,
+      headers: requestHeaders(),
+      data: body === undefined ? undefined : JSON.stringify(body),
+      onload: (response) => resolve(failure(response.status) ?? JSON.parse(response.responseText)),
+      onerror: () => resolve("unreachable"),
+    });
+  });
+}
+
+/** The game's chats, the one most recently asked in first */
+export function listChats(game: string): Promise<SavedChat[] | AskFailure> {
+  return jsonRequest("GET", `/chats?game=${encodeURIComponent(game)}`);
+}
+
+export function archiveChat(chatId: string, archived: boolean): Promise<SavedChat | AskFailure> {
+  return jsonRequest("POST", "/archive", { chatId, archived });
 }
 
 /** Each progress call has the whole response so far. Only complete lines are read, once each. */
@@ -52,8 +95,8 @@ export function ask(question: Question, onEvent: (event: AnswerEvent) => void): 
   return new Promise((resolve) => {
     GM_xmlhttpRequest({
       method: "POST",
-      url: ASK_URL,
-      headers: { "Content-Type": "application/json", "X-Ask-Token": savedToken() },
+      url: `${SERVER_URL}/ask`,
+      headers: requestHeaders(),
       data: JSON.stringify(question),
       onprogress: (response) => {
         if (response.status === 200) readLines(response.responseText);

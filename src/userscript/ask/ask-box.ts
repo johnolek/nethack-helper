@@ -1,95 +1,103 @@
-// The box over the game where the player asks Claude questions and reads the conversation
+// The box over the game where the player asks Claude questions: the current game's chats down the side, the open chat beside them
+import { chatTitle } from "../../lib/chat-title";
 import { openModal } from "../modal";
-import { ADDED, addStyles, element, FADE } from "../shared";
+import { ADDED, addStyles, element } from "../shared";
 import { shortcutButton } from "../shortcut-button";
-import { ask, saveToken, savedToken, type AnswerEvent, type AskFailure } from "./ask-request";
+import { ask, listChats, saveToken, savedToken, type SavedChat } from "./ask-request";
 import { gameId } from "./character";
+import {
+  addSavedTurn,
+  addTurn,
+  failureText,
+  finishAnswer,
+  scrollToEnd,
+  SERIF,
+  showEvent,
+  startAnswer,
+  THREAD_STYLES,
+  threadElement,
+  type Turn,
+} from "./chat-thread";
 import { gameState } from "./game-state";
-import { markdownHtml } from "./markdown";
 
 const COPY = {
   heading: "Ask Claude",
   question: "Ask Claude a question about NetHack",
-  asking: "Asking Claude…",
-  thinking: "Thinking…",
-  reading: (file: string) => `Reading ${file}`,
-  searching: (pattern: string, place: string) => `Searching ${place} for ${pattern}`,
-  listing: (pattern: string) => `Looking for files matching ${pattern}`,
-  newConversation: "New conversation",
+  newChat: "New chat",
   token: "Token",
   shortcut: "Keyboard shortcut",
-  failures: {
-    unreachable: "The Ask server isn't running. Start it with npm run ask.",
-    token: "The token doesn't match. Paste the one npm run ask printed.",
-    refused: "The Ask server couldn't answer. Check the server terminal for an error message.",
-  } satisfies Record<AskFailure, string>,
 };
 
 const BOX = `${ADDED}-ask`;
-// On <html> while Claude works on a question, and once an answer comes in while the box is closed
+// On <html> while Claude works on any chat, and while a chat has an answer the player hasn't seen
 export const ANSWERING = `${BOX}-answering`;
 export const ANSWER_READY = `${BOX}-answer-ready`;
-// The book serif the reference site sets its prose in
-const SERIF = `"Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Palatino, Georgia, serif`;
-// Claude Code names the files it reads by their full path. Under the source folder the rest is enough.
-const SOURCE_FOLDER = "nethack-git/";
 
 const STYLES = `
-.${BOX} { display: flex; flex-direction: column; gap: 12px; width: min(660px, 92vw); }
+.${BOX} { display: grid; grid-template-columns: 190px 1fr; gap: 14px; width: min(860px, 94vw); height: min(72vh, 720px); }
 .${BOX} textarea, .${BOX} input {
   font: 15px/1.5 ${SERIF}; color: inherit; background: var(--bg, #000); border: 1px solid var(--border, #3a3a3a); border-radius: 0; padding: 8px;
 }
 .${BOX} input { font-family: var(--mono, monospace); font-size: 13px; }
 .${BOX} textarea { resize: vertical; }
 .${BOX}-heading { display: flex; align-items: center; gap: 12px; }
-.${BOX}-thread { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; max-height: 62vh; padding-right: 4px; }
-.${BOX}-thread:empty { display: none; }
-.${BOX}-asked {
-  align-self: flex-end; max-width: 85%; padding: 8px 12px; white-space: pre-wrap; font: 15px/1.5 ${SERIF};
-  color: #cfe3ff; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.45);
+.${BOX}-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; border-right: 1px solid var(--border, #3a3a3a); padding-right: 8px; }
+.${BOX}-row {
+  position: relative; text-align: left; font: 13px/1.35 ${SERIF}; color: inherit; background: none; border: 0; border-radius: 0;
+  padding: 6px 18px 6px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
 }
-.${BOX}-queued { opacity: 0.55; }
-.${BOX}-answer { font: 15px/1.55 ${SERIF}; }
-.${BOX}-answer:empty { display: none; }
-.${BOX}-answer p { margin: 0 0 0.6em; }
-.${BOX}-answer ul, .${BOX}-answer ol { margin: 0 0 0.6em; padding-left: 1.4em; }
-.${BOX}-answer li { margin: 0.15em 0; }
-.${BOX}-answer > :last-child { margin-bottom: 0; }
-.${BOX}-answer code { font: 0.85em var(--mono, monospace); background: rgba(255, 255, 255, 0.08); padding: 0 0.25em; }
-.${BOX}-status { font: 12px var(--mono, monospace); color: var(--muted, #9ca3af); }
-.${BOX}-status:empty { display: none; }
-.${BOX}-failure { color: var(--danger, #ef4444); }
+.${BOX}-row:hover { background: rgba(255, 255, 255, 0.05); }
+.${BOX}-current { background: rgba(255, 255, 255, 0.1); }
+.${BOX}-unseen::after {
+  content: ""; position: absolute; top: 50%; right: 6px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--danger, #ef4444);
+}
+.${BOX}-working { opacity: 0.6; }
+@keyframes ${BOX}-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .${BOX}-working { opacity: 1; animation: ${BOX}-pulse 1.4s ease-in-out infinite; }
+}
+.${BOX}-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.${BOX}-chat { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.${BOX}-failure { color: var(--danger, #ef4444); font: 15px/1.5 ${SERIF}; }
 .${BOX}-settings { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border, #3a3a3a); padding-top: 8px; }
 .${BOX}-settings input { flex: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .${BOX}-asked, .${BOX}-status, .${BOX}-answer { animation: ${FADE} 0.2s ease-out; }
-}
+${THREAD_STYLES}
 `;
 
 interface AskBox {
   pane: HTMLElement;
   heading: HTMLElement;
-  /** Each question and its answer, oldest first */
-  thread: HTMLElement;
+  list: HTMLElement;
+  /** Holds the open chat's conversation */
+  chatHolder: HTMLElement;
   question: HTMLTextAreaElement;
-  newConversation: HTMLButtonElement;
 }
 
-interface Turn {
-  question: string;
-  asked: HTMLElement;
-  /** What Claude is doing while the answer isn't in yet */
-  status: HTMLElement;
-  answer: HTMLElement;
-  /** The answer's Markdown since Claude's last tool call. Text before a tool call was Claude narrating its search. */
-  text: string;
+interface Chat {
+  id: string;
+  /** The game the chat belongs to */
+  game: string;
+  /** Empty until the chat's first question */
+  title: string;
+  archived: boolean;
+  thread: HTMLElement;
+  /** Questions waiting for the answers before them */
+  queue: Turn[];
+  answering: boolean;
+  /** An answer came in while the player wasn't looking at this chat */
+  unseen: boolean;
+  /** Orders the list, the chat asked in most recently first */
+  lastAskedAt: number;
 }
 
 let box: AskBox | null = null;
-let chatId = crypto.randomUUID();
-// Questions asked while an answer was coming, in the order they were asked
-const queue: Turn[] = [];
-let answering = false;
+let chats: Chat[] = [];
+let openChat: Chat | null = null;
+// The game whose chats are in the list
+let listedGame: string | null = null;
+// Each read of the game's windows opens and closes them, so chats asking at once take turns
+let stateReads: Promise<unknown> = Promise.resolve();
 
 function questionField(): HTMLTextAreaElement {
   const field = document.createElement("textarea");
@@ -114,18 +122,10 @@ function settingsRow(): HTMLElement {
   return row;
 }
 
-function startNewConversation(): void {
-  if (!box || answering) return;
-  chatId = crypto.randomUUID();
-  box.thread.replaceChildren();
-  box.question.value = "";
-  box.question.focus();
-}
-
-function newConversationButton(): HTMLButtonElement {
-  const button = element("button", "", COPY.newConversation);
+function newChatButton(): HTMLButtonElement {
+  const button = element("button", "", COPY.newChat);
   button.type = "button";
-  button.addEventListener("click", startNewConversation);
+  button.addEventListener("click", startNewChat);
   return button;
 }
 
@@ -133,102 +133,134 @@ function buildBox(): AskBox {
   const built: AskBox = {
     pane: element("div", BOX, ""),
     heading: element("div", `${BOX}-heading`, ""),
-    thread: element("div", `${BOX}-thread`, ""),
+    list: element("div", `${BOX}-list`, ""),
+    chatHolder: element("div", `${BOX}-chat`, ""),
     question: questionField(),
-    newConversation: newConversationButton(),
   };
-  built.heading.append(element("strong", "", COPY.heading), built.newConversation);
-  built.pane.append(built.thread, built.question, settingsRow());
+  built.heading.append(element("strong", "", COPY.heading), newChatButton());
+  const main = element("div", `${BOX}-main`, "");
+  main.append(built.chatHolder, built.question, settingsRow());
+  built.pane.append(built.list, main);
   addStyles(STYLES);
   return built;
 }
 
-function scrollToEnd(thread: HTMLElement): void {
-  thread.scrollTop = thread.scrollHeight;
+function isBoxOpen(): boolean {
+  return box !== null && box.pane.checkVisibility();
 }
 
-/** A question asked while another is being answered waits in the queue, dimmed */
-function addTurn(thread: HTMLElement, question: string): Turn {
-  const turn: Turn = {
-    question,
-    asked: element("div", `${BOX}-asked`, question),
-    status: element("div", `${BOX}-status`, ""),
-    answer: element("div", `${BOX}-answer`, ""),
-    text: "",
-  };
-  if (answering) turn.asked.classList.add(`${BOX}-queued`);
-  thread.append(turn.asked, turn.status, turn.answer);
-  scrollToEnd(thread);
-  return turn;
+function chatFor(game: string, id: string): Chat {
+  return { id, game, title: "", archived: false, thread: threadElement(), queue: [], answering: false, unseen: false, lastAskedAt: 0 };
 }
 
-function shortPath(path: string): string {
-  const sourceAt = path.indexOf(SOURCE_FOLDER);
-  if (sourceAt >= 0) return path.slice(sourceAt + SOURCE_FOLDER.length);
-  const parts = path.split("/");
-  return parts[parts.length - 1];
+function savedChatView(saved: SavedChat, listedAt: number): Chat {
+  const chat = chatFor(saved.game, saved.id);
+  chat.title = saved.title;
+  chat.archived = saved.archived;
+  // The server lists the most recent chat first
+  chat.lastAskedAt = listedAt;
+  for (const turn of saved.turns) addSavedTurn(chat.thread, turn);
+  return chat;
 }
 
-function inputText(input: Record<string, unknown>, key: string): string {
-  const value = input[key];
-  return typeof value === "string" ? value : "";
+/** The pulse and red dot on the button under the map cover every chat */
+function updateSignals(): void {
+  const root = document.documentElement;
+  root.classList.toggle(ANSWERING, chats.some((chat) => chat.answering));
+  root.classList.toggle(ANSWER_READY, chats.some((chat) => chat.unseen));
 }
 
-/** Grep and Glob search the whole source when Claude gives no path */
-function toolStatus(name: string, input: Record<string, unknown>): string {
-  const path = shortPath(inputText(input, "path") || inputText(input, "file_path") || SOURCE_FOLDER);
-  if (name === "Read") return COPY.reading(path);
-  if (name === "Grep") return COPY.searching(inputText(input, "pattern"), path);
-  return COPY.listing(inputText(input, "pattern"));
+function chatRow(chat: Chat): HTMLButtonElement {
+  const row = element("button", `${BOX}-row`, chat.title);
+  row.type = "button";
+  row.title = chat.title;
+  row.classList.toggle(`${BOX}-current`, chat === openChat);
+  row.classList.toggle(`${BOX}-working`, chat.answering);
+  row.classList.toggle(`${BOX}-unseen`, chat.unseen);
+  row.addEventListener("click", () => openChatInBox(chat));
+  return row;
 }
 
-function showEvent(turn: Turn, event: AnswerEvent): void {
-  if (event.type === "text") {
-    turn.text += event.text;
-    turn.status.textContent = "";
-  } else if (event.type === "thinking") {
-    turn.status.textContent = COPY.thinking;
-  } else {
-    turn.text = "";
-    turn.status.textContent = toolStatus(event.name, event.input);
+/** Chats show in the list from their first question on */
+function renderList(): void {
+  if (!box) return;
+  const listed = chats.filter((chat) => chat.title && !chat.archived);
+  const newestFirst = listed.sort((first, second) => second.lastAskedAt - first.lastAskedAt);
+  box.list.replaceChildren(...newestFirst.map(chatRow));
+  updateSignals();
+}
+
+function openChatInBox(chat: Chat): void {
+  if (!box) return;
+  openChat = chat;
+  chat.unseen = false;
+  box.chatHolder.replaceChildren(chat.thread);
+  renderList();
+  box.question.focus();
+}
+
+function startNewChat(): void {
+  if (openChat && !openChat.title) {
+    box?.question.focus();
+    return;
   }
-  turn.answer.innerHTML = markdownHtml(turn.text);
+  const chat = chatFor(listedGame ?? gameId(), crypto.randomUUID());
+  chats.push(chat);
+  openChatInBox(chat);
 }
 
-function showFailure(turn: Turn, failure: AskFailure): void {
-  turn.answer.classList.add(`${BOX}-failure`);
-  turn.answer.textContent = COPY.failures[failure];
+function showListFailure(message: string): void {
+  if (!box) return;
+  box.chatHolder.replaceChildren(element("div", `${BOX}-failure`, message));
 }
 
-async function answerTurn(current: AskBox, turn: Turn): Promise<void> {
-  turn.asked.classList.remove(`${BOX}-queued`);
-  turn.status.textContent = COPY.asking;
-  const state = await gameState();
-  const question = { chatId, game: gameId(), question: turn.question, state };
+/** Lists the game's chats from the server and opens the most recent one, or a new chat when the game has none */
+async function loadChats(game: string): Promise<void> {
+  listedGame = game;
+  chats = [];
+  openChat = null;
+  const saved = await listChats(game);
+  if (typeof saved === "string") {
+    // The next opening of the box asks again
+    listedGame = null;
+    showListFailure(failureText(saved));
+    return;
+  }
+  chats = saved.map((chat, index) => savedChatView(chat, saved.length - index));
+  const latest = chats.find((chat) => !chat.archived);
+  if (latest) openChatInBox(latest);
+  else startNewChat();
+}
+
+function readGameState(): Promise<string> {
+  const read = stateReads.then(gameState);
+  stateReads = read.catch(() => undefined);
+  return read;
+}
+
+async function answerTurn(chat: Chat, turn: Turn): Promise<void> {
+  startAnswer(turn);
+  const state = await readGameState();
+  const question = { chatId: chat.id, game: chat.game, question: turn.question, state };
   const failure = await ask(question, (event) => showEvent(turn, event));
-  turn.status.textContent = "";
-  // A run that ended without writing anything failed on the server
-  const failed = failure ?? (turn.text.trim() ? null : "refused");
-  if (failed) showFailure(turn, failed);
-  if (!current.pane.checkVisibility()) document.documentElement.classList.add(ANSWER_READY);
+  finishAnswer(turn, failure);
+  chat.unseen = chat !== openChat || !isBoxOpen();
 }
 
-/** Answers the queued questions one at a time. New conversation stays off until the queue is empty. */
-async function answerQueue(current: AskBox): Promise<void> {
-  if (answering) return;
-  answering = true;
-  current.newConversation.disabled = true;
-  document.documentElement.classList.add(ANSWERING);
+/** Answers the chat's queued questions one at a time */
+async function answerQueue(chat: Chat): Promise<void> {
+  if (chat.answering) return;
+  chat.answering = true;
+  renderList();
   try {
-    let turn = queue.shift();
+    let turn = chat.queue.shift();
     while (turn) {
-      await answerTurn(current, turn);
-      turn = queue.shift();
+      await answerTurn(chat, turn);
+      turn = chat.queue.shift();
     }
   } finally {
-    answering = false;
-    current.newConversation.disabled = false;
-    document.documentElement.classList.remove(ANSWERING);
+    chat.answering = false;
+    renderList();
   }
 }
 
@@ -236,20 +268,29 @@ export function isQuestionField(target: EventTarget | null): boolean {
   return box !== null && target === box.question;
 }
 
-/** Moves the question into the conversation. It's sent once the answers before it are in. */
+/** Moves the question into the open chat. It's sent once the chat's answers before it are in. */
 export function submitQuestion(): void {
   const current = box;
-  if (!current) return;
+  const chat = openChat;
+  if (!current || !chat) return;
   const question = current.question.value.trim();
   if (!question) return;
   current.question.value = "";
-  queue.push(addTurn(current.thread, question));
-  void answerQueue(current);
+  chat.title ||= chatTitle(question);
+  chat.lastAskedAt = Date.now();
+  chat.queue.push(addTurn(chat.thread, question, chat.answering));
+  scrollToEnd(chat.thread);
+  void answerQueue(chat);
 }
 
 export function openAskBox(): void {
   box ??= buildBox();
   openModal(box.pane, box.heading, COPY.heading);
-  document.documentElement.classList.remove(ANSWER_READY);
+  const game = gameId();
+  if (game !== listedGame) {
+    void loadChats(game);
+  } else if (openChat) {
+    openChatInBox(openChat);
+  }
   box.question.focus();
 }
