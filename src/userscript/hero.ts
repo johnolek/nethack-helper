@@ -24,7 +24,7 @@ function statusText(label: string): string | null {
   return valueText.trim();
 }
 
-export function statusNumber(label: string): number | null {
+function statusNumber(label: string): number | null {
   const value = Number.parseInt(statusText(label) ?? "", 10);
   return Number.isNaN(value) ? null : value;
 }

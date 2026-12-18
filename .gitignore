@@ -12,5 +12,6 @@ site-backup-*/
 node_modules
 dist
 
-# The Ask server's token, made on its first start
+# The Ask server's token and the chats it keeps
 ask/.token
+ask/chats/

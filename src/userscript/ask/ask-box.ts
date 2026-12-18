@@ -3,7 +3,7 @@ import { openModal } from "../modal";
 import { ADDED, addStyles, element, FADE } from "../shared";
 import { shortcutButton } from "../shortcut-button";
 import { ask, saveToken, savedToken, type AnswerEvent, type AskFailure } from "./ask-request";
-import { character, turnCount } from "./character";
+import { gameId } from "./character";
 import { gameState } from "./game-state";
 import { markdownHtml } from "./markdown";
 
@@ -86,8 +86,7 @@ interface Turn {
 }
 
 let box: AskBox | null = null;
-// Set by the New conversation button and cleared once a question is sent
-let freshNext = false;
+let chatId = crypto.randomUUID();
 // Questions asked while an answer was coming, in the order they were asked
 const queue: Turn[] = [];
 let answering = false;
@@ -117,7 +116,7 @@ function settingsRow(): HTMLElement {
 
 function startNewConversation(): void {
   if (!box || answering) return;
-  freshNext = true;
+  chatId = crypto.randomUUID();
   box.thread.replaceChildren();
   box.question.value = "";
   box.question.focus();
@@ -205,9 +204,7 @@ async function answerTurn(current: AskBox, turn: Turn): Promise<void> {
   turn.asked.classList.remove(`${BOX}-queued`);
   turn.status.textContent = COPY.asking;
   const state = await gameState();
-  const fresh = freshNext;
-  freshNext = false;
-  const question = { question: turn.question, state, character: character(), turn: turnCount(), fresh };
+  const question = { chatId, game: gameId(), question: turn.question, state };
   const failure = await ask(question, (event) => showEvent(turn, event));
   turn.status.textContent = "";
   // A run that ended without writing anything failed on the server

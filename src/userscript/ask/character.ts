@@ -1,5 +1,5 @@
-// Which hero the game shows. Another hero starts a new conversation and forgets the last one's looks.
-import { roleName, statusNumber } from "../hero";
+// Which game and hero the page shows. Chats belong to a game, and the player's looks into containers to a hero.
+import { roleName } from "../hero";
 
 /** "Tester samurai": the name from "Tester the Hatamoto", whose rank changes with level, and the role */
 export function character(): string {
@@ -9,7 +9,8 @@ export function character(): string {
   return `${name} ${roleName()}`;
 }
 
-/** Null when the status panel doesn't show the turn */
-export function turnCount(): number | null {
-  return statusNumber("T");
+/** nethack.app puts an online game's UUID in the address. An offline game has none, so its hero stands in. */
+export function gameId(): string {
+  const params = new URLSearchParams(location.search);
+  return params.get("game") ?? `offline ${character()}`;
 }

@@ -16,12 +16,11 @@ export type AskFailure = "unreachable" | "token" | "refused";
 
 /** What ask/server.ts reads from the request */
 export interface Question {
+  chatId: string;
+  /** The game the chat belongs to */
+  game: string;
   question: string;
   state: string;
-  character: string;
-  turn: number | null;
-  /** Starts a new conversation */
-  fresh: boolean;
 }
 
 /** One line of the server's answer, as ask/server.ts sends it */
