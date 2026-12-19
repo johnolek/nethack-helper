@@ -39,6 +39,7 @@ export function messageScore(query: string, message: string): number {
   const lowerMessage = message.toLowerCase();
   const queryWords = wordsOf(query);
   if (lowerMessage.includes(query)) return queryWords.length === wordsOf(message).length ? WHOLE_MESSAGE_POINTS : PHRASE_POINTS;
+  if (!queryWords.length) return 0;
   const pasted = pastedLinePoints(query, message);
   if (pasted) return pasted;
   return queryWords.every((word) => lowerMessage.includes(word)) ? SCATTERED_WORDS_POINTS : 0;

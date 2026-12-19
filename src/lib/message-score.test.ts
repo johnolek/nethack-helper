@@ -25,3 +25,7 @@ test("the message that is the whole query beats a shorter message whose words th
 test("a word from a list of what the game may fill in finds the message", () => {
   expect(messageScore("you feel wise!", "You feel (smart, wise, agile, tough or charismatic)!")).toBeGreaterThan(0);
 });
+
+test("a query with no letters or digits fits no message it is not part of", () => {
+  expect(messageScore("<>", "You feel better.")).toBe(0);
+});
