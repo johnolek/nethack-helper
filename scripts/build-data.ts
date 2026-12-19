@@ -1237,11 +1237,9 @@ function levelMap(level: string): string[] {
 
 const QUEST_STAGES = ["strt", "loca", "goal"];
 
-/** The quest level files that hold a map, such as Arc-strt */
+/** The quest level files, such as Arc-strt */
 function questLevels(roles: Role[]): string[] {
-  const names = roles.flatMap((role) => QUEST_STAGES.map((stage) => `${role.code}-${stage}`));
-  // the Monk's middle level picks one of several small maps at random, so it has no single map to show
-  return names.filter((level) => MAP_PATTERN.test(readSourceFile(`dat/${level}.lua`)));
+  return roles.flatMap((role) => QUEST_STAGES.map((stage) => `${role.code}-${stage}`));
 }
 
 function points(lua: string, pattern: RegExp): [number, number][] {
