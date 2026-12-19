@@ -1,12 +1,14 @@
 // What scripts/build-data.ts wrote to src/data/generated, checked against the NetHack source it read
 import { describe, expect, it } from "vitest";
-import type { GameObject, Monster, Role } from "../src/data/game-data.ts";
+import type { GameObject, Monster, QuestLevel, Role } from "../src/data/game-data.ts";
 import monstersJson from "../src/data/generated/monsters.json" with { type: "json" };
 import objectsJson from "../src/data/generated/objects.json" with { type: "json" };
+import questLevelsJson from "../src/data/generated/quest-levels.json" with { type: "json" };
 import rolesJson from "../src/data/generated/roles.json" with { type: "json" };
 
 const MONSTERS = monstersJson as Monster[];
 const OBJECTS = objectsJson as GameObject[];
+const QUEST_LEVELS = questLevelsJson as unknown as Record<string, QuestLevel>;
 const ROLES = rolesJson as Role[];
 
 describe("monsters.json", () => {
@@ -40,5 +42,12 @@ describe("objects.json", () => {
     const blankPaper = OBJECTS.find((gameObject) => gameObject.id === "SPE_BLANK_PAPER")!;
     expect(blankPaper.school).toBeUndefined();
     expect(blankPaper.direction).toBeUndefined();
+  });
+});
+
+describe("quest-levels.json", () => {
+  it("has an altar a level file places with coord={x,y}", () => {
+    const features = QUEST_LEVELS["Wiz-goal"].features;
+    expect(features).toContainEqual(["altar", 16, 11]);
   });
 });

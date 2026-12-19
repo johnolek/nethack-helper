@@ -37,5 +37,5 @@
 "Val-goal":{"flips":null,"features":[],"cutDoors":[],"leader":null,"nemesis":[17,8]},
 "Wiz-strt":{"flips":null,"features":[["stairsDown",30,10],["portal",63,6]],"cutDoors":[],"leader":[23,5],"nemesis":null},
 "Wiz-loca":{"flips":null,"features":[["stairsUp",3,17],["stairsDown",48,10]],"cutDoors":[],"leader":null,"nemesis":null},
-"Wiz-goal":{"flips":null,"features":[["stairsUp",55,5]],"cutDoors":[],"leader":null,"nemesis":[16,11]}
+"Wiz-goal":{"flips":null,"features":[["stairsUp",55,5],["altar",16,11]],"cutDoors":[],"leader":null,"nemesis":[16,11]}
 }

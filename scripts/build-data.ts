@@ -1264,12 +1264,15 @@ function questLevel(level: string, role: Role): QuestLevel {
   // a square the level file names beyond the map's edge lies in the random part of the level
   const onMap = (x: number, y: number) => rows[y]?.[x] !== undefined;
   const placed = (square: [number, number] | null) => (square && onMap(...square) ? square : null);
+  const altarsByXY = points(lua, /des\.altar\(\s*\{[^}]*?x\s*=\s*(\d+)\s*,\s*y\s*=\s*(\d+)/g);
+  const altarsByCoord = points(lua, /des\.altar\(\s*\{\s*coord\s*=\s*\{\s*(\d+)\s*,\s*(\d+)/g);
+  const altars = [...altarsByXY, ...altarsByCoord];
   const doors = points(lua, /des\.door\(\s*"\w+"\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g);
   return {
     flips: flags.includes('"noflip"') ? "none" : flags.includes('"noflipy"') ? "leftRight" : null,
     features: ([
       ...stairs.map((match): QuestLevel["features"][number] => [match[1] === "up" ? "stairsUp" : "stairsDown", Number(match[2]), Number(match[3])]),
-      ...points(lua, /des\.altar\(\s*\{[^}]*?x\s*=\s*(\d+)\s*,\s*y\s*=\s*(\d+)/g).map(([x, y]): QuestLevel["features"][number] => ["altar", x, y]),
+      ...altars.map(([x, y]): QuestLevel["features"][number] => ["altar", x, y]),
       ...points(lua, /des\.feature\(\s*"fountain"\s*,\s*(\d+)\s*,\s*(\d+)/g).map(([x, y]): QuestLevel["features"][number] => ["fountain", x, y]),
       // the magic portal back to the dungeon, when its region is one square of the map
       ...points(lua, /des\.levregion\(\s*\{\s*region\s*=\s*\{\s*(\d+)\s*,\s*(\d+)\s*,\s*\1\s*,\s*\2\s*\}\s*,\s*type\s*=\s*"branch"/g).map(([x, y]): QuestLevel["features"][number] => ["portal", x, y]),
