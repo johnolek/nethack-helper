@@ -1,8 +1,9 @@
 // What is worth knowing about a special level's map: its doors, the spots that matter, and what changes from game to game
 import type { FeatureKind, TILES, WallSet } from "../lib/levelmap";
-import type { QuestLevel, Role } from "./game-data";
+import { ROLES } from "../lib/roles";
+import { capitalize } from "../lib/text";
+import type { QuestLevel } from "./game-data";
 import questLevelsJson from "./generated/quest-levels.json";
-import rolesJson from "./generated/roles.json";
 
 export type MarkKind = "door" | "spot" | "vary";
 
@@ -426,7 +427,6 @@ const HAND_WRITTEN_NOTES: Record<string, LevelNotes> = {
 };
 
 const QUEST_LEVELS = questLevelsJson as unknown as Record<string, QuestLevel>;
-const ROLES = rolesJson as Role[];
 
 const QUEST_FEATURE_LEGEND: Record<QuestLevel["features"][number][0], LegendEntry> = {
   portal: { terrain: "portal", glyph: "^", text: "The magic portal back to the dungeon, where you arrive." },
@@ -436,10 +436,6 @@ const QUEST_FEATURE_LEGEND: Record<QuestLevel["features"][number][0], LegendEntr
   fountain: { terrain: "fountain", glyph: "{", text: "Fountain." },
 };
 
-function capitalized(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
-
 /** The notes of a quest level, made from what its level file places at fixed squares */
 function questNotes(name: string, level: QuestLevel): LevelNotes {
   const role = ROLES.find((candidate) => name.startsWith(candidate.code))!;
@@ -448,11 +444,11 @@ function questNotes(name: string, level: QuestLevel): LevelNotes {
   const spots: Mark[] = [];
   if (level.leader) {
     spots.push(["L", ...level.leader]);
-    legend.push({ mark: "spot", label: "L", text: `${capitalized(role.quest.leader)}, your quest leader.` });
+    legend.push({ mark: "spot", label: "L", text: `${capitalize(role.quest.leader)}, your quest leader.` });
   }
   if (level.nemesis) {
     spots.push(["N", ...level.nemesis]);
-    legend.push({ mark: "spot", label: "N", text: `${capitalized(role.quest.nemesis)}, your quest nemesis.` });
+    legend.push({ mark: "spot", label: "N", text: `${capitalize(role.quest.nemesis)}, your quest nemesis.` });
   }
   return { flips: level.flips ?? undefined, features: level.features, cutDoors: level.cutDoors, spots, legend };
 }
