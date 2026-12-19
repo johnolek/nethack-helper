@@ -19,6 +19,7 @@
   }
 
   async function show(element: Element): Promise<void> {
+    target?.removeAttribute("aria-describedby");
     target = element;
     text = element.getAttribute("data-tip") ?? "";
     shown = true;
