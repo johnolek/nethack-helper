@@ -111,7 +111,7 @@
 
   // A keyboard or screen reader user lands on the new page's heading
   function focusHeading(): void {
-    const heading = view.querySelector("h1");
+    const heading = view.querySelector<HTMLElement>("h1:not(.no-id)");
     if (!heading) return;
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
