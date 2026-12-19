@@ -43,13 +43,16 @@ window it opens.
         unlinked-names.ts   names that are also everyday words, which never become links
         starting-kit-extras.ts
                             the chance of each thing a role may start with beyond its kit
-        generated/          GENERATED JSON: objects, monsters, roles, artifacts, options, encyclopedia
-                            text, level maps, dungeons, and the line behind each Sources link
+        wish-presets.ts     the wishes the wish builder offers ready-made
+        generated/          GENERATED JSON: objects, monsters, roles, what each race gains, artifacts,
+                            options, config file statements, encyclopedia text, level maps, what the
+                            quest levels place, dungeons, the release the data came from, and the line
+                            behind each Sources link
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
     docs/                   the userscript, its api/ modules, the Ask server and this page
     ask/                    the server the Ask userscript talks to (npm run ask), and its prompt
     scripts/                the data tools, run with node
-      build-data.ts         regenerates the item, monster, role, artifact, encyclopedia, level map and dungeon data
+      build-data.ts         regenerates everything in data/generated/ except source-links.json
       build-sources.ts      checks every Sources line and writes data/generated/source-links.json
       source-changes.ts     lists the pages whose cited code differs between two releases
       cited-code.ts         cuts out the code a Sources reference points at
@@ -61,8 +64,8 @@ window it opens.
 
 - **Guide text**: edit the markup in `src/pages/`. Headings get ids from their text, a
   link to `#some-heading` points at a heading on the same page, and search picks up
-  headings by itself. A table goes inside `<div class="table-wrap">`. A literal `{` is
-  written `&#123;`.
+  headings by itself. A table goes inside `<div class="table-wrap">`, or inside
+  `<FilterTable>`, which supplies that wrapper. A literal `{` is written `&#123;`.
 - **Links on names**: the build links the first mention of an item, monster or role in
   each section of a page or role note, and hovering one shows a line about it. A potion,
   scroll, ring, wand or spellbook links by its full name ("potion of healing", "spell of
