@@ -89,7 +89,9 @@ interface AnswerProgress {
 }
 
 function savedToken(): string {
-  if (existsSync(TOKEN_FILE)) return readFileSync(TOKEN_FILE, "utf8").trim();
+  const saved = existsSync(TOKEN_FILE) ? readFileSync(TOKEN_FILE, "utf8").trim() : "";
+  // An empty token would match a request that sends an empty X-Ask-Token header
+  if (saved) return saved;
   const token = randomBytes(24).toString("hex");
   writeFileSync(TOKEN_FILE, `${token}\n`, { mode: 0o600 });
   return token;
