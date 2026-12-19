@@ -1,7 +1,7 @@
 import { markerInk } from "./item-tells";
 import { totalProbability, type Item, type ItemClass } from "./objects";
 import type { Column } from "./table";
-import { percentOf } from "./text";
+import { percentOf, signed } from "./text";
 
 const ZAP_TYPES: Record<string, string> = { nodir: "no direction", immediate: "beam", ray: "ray" };
 
@@ -28,11 +28,6 @@ export function chanceColumn(items: Item[]): Column<Item> {
     value: (item) => item.probability,
     text: (item) => (item.probability ? percentOf(item.probability, total) : ""),
   };
-}
-
-function signed(value: number | undefined): string {
-  if (!value) return "";
-  return (value > 0 ? "+" : "") + value;
 }
 
 export function itemColumns(itemClass: ItemClass, items: Item[]): Column<Item>[] {
@@ -67,7 +62,7 @@ export function itemColumns(itemClass: ItemClass, items: Item[]): Column<Item>[]
         LOOK,
         { key: "skill", label: "Skill" },
         { key: "smallDamage", label: "Damage (small / large)", numeric: true, text: (item) => `d${item.smallDamage} / d${item.largeDamage}` },
-        { key: "toHit", label: "To-hit", numeric: true, text: (item) => signed(item.toHit) },
+        { key: "toHit", label: "To-hit", numeric: true, text: (item) => (item.toHit ? signed(item.toHit) : "") },
         { key: "twoHanded", label: "Hands", value: (item) => (item.twoHanded ? "two" : "") },
         WEIGHT,
         BASE,
