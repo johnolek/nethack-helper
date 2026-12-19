@@ -37,10 +37,20 @@ function chatFile(id: string): string {
   return join(CHATS_DIRECTORY, `${id}.json`);
 }
 
+/** Null for a file that isn't JSON. A server stopped while it saves leaves one cut short. */
+function chatIn(file: string): Chat | null {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch (error) {
+    console.error(`Skipping ${file}`, error);
+    return null;
+  }
+}
+
 export function savedChat(id: string): Chat | null {
   const file = chatFile(id);
   if (!existsSync(file)) return null;
-  return JSON.parse(readFileSync(file, "utf8"));
+  return chatIn(file);
 }
 
 export function newChat(id: string, game: string, question: string): Chat {
@@ -57,7 +67,8 @@ export function saveChat(chat: Chat): void {
 export function gameChats(game: string): Chat[] {
   if (!existsSync(CHATS_DIRECTORY)) return [];
   const files = readdirSync(CHATS_DIRECTORY).filter((file) => file.endsWith(".json"));
-  const chats: Chat[] = files.map((file) => JSON.parse(readFileSync(join(CHATS_DIRECTORY, file), "utf8")));
+  const read = files.map((file) => chatIn(join(CHATS_DIRECTORY, file)));
+  const chats = read.filter((chat) => chat !== null);
   const inGame = chats.filter((chat) => chat.game === game);
   return inGame.sort((first, second) => second.updatedAt.localeCompare(first.updatedAt));
 }

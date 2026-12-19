@@ -202,6 +202,15 @@ function endAnswer(response: ServerResponse): void {
   response.end();
 }
 
+/** Null for a line of Claude Code's output that isn't JSON */
+function streamLine(text: string): StreamLine | null {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 function streamAnswer(question: Question, chat: Chat, response: ServerResponse): void {
   const sessionId = resumedSession(chat);
   console.log(sessionId ? `Continuing chat "${chat.title}"` : `Starting Claude for chat "${chat.title}"`);
@@ -213,7 +222,8 @@ function streamAnswer(question: Question, chat: Chat, response: ServerResponse):
   response.on("close", () => claude.kill());
   const progress: AnswerProgress = { answer: "" };
   createInterface({ input: claude.stdout }).on("line", (text) => {
-    const line: StreamLine = JSON.parse(text);
+    const line = streamLine(text);
+    if (!line) return;
     if (line.type === "result") recordSession(line, chat);
     for (const event of answerEvents(line, progress)) {
       trackProgress(event, progress);
@@ -229,6 +239,8 @@ function streamAnswer(question: Question, chat: Chat, response: ServerResponse):
     recordTurn(chat, question, progress);
     endAnswer(response);
   });
+  // Claude Code can exit before it reads the prompt. Unheard, the write's EPIPE error would end this server.
+  claude.stdin.on("error", (error) => console.error(error));
   claude.stdin.end(promptText(question));
 }
 
@@ -275,7 +287,18 @@ async function route(request: IncomingMessage, response: ServerResponse): Promis
   refuse(response, 404);
 }
 
-createServer(route).listen(PORT, "127.0.0.1", () => {
+/** A request whose handling throws gets an error answer, and the server keeps running */
+async function answer(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  try {
+    await route(request, response);
+  } catch (error) {
+    console.error(error);
+    if (!response.headersSent) response.writeHead(500);
+    response.end();
+  }
+}
+
+createServer(answer).listen(PORT, "127.0.0.1", () => {
   console.log(`Answering on http://localhost:${PORT}/ask`);
   console.log(`Token: ${TOKEN}`);
 });
