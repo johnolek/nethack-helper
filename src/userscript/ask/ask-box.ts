@@ -3,7 +3,7 @@ import { chatTitle } from "../../lib/chat-title";
 import { openModal } from "../modal";
 import { ADDED, addStyles, element } from "../shared";
 import { shortcutButton } from "../shortcut-button";
-import { archiveChat, ask, listChats, saveToken, savedToken, type SavedChat } from "./ask-request";
+import { archiveChat, ask, listChats, saveToken, savedToken, type AskFailure, type SavedChat } from "./ask-request";
 import { gameId } from "./character";
 import {
   addSavedTurn,
@@ -317,12 +317,23 @@ function readGameState(): Promise<string> {
   return read;
 }
 
+/** @returns Null once the answer is complete */
+async function askAboutGame(chat: Chat, turn: Turn): Promise<AskFailure | null> {
+  let state: string;
+  try {
+    state = await readGameState();
+  } catch (error) {
+    console.error(error);
+    return "state";
+  }
+  const question = { chatId: chat.id, game: chat.game, question: turn.question, state };
+  return ask(question, (event) => showEvent(turn, event));
+}
+
 async function answerTurn(chat: Chat, turn: Turn): Promise<void> {
   startAnswer(turn);
   scrollToTurn(chat.thread, turn.element);
-  const state = await readGameState();
-  const question = { chatId: chat.id, game: chat.game, question: turn.question, state };
-  const failure = await ask(question, (event) => showEvent(turn, event));
+  const failure = await askAboutGame(chat, turn);
   finishAnswer(turn, failure);
   chat.unseen = chat !== openChat || !isBoxOpen();
 }

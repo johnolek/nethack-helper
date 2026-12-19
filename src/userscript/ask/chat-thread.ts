@@ -13,6 +13,7 @@ const COPY = {
     unreachable: "The Ask server isn't running. Start it with npm run ask.",
     token: "The token doesn't match. Paste the one npm run ask printed.",
     refused: "The Ask server couldn't answer. Check the server terminal for an error message.",
+    state: "Unable to read game data. Please refresh and try again.",
   } satisfies Record<AskFailure, string>,
 };
 

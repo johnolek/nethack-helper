@@ -12,7 +12,7 @@ export function saveToken(token: string): void {
   GM_setValue(TOKEN_KEY, token.trim());
 }
 
-export type AskFailure = "unreachable" | "token" | "refused";
+export type AskFailure = "unreachable" | "token" | "refused" | "state";
 
 /** What ask/server.ts reads from the request */
 export interface Question {
