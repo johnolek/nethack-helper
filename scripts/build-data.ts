@@ -10,7 +10,7 @@ interface FileLine {
   /** A line of code, or what follows the # of a preprocessor line with its continuation lines joined on */
   text: string;
   isDirective: boolean;
-  /** Inside an "#if 0" block */
+  /** Inside a block that TURNS_CODE_OFF */
   disabled: boolean;
 }
 
@@ -26,11 +26,14 @@ function stripComments(code: string): string {
   return code.replace(/\/\*.*?\*\//gs, " ");
 }
 
-/** The lines of a C file without its comments. Only "#if 0" turns code off. Both sides of an #else stay. */
+// Nothing in the source defines CHARON, so no build has the monsters under it
+const TURNS_CODE_OFF = /^(if\s+0|ifdef\s+CHARON)\b/;
+
+/** The lines of a C file without its comments. Every other #if keeps its code, and its #else too. */
 function fileLines(code: string): FileLine[] {
   const physicalLines = stripComments(code).split("\n");
   const lines: FileLine[] = [];
-  // One entry per open #if, true for an "#if 0"
+  // One entry per open #if, true for one that turns its code off
   const openIfs: boolean[] = [];
   let index = 0;
   while (index < physicalLines.length) {
@@ -46,7 +49,7 @@ function fileLines(code: string): FileLine[] {
       index += 1;
     }
     const directive = joined.slice(1).trim();
-    if (/^if\s+0\b/.test(directive)) openIfs.push(true);
+    if (TURNS_CODE_OFF.test(directive)) openIfs.push(true);
     else if (/^(if|ifdef|ifndef)\b/.test(directive)) openIfs.push(false);
     else if (directive.startsWith("endif")) openIfs.pop();
     lines.push({ text: directive, isDirective: true, disabled: openIfs.includes(true) });
@@ -54,7 +57,7 @@ function fileLines(code: string): FileLine[] {
   return lines;
 }
 
-/** A C file's code: no comments, no preprocessor lines, nothing from an "#if 0" block */
+/** A C file's code: no comments, no preprocessor lines, nothing from a block that is turned off */
 function codeOf(code: string): string {
   const kept = fileLines(code).filter((line) => !line.isDirective && !line.disabled);
   return kept.map((line) => line.text).join("\n");

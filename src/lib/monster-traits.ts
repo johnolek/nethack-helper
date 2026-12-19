@@ -291,7 +291,7 @@ export function speedColor(speed: number): BarColor {
 }
 
 const FULL_SPEED = 2 * PLAYER_SPEED;
-// 14 of the 385 monsters are above difficulty 30
+// 13 of the 383 monsters are above difficulty 30
 const FULL_DIFFICULTY = 30;
 
 export function statBars(monster: Monster): StatBar[] {
