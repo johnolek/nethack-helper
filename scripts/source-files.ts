@@ -61,12 +61,13 @@ export function unescapeEntities(text: string): string {
   });
 }
 
-function references(text: string): string[] {
+/** The references of every Sources line in a file's text */
+export function references(text: string): string[] {
   const lists = [
     // The component that draws the links has markup in its <p class="src">
     ...text.matchAll(/<p class="src">([^<{]*)<\/p>/g),
     ...text.matchAll(/\bsrc: '((?:[^'\\]|\\.)*)'/g),
-    ...text.matchAll(/<Sources refs="([^"]*)"/g),
+    ...text.matchAll(/<Sources\s+refs="([^"]*)"/g),
   ];
   return lists.flatMap((list) => {
     const unquoted = list[1].replaceAll("\\'", "'");
