@@ -86,12 +86,29 @@ export function contentsEntries(view: HTMLElement): ContentsEntry[] {
   }));
 }
 
+function tableHeadingHeight(target: HTMLElement): number {
+  const tableHead = target.closest("table")?.tHead;
+  return tableHead ? tableHead.offsetHeight : 0;
+}
+
+function scrollTopFor(target: HTMLElement, pinnedHeight: number): number {
+  return target.getBoundingClientRect().top + window.scrollY - 12 - tableHeadingHeight(target) - pinnedHeight;
+}
+
+// On a narrow screen a table scrolls inside its wrapper, where scrolling the window leaves a far row hidden
+function scrollTableWrapTo(target: HTMLElement): void {
+  const wrap = target.closest(".table-wrap");
+  if (!wrap) return;
+  const targetTop = target.getBoundingClientRect().top;
+  const wrapTop = wrap.getBoundingClientRect().top;
+  wrap.scrollTop += targetTop - wrapTop - tableHeadingHeight(target);
+}
+
 /**
- * The scroll position that shows the target under the pinned section headings and its table's sticky heading
+ * Shows the target under the pinned section headings and its table's sticky heading
  * @param pinnedHeight pixels of the window the pinned section headings cover above the target
  */
-export function scrollTopFor(target: HTMLElement, pinnedHeight: number): number {
-  const tableHead = target.closest("table")?.tHead;
-  const headingHeight = tableHead ? tableHead.offsetHeight : 0;
-  return target.getBoundingClientRect().top + window.scrollY - 12 - headingHeight - pinnedHeight;
+export function scrollToTarget(target: HTMLElement, pinnedHeight: number): void {
+  scrollTableWrapTo(target);
+  window.scrollTo(0, scrollTopFor(target, pinnedHeight));
 }

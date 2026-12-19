@@ -11,7 +11,7 @@
   import { setGameHero } from "./lib/game-hero.svelte";
   import { pageContents } from "./lib/page-contents.svelte";
   import { isApplePlatform, openInNewTab } from "./lib/platform";
-  import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollTopFor } from "./lib/page-dom";
+  import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollToTarget } from "./lib/page-dom";
   import { matchRoute, type RouteMatch } from "./lib/route-match";
   import { router } from "./lib/router.svelte";
   import { matchesShortcut, type Shortcut } from "./lib/shortcut";
@@ -99,7 +99,8 @@
     router.followedLink = false;
     const remembered = scrollPositions.get(location.hash);
     if (!followedLink && remembered !== undefined) window.scrollTo(0, remembered);
-    else window.scrollTo(0, target ? scrollTopFor(target, pinnedHeight) : 0);
+    else if (target) scrollToTarget(target, pinnedHeight);
+    else window.scrollTo(0, 0);
     // no scroll event follows when the new page is at the old page's scroll position
     pinnedHeadings.update();
     if (target) {
@@ -135,7 +136,7 @@
     const target = sourceLinkTarget(link);
     if (!target) return;
     const pinnedHeight = pinnedHeadings.heightAbove(target);
-    window.scrollTo(0, scrollTopFor(target, pinnedHeight));
+    scrollToTarget(target, pinnedHeight);
     arriveAtSource(view, target);
   }
 
