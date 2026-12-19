@@ -3,6 +3,7 @@
 
   let dialog: HTMLDialogElement;
   let prompt: SearchPrompt;
+  let pressedBackdrop = false;
 
   /** Shows the box empty, with the cursor in it */
   export function open(): void {
@@ -19,13 +20,18 @@
     return dialog.open;
   }
 
-  // A click lands on the dialog element itself only when it hits the backdrop
+  // A press or a click lands on the dialog element itself only when it hits the backdrop
+  function notePress(event: PointerEvent): void {
+    pressedBackdrop = event.target === dialog;
+  }
+
+  // A drag that starts in the box and ends on the backdrop also clicks the dialog element
   function closeOnBackdrop(event: MouseEvent): void {
-    if (event.target === dialog) dialog.close();
+    if (pressedBackdrop && event.target === dialog) dialog.close();
   }
 </script>
 
-<svelte:document onclick={closeOnBackdrop} />
+<svelte:document onpointerdown={notePress} onclick={closeOnBackdrop} />
 
 <dialog class="search-box" aria-labelledby="q-box-label" bind:this={dialog}>
   <div><SearchPrompt id="q-box" bind:this={prompt} onopened={close} /></div>
