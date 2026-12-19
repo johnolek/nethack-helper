@@ -1,8 +1,7 @@
 // What the hero's containers hold: looked into before each question, or remembered from the player's own looks
 import { dialogClosed, isReadingList, lineElements, pageAnswer, readHidden } from "../discoveries-list";
 import { KNOWN_CONTENTS, withoutOwnName } from "../../lib/item-line";
-import { lineText } from "../item-rows";
-import { watchPage } from "../shared";
+import { gameText, watchPage } from "../shared";
 import { character } from "./character";
 
 // Also matches the oilskin sack. An unidentified sack shows as "bag"
@@ -85,7 +84,7 @@ function quitEntry(): HTMLElement | null {
 }
 
 function contentsLines(dialog: HTMLElement): string[] {
-  return lineElements(dialog).map(lineText);
+  return lineElements(dialog).map(gameText);
 }
 
 function contentsDialog(): HTMLElement | null {

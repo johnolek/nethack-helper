@@ -1,5 +1,5 @@
 // A muted note under a message in the feed
-import { ADDED, addStyles, FADE, FADE_KEYFRAMES, gameTexts, watchPage } from "./shared";
+import { ADDED, addStyles, FADE, FADE_KEYFRAMES, gameText, watchPage } from "./shared";
 
 const NOTE = `${ADDED}-note`;
 
@@ -20,11 +20,6 @@ function addStylesOnce(): void {
   addStyles(STYLES);
 }
 
-export function messageText(message: Element): string {
-  const texts = gameTexts(message);
-  return texts.map((text) => text.data).join("");
-}
-
 function isAtEnd(feed: Element): boolean {
   return feed.scrollHeight - feed.scrollTop - feed.clientHeight < 1;
 }
@@ -43,7 +38,7 @@ function addNote(message: Element, kind: string, parts: (Node | string)[]): void
 /** The text of the message the game printed after this one, or "" for the newest */
 export function nextMessageText(message: Element): string {
   const next = message.nextElementSibling;
-  return next?.matches(".message") ? messageText(next) : "";
+  return next?.matches(".message") ? gameText(next) : "";
 }
 
 /** A later message can take a note away, so a message is judged again on every pass */

@@ -82,6 +82,12 @@ export function gameTexts(root: Element): Text[] {
   return texts;
 }
 
+/** The text the game put under the element, without what the script added */
+export function gameText(root: Element): string {
+  const texts = gameTexts(root);
+  return texts.map((text) => text.data).join("");
+}
+
 export function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
   const made = document.createElement(tag);
   made.className = className;

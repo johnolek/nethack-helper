@@ -1,7 +1,7 @@
 // The rows of the game's lists of items: the inventory sidebar, any menu of objects, and the look into a container
 import { CONTENTS_ITEM } from "../lib/item-line";
 import { lineElements } from "./discoveries-list";
-import { gameTexts, inventoryLine } from "./shared";
+import { gameText, gameTexts, inventoryLine } from "./shared";
 
 /** A flex row lets the element sit at the right end of a text window's line */
 export function textLineStyles(addedClass: string): string {
@@ -14,13 +14,6 @@ export interface ItemRow {
   text: ChildNode;
   /** The item as the inventory names it: "an uncursed +0 dagger" */
   line: string;
-}
-
-/** The text of a line of a text window, without what the script added to it */
-export function lineText(line: HTMLElement): string {
-  return gameTexts(line)
-    .map((text) => text.data)
-    .join("");
 }
 
 export function sidebarRows(): ItemRow[] {
@@ -60,7 +53,7 @@ function contentsRows(): ItemRow[] {
   const rows: ItemRow[] = [];
   for (const dialog of document.querySelectorAll<HTMLElement>(".dialog.text-dialog")) {
     const lines = lineElements(dialog);
-    if (!lines[0] || !lineText(lines[0]).startsWith(CONTENTS_HEADING)) continue;
+    if (!lines[0] || !gameText(lines[0]).startsWith(CONTENTS_HEADING)) continue;
     for (const line of lines) {
       const row = contentsRow(line);
       if (row) rows.push(row);

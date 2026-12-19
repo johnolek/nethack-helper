@@ -1,6 +1,6 @@
 // The game as the player's screen shows it, written out as text for Claude
 import { readInfoWindow } from "../discoveries-list";
-import { gameTexts } from "../shared";
+import { gameText } from "../shared";
 import { containerLooks, type ContainerLook } from "./container-looks";
 
 const MESSAGES_SENT = 40;
@@ -55,16 +55,9 @@ function inventoryLines(): string[] {
   return [...rows].map(inventoryLine);
 }
 
-/** The text the game wrote, without the notes the Pocket NetHack script adds under a message */
-function messageText(message: Element): string {
-  return gameTexts(message)
-    .map((piece) => piece.data)
-    .join("");
-}
-
 function messageLines(): string[] {
   const messages = [...document.querySelectorAll(".messages > div")];
-  return messages.slice(-MESSAGES_SENT).map(messageText);
+  return messages.slice(-MESSAGES_SENT).map(gameText);
 }
 
 function section(heading: string, lines: string[]): string {

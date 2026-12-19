@@ -1,10 +1,10 @@
 // Under each message in the feed that the player's use of an item prints, names the items that print it that way
 import { isOn } from "./feature-switches";
 import { itemUsesUnderWay, startFollowingItemUses } from "./item-use";
-import { messageText, nextMessageText, watchMessageNotes } from "./message-notes";
+import { nextMessageText, watchMessageNotes } from "./message-notes";
 import { openPage } from "./page-modal";
 import type { ItemPrinting } from "../api/messages";
-import { ADDED, addStyles, loaded, messagesApi, type MessagesApi, type NameLink } from "./shared";
+import { ADDED, addStyles, gameText, loaded, messagesApi, type MessagesApi, type NameLink } from "./shared";
 
 const COPY = {
   /** Between the names of items that print the line the same way: "wand of sleep, wand of death" */
@@ -55,7 +55,7 @@ function noteParts(message: Element, api: MessagesApi): NotePart[] {
   const uses = usesWhenPrinted.get(message) ?? [];
   if (!isOn("itemMessageNotes")) return [];
   if (EXERCISE_REASON.test(nextMessageText(message))) return [];
-  const text = messageText(message);
+  const text = gameText(message);
   const printings = api.itemsPrinting(text).filter((printing) => uses.includes(printing.use));
   const labels = new Set(printings.map((printing) => printing.label));
   const lines = [...labels].map((label) => labelLine(printings.filter((printing) => printing.label === label)));
