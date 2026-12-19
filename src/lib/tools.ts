@@ -65,6 +65,14 @@ export const MENU_TOOLS: Tool[] = [
     keywords: ["spawn", "spawns", "appear", "appears"],
   },
   {
+    title: "Intrinsics",
+    glyph: "%",
+    color: "green",
+    summary: "What gives each intrinsic?",
+    path: "tools/intrinsics",
+    keywords: ["intrinsic", "resistance", "resistances"],
+  },
+  {
     title: "Dungeon map",
     glyph: ">",
     color: "white",
