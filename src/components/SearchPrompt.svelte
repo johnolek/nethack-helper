@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import { tick } from "svelte";
+  import { CLOSE_MESSAGE, isEmbedded, postToParent } from "../lib/embedded";
   import { router } from "../lib/router.svelte";
   import { search } from "../lib/search";
   import { ITEM_CLASSES } from "../lib/objects";
@@ -101,7 +102,13 @@
     const result = results[active];
     if (!result) return;
     open(result.href);
+    resultOpened(result.href);
+  }
+
+  function resultOpened(href: string): void {
     onopened();
+    // A page of another site opens in a new tab, so the game's frame would stay up showing the page under the search
+    if (!href.startsWith("#/") && isEmbedded()) postToParent(CLOSE_MESSAGE);
   }
 </script>
 
@@ -148,7 +155,7 @@
   {#if wanted.length >= 2}
     {#each results as result, index}
       <li>
-        <a href={result.href} target={result.href.startsWith("#/") ? undefined : "_blank"} rel="noopener" class:active={index === active} {@attach index === active && scrollIntoNearest} onclick={onopened}
+        <a href={result.href} target={result.href.startsWith("#/") ? undefined : "_blank"} rel="noopener" class:active={index === active} {@attach index === active && scrollIntoNearest} onclick={() => resultOpened(result.href)}
           ><span class="kind">{result.kind}</span><span class="t" class:msg={result.kind === "message"}>{result.title}</span>{#if result.detail}<span class="s"
               ><BucText text={result.detail} /></span
             >{/if}</a

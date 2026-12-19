@@ -76,3 +76,8 @@ export function isHeroMessage(data: unknown): data is HeroMessage {
 export function isEmbedded(): boolean {
   return window.self !== window.top;
 }
+
+export function postToParent(message: unknown): void {
+  // Any site may frame a page, so the message goes to whichever one did
+  window.parent.postMessage(message, "*");
+}

@@ -7,7 +7,7 @@
   import Tooltip from "./components/Tooltip.svelte";
   import UpdateNotice from "./components/UpdateNotice.svelte";
   import { IDENTIFY_TABS, ITEM_TABS, menuItemForKey } from "./lib/menu";
-  import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isHeroMessage, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
+  import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isHeroMessage, isShortcutMessage, OPEN_SEARCH_MESSAGE, postToParent } from "./lib/embedded";
   import { setGameHero } from "./lib/game-hero.svelte";
   import { pageContents } from "./lib/page-contents.svelte";
   import { isApplePlatform, openInNewTab } from "./lib/platform";
@@ -138,11 +138,6 @@
     const pinnedHeight = pinnedHeadings.heightAbove(target);
     scrollToTarget(target, pinnedHeight);
     arriveAtSource(view, target);
-  }
-
-  function postToParent(message: unknown): void {
-    // Any site may frame a page, so the message goes to whichever one did
-    window.parent.postMessage(message, "*");
   }
 
   // Any site may frame a page, so a message is taken from whichever one sent it
