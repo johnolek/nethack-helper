@@ -10,7 +10,7 @@ const KNOWN_CONTENTS = / containing \d+ items?\b/;
 const SACK = /\bsack\b/;
 const BAG = /\bbag\b/;
 const KNOWN_NOT_CURSED = /\b(blessed|uncursed)\b/;
-// xname() in src/objnam.c ends a line with the name the player gave the type or the item
+// xname() in src/objnam.c puts the name the player gave the type or the item after one of these words
 const PLAYER_NAME = / (called|named) .*/;
 // container_contents() in src/end.c heads the look's window with this
 const CONTENTS_HEADING = "Contents of ";
