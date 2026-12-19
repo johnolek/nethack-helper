@@ -86,12 +86,6 @@
     Object.assign(view, defaultView());
   }
 
-  function symbolId(sym: string): string {
-    if (/[a-z]/.test(sym)) return `sym-l${sym}`;
-    if (/[A-Z]/.test(sym)) return `sym-u${sym.toLowerCase()}`;
-    return `sym-c${sym.charCodeAt(0)}`;
-  }
-
   function rank(option: Option, typed: string): number {
     if (option.value === typed) return 2;
     return option.value.toLowerCase() === typed.toLowerCase() ? 1 : 0;
@@ -155,7 +149,7 @@
     <p class="empty">Nothing matches.</p>
   {:else if view.sort === "game"}
     {#each bySymbol as monsters (monsters[0].symbol)}
-      <h2 class="mgroup no-id" id={symbolId(monsters[0].symbol)}><span class="g {colorClass(monsters[0].color)}">{symbolText(monsters[0].symbol)}</span>{capitalize(monsters[0].kind)}</h2>
+      <h2 class="mgroup no-id"><span class="g {colorClass(monsters[0].color)}">{symbolText(monsters[0].symbol)}</span>{capitalize(monsters[0].kind)}</h2>
       <div class="mgrid">
         {#each monsters as monster (monster.id)}
           <MonsterCard {monster} small />
