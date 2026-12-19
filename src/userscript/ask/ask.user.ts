@@ -15,7 +15,6 @@ const COPY = {
 const OPENER = `${ADDED}-ask-opener`;
 
 // The icon pulses while Claude works. A red dot marks an answer that came in while the box was closed.
-// The hop's keyframes come with the box's styles, which are on the page before any answer is.
 const STYLES = `
 .${OPENER} { position: relative; }
 .${ANSWERING} .${OPENER} svg { opacity: 0.6; }

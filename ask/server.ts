@@ -292,7 +292,7 @@ async function route(request: IncomingMessage, response: ServerResponse): Promis
   refuse(response, 404);
 }
 
-/** A request whose handling throws gets an error answer, and the server keeps running */
+/** A request whose handling throws gets an error answer */
 async function answer(request: IncomingMessage, response: ServerResponse): Promise<void> {
   try {
     await route(request, response);

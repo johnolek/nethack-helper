@@ -1,4 +1,4 @@
-// How a Sources reference is written. The site and the scripts that check the references both read it here.
+// How a Sources reference is written
 
 /** What joins the references of one Sources line */
 export const REFERENCE_SEPARATOR = " · ";

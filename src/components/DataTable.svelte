@@ -8,7 +8,6 @@
     /** The order the table starts in */
     sort?: SortOrder;
     rowId?: (row: Row) => string;
-    /** Draws every cell */
     cell: Snippet<[Row, Column<Row>]>;
     /** A full-width row under each row hasBelow picks */
     below?: Snippet<[Row]>;
