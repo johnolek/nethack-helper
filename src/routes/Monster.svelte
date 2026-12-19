@@ -46,9 +46,9 @@
           <h2>Notes</h2>
           <FactList facts={note.does} />
         {/if}
+        <Sources links={monsterLinks(monster.id, note?.src)} />
 
         {#if isTameable(monster)}<MonsterPet {monster} />{/if}
-        <Sources links={monsterLinks(monster.id, note?.src)} />
 
         {#if encyclopedia.length}
           <h2>Encyclopedia entry</h2>
