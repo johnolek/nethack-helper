@@ -3,7 +3,7 @@
 const SERVER_URL = "http://127.0.0.1:3590";
 const TOKEN_KEY = "token";
 
-/** Violentmonkey keeps it in its own storage, which nethack.app's scripts can't read */
+/** Kept in Violentmonkey's storage for this script, apart from nethack.app's localStorage */
 export function savedToken(): string {
   return GM_getValue(TOKEN_KEY, "");
 }

@@ -13,7 +13,7 @@ const ASK_DIRECTORY = import.meta.dirname;
 const ROOT_DIRECTORY = join(ASK_DIRECTORY, "..");
 const TOKEN_FILE = join(ASK_DIRECTORY, ".token");
 const PROMPT_FILE = join(ASK_DIRECTORY, "answerer.md");
-// Claude Code reads only under the folders it is given. A worktree links these from the main checkout.
+// A worktree links these from the main checkout. Claude Code reads a linked file only when its real folder is added.
 const SOURCE_DIRECTORY = realpathSync(join(ROOT_DIRECTORY, "nethack-git"));
 const WIKI_FILE = realpathSync(join(ROOT_DIRECTORY, "nethackwiki_current.xml"));
 
