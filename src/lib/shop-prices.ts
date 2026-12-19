@@ -6,10 +6,14 @@ function scaled(price: number, multiplier: number, divisor: number): number {
   return Math.floor((Math.floor((multiplied * 10) / divisor) + 5) / 10);
 }
 
-export interface BuyTerms {
+/** What a shopkeeper's price depends on beyond the item */
+export interface PriceTerms {
   cha: number;
   /** Shopkeepers charge a third more: a dunce cap, a low-level Tourist, a visible Hawaiian shirt or T-shirt */
   sucker: boolean;
+}
+
+export interface BuyTerms extends PriceTerms {
   /** The third added to one unidentified item in four */
   surcharge?: boolean;
 }

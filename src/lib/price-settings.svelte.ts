@@ -1,23 +1,18 @@
 import { loadSaved, saveValue } from "./saved";
-import { charismaBand } from "./shop-prices";
+import { charismaBand, type PriceTerms } from "./shop-prices";
 
 const KEY = "nethack-helper.calc.v1";
 
-export interface PriceSettings {
-  cha: number;
-  sucker: boolean;
-}
-
 /** What the price calculators assume about you */
-export const priceSettings: PriceSettings = $state(loadSaved<PriceSettings | null>(KEY, null) ?? { cha: 11, sucker: false });
+export const priceSettings: PriceTerms = $state(loadSaved<PriceTerms | null>(KEY, null) ?? { cha: 11, sucker: false });
 
-export function setPriceSettings(settings: PriceSettings): void {
+export function setPriceSettings(settings: PriceTerms): void {
   priceSettings.cha = settings.cha;
   priceSettings.sucker = settings.sucker;
   saveValue(KEY, settings);
 }
 
 /** The settings as the price formulas take them */
-export function priceTerms(): PriceSettings {
+export function priceTerms(): PriceTerms {
   return { cha: charismaBand(priceSettings.cha), sucker: !!priceSettings.sucker };
 }

@@ -1,6 +1,6 @@
 // Reads the game's discoveries list (the \ command) and works out what each unidentified line can still be
 import { itemsOf, OBJECTS, type GameObject, type Item } from "./objects";
-import { buyPrice, CHARISMA_BANDS, sellPrice } from "./shop-prices";
+import { buyPrice, CHARISMA_BANDS, sellPrice, type PriceTerms } from "./shop-prices";
 
 const HEADINGS = [
   "Weapons",
@@ -162,11 +162,6 @@ export function typesBehind(looks: GameObject[]): Item[] {
   const shuffled = looks.find((object) => object.shuffleGroup);
   if (!shuffled) return looks.filter((object): object is Item => !!object.name);
   return itemsOf(shuffled.class).filter((item) => item.shuffleGroup === shuffled.shuffleGroup);
-}
-
-export interface PriceTerms {
-  cha: number;
-  sucker: boolean;
 }
 
 function basePrices(object: GameObject): number[] {
