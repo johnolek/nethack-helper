@@ -1,7 +1,9 @@
 // Finds the game's discoveries list (the \ command) on the page, and reads it or another game window without showing it
 import { ADDED, addStyles } from "./shared";
 
-// On <html> during a hidden read, so the game's menu and dialogs are never seen
+// On <html> from the moment a read is asked for, so the other userscript holds off
+const LOCKED = `${ADDED}-read-lock`;
+// On <html> while the game's menu and dialogs are hidden
 const READING = `${ADDED}-reading-list`;
 
 const STYLES = `
@@ -17,12 +19,11 @@ const ANSWER_TIMEOUT_MS = 3000;
 // The game's menu entries stay off until it waits for a command again, a moment after a window closes
 const COMMAND_WAIT_MS = 500;
 
-let reading = false;
 let stylesAdded = false;
 
-/** True while the script reads a window behind the player's back */
+/** True while either userscript reads a window behind the player's back */
 export function isReadingList(): boolean {
-  return reading;
+  return document.documentElement.classList.contains(READING);
 }
 
 /** Every NetHack text window is a .text-dialog. The discoveries list is told apart by its first line. */
@@ -128,27 +129,33 @@ async function readThroughMenu(title: HTMLElement, key: string): Promise<string 
   return text;
 }
 
-/**
- * Runs read() with the game's menus and dialogs hidden
- * @returns Null without running read() when the game is busy with a dialog or a question
- */
 /** App.vue in nethack-web marks its .app element while the game waits for a command */
 function waitingForCommand(): true | null {
   return document.querySelector(".app[data-commanding]") ? true : null;
 }
 
-export async function readHidden<T>(read: () => Promise<T | null>): Promise<T | null> {
-  if (reading || document.querySelector(".dialog-backdrop")) return null;
-  if (!(await pageAnswer(waitingForCommand, COMMAND_WAIT_MS))) return null;
-  if (!stylesAdded) addStyles(STYLES);
+function addStylesOnce(): void {
+  if (stylesAdded) return;
+  addStyles(STYLES);
   stylesAdded = true;
-  reading = true;
-  document.documentElement.classList.add(READING);
+}
+
+/**
+ * Runs read() with the game's menus and dialogs hidden
+ * @returns Null without running read() when the game is busy with a dialog or a question
+ */
+export async function readHidden<T>(read: () => Promise<T | null>): Promise<T | null> {
+  const root = document.documentElement;
+  if (root.classList.contains(LOCKED) || document.querySelector(".dialog-backdrop")) return null;
+  root.classList.add(LOCKED);
   try {
+    if (!(await pageAnswer(waitingForCommand, COMMAND_WAIT_MS))) return null;
+    addStylesOnce();
+    // A dialog the player's own command opens during the wait has to show
+    root.classList.add(READING);
     return await read();
   } finally {
-    document.documentElement.classList.remove(READING);
-    reading = false;
+    root.classList.remove(READING, LOCKED);
   }
 }
 
