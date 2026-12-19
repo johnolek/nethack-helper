@@ -329,6 +329,18 @@ function powerName(token: string | undefined): string | undefined {
   return POWER[power] ?? plainWords(power);
 }
 
+/** P_ATTACK_SPELL becomes "attack". Blank paper has P_NONE and no school. */
+function spellSchool(token: string): string | undefined {
+  const skill = skillName(token);
+  return skill === "none" ? undefined : skill.replaceAll(" spell", "");
+}
+
+/** NODIR, IMMEDIATE or RAY in lower case. An entry that nothing casts or zaps has 0 there. */
+function aim(token: string): string | undefined {
+  const direction = plainWords(token);
+  return direction === "0" ? undefined : direction;
+}
+
 function macroFields(macro: string, args: NamedArguments): MacroFields {
   switch (macro) {
     case "WEAPON":
@@ -421,15 +433,15 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
     case "SPELL": {
       const level = wholeNumber(args.level);
       return {
-        look: cString(args.desc), magic: isSet(args.mgc), school: skillName(args.sub).replaceAll(" spell", ""),
-        probability: wholeNumber(args.prob), delay: wholeNumber(args.delay), level, direction: plainWords(args.dir),
+        look: cString(args.desc), magic: isSet(args.mgc), school: spellSchool(args.sub),
+        probability: wholeNumber(args.prob), delay: wholeNumber(args.delay), level, direction: aim(args.dir),
         weight: 50, cost: level * 100,
       };
     }
     case "WAND":
       return {
         look: cString(args.typ), magic: isSet(args.mgc), probability: wholeNumber(args.prob), weight: 7,
-        cost: wholeNumber(args.cost), direction: plainWords(args.dir), material: plainWords(args.metal),
+        cost: wholeNumber(args.cost), direction: aim(args.dir), material: plainWords(args.metal),
         // A wand look with no wand type behind it
         extraLabel: cString(args.name) === null,
       };

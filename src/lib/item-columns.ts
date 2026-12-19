@@ -51,7 +51,7 @@ export function itemColumns(itemClass: ItemClass, items: Item[]): Column<Item>[]
         nameColumn("Spell"),
         { key: "level", label: "Level", numeric: true, value: (item) => item.level ?? 0, text: (item) => String(item.level || "–") },
         BASE,
-        { key: "school", label: "School", value: (item) => (item.school === "none" ? "" : (item.school ?? "")) },
+        { key: "school", label: "School", value: (item) => item.school ?? "" },
         chance,
         INK,
       ];
