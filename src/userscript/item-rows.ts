@@ -1,4 +1,5 @@
 // The rows of the game's lists of items: the inventory sidebar, any menu of objects, and the look into a container
+import { CONTENTS_ITEM } from "../lib/item-line";
 import { lineElements } from "./discoveries-list";
 import { gameTexts, inventoryLine } from "./shared";
 
@@ -46,9 +47,8 @@ function menuRows(): ItemRow[] {
   return rows.map(menuRow).filter((row) => row !== null);
 }
 
-// container_contents() in src/end.c puts this heading over the list and two spaces before each item
+// container_contents() in src/end.c puts this heading over the list
 const CONTENTS_HEADING = "Contents of ";
-const CONTENTS_ITEM = /^\s+\S/;
 
 function contentsRow(line: HTMLElement): ItemRow | null {
   const text = gameTexts(line)[0];

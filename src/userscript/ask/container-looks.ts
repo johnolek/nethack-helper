@@ -1,17 +1,14 @@
 // What the hero's containers hold: looked into before each question, or remembered from the player's own looks
 import { dialogClosed, isReadingList, lineElements, pageAnswer, readHidden } from "../discoveries-list";
+import { KNOWN_CONTENTS, withoutOwnName } from "../../lib/item-line";
 import { lineText } from "../item-rows";
 import { watchPage } from "../shared";
 import { character } from "./character";
 
-// xname() in src/objnam.c adds this once the hero knows what a container holds. A look then takes no time.
-const KNOWN_CONTENTS = / containing \d+ items?\b/;
 // Also matches the oilskin sack. An unidentified sack shows as "bag"
 const SACK = /\bsack\b/;
 const BAG = /\bbag\b/;
 const KNOWN_NOT_CURSED = /\b(blessed|uncursed)\b/;
-// xname() in src/objnam.c puts the name the player gave the type or the item after one of these words
-const PLAYER_NAME = / (called|named) .*/;
 // container_contents() in src/end.c heads the look's window with this
 const CONTENTS_HEADING = "Contents of ";
 // ia_addmenu() in src/iactions.c
@@ -42,7 +39,7 @@ const playerLooks = new Map<string, PlayerLook>();
  * It destroys some of what a cursed bag of holding holds, even when the hero only looks.
  */
 export function isSafeToOpen(line: string): boolean {
-  const described = line.replace(PLAYER_NAME, "");
+  const described = withoutOwnName(line);
   if (SACK.test(described)) return true;
   return BAG.test(described) && KNOWN_NOT_CURSED.test(described);
 }
@@ -52,6 +49,7 @@ function itemText(row: HTMLElement): string {
   return item?.textContent ?? "";
 }
 
+// A look into a container whose contents the hero knows takes no time
 function containerRows(): HTMLElement[] {
   const rows = [...document.querySelectorAll<HTMLElement>(".inventory .inv-item")];
   return rows.filter((row) => KNOWN_CONTENTS.test(itemText(row)));
