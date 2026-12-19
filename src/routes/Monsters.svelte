@@ -39,11 +39,15 @@
     matches: (typed) => (typed.length === 1 && leader.symbol === typed) || leader.kind.toLowerCase().includes(typed.toLowerCase()),
   }));
 
+  function isSymbol(symbol: unknown): boolean {
+    return symbolLeaders.some((leader) => leader.symbol === symbol);
+  }
+
   const saved = loadSaved<Partial<MonsterView>>(VIEW_KEY, {}) ?? {};
   const defaults = defaultView();
   const view: MonsterView = $state({
-    q: saved.q ?? defaults.q,
-    syms: saved.syms ?? defaults.syms,
+    q: typeof saved.q === "string" ? saved.q : defaults.q,
+    syms: Array.isArray(saved.syms) ? saved.syms.filter(isSymbol) : defaults.syms,
     show: saved.show && SHOWN[saved.show] ? saved.show : defaults.show,
     gift: saved.gift && GIFT_NAMES.includes(saved.gift) ? saved.gift : defaults.gift,
     attack: saved.attack && ATTACK_EFFECT_LABELS.includes(saved.attack) ? saved.attack : defaults.attack,
