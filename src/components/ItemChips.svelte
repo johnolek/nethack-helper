@@ -6,10 +6,10 @@
   interface Props {
     items: Item[];
     /** Show each item's share of the ones that can turn up with a shuffled look */
-    chances?: boolean;
+    chances: boolean;
   }
 
-  let { items, chances = true }: Props = $props();
+  let { items, chances }: Props = $props();
 
   const shuffled = $derived(items.filter((item) => !hasFixedLook(item)));
   const total = $derived(totalProbability(shuffled));

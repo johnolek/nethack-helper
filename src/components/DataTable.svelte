@@ -1,6 +1,6 @@
 <script lang="ts" generics="Row">
   import type { Snippet } from "svelte";
-  import { cellText, sortedRows, type Column, type SortOrder } from "../lib/table";
+  import { sortedRows, type Column, type SortOrder } from "../lib/table";
 
   interface Props {
     columns: Column<Row>[];
@@ -8,8 +8,8 @@
     /** The order the table starts in */
     sort?: SortOrder;
     rowId?: (row: Row) => string;
-    /** Draws every cell, for a table whose cells are more than text */
-    cell?: Snippet<[Row, Column<Row>]>;
+    /** Draws every cell */
+    cell: Snippet<[Row, Column<Row>]>;
     /** A full-width row under each row hasBelow picks */
     below?: Snippet<[Row]>;
     hasBelow?: (row: Row) => boolean;
@@ -50,7 +50,7 @@
         <tr id={rowId?.(row)} class={{ "has-below": rowHasBelow }}>
           {#each columns as column (column.key)}
             <td class={[column.cellClass, { num: column.numeric }]}>
-              {#if cell}{@render cell(row, column)}{:else}{cellText(column, row)}{/if}
+              {@render cell(row, column)}
             </td>
           {/each}
         </tr>
