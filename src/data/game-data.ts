@@ -237,3 +237,22 @@ export interface Dungeon {
   levels: DungeonLevel[];
   branches: DungeonBranch[];
 }
+
+/** Where a monster or an object is declared and described */
+export interface EntrySource {
+  /** The line of the entry in objects.h or monsters.h */
+  line?: number;
+  /** The wiki page with the entry's name, when there is one */
+  wiki?: string;
+}
+
+/** source-links.json: what a Sources reference links to */
+export interface SourceLinks {
+  repo: string;
+  commit: string;
+  wiki: string;
+  /** The line each code reference points at */
+  code: Record<string, number>;
+  monsters: Record<string, EntrySource>;
+  objects: Record<string, EntrySource>;
+}

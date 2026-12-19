@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sourceLinks from "../src/data/generated/source-links.json" with { type: "json" };
-import { isCodeReference, pageReferences, referenceAnchor } from "./source-files.ts";
+import { isCodeReference, referenceAnchor } from "../src/lib/source-reference.ts";
+import { pageReferences } from "./source-files.ts";
 
 describe("source-links.json", () => {
   it("points the two forms of a were-creature at their own lines of include/monsters.h", () => {

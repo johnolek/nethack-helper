@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { globSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { REFERENCE_SEPARATOR } from "../src/lib/source-reference.ts";
 
 export const ROOT_DIRECTORY = fileURLToPath(new URL("..", import.meta.url));
 export const NETHACK_DIRECTORY = join(ROOT_DIRECTORY, "nethack-git");
@@ -11,8 +12,6 @@ export const NETHACK_RELEASE = "NetHack-5.0.0_Released";
 export const GENERATED_DIRECTORY = join(ROOT_DIRECTORY, "src", "data", "generated");
 const SITE_DIRECTORY = join(ROOT_DIRECTORY, "src");
 const HAND_WRITTEN = ["pages/**/*.svelte", "role-notes/**/*.svelte", "components/*.svelte", "routes/*.svelte", "data/*.ts"];
-const CODE_DIRECTORIES = ["src/", "include/", "dat/", "doc/", "win/", "util/", "sys/"];
-const SEPARATOR = " · ";
 const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
 /** A key, and its value already written as JSON */
@@ -72,7 +71,7 @@ export function references(text: string): string[] {
   return lists.flatMap((list) => {
     const unquoted = list[1].replaceAll("\\'", "'");
     const unescaped = unescapeEntities(unquoted);
-    return unescaped.split(SEPARATOR).map((reference) => reference.trim());
+    return unescaped.split(REFERENCE_SEPARATOR).map((reference) => reference.trim());
   });
 }
 
@@ -84,19 +83,4 @@ export function pageReferences(): Map<string, string[]> {
     pages.set(path, references(text));
   }
   return pages;
-}
-
-export function isCodeReference(reference: string): boolean {
-  return CODE_DIRECTORIES.some((directory) => reference.startsWith(directory));
-}
-
-export function referencePath(reference: string): string {
-  const space = reference.indexOf(" ");
-  return space === -1 ? reference : reference.slice(0, space);
-}
-
-/** What follows the path of a code reference: a function or a piece of the file's text. Empty when it is only a path. */
-export function referenceAnchor(reference: string): string {
-  const space = reference.indexOf(" ");
-  return space === -1 ? "" : reference.slice(space + 1);
 }

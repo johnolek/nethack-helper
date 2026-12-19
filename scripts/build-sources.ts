@@ -8,30 +8,21 @@ import { lineHasAnchor } from "./cited-code.ts";
 import {
   checkRelease,
   GENERATED_DIRECTORY,
-  isCodeReference,
   linePerEntry,
   NETHACK_DIRECTORY,
   pageReferences,
   readSourceFile,
-  referenceAnchor,
-  referencePath,
   ROOT_DIRECTORY,
   runGit,
   unescapeEntities,
   writeGeneratedFile,
 } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { Monster } from "../src/data/game-data.ts";
+import type { EntrySource, Monster } from "../src/data/game-data.ts";
 import { fullName, OBJECTS, type Item } from "../src/lib/objects.ts";
+import { isCodeReference, referenceAnchor, referencePath } from "../src/lib/source-reference.ts";
 
 const WIKI_DUMP = join(ROOT_DIRECTORY, "nethackwiki_current.xml");
-
-interface EntrySource {
-  /** The line of the entry in objects.h or monsters.h */
-  line?: number;
-  /** The wiki page with the entry's name, when there is one */
-  wiki?: string;
-}
 
 function repositoryUrl(): string {
   const remote = runGit(["remote", "get-url", "origin"]);
