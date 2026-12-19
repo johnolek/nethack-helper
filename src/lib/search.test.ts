@@ -24,3 +24,9 @@ test("a search narrowed to another kind lists no wiki page", () => {
   expect(kinds).toContain("monster");
   expect(kinds).not.toContain("wiki");
 });
+
+test("a search of everything lists a few wiki pages, and a search of the wiki lists more", () => {
+  const wikiPagesIn = (kindKey: string) => search("sword", kindKey).filter((result) => result.kind === "wiki").length;
+  expect(wikiPagesIn("")).toBe(8);
+  expect(wikiPagesIn("wiki")).toBeGreaterThan(8);
+});

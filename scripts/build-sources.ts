@@ -63,14 +63,15 @@ async function wikiTitles(): Promise<Set<string>> {
   return titles;
 }
 
-/** The titles of the wiki's articles and their redirects: the pages in namespace 0 */
+/** The titles of the wiki's articles and their redirects: the pages in namespace 0 with no slash in the title */
 async function articleTitles(): Promise<string[]> {
   const titles: string[] = [];
   let title = "";
   for await (const line of wikiLines()) {
     const found = /<title>(.*?)<\/title>/.exec(line);
     if (found) title = unescapeEntities(found[1]);
-    else if (line.includes("<ns>0</ns>")) titles.push(title);
+    // A title with a slash is a translation, another game's page or an old release's source file
+    else if (line.includes("<ns>0</ns>") && !title.includes("/")) titles.push(title);
   }
   return titles.sort();
 }

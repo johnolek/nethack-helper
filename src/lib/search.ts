@@ -63,6 +63,7 @@ function pageSections(page: Page): Section[] {
 
 const SECTION_TEXT_LENGTH = 150;
 const MOST_RESULTS = 40;
+const MOST_WIKI_PAGES = 8;
 
 let sections: Section[] | null = null;
 
@@ -71,6 +72,13 @@ export interface SearchResult {
   title: string;
   href: string;
   detail: string;
+}
+
+/** The wiki has a page for most words, so its pages would fill a list that is not narrowed to them */
+function withFewWikiPages<Result extends SearchResult>(sorted: Result[]): Result[] {
+  const wikiPages = sorted.filter((result) => result.kind === "wiki");
+  const leftOut = new Set(wikiPages.slice(MOST_WIKI_PAGES));
+  return sorted.filter((result) => !leftOut.has(result));
 }
 
 export function search(rawQuery: string, kindKey = ""): SearchResult[] {
@@ -144,5 +152,6 @@ export function search(rawQuery: string, kindKey = ""): SearchResult[] {
     });
   }
   scored.sort((a, b) => b.points - a.points || a.title.length - b.title.length);
-  return scored.slice(0, MOST_RESULTS).map(({ kind, title, href, detail }) => ({ kind, title, href, detail }));
+  const listed = kindKey === "wiki" ? scored : withFewWikiPages(scored);
+  return listed.slice(0, MOST_RESULTS).map(({ kind, title, href, detail }) => ({ kind, title, href, detail }));
 }
