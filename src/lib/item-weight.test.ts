@@ -140,3 +140,13 @@ test("a gray stone is no loadstone once the discoveries list names the loadstone
   expect(typeNames).not.toContain("loadstone");
   expect(lineWeight("a gray stone", { typeNames })).toEqual({ min: 10, max: 10 });
 });
+
+test("the name the player gave an item is not read as its state", () => {
+  // 80 inside a bag that weighs 15: (80 + 3) / 4 = 20, 80 * 2 = 160
+  const contents = ["an uncursed long sword", "2 uncursed potions of water"];
+  expect(lineWeight("a sack named empty")).toEqual({ min: 15, max: null });
+  expect(lineWeight("a bag of holding named cursed junk", { contents })).toEqual({ min: 35, max: 175 });
+  expect(lineWeight("a dagger named small glob of gray ooze")).toEqual({ min: 10, max: 10 });
+  expect(lineWeight("a heavy iron ball named very heavy iron ball")).toEqual({ min: 480, max: 480 });
+  expect(lineWeight("a food ration named partly eaten ")).toEqual({ min: 20, max: 20 });
+});

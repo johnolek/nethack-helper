@@ -1,6 +1,7 @@
 // What the item on one line of the inventory weighs, from weight() in src/mkobj.c
 import { ARTIFACTS, baseItem } from "./artifacts";
 import { inventoryName, nameOnLine } from "./inventory-line";
+import { CONTENTS_ITEM, KNOWN_CONTENTS, withoutOwnName } from "./item-line";
 import { monsterByName, type Monster } from "./monsters";
 import { fullName, OBJECTS, type GameObject, type Item } from "./objects";
 import { plural } from "./plural";
@@ -115,13 +116,13 @@ const KIND_AFTER = /^(tins?|figurines?) of .*$/;
 const KIND_BEFORE = /^.* (eggs?)$/;
 
 /** Weights that come from a monster or from the count alone. Null when the name is none of them. */
-function specialWeight(name: string, count: number, line: string): Weight | null {
+function specialWeight(name: string, count: number, stateWords: string): Weight | null {
   // inv_weight() in src/hack.c counts a hundred coins as one unit and rounds to the nearest
   if (/^gold pieces?$/.test(name)) {
     const weight = Math.floor((count + 50) / 100);
     return { min: weight, max: weight };
   }
-  const glob = GLOB.exec(line);
+  const glob = GLOB.exec(stateWords);
   if (glob) return GLOB_WEIGHTS[glob[1]];
   const corpse = CORPSE.exec(name);
   const corpseMonster = corpse ? monsterByName(corpse[1]) : null;
@@ -144,12 +145,12 @@ const HOLDING_SHARES: Record<string, (weight: number) => number> = {
 const BLESSING = /\b(blessed|uncursed|cursed)\b/;
 
 /** Every way the container on the line can count what it holds. A line that doesn't give a bag of holding's blessing gets all three. */
-function contentShares(types: Set<GameObject>, line: string): ((weight: number) => number)[] {
+function contentShares(types: Set<GameObject>, stateWords: string): ((weight: number) => number)[] {
   const shares: ((weight: number) => number)[] = [];
   const ids = [...types].map((type) => type.id);
   if (ids.some((id) => id !== HOLDING)) shares.push((weight) => weight);
   if (!ids.includes(HOLDING)) return shares;
-  const blessing = BLESSING.exec(line);
+  const blessing = BLESSING.exec(stateWords);
   return blessing ? [...shares, HOLDING_SHARES[blessing[1]]] : [...shares, ...Object.values(HOLDING_SHARES)];
 }
 
@@ -161,22 +162,22 @@ function containedWeight(contentLine: string): Weight | null {
 }
 
 /** What the container on the line adds for the lines listed inside it */
-function contentsWeight(types: Set<GameObject>, line: string, contents: string[]): Weight {
+function contentsWeight(types: Set<GameObject>, stateWords: string, contents: string[]): Weight {
   const inside = totalWeight(contents.map(containedWeight));
-  const shares = contentShares(types, line);
+  const shares = contentShares(types, stateWords);
   const lightest = Math.min(...shares.map((share) => share(inside.min)));
   const heaviest = inside.max === null ? null : Math.max(...shares.map((share) => share(inside.max!)));
   return { min: lightest, max: heaviest };
 }
 
-function typesWeight(types: Set<GameObject>, count: number, line: string, contents: string[] | null): Weight {
+function typesWeight(types: Set<GameObject>, count: number, stateWords: string, contents: string[] | null): Weight {
   const weights = [...types].map((type) => type.weight);
   const own = { min: count * Math.min(...weights), max: count * Math.max(...weights) };
   const holdsItems = [...types].some((type) => CONTAINER_IDS.includes(type.id));
-  if (holdsItems && contents) return totalWeight([own, contentsWeight(types, line, contents)]);
-  const knownEmpty = /\bempty\b/.test(line);
+  if (holdsItems && contents) return totalWeight([own, contentsWeight(types, stateWords, contents)]);
+  const knownEmpty = /\bempty\b/.test(stateWords);
   // An iron ball made heavier is "very heavy"
-  const open = (holdsItems && !knownEmpty) || /\bvery heavy iron ball\b/.test(line);
+  const open = (holdsItems && !knownEmpty) || /\bvery heavy iron ball\b/.test(stateWords);
   return open ? { min: own.min, max: null } : own;
 }
 
@@ -197,10 +198,11 @@ export function lineWeight(inventoryLine: string, known: KnownOfLine = {}): Weig
   const kind = name.replace(KIND_AFTER, "$1").replace(KIND_BEFORE, "$1");
   const typesOfName = typesByName.get(kind);
   const types = typesOfName && known.typeNames ? typesNamed(typesOfName, known.typeNames) : typesOfName;
-  const weight = specialWeight(name, count, inventoryLine) ?? (types ? typesWeight(types, count, inventoryLine, known.contents ?? null) : null);
+  const stateWords = withoutOwnName(inventoryLine);
+  const weight = specialWeight(name, count, stateWords) ?? (types ? typesWeight(types, count, stateWords, known.contents ?? null) : null);
   if (!weight) return null;
   // eaten_stat() in src/eat.c scales the weight by what is left, down to 1
-  return PARTLY_EATEN.test(inventoryLine) ? { ...weight, min: Math.min(weight.min, 1) } : weight;
+  return PARTLY_EATEN.test(stateWords) ? { ...weight, min: Math.min(weight.min, 1) } : weight;
 }
 
 /**
@@ -237,11 +239,9 @@ const CONTENTS_HEADING = /^Contents of (.*):$/;
 export function readContentsList(lines: string[]): ListedContents | null {
   const heading = CONTENTS_HEADING.exec(lines[0]?.trim() ?? "");
   if (!heading) return null;
-  const itemLines = lines.slice(1).filter((line) => /^\s+\S/.test(line));
+  const itemLines = lines.slice(1).filter((line) => CONTENTS_ITEM.test(line));
   return { container: nameOnLine(heading[1]), contents: itemLines.map((line) => line.trim()) };
 }
-
-const ITEM_COUNT = / containing (\d+) items?\b/;
 
 /**
  * What was listed inside the container on an inventory line
@@ -250,7 +250,7 @@ const ITEM_COUNT = / containing (\d+) items?\b/;
  */
 export function contentsFor(inventoryLine: string, inventoryLines: string[], listed: ListedContents[]): string[] | null {
   const name = nameOnLine(inventoryLine);
-  const count = ITEM_COUNT.exec(inventoryLine);
+  const count = KNOWN_CONTENTS.exec(inventoryLine);
   const sameName = inventoryLines.filter((line) => nameOnLine(line) === name);
   if (!count || sameName.length !== 1) return null;
   const list = listed.find((each) => each.container === name && each.contents.length === Number(count[1]));
