@@ -83,7 +83,7 @@
     });
   }
 
-  // A map in a tab that is not showing, or far down the page, is not drawn: a drawn canvas holds several megabytes
+  // A map shown as text, in a tab that is not showing, or far down the page, is not drawn: a drawn canvas holds several megabytes
   $effect(() => {
     const observer = new IntersectionObserver((entries) => {
       onScreen = entries[entries.length - 1].isIntersecting;
@@ -93,8 +93,7 @@
   });
 
   $effect(() => {
-    if (drawnAs !== "tiles") return;
-    if (!onScreen) {
+    if (drawnAs !== "tiles" || !onScreen) {
       canvas.width = 0;
       return;
     }
