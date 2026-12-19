@@ -7,12 +7,12 @@
     "types": ["svelte", "vite/client", "vite-plugin-pwa/client"],
     "allowArbitraryExtensions": true,
     "noEmit": true,
+    // svelte-check reads a component with no <script> as JavaScript
     "allowJs": true,
-    "checkJs": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "moduleDetection": "force",
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
 }
