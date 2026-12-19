@@ -93,6 +93,12 @@ test("a wand's charges are rolled by how it is aimed", () => {
   expect(wishNotes(plainWish("WAN_CREATE_MONSTER"))[0].text).toContain("11 to 15 charges");
 });
 
+test("a wand of nothing's charges depend on the aim the game gave it", () => {
+  const charges = wishNotes(plainWish("WAN_NOTHING"))[0].text;
+  expect(charges).toContain("4 to 8");
+  expect(charges).toContain("11 to 15");
+});
+
 test("a wand of wishing comes with no charges", () => {
   expect(wishNotes(plainWish("WAN_WISHING"))[0].outcome).toBe("capped");
 });

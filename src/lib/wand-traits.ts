@@ -167,12 +167,26 @@ export function wandBadges(item: Item): WandBadge[] {
   return badges;
 }
 
-/** The charges a new wand holds, as a sentence. mksobj() in src/mkobj.c */
+const AIMED_CHARGES = "4 to 8";
+const UNAIMED_CHARGES = "11 to 15";
+
+/**
+ * The charges mksobj() in src/mkobj.c rolls for a new wand, as "4 to 8".
+ * A wand whose aim varies has two ranges: the one for a game where it asks a direction, then the other.
+ */
+export function startingChargeRanges(item: Item): string[] {
+  if (item.name === "wishing") return ["1"];
+  if (item.name === "stasis") return ["3 to 6"];
+  if (aimVaries(item)) return [AIMED_CHARGES, UNAIMED_CHARGES];
+  return item.direction === "nodir" ? [UNAIMED_CHARGES] : [AIMED_CHARGES];
+}
+
+/** The charges a new wand holds, as a sentence */
 export function startingChargesFact(item: Item): string {
   if (item.name === "wishing") return "Generated with 1 charge.";
-  if (item.name === "stasis") return "Generated with 3 to 6 charges.";
-  if (aimVaries(item)) return "Generated with 4 to 8 charges in a game where it asks a direction, 11 to 15 where it does not.";
-  return item.direction === "nodir" ? "Generated with 11 to 15 charges." : "Generated with 4 to 8 charges.";
+  const [charges, unaimedCharges] = startingChargeRanges(item);
+  if (unaimedCharges) return `Generated with ${charges} charges in a game where it asks a direction, ${unaimedCharges} where it does not.`;
+  return `Generated with ${charges} charges.`;
 }
 
 /** The charges each kind of scroll of charging leaves the wand with */

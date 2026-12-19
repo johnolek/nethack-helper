@@ -1,6 +1,7 @@
 import { artifactRole, hasArtifactFlag, type Artifact } from "./artifacts";
 import { fullName, type Item } from "./objects";
 import { capitalize, percentOf } from "./text";
+import { startingChargeRanges } from "./wand-traits";
 
 export type Buc = "blessed" | "uncursed" | "cursed";
 
@@ -350,9 +351,11 @@ function enchantmentNote(wish: Wish): WishNote | null {
   return { part, outcome: "rolled", text: `${rolled} With negative Luck a granted ${part} becomes -${enchantment}.` };
 }
 
-function wandCharges(item: Item): string {
-  if (item.id === "WAN_STASIS") return "3 to 6";
-  return item.direction === "nodir" ? "11 to 15" : "4 to 8";
+/** "4 to 8 charges", or both ranges for a wand whose aim varies */
+function wandChargesText(item: Item): string {
+  const [charges, unaimedCharges] = startingChargeRanges(item);
+  if (unaimedCharges) return `${charges} charges in a game where it asks a direction, ${unaimedCharges} where it does not`;
+  return `${charges} charges`;
 }
 
 function chargesNote(item: Item): WishNote | null {
@@ -364,11 +367,11 @@ function chargesNote(item: Item): WishNote | null {
       text: "It comes with no charges. It is (1:-1) 90% of the time and (1:0) otherwise. It counts as recharged once. A wand of wishing explodes when it is recharged a second time.",
     };
   }
-  const charges = item.class === "wand" ? wandCharges(item) : TOOL_CHARGES[item.id];
+  const charges = item.class === "wand" ? wandChargesText(item) : `${TOOL_CHARGES[item.id]} charges`;
   return {
     part: "charges",
     outcome: "rolled",
-    text: `The game rolls ${charges} charges. A number in the wish can lower them and cannot raise them.`,
+    text: `The game rolls ${charges}. A number in the wish can lower them and cannot raise them.`,
   };
 }
 
