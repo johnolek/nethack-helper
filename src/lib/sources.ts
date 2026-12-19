@@ -11,7 +11,7 @@ export function codeHref(path: string, line?: number): string {
   return `${LINKS.repo}/blob/${LINKS.commit}/${path}${line ? `#L${line}` : ""}`;
 }
 
-function wikiHref(reference: string): string {
+export function wikiHref(reference: string): string {
   const [page, section] = reference.split("#");
   const pagePart = encodeURIComponent(page.replace(/ /g, "_"));
   const sectionPart = section ? `#${encodeURIComponent(section.replace(/ /g, "_"))}` : "";

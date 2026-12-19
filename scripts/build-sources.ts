@@ -1,5 +1,6 @@
-// Checks every Sources reference in the site against the NetHack source and the wiki dump,
-// and writes src/data/generated/source-links.json with the line each one points at.
+// Checks every Sources reference in the site against the NetHack source and the wiki dump.
+// Writes src/data/generated/source-links.json with the line each one points at.
+// Writes src/data/generated/wiki-titles.json with the titles of the wiki's articles.
 // Run: node scripts/build-sources.ts
 import { createReadStream, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -9,6 +10,7 @@ import {
   checkRelease,
   GENERATED_DIRECTORY,
   linePerEntry,
+  linePerItem,
   NETHACK_DIRECTORY,
   pageReferences,
   readSourceFile,
@@ -59,6 +61,18 @@ async function wikiTitles(): Promise<Set<string>> {
     if (found) titles.add(unescapeEntities(found[1]));
   }
   return titles;
+}
+
+/** The titles of the wiki's articles and their redirects: the pages in namespace 0 */
+async function articleTitles(): Promise<string[]> {
+  const titles: string[] = [];
+  let title = "";
+  for await (const line of wikiLines()) {
+    const found = /<title>(.*?)<\/title>/.exec(line);
+    if (found) title = unescapeEntities(found[1]);
+    else if (line.includes("<ns>0</ns>")) titles.push(title);
+  }
+  return titles.sort();
 }
 
 /** The lines of a file in the NetHack source, or null when there is no such file */
@@ -187,4 +201,7 @@ const links: JsonEntry[] = [
   ["objects", linePerEntry(objectSources(titles))],
 ];
 writeGeneratedFile("source-links.json", linePerEntry(links));
+const articles = await articleTitles();
+const articleLines = articles.map((title) => JSON.stringify(title));
+writeGeneratedFile("wiki-titles.json", linePerItem(articleLines));
 console.log("references", sortedReferences.length);

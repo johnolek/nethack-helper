@@ -9,6 +9,8 @@ import { score, toolScore } from "./search-score";
 import { roleHref, ROLE_SUMMARY, ROLES } from "./roles";
 import { oneLine, shortened, slug } from "./text";
 import { isToolPath, toolHref, TOOLS } from "./tools";
+import { wikiHref } from "./sources";
+import wikiTitles from "../data/generated/wiki-titles.json";
 
 /** A page, one of its sections, or a row of a commands table */
 interface Section {
@@ -36,7 +38,7 @@ function pageSections(page: Page): Section[] {
   const sections: Section[] = isToolPath(page.route) ? [] : [{ kind: "page", title: page.title, href: sectionHref, page: "", text: page.summary }];
   for (const element of template.content.querySelectorAll<HTMLElement>('h2, h3, table[data-index="cmd"]')) {
     if (element instanceof HTMLTableElement) {
-      for (const row of element.tBodies[0].rows) {
+      for (const row of element.querySelectorAll<HTMLTableRowElement>("tbody tr")) {
         sections.push({ kind: "command", title: oneLine(row.cells[0].textContent), href: sectionHref, page: "", text: oneLine(row.cells[1].textContent) });
       }
       continue;
@@ -130,6 +132,15 @@ export function search(rawQuery: string, kindKey = ""): SearchResult[] {
       title: section.title,
       href: section.href,
       detail: (section.page ? `${section.page}: ` : "") + shortened(section.text, SECTION_TEXT_LENGTH),
+    });
+  }
+  for (const title of wikiTitles) {
+    // Below a site result that matches as well
+    add(score(query, words, title, ""), -1, {
+      kind: "wiki",
+      title,
+      href: wikiHref(title),
+      detail: "Opens the NetHackWiki page in a new tab",
     });
   }
   scored.sort((a, b) => b.points - a.points || a.title.length - b.title.length);

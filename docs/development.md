@@ -46,14 +46,16 @@ window it opens.
         wish-presets.ts     the wishes the wish builder offers ready-made
         generated/          GENERATED JSON: objects, monsters, roles, what each race gains, artifacts,
                             options, config file statements, encyclopedia text, level maps, what the
-                            quest levels place, dungeons, the release the data came from, and the line
-                            behind each Sources link
+                            quest levels place, dungeons, the release the data came from, the line
+                            behind each Sources link, and the wiki's article titles (wiki-titles.json)
       assets/tiles64.png    painted tiles from nethack-cocoa (see assets/README)
     docs/                   the userscript, its api/ modules, the Ask server and this page
     ask/                    the server the Ask userscript talks to (npm run ask), and its prompt
     scripts/                the data tools, run with node
       build-data.ts         regenerates everything in data/generated/ except source-links.json
-      build-sources.ts      checks every Sources line and writes data/generated/source-links.json
+                            and wiki-titles.json
+      build-sources.ts      checks every Sources line and writes data/generated/source-links.json,
+                            and writes data/generated/wiki-titles.json, the titles search lists
       source-changes.ts     lists the pages whose cited code differs between two releases
       cited-code.ts         cuts out the code a Sources reference points at
       source-files.ts       what the scripts share

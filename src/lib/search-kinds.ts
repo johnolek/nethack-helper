@@ -61,6 +61,7 @@ export const SEARCH_KINDS: SearchKind[] = [
   { key: "monster", glyph: "d", color: "red", title: "Monsters", word: "monsters", shortWord: "m", examples: "floating eye, soldier ant, cockatrice" },
   { key: "role", glyph: "@", color: "white", title: "Roles", word: "roles", shortWord: "ro", examples: "Valkyrie, Wizard, Samurai" },
   { key: "command", glyph: "#", color: "gray", title: "Commands", word: "commands", shortWord: "c", examples: "#enhance, #pray, #kick" },
+  { key: "wiki", glyph: "w", color: "cyan", title: "NetHackWiki", word: "wiki", shortWord: "wi", examples: "Luck, Elbereth, Price identification" },
 ];
 
 export function searchKind(key: string): SearchKind {
