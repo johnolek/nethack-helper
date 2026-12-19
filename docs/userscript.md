@@ -76,7 +76,7 @@ name of that look. For each click
 the script runs the game's Discoveries command from the Info menu with the menu and the
 list hidden, reads the list and closes it. That takes no game time. The game won't run the
 command while a menu or a question waits for an answer. The button then uses the list the
-script read last.
+script read last. Keys pressed while the script reads the list never reach the game.
 
 Each row of the inventory sidebar shows what its item or stack weighs. So does each row
 of a game menu that lists items and each line of the window that lists a container's

@@ -65,3 +65,79 @@ describe("two userscripts reading at once", () => {
     expect(ask.isReadingList()).toBe(false);
   });
 });
+
+describe("a key pressed during a hidden read", () => {
+  function pressKey(target: Element, key: string): KeyboardEvent {
+    const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    target.dispatchEvent(event);
+    return event;
+  }
+
+  it("never reaches the game", async () => {
+    const game = startFakeGame({ lines: [] });
+    const { readHidden, startReadKeyGuard } = await import("./discoveries-list");
+    startReadKeyGuard();
+    let pressed: KeyboardEvent | null = null;
+    const read = readHidden(async () => {
+      pressed = pressKey(document.body, "j");
+      return "";
+    });
+    await vi.advanceTimersByTimeAsync(10);
+    await read;
+    expect(game.keys).toEqual([]);
+    expect(pressed!.defaultPrevented).toBe(true);
+  });
+
+  it("reaches the game once the read is over, even after a read that threw", async () => {
+    const game = startFakeGame({ lines: [] });
+    const { readHidden, startReadKeyGuard } = await import("./discoveries-list");
+    startReadKeyGuard();
+    const read = readHidden(async () => "");
+    await vi.advanceTimersByTimeAsync(10);
+    await read;
+    pressKey(document.body, "j");
+    const failing = readHidden(async () => {
+      throw new Error("The window changed");
+    });
+    const settled = failing.catch(() => null);
+    await vi.advanceTimersByTimeAsync(10);
+    await settled;
+    pressKey(document.body, "k");
+    expect(game.keys).toEqual(["j", "k"]);
+  });
+
+  it("still types in the script's window", async () => {
+    startFakeGame({ lines: [] });
+    const { readHidden, startReadKeyGuard } = await import("./discoveries-list");
+    startReadKeyGuard();
+    const box = document.createElement("div");
+    box.className = "pocket-nethack pocket-nethack-modal";
+    const field = document.createElement("textarea");
+    box.append(field);
+    document.body.append(box);
+    let pressed: KeyboardEvent | null = null;
+    const read = readHidden(async () => {
+      pressed = pressKey(field, "j");
+      return "";
+    });
+    await vi.advanceTimersByTimeAsync(10);
+    await read;
+    expect(pressed!.defaultPrevented).toBe(false);
+  });
+
+  it("never reaches the game from a button the script added", async () => {
+    const game = startFakeGame({ lines: [] });
+    const { readHidden, startReadKeyGuard } = await import("./discoveries-list");
+    startReadKeyGuard();
+    const button = document.createElement("button");
+    button.className = "pocket-nethack";
+    document.body.append(button);
+    const read = readHidden(async () => {
+      pressKey(button, "j");
+      return "";
+    });
+    await vi.advanceTimersByTimeAsync(10);
+    await read;
+    expect(game.keys).toEqual([]);
+  });
+});

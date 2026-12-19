@@ -2,6 +2,7 @@
 import { startCorpseNotes } from "./corpse-notes";
 import { startDiscoveriesButton } from "./discoveries-button";
 import { startDiscoveriesFilter } from "./discoveries-filter";
+import { startReadKeyGuard } from "./discoveries-list";
 import { startInventoryOdds } from "./inventory-odds";
 import { startInventorySlots } from "./inventory-slots";
 import { startInventoryWeights } from "./inventory-weights";
@@ -14,6 +15,7 @@ import { startXpBar } from "./xp-bar";
 
 startKeyboardShortcuts();
 startModalKeyGuard();
+startReadKeyGuard();
 startSettingsTab();
 startDiscoveriesButton();
 startDiscoveriesFilter();

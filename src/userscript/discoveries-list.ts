@@ -1,4 +1,5 @@
 // Finds the game's discoveries list (the \ command) on the page, and reads it or another game window without showing it
+import { MODAL } from "./modal";
 import { ADDED, addStyles } from "./shared";
 
 // On <html> from the moment a read is asked for, so the other userscript holds off
@@ -157,6 +158,22 @@ export async function readHidden<T>(read: () => Promise<T | null>): Promise<T | 
   } finally {
     root.classList.remove(READING, LOCKED);
   }
+}
+
+// The player may type the next question in the Ask box while Ask reads
+function isInModal(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest(`.${MODAL}`) !== null;
+}
+
+function keepKeyFromGame(event: KeyboardEvent): void {
+  if (!isReadingList() || isInModal(event.target)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
+
+export function startReadKeyGuard(): void {
+  // The game releases a chord on keyup, so only keydown is kept from it
+  window.addEventListener("keydown", keepKeyFromGame, true);
 }
 
 /**

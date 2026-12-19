@@ -1,5 +1,6 @@
 // Runs on nethack.app beside the Pocket NetHack script. The build bundles this file and what it imports into one plain script.
 import { matchesShortcut } from "../../lib/shortcut";
+import { startReadKeyGuard } from "../discoveries-list";
 import { startModalKeyGuard } from "../modal";
 import { ADDED, addStyles, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
@@ -83,6 +84,7 @@ function tidyOpener(): void {
 // The box's key guard stops every key in a listener of its own, so this one goes first.
 window.addEventListener("keydown", onKeydown, true);
 startModalKeyGuard();
+startReadKeyGuard();
 addStyles(STYLES);
 watchPage(tidyOpener);
 startRememberingLooks();
