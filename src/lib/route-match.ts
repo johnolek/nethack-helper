@@ -7,6 +7,15 @@ export interface RouteMatch {
   base: string;
 }
 
+/** The segment as written when its percent escapes are malformed */
+function decoded(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
 /**
  * Patterns look like "monster/:slug" or "items/:tab?". The first one the address fits wins.
  */
@@ -26,14 +35,14 @@ export function matchRoute(patterns: Record<string, string>, path: string): Rout
         fits = part === segment;
         if (fits) used = i + 1;
       } else if (segment !== undefined) {
-        params[part.slice(1).replace(/\?$/, "")] = decodeURIComponent(segment);
+        params[part.slice(1).replace(/\?$/, "")] = decoded(segment);
         used = i + 1;
       } else {
         fits = part.endsWith("?");
       }
     }
     if (!fits || segments.length > used + 1) continue;
-    const section = segments.length === used + 1 ? decodeURIComponent(segments[used]) : null;
+    const section = segments.length === used + 1 ? decoded(segments[used]) : null;
     return { name, params, section, base: segments.slice(0, used).join("/") };
   }
   return null;

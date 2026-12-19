@@ -25,3 +25,8 @@ test("an address that fits no pattern matches nothing", () => {
   expect(matchRoute(ROUTES, "monster")).toBeNull();
   expect(matchRoute(ROUTES, "monster/a/b/c")).toBeNull();
 });
+
+test("a part with a malformed percent escape is taken as written", () => {
+  expect(matchRoute(ROUTES, "monster/%")).toEqual({ name: "monster", params: { slug: "%" }, section: null, base: "monster/%" });
+  expect(matchRoute(ROUTES, "monsters/%E0%A4%A")).toEqual({ name: "monsters", params: {}, section: "%E0%A4%A", base: "monsters" });
+});
