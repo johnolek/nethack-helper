@@ -194,7 +194,7 @@
 {#if !embedded}
   <SideMenu bind:open={menuOpen} />
 {/if}
-<main id="view" tabindex="-1" bind:this={view}>
+<main bind:this={view}>
   <PinnedHeadings bind:this={pinnedHeadings} />
   {#key route?.base}
     {#if !route}
