@@ -24,9 +24,9 @@
   let poisoned = $state(false);
   let artifactsExisting: number | null = $state(0);
 
-  /** "group index:preset index" of the common wish last picked, or "" */
+  /** "group index:preset index" of the common wish being picked, or "" */
   let presetKey = $state("");
-  const preset = $derived(presetAt(presetKey));
+  let preset = $state<WishPreset | null>(null);
 
   function presetAt(key: string): WishPreset | null {
     if (!key) return null;
@@ -44,6 +44,9 @@
   }
 
   function usePreset(): void {
+    preset = presetAt(presetKey);
+    // a select sends no change event for the choice it already shows
+    presetKey = "";
     if (!preset) return;
     const listedArtifact = presetArtifact(preset);
     pickedIds = [listedArtifact ? listedArtifact.id : preset.itemId];
