@@ -11,6 +11,8 @@ const BAG = /\bbag\b/;
 const KNOWN_NOT_CURSED = /\b(blessed|uncursed)\b/;
 // container_contents() in src/end.c heads the look's window with this
 const CONTENTS_HEADING = "Contents of ";
+const HEADING_END = /:$/;
+const ARTICLE = /^(an?|the|your) /;
 // ia_addmenu() in src/iactions.c
 const OPEN_ENTRY = "Open this container";
 // The look and quit choices of use_container() in src/pickup.c
@@ -18,7 +20,7 @@ const LOOK_KEY = ":";
 const QUIT_KEY = "q";
 
 export interface ContainerLook {
-  /** The container's line in the inventory, or the heading of the player's own look */
+  /** The container's line in the inventory */
   container: string;
   contents: string[];
   /** The player's own look, from before the question */
@@ -123,27 +125,44 @@ async function lookThroughMenus(row: HTMLElement): Promise<string[] | null> {
   return contents;
 }
 
+/** "large box" from "a large box containing 6 items" */
+function containerName(described: string): string {
+  return described.replace(KNOWN_CONTENTS, "").replace(ARTICLE, "");
+}
+
+/** The heading names the container as its inventory line does, or leaves out what comes before its name */
+function isHeadingOf(heading: string, row: HTMLElement): boolean {
+  const looked = containerName(heading.slice(CONTENTS_HEADING.length).replace(HEADING_END, ""));
+  const carried = containerName(itemText(row));
+  return carried === looked || carried.endsWith(` ${looked}`);
+}
+
 /** Only this hero's looks: a new game may carry a container with the same name */
-function playerLooksList(): ContainerLook[] {
+function playerLookInto(row: HTMLElement): ContainerLook | null {
   const hero = character();
-  const looks = [...playerLooks].filter(([, look]) => look.character === hero);
-  return looks.map(([container, look]) => ({ container, contents: look.contents, earlier: true }));
+  const looks = [...playerLooks].filter(([heading, look]) => look.character === hero && isHeadingOf(heading, row));
+  if (!looks.length) return null;
+  const [, look] = looks[0];
+  return { container: rowLine(row), contents: look.contents, earlier: true };
+}
+
+async function lookInto(row: HTMLElement): Promise<ContainerLook | null> {
+  const line = rowLine(row);
+  const contents = isSafeToOpen(line) ? await readHidden(() => lookThroughMenus(row)) : null;
+  return contents ? { container: line, contents, earlier: false } : playerLookInto(row);
 }
 
 /**
  * Looks into each container that is safe to open, one at a time. Every other container is left shut.
- * The player's own looks stand in for it.
+ * The player's own look into it stands in.
  */
 export async function containerLooks(): Promise<ContainerLook[]> {
   const looks: ContainerLook[] = [];
-  let leftShut = false;
   for (const row of containerRows()) {
-    const line = rowLine(row);
-    const contents = isSafeToOpen(line) ? await readHidden(() => lookThroughMenus(row)) : null;
-    if (contents) looks.push({ container: line, contents, earlier: false });
-    else leftShut = true;
+    const look = await lookInto(row);
+    if (look) looks.push(look);
   }
-  return leftShut ? [...looks, ...playerLooksList()] : looks;
+  return looks;
 }
 
 function rememberPlayerLook(): void {
