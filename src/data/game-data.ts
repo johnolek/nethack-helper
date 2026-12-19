@@ -183,7 +183,6 @@ export interface GameOption {
   setIn: OptionSetIn;
   /** A boolean's value when nothing sets it. Left out when it differs from one interface to the next. */
   on?: boolean;
-  negatable?: boolean;
   alias?: string;
   /** The line the game's options menu shows */
   description?: string;

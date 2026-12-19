@@ -1405,13 +1405,11 @@ function readOption(call: MacroCall): GameOption {
   const args = kind === "statement" ? [requiredString(call.args[0], "option name"), call.args[1], ...call.args.slice(3)] : call.args;
   const setWhere = args[4];
   const startsOn = args[5];
-  const negatable = kind === "boolean" ? args[6] : args[5];
   // the alias is the argument before the description, which only a boolean follows with two more
   const alias = kind === "boolean" ? args[args.length - 4] : args[args.length - 2];
   const description = cString(args[args.length - 1]);
   const option: GameOption = { name: args[0], kind, section: args[1] as OptionSection, setIn: required(OPTION_SET_IN[setWhere], `place to set ${args[0]}`) };
   if (kind === "boolean" && ["On", "Off"].includes(startsOn)) option.on = startsOn === "On";
-  if (negatable === "Yes") option.negatable = true;
   const aliasText = cString(alias);
   if (aliasText && aliasText !== option.name) option.alias = aliasText;
   if (description && description !== "(not applicable)") option.description = description.replaceAll('\\"', '"');
@@ -1528,7 +1526,6 @@ function buildConditionOptions(): GameOption[] {
     section: "Status",
     setIn: "game",
     on: row[3] === "TRUE",
-    negatable: true,
     statusWord: required(statusWords.get(row[1]), `status word of ${row[1]}`),
   }));
 }
