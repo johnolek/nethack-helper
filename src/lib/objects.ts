@@ -57,7 +57,7 @@ export function isListedItem(object: GameObject): object is Item {
   return !!object.name && !object.extraLabel && object.id !== "SCR_MAIL";
 }
 
-export function itemByName(name: string): Item | null {
+function itemByName(name: string): Item | null {
   return OBJECTS.filter(isListedItem).find((item) => item.name === name) ?? null;
 }
 
