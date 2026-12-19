@@ -909,6 +909,8 @@ function itemName(objectsById: Map<string, GameObject>, id: string, classSymbol:
   return RANDOM_ITEM[classSymbol] ?? id.toLowerCase();
 }
 
+const ENCHANTED_CLASSES = ["WEAPON_CLASS", "ARMOR_CLASS"];
+
 /** One starting kit: the rows of a struct trobj array in src/u_init.c */
 function startingKit(kitCode: string, table: string, objectsById: Map<string, GameObject>): KitItem[] {
   const items: KitItem[] = [];
@@ -917,7 +919,8 @@ function startingKit(kitCode: string, table: string, objectsById: Map<string, Ga
     if (row.length !== 6) throw new Error(`a row of ${table} has ${row.length} fields, and struct trobj has 6`);
     const [id, enchantment, classSymbol, lowestQuantity, highestQuantity, blessed] = row;
     // UNDEF_SPE, '\177' in src/u_init.c, leaves the enchantment to the game
-    const fixedEnchantment = !["UNDEF_SPE", "'\\177'"].includes(enchantment);
+    // In any other class the number is a count of charges
+    const fixedEnchantment = ENCHANTED_CLASSES.includes(classSymbol) && !["UNDEF_SPE", "'\\177'"].includes(enchantment);
     items.push({
       name: itemName(objectsById, id, classSymbol),
       id: id === "UNDEF_TYP" ? null : id,

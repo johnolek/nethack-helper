@@ -105,7 +105,7 @@ export interface KitItem {
   /** The object's id, or null for a random item of a class */
   id: string | null;
   quantity: number | string;
-  /** The enchantment or charges, when fixed */
+  /** The enchantment of a weapon or a piece of armor, when fixed */
   enchantment: number | null;
   blessed: boolean;
 }
