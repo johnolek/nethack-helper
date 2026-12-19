@@ -138,7 +138,10 @@ function tokenField(): HTMLInputElement {
   field.type = "password";
   field.value = savedToken();
   field.setAttribute("aria-label", COPY.token);
-  field.addEventListener("change", () => saveToken(field.value));
+  field.addEventListener("change", () => {
+    saveToken(field.value);
+    void loadChats(gameId());
+  });
   return field;
 }
 
@@ -295,11 +298,19 @@ function showListFailure(message: string): void {
   box.chatHolder.replaceChildren(element("div", `${BOX}-failure`, message));
 }
 
-/** Lists the game's chats from the server and opens the most recent one, or a new chat when the game has none */
+/** The server saves a turn once its answer is in, so its list is behind for these chats */
+function unansweredChats(game: string): Chat[] {
+  return chats.filter((chat) => chat.game === game && (chat.answering || chat.queue.length > 0));
+}
+
+/**
+ * Lists the game's chats from the server. The open chat stays open while it waits for an answer.
+ * Otherwise the most recent chat opens, or a new chat when the game has none.
+ */
 async function loadChats(game: string): Promise<void> {
   listedGame = game;
-  chats = [];
-  openChat = null;
+  chats = unansweredChats(game);
+  if (openChat && !chats.includes(openChat)) openChat = null;
   const saved = await listChats(game);
   if (typeof saved === "string") {
     // The next opening of the box asks again
@@ -307,8 +318,13 @@ async function loadChats(game: string): Promise<void> {
     showListFailure(failureText(saved));
     return;
   }
-  chats = saved.map((chat, index) => savedChatView(chat, saved.length - index));
-  openLatestChat();
+  const unanswered = unansweredChats(game);
+  const unansweredIds = unanswered.map((chat) => chat.id);
+  const answered = saved.filter((chat) => !unansweredIds.includes(chat.id));
+  chats = [...unanswered, ...answered.map((chat, index) => savedChatView(chat, answered.length - index))];
+  if (openChat && !chats.includes(openChat)) openChat = null;
+  if (openChat) openChatInBox(openChat);
+  else openLatestChat();
 }
 
 function readGameState(): Promise<string> {
@@ -363,10 +379,12 @@ export function isQuestionField(target: EventTarget | null): boolean {
 /** Moves the question into the open chat. It's sent once the chat's answers before it are in. */
 export function submitQuestion(): void {
   const current = box;
-  const chat = openChat;
-  if (!current || !chat) return;
+  if (!current) return;
   const question = current.question.value.trim();
   if (!question) return;
+  if (!openChat) startNewChat();
+  const chat = openChat;
+  if (!chat) return;
   current.question.value = "";
   chat.title ||= chatTitle(question);
   chat.lastAskedAt = Date.now();
