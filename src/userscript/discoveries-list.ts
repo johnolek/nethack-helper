@@ -135,6 +135,13 @@ function waitingForCommand(): true | null {
   return document.querySelector(".app[data-commanding]") ? true : null;
 }
 
+/** True when a hidden read could start now */
+export function isGameFree(): boolean {
+  const locked = document.documentElement.classList.contains(LOCKED);
+  const backdrop = document.querySelector(".dialog-backdrop");
+  return !locked && !backdrop && waitingForCommand() !== null;
+}
+
 function addStylesOnce(): void {
   if (stylesAdded) return;
   addStyles(STYLES);

@@ -84,7 +84,10 @@ contents. An item that can
 be several types shows its lightest and heaviest, as in `10-500` for a gray stone. The
 script leaves out the types the discoveries list rules out. It runs the game's Discoveries
 command with the menu and the list hidden, as the `?` button does, each time a row of the
-sidebar changes. When the game refuses, it tries again two seconds later. A
+sidebar changes. It waits until the game waits for a command and the player has pressed no
+key and clicked nothing for 400 ms. A read that fails is tried again two seconds later.
+After three failures in a row the script stops reading the list until the page loads
+again. A
 container counts without what it holds and shows `15+`. Once the player looks inside
 one, the script remembers the list the game shows and counts it, so the row reads `75`.
 The list counts while the row still says it holds that many items, and until the page
