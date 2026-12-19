@@ -81,7 +81,7 @@
 <h2>Polymorph traps</h2>
 <ul>
 <li>With magic resistance the trap does nothing to you.</li>
-<li>Without it the trap polymorphs you and is used up. See <a href="#/guide/character/polymorph">Polymorph</a>.</li>
+<li>Without it the trap polymorphs you and is used up.</li>
 <li>A monster that steps on one and fails a resistance roll turns into a random monster. The trap stays. The new form is picked from almost every monster at any depth, including monsters otherwise created only in Gehennom. A level with a polymorph trap can fill up with demons and adult dragons.</li>
 <li>Worn iron shoes become kicking boots and worn kicking boots become iron shoes, whether or not you resist. That uses up the trap.</li>
 </ul>

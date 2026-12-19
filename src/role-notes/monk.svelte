@@ -78,7 +78,7 @@
 
 <h2>Curing stoning</h2>
 <ul>
-<li>A lizard corpse or an acidic corpse cures <a href="#/guide/survival/emergency-stoning">stoning</a>.</li>
+<li>A lizard corpse or an acidic corpse cures stoning.</li>
 <li>A lizard corpse is meat.</li>
 <li>Acid blobs, spotted jellies, ochre jellies and green molds are acidic and are not meat.</li>
 </ul>

@@ -117,7 +117,7 @@
 <table data-index="cmd">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>#pray</code> <kbd>M-p</kbd></td><td>Ask your god for help. <a href="#/guide/survival/prayer">Prayer</a> says when it works.</td></tr>
+<tr><td><code>#pray</code> <kbd>M-p</kbd></td><td>Ask your god for help.</td></tr>
 <tr><td><code>#offer</code> <kbd>M-o</kbd></td><td>Sacrifice a corpse on an altar. A corpse more than 50 turns old is worth nothing. An acid blob corpse has no age limit.</td></tr>
 <tr><td><code>#turn</code> <kbd>M-t</kbd></td><td>Turn undead. Priests and Knights can. Anyone else needs the turn undead spell.</td></tr>
 <tr><td><code>#chat</code> <kbd>M-c</kbd></td><td>Talk to an adjacent monster. A temple priest asks for a donation. The Oracle offers a consultation. A shopkeeper tells you your bill, debt or credit.</td></tr>

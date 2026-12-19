@@ -136,7 +136,6 @@
 <li>If you get no gift, your Luck rises.
   <ul>
   <li><span class="msg">You glimpse a four-leaf clover at your feet.</span> means it rose.</li>
-  <li><a href="#/guide/survival/raising-luck">Raising Luck</a> has how much.</li>
   </ul></li>
 </ul>
 <p class="src">Sacrifice · src/pray.c sacrifice_value() · src/pray.c eval_offering() · src/pray.c offer_corpse()</p>
