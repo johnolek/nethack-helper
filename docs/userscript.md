@@ -7,6 +7,10 @@ discoveries list (the `\` command) when the list has an unidentified line with a
 price. Pressing it writes under each such line the types it can still be, most likely
 first, each linked to its page here.
 
+A Filter box sits above the same list. Typing in it hides the item lines without the typed
+text, ignoring case, and each heading left with no line under it. The lines "Analyze items"
+wrote count as part of their item's line. Escape still closes the list.
+
 It also underlines each monster's name in the message feed. Clicking a name opens that
 monster's page from this site in a frame over the game. Escape, the Close button or a
 click outside the frame closes it, and the game gets no keys while it is open.
@@ -78,16 +82,21 @@ list hidden, reads the list and closes it. That takes no game time. The game won
 command while a menu or a question waits for an answer. The button then uses the list the
 script read last. Keys pressed while the script reads the list never reach the game.
 
+The script also reads the list by itself, so that a `?` button pressed in a menu has a
+list to use. It does so each time a row of the sidebar changes while the sidebar, an open
+menu of items or an open container window lists an unidentified item. With no such item
+it reads nothing. It waits until the game waits for a command and the player has pressed
+no key and clicked nothing for 400 ms. A read that fails is tried again two seconds later.
+After three failures in a row the script stops reading the list until the page loads
+again.
+
 Each row of the inventory sidebar shows what its item or stack weighs. So does each row
 of a game menu that lists items and each line of the window that lists a container's
 contents. An item that can
 be several types shows its lightest and heaviest, as in `10-500` for a gray stone. The
-script leaves out the types the discoveries list rules out. It runs the game's Discoveries
-command with the menu and the list hidden, as the `?` button does, each time a row of the
-sidebar changes. It waits until the game waits for a command and the player has pressed no
-key and clicked nothing for 400 ms. A read that fails is tried again two seconds later.
-After three failures in a row the script stops reading the list until the page loads
-again. A
+script leaves out the types the discoveries list rules out. For that it reads the list by
+itself as the `?` buttons do, each time a row of the sidebar changes while the sidebar
+holds an unidentified item whose types differ in weight. A
 container counts without what it holds and shows `15+`. Once the player looks inside
 one, the script remembers the list the game shows and counts it, so the row reads `75`.
 The list counts while the row still says it holds that many items, and until the page

@@ -13,6 +13,7 @@ site. That module exports four functions:
   row. It returns one entry for each unidentified line that has a price:
   `{ index, text, types, sell, leftOut }`. `index` is the line's place in the list counted
   from 0. Each of `types` is `{ name, share, lean, path }`: `share` runs from 0 to 1,
+  or is `null` when the game never makes any of the line's types at random,
   `lean` is `good`, `neutral` or `bad`, and `path` is the type's address here from `#/`
   on. `sell` is the line's quoted sell prices as `{ min, max }`, or `null`. `leftOut`
   names the prices that fit no type and were set aside: `lowSell` kept only `sell.max`,
@@ -85,6 +86,17 @@ status panel and imports `api/weights.js`, which exports six functions:
 
 Inside a frame the site shows a page without its menu, search bar and notices, and posts
 the message `pocket-nethack-close` to the page around it when Escape is pressed. The
-script closes the frame on that message when it comes from this site. The framed site
-takes the message `{ type: "pocket-nethack-hero", armorClass, hitPoints }` from the page
-around it and never saves it.
+script closes the frame on that message when it comes from this site.
+
+The framed site also posts `{ type: "pocket-nethack-address", hash }` once it takes
+messages and again each time it changes page. `hash` is the page's address from `#/` on.
+
+The framed site takes these messages from the page around it:
+
+- `{ type: "pocket-nethack-hero", armorClass, hitPoints, experienceLevel, depth, gehennom }`
+  is the hero of the game. Each number is `null` when the status panel doesn't show it, and
+  `gehennom` is true or false. The site never saves it.
+- `{ type: "pocket-nethack-shortcut", shortcut }` is the key press that opens search while
+  the frame has the keys: `{ code, meta, ctrl, alt, shift }`.
+- `pocket-nethack-open-search` opens the search box.
+- `pocket-nethack-close-search` closes it.

@@ -6,9 +6,14 @@ manager that grants `GM_xmlhttpRequest`. It runs beside the Pocket NetHack scrip
 
 1. `npm run ask` starts the server on 127.0.0.1:3590. Its first start writes a token to
    `ask/.token`, which git ignores. Every start prints it.
-2. Ctrl+Cmd+K, or the button left of the gear under the map, opens the box. Paste the
-   token into its Token field once.
-3. Type a question and press Enter. Shift+Enter starts a new line.
+2. Ctrl+Cmd+K on a Mac, or Ctrl+Alt+K elsewhere, opens the box. So does the button left
+   of the gear under the map. Paste the token into its Token field once.
+3. Type a question and press Enter. Shift+Enter starts a new line, and so does Cmd+Enter
+   or Ctrl+Enter.
+
+The box shows its shortcut on a button beside the Token field. Clicking the button and
+pressing another combination changes the shortcut. The script keeps it in nethack.app's
+`localStorage` under `pocket-nethack-ask-shortcut`.
 
 Each question carries the status panel, the inventory, the last 40 messages, the
 discoveries list, the dungeon overview (`^O`) and the attributes screen (`^X`). The
