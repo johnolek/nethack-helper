@@ -25,5 +25,5 @@
 ></span>
 
 <style>
-  .tile { display: inline-block; flex: none; background-image: url("../assets/tiles64.png"); background-repeat: no-repeat; vertical-align: middle; }
+  .tile { display: inline-block; flex: none; background-color: #000; background-image: url("../assets/tiles64.png"); background-repeat: no-repeat; vertical-align: middle; }
 </style>

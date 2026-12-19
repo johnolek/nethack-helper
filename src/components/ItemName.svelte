@@ -18,6 +18,5 @@
 
 <style>
   .itemname { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .itemname :global(.tile) { background-color: #000; }
   :global(td) .itemname { vertical-align: middle; }
 </style>

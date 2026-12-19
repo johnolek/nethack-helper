@@ -86,14 +86,12 @@
   .mdetail { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 2.4rem; align-items: start; }
   .mdetail-card { position: sticky; top: calc(1rem + var(--top-bar-height)); }
   .mdetail-card .alt { display: flex; align-items: center; gap: 0.7rem; color: var(--mute); font: 0.84rem var(--mono); margin: 0.6rem 0 0; }
-  .mdetail-card .alt :global(.tile) { background-color: #000; }
   .mdetail-body { max-width: 42rem; }
   .entry { white-space: pre-line; }
   .entry .cite { text-align: right; font-style: italic; color: var(--mute); }
   .kin { max-width: none; list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 1.2rem; }
   .kin li { margin: 0; }
   .kin a { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0; text-decoration: none; color: var(--ink); font: 0.86rem var(--mono); border-bottom: 1px solid var(--rule); }
-  .kin a :global(.tile) { background-color: #000; }
   .kin a span:not(.tile) { flex: 1; }
   .kin a:hover span { text-decoration: underline; }
   .kin a[aria-current="page"] span { color: var(--hi); font-weight: 700; }

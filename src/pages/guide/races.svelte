@@ -155,5 +155,4 @@
 
 <style>
   .race { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .race :global(.tile) { background-color: #000; }
 </style>

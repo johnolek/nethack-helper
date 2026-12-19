@@ -111,5 +111,4 @@
 
 <style>
   .trap { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .trap :global(.tile) { background-color: #000; }
 </style>

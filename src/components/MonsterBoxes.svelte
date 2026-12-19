@@ -88,5 +88,4 @@
   .cells :global(small) { font-size: 0.7rem; }
   .cells .c-red { color: var(--c-red); } .cells .c-yellow { color: var(--c-yellow); } .cells .c-green { color: var(--c-green); }
   .tiles { display: flex; gap: 2px; }
-  .tiles :global(.tile) { background-color: #000; }
 </style>

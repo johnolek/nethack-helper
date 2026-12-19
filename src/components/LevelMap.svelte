@@ -165,7 +165,6 @@
   .lm-legend { list-style: none; padding: 0; margin: 0.7rem 0 0; max-width: 42rem; font-size: 0.95rem; }
   .lm-legend li { display: flex; gap: 0.7rem; align-items: baseline; margin: 0.25rem 0; }
   .lm-key { flex: none; min-width: 3.4rem; text-align: center; font: 700 0.8rem/1.5 var(--mono); }
-  .lm-key :global(.tile) { background-color: #000; }
   .lm-rock-key { height: 1.2rem; align-self: center; border: 1px solid var(--rule-hi); }
   .lm-rock-black { background: #000; }
   .lm-maze-key:empty { background: #2b2360; height: 1.2rem; align-self: center; }

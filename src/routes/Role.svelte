@@ -297,7 +297,6 @@
 
 <style>
   .role-heading { display: flex; align-items: center; gap: 0.6rem; }
-  .role-heading :global(.tile) { background-color: #000; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.6rem; max-width: 42rem; }
   .skills table { margin: 0.4rem 0 1rem; }
   table.kit { margin-bottom: 0.6rem; }
