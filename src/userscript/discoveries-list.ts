@@ -92,9 +92,14 @@ function enabledMenuItem(key: string): HTMLButtonElement | null {
   return item && !item.disabled ? item : null;
 }
 
-function nothingDiscovered(): boolean {
-  const message = document.querySelector(".messages .message.current");
-  return message?.textContent === NOTHING_DISCOVERED;
+function newestMessage(): Element | null {
+  return document.querySelector(".messages > .message:last-child");
+}
+
+/** @param before The newest message when the command was run. An earlier read's line stays in the feed. */
+function nothingDiscoveredSince(before: Element | null): boolean {
+  const newest = newestMessage();
+  return newest !== before && newest?.textContent === NOTHING_DISCOVERED;
 }
 
 /** No dialog is open when the read starts, so the first window is the one it opened */
@@ -102,9 +107,10 @@ function infoDialog(): HTMLElement | null {
   return document.querySelector<HTMLElement>(".dialog.text-dialog, .dialog.menu-dialog:has(.menu-items.readonly)");
 }
 
-/** The window, or true when the game printed that there is nothing to list */
-function windowOrNothing(): HTMLElement | true | null {
-  return infoDialog() ?? (nothingDiscovered() ? true : null);
+/** The window, or true when the Discoveries command printed that there is nothing to list */
+function windowOrNothing(key: string, newestBefore: Element | null): HTMLElement | true | null {
+  const nothing = key === DISCOVERIES_KEY && nothingDiscoveredSince(newestBefore);
+  return infoDialog() ?? (nothing ? true : null);
 }
 
 /** The backdrop stays a moment after the window goes. A read starts only when no backdrop is left. */
@@ -120,8 +126,9 @@ async function readThroughMenu(title: HTMLElement, key: string): Promise<string 
     if (document.querySelector(".menubar-list")) pressMenuTitle(title);
     return null;
   }
+  const newestBefore = newestMessage();
   item.click();
-  const list = await pageAnswer(windowOrNothing);
+  const list = await pageAnswer(() => windowOrNothing(key, newestBefore));
   if (list === null) return null;
   if (list === true) return "";
   const text = listText(list);

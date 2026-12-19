@@ -25,6 +25,31 @@ describe("reading the discoveries list", () => {
     expect(document.documentElement.classList.contains("pocket-nethack-reading-list")).toBe(false);
   });
 
+  it("waits for the window when an earlier read left the nothing-discovered line in the feed", async () => {
+    startFakeGame({ lines: ["Discoveries, by order of discovery within each class"] });
+    const feed = document.createElement("div");
+    feed.className = "messages";
+    feed.innerHTML = `<div class="message current">You haven't discovered anything yet...</div>`;
+    document.querySelector(".app")!.append(feed);
+    const { readDiscoveriesList } = await import("./discoveries-list");
+    const read = readDiscoveriesList();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(await read).toBe("Discoveries, by order of discovery within each class");
+  });
+
+  it("returns an empty list when the game prints that nothing is discovered", async () => {
+    startFakeGame({ lines: [], windowNeverAppears: true });
+    const feed = document.createElement("div");
+    feed.className = "messages";
+    document.querySelector(".app")!.append(feed);
+    const { readDiscoveriesList } = await import("./discoveries-list");
+    const read = readDiscoveriesList();
+    await vi.advanceTimersByTimeAsync(10);
+    feed.innerHTML = `<div class="message current">You haven't discovered anything yet...</div>`;
+    await vi.advanceTimersByTimeAsync(10);
+    expect(await read).toBe("");
+  });
+
   it("gives up with null when the window never appears", async () => {
     startFakeGame({ lines: [], windowNeverAppears: true });
     const { readDiscoveriesList } = await import("./discoveries-list");
