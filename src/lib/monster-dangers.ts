@@ -1,4 +1,5 @@
-import { attackEffects, type EffectIcon } from "./monster-attacks";
+import type { IconName } from "../components/Icon.svelte";
+import { attackEffects } from "./monster-attacks";
 import { corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse } from "./monster-corpse";
 import { levelRange } from "./monster-hp";
 import type { Monster } from "./monsters";
@@ -6,7 +7,7 @@ import { listWithAnd } from "./text";
 
 /** A line under the card's name: a deadly attack, a long paralysis or what eating it does */
 export interface DangerLine {
-  icon: EffectIcon;
+  icon: IconName;
   color: string;
   text: string;
 }

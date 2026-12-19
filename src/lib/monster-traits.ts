@@ -1,4 +1,5 @@
-import { attacksFromAfar, neverAttacks, type EffectIcon, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
+import type { IconName } from "../components/Icon.svelte";
+import { attacksFromAfar, neverAttacks, type SpecialAttribute, type MonsterEffect } from "./monster-attacks";
 import { corpseSentences, corpseText, hasDeadlyCorpse, lastingGifts, leavesCorpse, unbadgedCorpseEffects } from "./monster-corpse";
 import { foodTamingFacts, isCovetous, isFoodTameable, isTameable, throwingFoods } from "./monster-taming";
 import { alignmentWord, peaceText } from "./monster-peace";
@@ -34,7 +35,7 @@ export interface Badge {
   color: string;
   outlined?: boolean;
   /** Drawn instead of the label */
-  icon?: EffectIcon;
+  icon?: IconName;
 }
 
 function gray(label: string, tip: string): Badge {
@@ -140,11 +141,11 @@ export function habitEffects(monster: Monster): MonsterEffect[] {
 /** A resistance drawn as a badge under the card's art */
 export interface ResistBadge {
   name: string;
-  icon: EffectIcon;
+  icon: IconName;
   color: string;
 }
 
-const RESIST_LOOKS: Record<string, { icon: EffectIcon; color: string }> = {
+const RESIST_LOOKS: Record<string, { icon: IconName; color: string }> = {
   fire: { icon: "flame", color: "red" },
   cold: { icon: "snowflake", color: "cyan" },
   sleep: { icon: "zzz", color: "blue" },

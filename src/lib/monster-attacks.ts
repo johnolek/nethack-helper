@@ -1,3 +1,4 @@
+import type { IconName } from "../components/Icon.svelte";
 import type { Attack, Monster } from "./monsters";
 
 const ATTACK_KINDS: Record<string, string> = {
@@ -165,68 +166,10 @@ export function rangedAttackTexts(monster: Monster): string[] {
   return monster.attacks.filter((attack) => isRanged(attack) && attack.dice).map(attackText);
 }
 
-export type EffectIcon =
-  | "mountain"
-  | "biohazard"
-  | "skull"
-  | "virus"
-  | "bone"
-  | "ripple"
-  | "atom-2"
-  | "arrow-big-down-lines"
-  | "brain"
-  | "diamond-off"
-  | "dna"
-  | "moon"
-  | "masks-theater"
-  | "flask"
-  | "clock-pause"
-  | "zzz"
-  | "pacman"
-  | "hand-grab"
-  | "stars"
-  | "spiral"
-  | "eye-off"
-  | "snail"
-  | "mood-crazy-happy"
-  | "shoe-off"
-  | "transfer"
-  | "bolt-off"
-  | "tools-kitchen-2"
-  | "backpack-off"
-  | "shirt-off"
-  | "droplet-half"
-  | "droplets"
-  | "leaf-off"
-  | "flame"
-  | "snowflake"
-  | "bolt"
-  | "droplet"
-  | "meteor"
-  | "wind"
-  | "bomb"
-  | "wand"
-  | "lifebuoy"
-  | "sword-off"
-  | "target-arrow"
-  | "feather"
-  | "wall"
-  | "arrows-random"
-  | "magnet"
-  | "transform"
-  | "paw"
-  | "spy"
-  | "heart-plus"
-  | "radioactive"
-  | "radioactive-off"
-  | "backpack"
-  | "swimming"
-  | "arrows-exchange";
-
 /** A fact about a monster drawn as an icon at the top of its card */
 export interface SpecialAttribute {
   label: string;
-  icon: EffectIcon;
+  icon: IconName;
   color: string;
   /** The attack effects (AD_) that earn it */
   effects?: string[];
