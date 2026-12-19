@@ -1,7 +1,7 @@
 // Lists, page by page, the cited NetHack code that differs between two releases.
 // Run: node scripts/source-changes.ts NetHack-5.0.0_Released NetHack-5.0.1_Released
 import { citedCode } from "./cited-code.ts";
-import { isCodeReference, NETHACK_DIRECTORY, pageReferences, referenceAnchor, referencePath, runGit } from "./source-files.ts";
+import { isCodeReference, pageReferences, referenceAnchor, referencePath, runGit } from "./source-files.ts";
 
 const files = new Map<string, string | null>();
 
@@ -13,9 +13,9 @@ function fileAt(ref: string, path: string): string | null {
 }
 
 function readFileAt(ref: string, path: string): string | null {
-  const listed = runGit(NETHACK_DIRECTORY, ["ls-tree", "--name-only", ref, "--", path]);
+  const listed = runGit(["ls-tree", "--name-only", ref, "--", path]);
   if (listed === "") return null;
-  return runGit(NETHACK_DIRECTORY, ["show", `${ref}:${path}`]);
+  return runGit(["show", `${ref}:${path}`]);
 }
 
 function codeAt(ref: string, reference: string): string | null {

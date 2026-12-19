@@ -1,7 +1,6 @@
 // Reads the NetHack source and writes the JSON files in src/data/generated.
-// Run: node scripts/build-data.ts [path/to/nethack-git]
-import { resolve } from "node:path";
-import { checkRelease, linePerEntry, linePerItem, NETHACK_DIRECTORY, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
+// Run: node scripts/build-data.ts
+import { checkRelease, linePerEntry, linePerItem, readSourceFile, runGit, writeGeneratedFile } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
 import type { Artifact, Attack, ConfigStatement, Dungeon, DungeonBranch, DungeonLevel, DungeonPlacement, GameObject, GameOption, Intrinsic, KitItem, Monster, ObjectClass, OptionSection, OptionSetIn, QuestLevel, Role } from "../src/data/game-data.ts";
 
@@ -457,8 +456,8 @@ function macroObject(macro: string, args: NamedArguments): ObjectEntry {
   return { class: CLASS_OF[macro], id, name: cString(args.name), ...macroFields(macro, args) };
 }
 
-function objectEntries(nethackDirectory: string): ObjectEntry[] {
-  const header = readSourceFile(nethackDirectory, "include/objects.h");
+function objectEntries(): ObjectEntry[] {
+  const header = readSourceFile("include/objects.h");
   const parameters = macroParameters(header);
   const macros = [...Object.keys(CLASS_OF), "OBJECT"];
   const entries: ObjectEntry[] = [];
@@ -505,8 +504,8 @@ function shuffleGroups(entries: ObjectEntry[]): (string | undefined)[] {
 }
 
 /** The tiles of win/share/objects.txt, each headed "# tile 19 (runed arrow / elven arrow)" or "# tile 21 (silver arrow)" */
-function objectTiles(nethackDirectory: string): ObjectTile[] {
-  const tileList = readSourceFile(nethackDirectory, "win/share/objects.txt");
+function objectTiles(): ObjectTile[] {
+  const tileList = readSourceFile("win/share/objects.txt");
   const headings = [...tileList.matchAll(/^# tile (\d+) \((.*?)\)$/gm)];
   return headings.map((heading) => {
     const label = heading[2];
@@ -517,8 +516,8 @@ function objectTiles(nethackDirectory: string): ObjectTile[] {
   });
 }
 
-function monsterTileCount(nethackDirectory: string): number {
-  const tileList = readSourceFile(nethackDirectory, "win/share/monsters.txt");
+function monsterTileCount(): number {
+  const tileList = readSourceFile("win/share/monsters.txt");
   const headings = tileList.match(/^# tile \d+ /gm) ?? [];
   return headings.length;
 }
@@ -534,10 +533,10 @@ function tileShowsObject(tile: ObjectTile, objectEntry: ObjectEntry): boolean {
  * The index of each object's tile in a tile2bmp sheet.
  * The tile list is in objects.h order. It starts with a tile per class and has tiles for objects the build leaves out.
  */
-function objectTileNumbers(entries: ObjectEntry[], nethackDirectory: string): number[] {
-  const tiles = objectTiles(nethackDirectory);
+function objectTileNumbers(entries: ObjectEntry[]): number[] {
+  const tiles = objectTiles();
   // The sheet has every monster tile first, then the objects
-  const firstObjectTile = monsterTileCount(nethackDirectory);
+  const firstObjectTile = monsterTileCount();
   const numbers: number[] = [];
   let tileIndex = 0;
   for (const objectEntry of entries) {
@@ -588,10 +587,10 @@ function orderedObject(objectEntry: ObjectEntry, shuffleGroup: string | undefine
   };
 }
 
-function buildObjects(nethackDirectory: string): GameObject[] {
-  const entries = objectEntries(nethackDirectory);
+function buildObjects(): GameObject[] {
+  const entries = objectEntries();
   const groups = shuffleGroups(entries);
-  const tiles = objectTileNumbers(entries, nethackDirectory);
+  const tiles = objectTileNumbers(entries);
   return entries.map((objectEntry, index) => orderedObject(objectEntry, groups[index], tiles[index]));
 }
 
@@ -620,8 +619,8 @@ interface MonsterTile {
 const MONSTER_ALIGNMENT: Record<string, number | "unaligned"> = { A_NONE: "unaligned", A_CHAOTIC: -1, A_NEUTRAL: 0, A_LAWFUL: 1 };
 
 /** The symbol and description of each monster class: the MONSYM() entries of include/defsym.h */
-function monsterClasses(nethackDirectory: string): Map<string, MonsterClass> {
-  const header = readSourceFile(nethackDirectory, "include/defsym.h");
+function monsterClasses(): Map<string, MonsterClass> {
+  const header = readSourceFile("include/defsym.h");
   const uncommented = stripComments(header);
   const classes = new Map<string, MonsterClass>();
   for (const call of findCalls(uncommented, ["MONSYM"])) {
@@ -636,8 +635,8 @@ function monsterClasses(nethackDirectory: string): Map<string, MonsterClass> {
 }
 
 /** The weights include/weight.h names */
-function namedWeights(nethackDirectory: string): Map<string, number> {
-  const header = readSourceFile(nethackDirectory, "include/weight.h");
+function namedWeights(): Map<string, number> {
+  const header = readSourceFile("include/weight.h");
   const uncommented = stripComments(header);
   const weights = new Map<string, number>();
   for (const weight of uncommented.matchAll(/\b(WT_\w+)\s*=\s*(\d+)/g)) weights.set(weight[1], Number(weight[2]));
@@ -739,8 +738,8 @@ function readMonster(
 }
 
 /** The tiles of win/share/monsters.txt, each headed "# tile 0 (giant ant,male)" */
-function monsterTiles(nethackDirectory: string): MonsterTile[] {
-  const tileList = readSourceFile(nethackDirectory, "win/share/monsters.txt");
+function monsterTiles(): MonsterTile[] {
+  const tileList = readSourceFile("win/share/monsters.txt");
   const headings = [...tileList.matchAll(/^# tile (\d+) \((.*?),(male|female|nogender)\)/gm)];
   return headings.map((heading) => ({ number: Number(heading[1]), name: heading[2], gender: heading[3] }));
 }
@@ -754,8 +753,8 @@ function tileShowsMonster(tile: MonsterTile, monsterEntry: MonsterEntry): boolea
  * The tile list is in monsters.h order and has tiles for monsters the build leaves out.
  * Walking both lists in step keeps apart two monsters with one name, such as the forms of a werejackal.
  */
-function monsterTileNumbers(entries: MonsterEntry[], nethackDirectory: string): number[] {
-  const tiles = monsterTiles(nethackDirectory);
+function monsterTileNumbers(entries: MonsterEntry[]): number[] {
+  const tiles = monsterTiles();
   const numbers: number[] = [];
   let tileIndex = 0;
   for (const monsterEntry of entries) {
@@ -767,15 +766,15 @@ function monsterTileNumbers(entries: MonsterEntry[], nethackDirectory: string): 
   return numbers;
 }
 
-function buildMonsters(nethackDirectory: string): Monster[] {
-  const classes = monsterClasses(nethackDirectory);
-  const weights = namedWeights(nethackDirectory);
-  const header = readSourceFile(nethackDirectory, "include/monsters.h");
+function buildMonsters(): Monster[] {
+  const classes = monsterClasses();
+  const weights = namedWeights();
+  const header = readSourceFile("include/monsters.h");
   const attackLists = macroReplacements(header);
   const code = codeOf(header);
   const calls = findCalls(code, ["MON"]);
   const entries = calls.map((call) => readMonster(call.args, classes, attackLists, weights));
-  const tiles = monsterTileNumbers(entries, nethackDirectory);
+  const tiles = monsterTileNumbers(entries);
   return entries.map((monsterEntry, index) => ({ ...monsterEntry, tile: tiles[index] }));
 }
 
@@ -880,8 +879,8 @@ function arrayRows(code: string, declaration: string): string[][] {
 }
 
 /** The A() entries of include/artilist.h that name an artifact */
-function artifactCalls(nethackDirectory: string): MacroCall[] {
-  const header = readSourceFile(nethackDirectory, "include/artilist.h");
+function artifactCalls(): MacroCall[] {
+  const header = readSourceFile("include/artilist.h");
   const code = codeOf(header);
   const calls = findCalls(code, ["A"]);
   return calls.filter((call) => !!cString(call.args[0]));
@@ -892,9 +891,9 @@ function artifactConstant(call: MacroCall): string {
   return "ART_" + baseName.trim();
 }
 
-function artifactNames(nethackDirectory: string): Map<string, string> {
+function artifactNames(): Map<string, string> {
   const names = new Map<string, string>();
-  for (const call of artifactCalls(nethackDirectory)) {
+  for (const call of artifactCalls()) {
     const name = requiredString(call.args[0], "artifact name");
     names.set(artifactConstant(call), name);
   }
@@ -947,8 +946,8 @@ function intrinsics(intrinsicCode: string, table: string): Intrinsic[] {
   });
 }
 
-function roleRows(nethackDirectory: string): RoleRow[] {
-  const roleFile = readSourceFile(nethackDirectory, "src/role.c");
+function roleRows(): RoleRow[] {
+  const roleFile = readSourceFile("src/role.c");
   const roleCode = codeOf(roleFile);
   const declaration = "roles[NUM_ROLES+1] = ";
   const declared = roleCode.indexOf(declaration + "{");
@@ -970,18 +969,18 @@ function monsterName(monstersByConstant: Map<string, Monster>, constant: string)
   return monster ? monster.name : null;
 }
 
-function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monsters: Monster[]): Role[] {
+function buildRoles(gameObjects: GameObject[], monsters: Monster[]): Role[] {
   const objectsById = new Map(gameObjects.map((gameObject) => [gameObject.id, gameObject]));
   const monstersByConstant = new Map(monsters.map((monster) => ["PM_" + monster.id, monster]));
-  const artifacts = artifactNames(nethackDirectory);
-  const classes = monsterClasses(nethackDirectory);
-  const kitFile = readSourceFile(nethackDirectory, "src/u_init.c");
+  const artifacts = artifactNames();
+  const classes = monsterClasses();
+  const kitFile = readSourceFile("src/u_init.c");
   const kitCode = codeOf(kitFile);
-  const intrinsicFile = readSourceFile(nethackDirectory, "src/attrib.c");
+  const intrinsicFile = readSourceFile("src/attrib.c");
   const intrinsicCode = codeOf(intrinsicFile);
   const named = (constant: string) => monsterName(monstersByConstant, constant);
 
-  return roleRows(nethackDirectory).map((row) => {
+  return roleRows().map((row) => {
     const [
       name, rank, lgod, ngod, cgod, filecode, homebase, intermed, mnum, petnum, ldrnum, guardnum, neminum,
       enemy1num, enemy2num, enemy1sym, enemy2sym, questarti, allow, , , hpadv, , , ,
@@ -1039,8 +1038,8 @@ function buildRoles(nethackDirectory: string, gameObjects: GameObject[], monster
   });
 }
 
-function buildRaceIntrinsics(nethackDirectory: string): Record<string, Intrinsic[]> {
-  const intrinsicFile = readSourceFile(nethackDirectory, "src/attrib.c");
+function buildRaceIntrinsics(): Record<string, Intrinsic[]> {
+  const intrinsicFile = readSourceFile("src/attrib.c");
   const intrinsicCode = codeOf(intrinsicFile);
   const races = ["human", "elf", "dwarf", "gnome", "orc"];
   const byRace: Record<string, Intrinsic[]> = {};
@@ -1074,12 +1073,12 @@ function questArtifacts(rows: RoleRow[]): Set<string> {
   return constants;
 }
 
-function buildArtifacts(nethackDirectory: string, monsters: Monster[]): Artifact[] {
-  const rows = roleRows(nethackDirectory);
+function buildArtifacts(monsters: Monster[]): Artifact[] {
+  const rows = roleRows();
   const codes = roleCodes(rows);
   const quests = questArtifacts(rows);
   const monstersByConstant = new Map(monsters.map((monster) => ["PM_" + monster.id, monster]));
-  return artifactCalls(nethackDirectory).map((call) => {
+  return artifactCalls().map((call) => {
     const [nam, typ, s1, , , , , , , al, cl, rac] = call.args;
     const id = artifactConstant(call);
     const name = requiredString(nam, "artifact name");
@@ -1107,11 +1106,11 @@ interface EncyclopediaEntry {
 }
 
 /** The game's encyclopedia, dat/data.base. Its header describes the format. */
-function encyclopediaEntries(nethackDirectory: string): EncyclopediaEntry[] {
+function encyclopediaEntries(): EncyclopediaEntry[] {
   const entries: EncyclopediaEntry[] = [];
   let keys: string[] = [];
   let lines: string[] = [];
-  const dataBase = readSourceFile(nethackDirectory, "dat/data.base");
+  const dataBase = readSourceFile("dat/data.base");
   for (const line of dataBase.split("\n")) {
     if (line.startsWith("#")) continue;
     const blank = line.trim() === "";
@@ -1182,8 +1181,8 @@ function paragraphs(lines: string[]): string[] {
 }
 
 /** The encyclopedia text of each monster that has an entry, keyed by the monster's id */
-function buildEncyclopedia(nethackDirectory: string, monsters: Monster[]): Map<string, string[]> {
-  const entries = encyclopediaEntries(nethackDirectory);
+function buildEncyclopedia(monsters: Monster[]): Map<string, string[]> {
+  const entries = encyclopediaEntries();
   const encyclopedia = new Map<string, string[]>();
   for (const monster of monsters) {
     const lines = encyclopediaLines(entries, monster.name!);
@@ -1201,8 +1200,8 @@ const LEVEL_MAPS = ["minend-1", "minend-2", "minend-3", "knox", "medusa-1", "med
 const MAP_PATTERN = /des\.map\([^)]*?\[\[\n(.*?)\]\]/s;
 
 /** The rows of the first des.map() in a level's Lua file, padded to one width */
-function levelMap(nethackDirectory: string, level: string): string[] {
-  const lua = readSourceFile(nethackDirectory, `dat/${level}.lua`);
+function levelMap(level: string): string[] {
+  const lua = readSourceFile(`dat/${level}.lua`);
   const map = MAP_PATTERN.exec(lua)!;
   const rows = map[1].split("\n").slice(0, -1);
   const width = Math.max(...rows.map((row) => row.length));
@@ -1212,10 +1211,10 @@ function levelMap(nethackDirectory: string, level: string): string[] {
 const QUEST_STAGES = ["strt", "loca", "goal"];
 
 /** The quest level files that hold a map, such as Arc-strt */
-function questLevels(nethackDirectory: string, roles: Role[]): string[] {
+function questLevels(roles: Role[]): string[] {
   const names = roles.flatMap((role) => QUEST_STAGES.map((stage) => `${role.code}-${stage}`));
   // the Monk's middle level picks one of several small maps at random, so it has no single map to show
-  return names.filter((level) => MAP_PATTERN.test(readSourceFile(nethackDirectory, `dat/${level}.lua`)));
+  return names.filter((level) => MAP_PATTERN.test(readSourceFile(`dat/${level}.lua`)));
 }
 
 function points(lua: string, pattern: RegExp): [number, number][] {
@@ -1232,9 +1231,9 @@ function monsterSquare(lua: string, name: string): [number, number] | null {
   return match ? [Number(match[1]), Number(match[2])] : null;
 }
 
-function questLevel(nethackDirectory: string, level: string, role: Role): QuestLevel {
-  const lua = stripLuaComments(readSourceFile(nethackDirectory, `dat/${level}.lua`));
-  const rows = levelMap(nethackDirectory, level);
+function questLevel(level: string, role: Role): QuestLevel {
+  const lua = stripLuaComments(readSourceFile(`dat/${level}.lua`));
+  const rows = levelMap(level);
   const flags = /des\.level_flags\((.*?)\)/.exec(lua)?.[1] ?? "";
   const stairs = [...lua.matchAll(/des\.stair\(\s*"(up|down)"\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g)];
   // a square the level file names beyond the map's edge lies in the random part of the level
@@ -1261,9 +1260,9 @@ function stripLuaComments(lua: string): string {
   return lua.replace(/^\s*--.*$/gm, "");
 }
 
-function questLevelsJson(nethackDirectory: string, roles: Role[]): string {
+function questLevelsJson(roles: Role[]): string {
   const entries = roles.flatMap((role) =>
-    questLevels(nethackDirectory, [role]).map((level): JsonEntry => [level, JSON.stringify(questLevel(nethackDirectory, level, role))]),
+    questLevels([role]).map((level): JsonEntry => [level, JSON.stringify(questLevel(level, role))]),
   );
   return linePerEntry(entries);
 }
@@ -1342,8 +1341,8 @@ function dungeonBranch(fields: LuaFields): DungeonBranch {
   return { ...dungeonPlacement(fields), direction, portal };
 }
 
-function buildDungeons(nethackDirectory: string): Dungeon[] {
-  const lua = readSourceFile(nethackDirectory, "dat/dungeon.lua");
+function buildDungeons(): Dungeon[] {
+  const lua = readSourceFile("dat/dungeon.lua");
   // inside braces the file's assignments read as one table
   const file = readLuaValue(luaTokens(`{\n${lua}}`)) as LuaFields;
   return luaTables(file, "dungeon").map((fields) => ({
@@ -1417,8 +1416,8 @@ function guidebookEntryName(line: string): string | null {
 const LEAD_IN_TO_VALUES = /(?<=[.)]) [^.]*:$/;
 
 /** The first paragraph of each entry in one stretch of the Guidebook. Entries that share one text each get it. */
-function guidebookEntryTexts(nethackDirectory: string, firstLine: string, lineAfter: string): Map<string, string> {
-  const guidebook = readSourceFile(nethackDirectory, "doc/Guidebook.mn");
+function guidebookEntryTexts(firstLine: string, lineAfter: string): Map<string, string> {
+  const guidebook = readSourceFile("doc/Guidebook.mn");
   const start = guidebook.indexOf(`\n${firstLine}\n`);
   const end = guidebook.indexOf(`\n${lineAfter}\n`, start);
   if (start < 0 || end < start) throw new Error(`the Guidebook's entries after "${firstLine}" were not found`);
@@ -1457,9 +1456,9 @@ function guidebookEntryTexts(nethackDirectory: string, firstLine: string, lineAf
 }
 
 /** Every option once. An option written once per platform keeps its first entry. */
-function buildOptions(nethackDirectory: string): GameOption[] {
-  const code = codeOf(readSourceFile(nethackDirectory, "include/optlist.h"));
-  const texts = guidebookEntryTexts(nethackDirectory, "Customization options", "Regular Expressions");
+function buildOptions(): GameOption[] {
+  const code = codeOf(readSourceFile("include/optlist.h"));
+  const texts = guidebookEntryTexts("Customization options", "Regular Expressions");
   const options = new Map<string, GameOption>();
   for (const call of findCalls(code, Object.keys(OPTION_KIND))) {
     const option = readOption(call);
@@ -1468,7 +1467,7 @@ function buildOptions(nethackDirectory: string): GameOption[] {
     if (text) option.guidebook = text;
     options.set(option.name, option);
   }
-  for (const condition of buildConditionOptions(nethackDirectory)) options.set(condition.name, condition);
+  for (const condition of buildConditionOptions()) options.set(condition.name, condition);
   return [...options.values()];
 }
 
@@ -1489,8 +1488,8 @@ function tableBody(code: string, opening: string): string {
 }
 
 /** One on/off option for each row of src/botl.c condtests[], named cond_ and the row's name */
-function buildConditionOptions(nethackDirectory: string): GameOption[] {
-  const code = codeOf(readSourceFile(nethackDirectory, "src/botl.c"));
+function buildConditionOptions(): GameOption[] {
+  const code = codeOf(readSourceFile("src/botl.c"));
   const statusWords = conditionStatusWords(code);
   const table = tableBody(code, "condtests[CONDITION_COUNT] = {");
   const rows = [...table.matchAll(/\{\s*(bl_\w+)\s*,\s*"(\w+)"\s*,\s*opt_(?:in|out)\s*,\s*(TRUE|FALSE)/g)];
@@ -1507,10 +1506,10 @@ function buildConditionOptions(nethackDirectory: string): GameOption[] {
 }
 
 /** The player's rows of src/cfgfiles.c config_line_stmt[], in the order the game tries them */
-function buildConfigStatements(nethackDirectory: string): ConfigStatement[] {
-  const code = codeOf(readSourceFile(nethackDirectory, "src/cfgfiles.c"));
+function buildConfigStatements(): ConfigStatement[] {
+  const code = codeOf(readSourceFile("src/cfgfiles.c"));
   const table = tableBody(code, "config_line_stmt[] = {");
-  const texts = guidebookEntryTexts(nethackDirectory, "Here is a list of allowed directives:", ".hn 2");
+  const texts = guidebookEntryTexts("Here is a list of allowed directives:", ".hn 2");
   const statements: ConfigStatement[] = [{ name: "OPTIONS", minLength: Number(required(/"OPTIONS",\s*(\d+)/.exec(table), "OPTIONS row")[1]) }];
   for (const call of findCalls(table, ["CNFL_N", "CNFL_NA"])) {
     const statement: ConfigStatement = { name: call.args[0], minLength: Number(call.args[1]) };
@@ -1524,8 +1523,8 @@ function buildConfigStatements(nethackDirectory: string): ConfigStatement[] {
 
 // ------------------------------------------------------------------ files --
 
-function version(nethackDirectory: string): string {
-  const patchLevel = readSourceFile(nethackDirectory, "include/patchlevel.h");
+function version(): string {
+  const patchLevel = readSourceFile("include/patchlevel.h");
   const parts = ["VERSION_MAJOR", "VERSION_MINOR", "PATCHLEVEL"].map((constant) => {
     const define = new RegExp(`#define ${constant} (\\d+)`);
     const match = define.exec(patchLevel)!;
@@ -1548,9 +1547,9 @@ function encyclopediaJson(encyclopedia: Map<string, string[]>): string {
   return linePerEntry(entries);
 }
 
-function levelMapsJson(nethackDirectory: string, roles: Role[]): string {
-  const entries = [...LEVEL_MAPS, ...questLevels(nethackDirectory, roles)].map((level): JsonEntry => {
-    const rows = levelMap(nethackDirectory, level);
+function levelMapsJson(roles: Role[]): string {
+  const entries = [...LEVEL_MAPS, ...questLevels(roles)].map((level): JsonEntry => {
+    const rows = levelMap(level);
     const quoted = rows.map((row) => JSON.stringify(row));
     return [level, linePerItem(quoted)];
   });
@@ -1567,17 +1566,16 @@ function recordPerLine(records: object[]): string {
   return linePerItem(lines);
 }
 
-const nethackDirectory = process.argv[2] ? resolve(process.argv[2]) : NETHACK_DIRECTORY;
-checkRelease(nethackDirectory);
-const commit = runGit(nethackDirectory, ["rev-parse", "--short", "HEAD"]);
-const source = { version: version(nethackDirectory), commit };
-const gameObjects = buildObjects(nethackDirectory);
-const monsters = buildMonsters(nethackDirectory);
-const roles = buildRoles(nethackDirectory, gameObjects, monsters);
-const raceIntrinsics = buildRaceIntrinsics(nethackDirectory);
-const encyclopedia = buildEncyclopedia(nethackDirectory, monsters);
-const options = buildOptions(nethackDirectory);
-const artifacts = buildArtifacts(nethackDirectory, monsters);
+checkRelease();
+const commit = runGit(["rev-parse", "--short", "HEAD"]);
+const source = { version: version(), commit };
+const gameObjects = buildObjects();
+const monsters = buildMonsters();
+const roles = buildRoles(gameObjects, monsters);
+const raceIntrinsics = buildRaceIntrinsics();
+const encyclopedia = buildEncyclopedia(monsters);
+const options = buildOptions();
+const artifacts = buildArtifacts(monsters);
 writeGeneratedFile("nethack-source.json", JSON.stringify(source));
 writeGeneratedFile("objects.json", recordPerLine(gameObjects));
 writeGeneratedFile("monsters.json", recordPerLine(monsters));
@@ -1586,10 +1584,10 @@ writeGeneratedFile("artifacts.json", recordPerLine(artifacts));
 writeGeneratedFile("race-intrinsics.json", raceIntrinsicsJson(raceIntrinsics));
 writeGeneratedFile("encyclopedia.json", encyclopediaJson(encyclopedia));
 writeGeneratedFile("options.json", recordPerLine(options));
-writeGeneratedFile("config-statements.json", recordPerLine(buildConfigStatements(nethackDirectory)));
-writeGeneratedFile("level-maps.json", levelMapsJson(nethackDirectory, roles));
-writeGeneratedFile("quest-levels.json", questLevelsJson(nethackDirectory, roles));
-writeGeneratedFile("dungeons.json", recordPerLine(buildDungeons(nethackDirectory)));
+writeGeneratedFile("config-statements.json", recordPerLine(buildConfigStatements()));
+writeGeneratedFile("level-maps.json", levelMapsJson(roles));
+writeGeneratedFile("quest-levels.json", questLevelsJson(roles));
+writeGeneratedFile("dungeons.json", recordPerLine(buildDungeons()));
 console.log("source", source);
 console.log("objects", gameObjects.length, JSON.stringify(objectCountByClass(gameObjects)));
 console.log("monsters", monsters.length, "with encyclopedia text", encyclopedia.size);

@@ -18,21 +18,21 @@ const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quo
 /** A key, and its value already written as JSON */
 export type JsonEntry = [key: string, json: string];
 
-export function readSourceFile(nethackDirectory: string, relativePath: string): string {
-  return readFileSync(join(nethackDirectory, relativePath), "utf8");
+export function readSourceFile(relativePath: string): string {
+  return readFileSync(join(NETHACK_DIRECTORY, relativePath), "utf8");
 }
 
-export function runGit(nethackDirectory: string, gitArguments: string[]): string {
-  const output = execFileSync("git", ["-C", nethackDirectory, ...gitArguments], { encoding: "utf8" });
+export function runGit(gitArguments: string[]): string {
+  const output = execFileSync("git", ["-C", NETHACK_DIRECTORY, ...gitArguments], { encoding: "utf8" });
   return output.trim();
 }
 
 /** Stops the script unless the source is checked out at NETHACK_RELEASE */
-export function checkRelease(nethackDirectory: string): void {
-  const head = runGit(nethackDirectory, ["rev-parse", "HEAD"]);
-  const release = runGit(nethackDirectory, ["rev-parse", `${NETHACK_RELEASE}^{commit}`]);
+export function checkRelease(): void {
+  const head = runGit(["rev-parse", "HEAD"]);
+  const release = runGit(["rev-parse", `${NETHACK_RELEASE}^{commit}`]);
   if (head === release) return;
-  console.error(`The NetHack source is not at ${NETHACK_RELEASE}. Run: git -C ${nethackDirectory} checkout ${NETHACK_RELEASE}`);
+  console.error(`The NetHack source is not at ${NETHACK_RELEASE}. Run: git -C nethack-git checkout ${NETHACK_RELEASE}`);
   process.exit(1);
 }
 

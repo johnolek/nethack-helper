@@ -51,7 +51,7 @@ interface EntrySource {
 }
 
 function repositoryUrl(): string {
-  const remote = runGit(NETHACK_DIRECTORY, ["remote", "get-url", "origin"]);
+  const remote = runGit(["remote", "get-url", "origin"]);
   const match = /^(?:git@|https:\/\/)([^:/]+)[:/](.+?)(?:\.git)?$/.exec(remote);
   if (!match) throw new Error(`the source's origin is not a repository address: ${remote}`);
   return `https://${match[1]}/${match[2]}`;
@@ -91,7 +91,7 @@ async function wikiTitles(): Promise<Set<string>> {
 function sourceLines(path: string): string[] | null {
   const file = statSync(join(NETHACK_DIRECTORY, path), { throwIfNoEntry: false });
   if (file === undefined || !file.isFile()) return null;
-  return readSourceFile(NETHACK_DIRECTORY, path).split("\n");
+  return readSourceFile(path).split("\n");
 }
 
 /** The 1-based line of the anchor in the file, or null when it is not there */
@@ -200,7 +200,7 @@ function objectSources(titles: Set<string>): JsonEntry[] {
   return sourceEntries(sources);
 }
 
-checkRelease(NETHACK_DIRECTORY);
+checkRelease();
 const titles = await wikiTitles();
 const sortedReferences = [...siteReferences()].sort();
 const missed = misses(sortedReferences, titles);
@@ -209,7 +209,7 @@ if (missed.length > 0) {
   process.exit(1);
 }
 const repository = repositoryUrl();
-const commit = runGit(NETHACK_DIRECTORY, ["rev-parse", "HEAD"]);
+const commit = runGit(["rev-parse", "HEAD"]);
 const wiki = await wikiBase();
 const links: JsonEntry[] = [
   ["repo", JSON.stringify(repository)],
