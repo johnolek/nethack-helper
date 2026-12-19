@@ -135,11 +135,15 @@ function waitingForCommand(): true | null {
   return document.querySelector(".app[data-commanding]") ? true : null;
 }
 
+/** The game turns its menu entries off while its Settings panel is open, and the panel has a backdrop of its own */
+function isDialogOpen(): boolean {
+  return document.querySelector(".dialog-backdrop, .settings-backdrop") !== null;
+}
+
 /** True when a hidden read could start now */
 export function isGameFree(): boolean {
   const locked = document.documentElement.classList.contains(LOCKED);
-  const backdrop = document.querySelector(".dialog-backdrop");
-  return !locked && !backdrop && waitingForCommand() !== null;
+  return !locked && !isDialogOpen() && waitingForCommand() !== null;
 }
 
 function addStylesOnce(): void {
@@ -154,7 +158,7 @@ function addStylesOnce(): void {
  */
 export async function readHidden<T>(read: () => Promise<T | null>): Promise<T | null> {
   const root = document.documentElement;
-  if (root.classList.contains(LOCKED) || document.querySelector(".dialog-backdrop")) return null;
+  if (root.classList.contains(LOCKED) || isDialogOpen()) return null;
   root.classList.add(LOCKED);
   try {
     if (!(await pageAnswer(waitingForCommand, COMMAND_WAIT_MS))) return null;
