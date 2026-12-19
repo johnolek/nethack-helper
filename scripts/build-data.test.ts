@@ -29,6 +29,13 @@ describe("roles.json", () => {
 });
 
 describe("objects.json", () => {
+  it("gives a weapon-tool the to-hit bonus its strike mode stands for in include/objclass.h", () => {
+    const toHit = (id: string) => OBJECTS.find((gameObject) => gameObject.id === id)!.toHit;
+    expect(toHit("UNICORN_HORN")).toBe(1);
+    expect(toHit("PICK_AXE")).toBe(4);
+    expect(toHit("GRAPPLING_HOOK")).toBe(4);
+  });
+
   it("gives blank paper no school and no direction", () => {
     const blankPaper = OBJECTS.find((gameObject) => gameObject.id === "SPE_BLANK_PAPER")!;
     expect(blankPaper.school).toBeUndefined();

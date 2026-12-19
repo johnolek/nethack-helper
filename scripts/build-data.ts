@@ -341,7 +341,14 @@ function aim(token: string): string | undefined {
   return direction === "0" ? undefined : direction;
 }
 
-function macroFields(macro: string, args: NamedArguments): MacroFields {
+/** The number include/objclass.h gives PIERCE, SLASH or WHACK */
+function strikeModeNumber(token: string, strikeModes: Map<string, string>): number {
+  const strikeMode = token.trim();
+  const number = strikeModes.get(strikeMode);
+  return wholeNumber(required(number, `strike mode ${strikeMode}`));
+}
+
+function macroFields(macro: string, args: NamedArguments, strikeModes: Map<string, string>): MacroFields {
   switch (macro) {
     case "WEAPON":
       return {
@@ -409,8 +416,8 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
         look: cString(args.desc), nameKnown: isSet(args.kn), magic: isSet(args.mgc), twoHanded: isSet(args.bi),
         probability: wholeNumber(args.prob), weight: wholeNumber(args.wt), cost: wholeNumber(args.cost),
         smallDamage: wholeNumber(args.sdam), largeDamage: wholeNumber(args.ldam),
-        // The source passes a strike mode where the weapon macros pass a to-hit bonus
-        toHit: isWholeNumber(args.hitbon) ? wholeNumber(args.hitbon) : 0,
+        // WEPTOOL in include/objects.h stores its strike mode as the to-hit bonus too
+        toHit: strikeModeNumber(args.hitbon, strikeModes),
         skill: skillName(args.sub), material: plainWords(args.mat), weaponTool: true,
       };
     case "FOOD": {
@@ -466,14 +473,16 @@ function macroFields(macro: string, args: NamedArguments): MacroFields {
   }
 }
 
-function macroObject(macro: string, args: NamedArguments): ObjectEntry {
+function macroObject(macro: string, args: NamedArguments, strikeModes: Map<string, string>): ObjectEntry {
   const id = (args.sn || args.snam).trim();
-  return { class: CLASS_OF[macro], id, name: cString(args.name), ...macroFields(macro, args) };
+  return { class: CLASS_OF[macro], id, name: cString(args.name), ...macroFields(macro, args, strikeModes) };
 }
 
 function objectEntries(): ObjectEntry[] {
   const header = readSourceFile("include/objects.h");
   const parameters = macroParameters(header);
+  const objectClassHeader = readSourceFile("include/objclass.h");
+  const strikeModes = macroReplacements(objectClassHeader);
   const macros = [...Object.keys(CLASS_OF), "OBJECT"];
   const entries: ObjectEntry[] = [];
   const code = codeOf(header);
@@ -486,7 +495,7 @@ function objectEntries(): ObjectEntry[] {
     } else {
       const macroParameterNames = parameters.get(call.macro)!;
       const args = namedArguments(macroParameterNames, call.args);
-      entries.push(macroObject(call.macro, args));
+      entries.push(macroObject(call.macro, args, strikeModes));
     }
   }
   return entries;
