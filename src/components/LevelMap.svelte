@@ -114,9 +114,9 @@
   {#if entry.mark}
     <span class="lm-key lm-{entry.mark}">{entry.label}</span>
   {:else if entry.rock}
-    <span class={["lm-key", "lm-rock-key", { "lm-rock-black": drawnAs === "tiles" }]} aria-label={drawnAs === "tiles" ? "Black" : "Blank"}></span>
+    <span class={["lm-key", "lm-rock-key", { "lm-rock-black": drawnAs === "tiles" }]} role="img" aria-label={drawnAs === "tiles" ? "Black" : "Blank"}></span>
   {:else if entry.maze}
-    <span class="lm-key lm-maze-key" aria-label="Shaded">{drawnAs === "tiles" ? "" : "-.-"}</span>
+    <span class="lm-key lm-maze-key" role="img" aria-label="Shaded">{drawnAs === "tiles" ? "" : "-.-"}</span>
   {:else if entry.terrain && drawnAs === "tiles"}
     <span class="lm-key"><Tile tile={TILES[entry.terrain]} size={20} /></span>
   {:else if entry.glyph}
