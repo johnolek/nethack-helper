@@ -100,7 +100,8 @@
   function openActive(event: SubmitEvent): void {
     event.preventDefault();
     const result = results[active];
-    if (result) open(result.href);
+    if (!result) return;
+    open(result.href);
     onopened?.();
   }
 </script>
