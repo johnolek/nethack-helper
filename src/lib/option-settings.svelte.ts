@@ -49,9 +49,10 @@ export function restoreImported(name: string): void {
 
 /** Replaces everything set on the page with what a config file says */
 export function importConfig(text: string): void {
+  const settings = settingsFrom(text);
   unsetEveryOption();
-  Object.assign(optionSettings, settingsFrom(text));
+  Object.assign(optionSettings, settings);
   saveValue(KEY, optionSettings);
   keepLines(keptLinesFrom(text));
-  rememberImported(settingsFrom(text));
+  rememberImported(settings);
 }
