@@ -10,11 +10,11 @@
   import { addressMessage, CLOSE_MESSAGE, CLOSE_SEARCH_MESSAGE, isEmbedded, isHeroMessage, isShortcutMessage, OPEN_SEARCH_MESSAGE } from "./lib/embedded";
   import { setGameHero } from "./lib/game-hero.svelte";
   import { pageContents } from "./lib/page-contents.svelte";
-  import { isApplePlatform, openInNewTab } from "./lib/platform";
+  import { openInNewTab } from "./lib/platform";
   import { assignHeadingIds, contentsEntries, resolveSectionLinks, scrollToTarget } from "./lib/page-dom";
   import { matchRoute, type RouteMatch } from "./lib/route-match";
   import { router } from "./lib/router.svelte";
-  import { matchesShortcut, type Shortcut } from "./lib/shortcut";
+  import { commandShortcut, matchesShortcut, shortcutText, type Shortcut } from "./lib/shortcut";
   import { arriveAtSource, renderSourceList, sourceLinkTarget, touchesSourceLine } from "./lib/source-list";
   import Guide from "./routes/Guide.svelte";
   import Home from "./routes/Home.svelte";
@@ -38,7 +38,7 @@
   };
   // How long the section an address points at stays outlined
   const HIGHLIGHT_MS = 1600;
-  const SEARCH_KEY = isApplePlatform() ? "⌘K" : "ctrl+K";
+  const SEARCH_KEY = shortcutText(commandShortcut("KeyK"));
 
   const embedded = isEmbedded();
   document.documentElement.classList.toggle("embedded", embedded);

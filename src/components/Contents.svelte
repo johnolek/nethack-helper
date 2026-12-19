@@ -1,12 +1,13 @@
 <script lang="ts">
   // The list of a long page's sections, above its text
   import { pageContents } from "../lib/page-contents.svelte";
+  import { sectionAddress } from "../lib/page-dom";
 </script>
 
 {#if pageContents.entries.length}
   <nav class="toc" aria-label="On this page">
     {#each pageContents.entries as entry}
-      <a href="#/{pageContents.base}/{entry.id}" class={{ sub: entry.sub }}>{entry.text}</a>
+      <a href={sectionAddress(pageContents.base, entry.id)} class={{ sub: entry.sub }}>{entry.text}</a>
     {/each}
   </nav>
 {/if}
