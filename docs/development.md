@@ -31,7 +31,7 @@ window it opens.
                             script, pocket-nethack.user.js
         ask/                the Ask userscript, published as pocket-nethack-ask.user.js
       pages/                hand-written pages, one Svelte file each. A file's path is its
-                            address: pages/guide/basics.svelte is #/guide/basics
+                            address: pages/guide/dungeon.svelte is #/guide/dungeon
       role-notes/           hand-written notes for each role, shown on the role's page
       data/                 the game's data and the hand-written notes beside it
         game-data.ts        the shapes the generator and the site share

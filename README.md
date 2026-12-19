@@ -13,7 +13,7 @@ the back button work.
     #/items/potion              the reference for one item class (#/items for all)
     #/identify/wand             telling unknown items apart, one class at a time
     #/identify/discoveries      paste the discoveries list to see what each unknown item can be
-    #/guide/survival/eating     a guide page, scrolled to a section
+    #/guide/dungeon/altars      a guide page, scrolled to a section
     #/options                   every option, and the config file lines for the ones you set
     #/tools/potion-mixer        a calculator or map with a page of its own
     #/role/valkyrie             a role: starting kit, intrinsics, skills, quest, notes

@@ -4,7 +4,7 @@ import { addressedId, sourceEntryId, sourceMarkId } from "./source-list";
 
 describe("sectionAddress", () => {
   it("puts the section after the page's address", () => {
-    expect(sectionAddress("guide/survival", "eating")).toBe("#/guide/survival/eating");
+    expect(sectionAddress("guide/dungeon", "altars")).toBe("#/guide/dungeon/altars");
   });
 
   it("has no page part on the start page", () => {

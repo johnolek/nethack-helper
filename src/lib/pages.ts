@@ -1,4 +1,4 @@
-// The hand-written pages in src/pages. A page's address is its path there: guide/basics.svelte is #/guide/basics.
+// The hand-written pages in src/pages. A page's address is its path there: guide/dungeon.svelte is #/guide/dungeon.
 import type { Component } from "svelte";
 
 interface PageModule {

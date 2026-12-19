@@ -1,5 +1,5 @@
 // Every page lives at an address after "#/", so the back and forward buttons work without reloading:
-// #/monsters, #/monster/jackal, #/items/potion, #/guide/survival/eating
+// #/monsters, #/monster/jackal, #/items/potion, #/guide/dungeon/altars
 
 function pathFromHash(): string {
   return location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");

@@ -2,7 +2,7 @@
   import PageTitle from "../components/PageTitle.svelte";
   import { pageAt } from "../lib/pages";
 
-  /** The address of a hand-written page, such as guide/basics */
+  /** The address of a hand-written page, such as guide/dungeon */
   let { route }: { route: string } = $props();
 
   const page = $derived(pageAt(route));
