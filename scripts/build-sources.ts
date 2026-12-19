@@ -21,27 +21,10 @@ import {
   writeGeneratedFile,
 } from "./source-files.ts";
 import type { JsonEntry } from "./source-files.ts";
-import type { GameObject, Monster } from "../src/data/game-data.ts";
+import type { Monster } from "../src/data/game-data.ts";
+import { fullName, OBJECTS, type Item } from "../src/lib/objects.ts";
 
 const WIKI_DUMP = join(ROOT_DIRECTORY, "nethackwiki_current.xml");
-
-// The objects.h macro of each class whose names repeat in other classes
-const OBJECT_MACRO: Record<string, string> = {
-  ring: "RING(",
-  potion: "POTION(",
-  scroll: "SCROLL(",
-  wand: "WAND(",
-  spellbook: "SPELL(",
-  amulet: "AMULET(",
-};
-
-const WIKI_OBJECT_PREFIX: Record<string, string> = {
-  scroll: "Scroll of ",
-  potion: "Potion of ",
-  wand: "Wand of ",
-  ring: "Ring of ",
-  spellbook: "Spellbook of ",
-};
 
 interface EntrySource {
   /** The line of the entry in objects.h or monsters.h */
@@ -159,41 +142,34 @@ function sourceEntries(sources: Map<string, EntrySource>): JsonEntry[] {
   return [...sources].map(([key, source]) => [key, JSON.stringify(source)]);
 }
 
+/** The index of the line that opens the entry whose last argument is the id, or -1 when there is none */
+function entryLineIndex(lines: string[], id: string, opening: RegExp): number {
+  const closing = new RegExp(`\\b${id}\\s*\\),`);
+  const lastLineIndex = lines.findIndex((line) => closing.test(line));
+  return lines.findLastIndex((line, index) => index <= lastLineIndex && opening.test(line));
+}
+
 /** Where each monster is declared in include/monsters.h, and its wiki page */
 function monsterSources(titles: Set<string>): JsonEntry[] {
   const lines = sourceLines("include/monsters.h")!;
   const sources = new Map<string, EntrySource>();
   for (const monster of readGenerated("monsters.json") as Monster[]) {
-    const quoted = `"${monster.name}"`;
-    const lineIndex = lines.findIndex((line) => line.includes(quoted) && line.includes("MON("));
+    const lineIndex = entryLineIndex(lines, monster.id, /\bMON\(/);
     const title = wikiTitle(monster.name, titles);
     sources.set(monster.id, entrySource(lineIndex, title));
   }
   return sourceEntries(sources);
 }
 
-function lineIndexes(lines: string[], text: string): number[] {
-  const indexes = lines.map((line, index) => (line.includes(text) ? index : -1));
-  return indexes.filter((index) => index !== -1);
-}
-
-/** The index of the one line of include/objects.h that declares the object, or -1 when no line or several could */
-function objectLineIndex(lines: string[], gameObject: GameObject): number {
-  const quoted = `"${gameObject.name}"`;
-  const macro = OBJECT_MACRO[gameObject.class] ?? "(";
-  const declared = lineIndexes(lines, macro + quoted);
-  const candidates = declared.length > 0 ? declared : lineIndexes(lines, quoted);
-  return candidates.length === 1 ? candidates[0] : -1;
-}
-
 /** Where each named object is declared in include/objects.h, and its wiki page */
 function objectSources(titles: Set<string>): JsonEntry[] {
   const lines = sourceLines("include/objects.h")!;
   const sources = new Map<string, EntrySource>();
-  for (const gameObject of readGenerated("objects.json") as GameObject[]) {
+  for (const gameObject of OBJECTS) {
     if (!gameObject.name) continue;
-    const wikiName = (WIKI_OBJECT_PREFIX[gameObject.class] ?? "") + gameObject.name;
-    const lineIndex = objectLineIndex(lines, gameObject);
+    const wikiName = fullName(gameObject as Item);
+    // An entry starts with its macro at the start of a line
+    const lineIndex = entryLineIndex(lines, gameObject.id, /^[A-Z_]+\(/);
     const title = wikiTitle(wikiName, titles);
     sources.set(`${gameObject.class}/${gameObject.name}`, entrySource(lineIndex, title));
   }
