@@ -60,6 +60,7 @@ function pageSections(page: Page): Section[] {
 }
 
 const SECTION_TEXT_LENGTH = 150;
+const MOST_RESULTS = 40;
 
 let sections: Section[] | null = null;
 
@@ -70,7 +71,7 @@ export interface SearchResult {
   detail: string;
 }
 
-export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult[] {
+export function search(rawQuery: string, kindKey = ""): SearchResult[] {
   const query = oneLine(rawQuery).toLowerCase();
   if (query.length < 2) return [];
   sections ??= PAGES.flatMap(pageSections);
@@ -132,5 +133,5 @@ export function search(rawQuery: string, kindKey = "", limit = 40): SearchResult
     });
   }
   scored.sort((a, b) => b.points - a.points || a.title.length - b.title.length);
-  return scored.slice(0, limit).map(({ kind, title, href, detail }) => ({ kind, title, href, detail }));
+  return scored.slice(0, MOST_RESULTS).map(({ kind, title, href, detail }) => ({ kind, title, href, detail }));
 }
