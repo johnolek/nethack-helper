@@ -1,4 +1,5 @@
 // The shortcuts the player can change, kept in nethack.app's storage in the browser
+import { loadSaved, saveValue } from "../lib/saved";
 import { commandShortcut, controlCommandShortcut, type Shortcut } from "../lib/shortcut";
 import { ADDED } from "./shared";
 
@@ -21,10 +22,10 @@ const DEFAULT_SHORTCUTS: Record<ShortcutName, () => Shortcut> = {
 };
 
 export function savedShortcut(name: ShortcutName): Shortcut {
-  const saved = localStorage.getItem(STORAGE_KEYS[name]);
-  return saved ? JSON.parse(saved) : DEFAULT_SHORTCUTS[name]();
+  const saved = loadSaved<Shortcut | null>(STORAGE_KEYS[name], null);
+  return saved ?? DEFAULT_SHORTCUTS[name]();
 }
 
 export function saveShortcut(name: ShortcutName, shortcut: Shortcut): void {
-  localStorage.setItem(STORAGE_KEYS[name], JSON.stringify(shortcut));
+  saveValue(STORAGE_KEYS[name], shortcut);
 }

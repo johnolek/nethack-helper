@@ -1,4 +1,5 @@
 // Which of the script's features the player has turned off, kept in nethack.app's storage in the browser
+import { loadSaved, saveValue } from "../lib/saved";
 import { ADDED, SWITCHED } from "./shared";
 
 export type Feature =
@@ -18,8 +19,8 @@ export type Feature =
 const STORAGE_KEY = `${ADDED}-features-off`;
 
 function featuresOff(): Feature[] {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : [];
+  const saved = loadSaved<unknown>(STORAGE_KEY, []);
+  return Array.isArray(saved) ? saved : [];
 }
 
 export function isOn(feature: Feature): boolean {
@@ -29,6 +30,6 @@ export function isOn(feature: Feature): boolean {
 export function setOn(feature: Feature, on: boolean): void {
   const others = featuresOff().filter((off) => off !== feature);
   const off = on ? others : [...others, feature];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(off));
+  saveValue(STORAGE_KEY, off);
   window.dispatchEvent(new Event(SWITCHED));
 }

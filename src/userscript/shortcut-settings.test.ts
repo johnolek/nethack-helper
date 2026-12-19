@@ -4,6 +4,7 @@ import { stubScriptGlobals } from "./stub-script-globals";
 let stored = new Map<string, string>();
 
 beforeEach(() => {
+  vi.resetModules();
   stored = stubScriptGlobals();
 });
 
@@ -32,5 +33,21 @@ describe("a saved shortcut", () => {
     expect(savedShortcut("search")).toEqual(shortcut);
     expect(savedShortcut("newestName")).not.toEqual(shortcut);
     expect([...stored.keys()]).toEqual(["pocket-nethack-search-shortcut"]);
+  });
+});
+
+describe("a bad saved shortcut", () => {
+  it("gives the default when it isn't JSON", async () => {
+    vi.stubGlobal("navigator", { platform: "MacIntel" });
+    stored.set("pocket-nethack-search-shortcut", "{");
+    const { savedShortcut } = await import("./shortcut-settings");
+    expect(savedShortcut("search")).toEqual({ code: "KeyK", meta: true, ctrl: false, alt: false, shift: false });
+  });
+
+  it("gives the default when the browser refuses to read storage", async () => {
+    vi.stubGlobal("navigator", { platform: "MacIntel" });
+    stubScriptGlobals(true);
+    const { savedShortcut } = await import("./shortcut-settings");
+    expect(savedShortcut("search")).toEqual({ code: "KeyK", meta: true, ctrl: false, alt: false, shift: false });
   });
 });
