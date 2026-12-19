@@ -37,7 +37,7 @@ const BOX = `${ADDED}-ask`;
 export const ANSWERING = `${BOX}-answering`;
 export const ANSWER_READY = `${BOX}-answer-ready`;
 export const HOP = `${BOX}-hop`;
-export const HOP_KEYFRAMES = `@keyframes ${HOP} {
+const HOP_KEYFRAMES = `@keyframes ${HOP} {
   0%, 100% { transform: translateY(0); animation-timing-function: ease-out; }
   40% { transform: translateY(-7px); animation-timing-function: ease-in; }
 }`;

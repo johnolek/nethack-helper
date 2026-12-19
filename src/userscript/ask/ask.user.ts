@@ -5,7 +5,7 @@ import { startModalKeyGuard } from "../modal";
 import { ADDED, addStyles, element, scopeAll, scopeOf, watchPage } from "../shared";
 import { isWaitingForShortcut, takeShortcut } from "../shortcut-button";
 import { savedShortcut } from "../shortcut-settings";
-import { ANSWER_READY, ANSWERING, HOP, HOP_KEYFRAMES, isQuestionField, openAskBox, submitQuestion } from "./ask-box";
+import { ANSWER_READY, ANSWERING, HOP, isQuestionField, openAskBox, submitQuestion } from "./ask-box";
 import { startRememberingLooks } from "./container-looks";
 
 const COPY = {
@@ -15,6 +15,7 @@ const COPY = {
 const OPENER = `${ADDED}-ask-opener`;
 
 // The icon pulses while Claude works. A red dot marks an answer that came in while the box was closed.
+// The hop's keyframes come with the box's styles, which are on the page before any answer is.
 const STYLES = `
 .${OPENER} { position: relative; }
 .${ANSWERING} .${OPENER} svg { opacity: 0.6; }
@@ -23,7 +24,6 @@ const STYLES = `
   background: var(--danger, #ef4444); border: 2px solid var(--panel, #262626);
 }
 @keyframes ${OPENER}-pulse { 50% { opacity: 0.25; } }
-${HOP_KEYFRAMES}
 @media (prefers-reduced-motion: no-preference) {
   .${ANSWERING} .${OPENER} svg { opacity: 1; animation: ${OPENER}-pulse 1.4s ease-in-out infinite; }
   .${ANSWER_READY} .${OPENER} { animation: ${HOP} 0.55s 3; }

@@ -50,7 +50,7 @@ function tidyMessage(message: Element, kind: string, noteParts: NoteParts): void
 }
 
 /** The parts of the note for a message of the feed. "\n" starts a new line. None for no note. */
-export type NoteParts = (message: Element) => (Node | string)[];
+type NoteParts = (message: Element) => (Node | string)[];
 
 /**
  * Keeps a note under every message in the feed that `noteParts` has something to say about

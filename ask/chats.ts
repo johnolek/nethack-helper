@@ -7,7 +7,7 @@ const CHATS_DIRECTORY = join(import.meta.dirname, "chats");
 // The browser names a chat with crypto.randomUUID(), and the name becomes a file name
 const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-export interface ChatTurn {
+interface ChatTurn {
   question: string;
   answer: string;
   /** Claude Code wrote nothing, or the player closed the request */

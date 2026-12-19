@@ -95,7 +95,7 @@ export function failureText(failure: AskFailure): string {
   return COPY.failures[failure];
 }
 
-export function showFailure(turn: Turn, failure: AskFailure): void {
+function showFailure(turn: Turn, failure: AskFailure): void {
   turn.answer.classList.add(`${THREAD}-failure`);
   turn.answer.textContent = failureText(failure);
 }
