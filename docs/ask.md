@@ -13,9 +13,10 @@ manager that grants `GM_xmlhttpRequest`. It runs beside the Pocket NetHack scrip
 Each question carries the status panel, the inventory, the last 40 messages, the
 discoveries list, the dungeon overview (`^O`) and the attributes screen (`^X`). The
 script also looks into each carried container whose line says "containing N items",
-which takes no game time. A bag that may be a cursed bag of holding stays shut, because
-opening one destroys some of what it holds. The player's own last look at it goes
-instead.
+which takes no game time. It opens only sacks, oilskin sacks and bags known to be blessed
+or uncursed. Every other container stays shut. A box or chest can be trapped. Opening a
+cursed bag of holding destroys some of what it holds, and a bag not known to be blessed or
+uncursed may be one. The player's own last look at a container left shut goes instead.
 
 The server runs `claude --print` with only the Read, Grep and Glob tools, with the
 prompt in `ask/answerer.md`, and without the user's CLAUDE.md files, memory or MCP

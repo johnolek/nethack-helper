@@ -6,8 +6,12 @@ import { character } from "./character";
 
 // xname() in src/objnam.c adds this once the hero knows what a container holds. A look then takes no time.
 const KNOWN_CONTENTS = / containing \d+ items?\b/;
+// Also matches the oilskin sack. An unidentified sack shows as "bag"
+const SACK = /\bsack\b/;
 const BAG = /\bbag\b/;
 const KNOWN_NOT_CURSED = /\b(blessed|uncursed)\b/;
+// xname() in src/objnam.c ends a line with the name the player gave the type or the item
+const PLAYER_NAME = / (called|named) .*/;
 // container_contents() in src/end.c heads the look's window with this
 const CONTENTS_HEADING = "Contents of ";
 // ia_addmenu() in src/iactions.c
@@ -33,11 +37,14 @@ interface PlayerLook {
 const playerLooks = new Map<string, PlayerLook>();
 
 /**
- * Opening a cursed bag of holding destroys some of what it holds, even just to look (boh_loss() in
- * use_container(), src/pickup.c). An unidentified bag may be one.
+ * use_container() in src/pickup.c sets off a trapped box's trap and uses up a move.
+ * It decides the fate of the cat in Schroedinger's box, a large box.
+ * It destroys some of what a cursed bag of holding holds, even when the hero only looks.
  */
-export function mayDestroyContents(line: string): boolean {
-  return BAG.test(line) && !KNOWN_NOT_CURSED.test(line);
+export function isSafeToOpen(line: string): boolean {
+  const described = line.replace(PLAYER_NAME, "");
+  if (SACK.test(described)) return true;
+  return BAG.test(described) && KNOWN_NOT_CURSED.test(described);
 }
 
 function itemText(row: HTMLElement): string {
@@ -126,7 +133,7 @@ function playerLooksList(): ContainerLook[] {
 }
 
 /**
- * Looks into each container one at a time. A container that may destroy its contents is left shut.
+ * Looks into each container that is safe to open, one at a time. Every other container is left shut.
  * The player's own looks stand in for it.
  */
 export async function containerLooks(): Promise<ContainerLook[]> {
@@ -134,7 +141,7 @@ export async function containerLooks(): Promise<ContainerLook[]> {
   let leftShut = false;
   for (const row of containerRows()) {
     const line = rowLine(row);
-    const contents = mayDestroyContents(line) ? null : await readHidden(() => lookThroughMenus(row));
+    const contents = isSafeToOpen(line) ? await readHidden(() => lookThroughMenus(row)) : null;
     if (contents) looks.push({ container: line, contents, earlier: false });
     else leftShut = true;
   }

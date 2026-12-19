@@ -7,20 +7,30 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("a container the script won't open", () => {
-  it("is a bag of holding or an unidentified bag that isn't known to be blessed or uncursed", async () => {
-    const { mayDestroyContents } = await import("./container-looks");
-    expect(mayDestroyContents("a bag of holding containing 3 items")).toBe(true);
-    expect(mayDestroyContents("a cursed bag of holding containing 1 item")).toBe(true);
-    expect(mayDestroyContents("a bag containing 2 items")).toBe(true);
+describe("a container the script opens", () => {
+  it("is a sack, or a bag known to be blessed or uncursed", async () => {
+    const { isSafeToOpen } = await import("./container-looks");
+    expect(isSafeToOpen("a - a sack containing 2 items")).toBe(true);
+    expect(isSafeToOpen("b - an oilskin sack containing 4 items")).toBe(true);
+    expect(isSafeToOpen("c - a blessed bag of holding containing 3 items")).toBe(true);
+    expect(isSafeToOpen("d - an uncursed bag of holding containing 3 items")).toBe(true);
+    expect(isSafeToOpen("e - an uncursed bag containing 2 items")).toBe(true);
   });
 
-  it("is never a bag known to be blessed or uncursed, or a container that can't be a bag of holding", async () => {
-    const { mayDestroyContents } = await import("./container-looks");
-    expect(mayDestroyContents("an uncursed bag of holding containing 3 items")).toBe(false);
-    expect(mayDestroyContents("a blessed bag containing 2 items")).toBe(false);
-    expect(mayDestroyContents("a sack containing 2 items")).toBe(false);
-    expect(mayDestroyContents("an oilskin sack containing 4 items")).toBe(false);
-    expect(mayDestroyContents("a large box containing 6 items")).toBe(false);
+  it("is never a bag that may be cursed, or a box", async () => {
+    const { isSafeToOpen } = await import("./container-looks");
+    expect(isSafeToOpen("f - a cursed bag of holding containing 1 item")).toBe(false);
+    expect(isSafeToOpen("g - a bag of holding containing 3 items")).toBe(false);
+    expect(isSafeToOpen("h - a bag containing 2 items")).toBe(false);
+    expect(isSafeToOpen("i - a large box containing 6 items")).toBe(false);
+    expect(isSafeToOpen("j - a chest containing 5 items")).toBe(false);
+    expect(isSafeToOpen("k - an ice box containing 1 item")).toBe(false);
+  });
+
+  it("is judged without the name the player gave it", async () => {
+    const { isSafeToOpen } = await import("./container-looks");
+    expect(isSafeToOpen("l - a cursed bag of holding named sack containing 3 items")).toBe(false);
+    expect(isSafeToOpen("m - a bag called uncursed containing 2 items")).toBe(false);
+    expect(isSafeToOpen("n - an uncursed bag called holding containing 2 items")).toBe(true);
   });
 });
