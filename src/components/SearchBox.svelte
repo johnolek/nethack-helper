@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SearchPrompt from "./SearchPrompt.svelte";
+  import SearchPrompt, { SEARCH_LABEL_ID } from "./SearchPrompt.svelte";
 
   let dialog: HTMLDialogElement;
   let prompt: SearchPrompt;
@@ -33,8 +33,8 @@
 
 <svelte:document onpointerdown={notePress} onclick={closeOnBackdrop} />
 
-<dialog class="search-box" aria-labelledby="q-box-label" bind:this={dialog}>
-  <div><SearchPrompt id="q-box" bind:this={prompt} onopened={close} /></div>
+<dialog class="search-box" aria-labelledby={SEARCH_LABEL_ID} bind:this={dialog}>
+  <div><SearchPrompt bind:this={prompt} onopened={close} /></div>
 </dialog>
 
 <style>

@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  const INPUT_ID = "q-box";
+  export const SEARCH_LABEL_ID = `${INPUT_ID}-label`;
+</script>
+
 <script lang="ts">
   import { tick } from "svelte";
   import { router } from "../lib/router.svelte";
@@ -8,14 +13,8 @@
   import { scrollIntoNearest } from "../lib/attachments";
   import BucText from "./BucText.svelte";
 
-  interface Props {
-    /** The id of the text box */
-    id: string;
-    /** Called when a result is opened */
-    onopened?: () => void;
-  }
-
-  let { id, onopened }: Props = $props();
+  /** Called when a result is opened */
+  let { onopened }: { onopened: () => void } = $props();
 
   let input: HTMLInputElement;
   let kindButton: HTMLButtonElement;
@@ -102,12 +101,12 @@
     const result = results[active];
     if (!result) return;
     open(result.href);
-    onopened?.();
+    onopened();
   }
 </script>
 
 <form class="prompt" role="search" onsubmit={openActive}>
-  <label for={id} id="{id}-label">What do you want to look up? [item, monster, role, command, message or topic]</label>
+  <label for={INPUT_ID} id={SEARCH_LABEL_ID}>What do you want to look up? [item, monster, role, command, message or topic]</label>
   <div class="line">
     <span class="caret" aria-hidden="true">&gt;</span><button
       class="kind-btn"
@@ -118,7 +117,7 @@
       bind:this={kindButton}
       onclick={toggleKindMenu}><span class="g c-{kind.color}" aria-hidden="true">{kind.glyph}</span>{kind.title}<span class="more" aria-hidden="true">{kindMenuOpen ? "-" : "+"}</span></button
     ><input
-      {id}
+      id={INPUT_ID}
       type="search"
       autocomplete="off"
       autocapitalize="off"
