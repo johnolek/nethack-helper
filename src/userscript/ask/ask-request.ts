@@ -54,6 +54,22 @@ function requestHeaders(): Record<string, string> {
   return { "Content-Type": "application/json", "X-Ask-Token": savedToken() };
 }
 
+function parsedBody<T>(responseText: string): T | AskFailure {
+  try {
+    return JSON.parse(responseText) as T;
+  } catch {
+    return "refused";
+  }
+}
+
+function answerEvent(line: string): AnswerEvent | null {
+  try {
+    return JSON.parse(line) as AnswerEvent;
+  } catch {
+    return null;
+  }
+}
+
 /** A request whose whole answer is one JSON value */
 function jsonRequest<T>(method: string, path: string, body?: unknown): Promise<T | AskFailure> {
   return new Promise((resolve) => {
@@ -62,7 +78,7 @@ function jsonRequest<T>(method: string, path: string, body?: unknown): Promise<T
       url: `${SERVER_URL}${path}`,
       headers: requestHeaders(),
       data: body === undefined ? undefined : JSON.stringify(body),
-      onload: (response) => resolve(failure(response.status) ?? JSON.parse(response.responseText)),
+      onload: (response) => resolve(failure(response.status) ?? parsedBody<T>(response.responseText)),
       onerror: () => resolve("unreachable"),
     });
   });
@@ -85,7 +101,10 @@ function lineReader(onEvent: (event: AnswerEvent) => void): (responseText: strin
     if (end <= readUpTo) return;
     const lines = responseText.slice(readUpTo, end).split("\n").filter(Boolean);
     readUpTo = end;
-    for (const line of lines) onEvent(JSON.parse(line));
+    for (const line of lines) {
+      const event = answerEvent(line);
+      if (event) onEvent(event);
+    }
   };
 }
 
