@@ -157,6 +157,9 @@ function recordSession(line: StreamLine, chat: Chat): void {
 }
 
 function recordTurn(chat: Chat, question: Question, progress: AnswerProgress): void {
+  // The player may have archived or restored the chat while Claude answered
+  const saved = savedChat(chat.id);
+  if (saved) chat.archived = saved.archived;
   const askedAt = new Date().toISOString();
   chat.turns.push({ question: question.question, answer: progress.answer, failed: !progress.answer.trim(), askedAt });
   chat.updatedAt = askedAt;
