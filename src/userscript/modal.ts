@@ -59,10 +59,12 @@ function keepKeyFromGame(event: KeyboardEvent): void {
   if (event.type === "keydown" && event.key === "Escape") closeModal();
 }
 
-// Tab can walk out of the panel onto the game's buttons, where Enter would press one
+// Tab can walk out of the panel onto the game's buttons, where Enter would press one.
+// The other userscript's window keeps the focus it takes, or the two would pull it back and forth without end.
 function keepFocusInModal(event: FocusEvent): void {
   if (!modal || !isOpen()) return;
-  if (event.target instanceof Node && !modal.backdrop.contains(event.target)) modal.closeButton.focus();
+  const inAnyModal = event.target instanceof Element && event.target.closest(`.${MODAL}`) !== null;
+  if (!inAnyModal) modal.closeButton.focus();
 }
 
 function closeOnBackdropClick(event: MouseEvent): void {
