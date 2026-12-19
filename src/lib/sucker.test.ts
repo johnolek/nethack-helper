@@ -28,3 +28,11 @@ test("the name the player gave an item is not read as armor", () => {
   const worn = ["an uncursed +0 Hawaiian shirt (being worn)", "an uncursed ring named robe (on left hand)"];
   expect(chargedAsSucker({ role: "wizard", level: 1, worn })).toBe(true);
 });
+
+test("a cloak or body armor whose type the player has named still covers a shirt", () => {
+  const shirt = "an uncursed +0 Hawaiian shirt (being worn)";
+  expect(chargedAsSucker({ role: "wizard", level: 1, worn: [shirt, "an uncursed +0 cloak called foo (being worn)"] })).toBe(false);
+  expect(chargedAsSucker({ role: "wizard", level: 1, worn: [shirt, "an apron called foo (being worn)"] })).toBe(false);
+  expect(chargedAsSucker({ role: "wizard", level: 1, worn: [shirt, "a +0 mail called foo (being worn)"] })).toBe(false);
+  expect(chargedAsSucker({ role: "wizard", level: 1, worn: [shirt, "an uncursed +0 hat called cloak (being worn)"] })).toBe(true);
+});
