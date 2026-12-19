@@ -141,10 +141,12 @@ function tidyRows(api: DiscoveriesApi): void {
     for (const button of document.querySelectorAll(`.${BUTTON}`)) button.remove();
     return;
   }
+  const rows = itemRows();
   const lines = sidebarRows().map((row) => row.line);
   // Any change to the inventory can come with a discovery. A ? button in a menu shows odds from this copy.
-  keepListCurrent(lines);
-  for (const { row, line } of itemRows()) {
+  const wantsList = rows.some((row) => api.isUnidentified(row.line));
+  keepListCurrent(wantsList ? lines : []);
+  for (const { row, line } of rows) {
     const button = row.querySelector(`.${BUTTON}`);
     const wanted = api.isUnidentified(line);
     if (wanted && !button) addButton(row);
