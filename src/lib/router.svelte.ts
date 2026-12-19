@@ -18,8 +18,11 @@ class Router {
   }
 
   go(path: string): void {
+    const hash = `#/${path}`;
+    // no hashchange follows for the address already shown, so nothing would clear followedLink
+    if (location.hash === hash) return;
     this.followedLink = true;
-    location.hash = `#/${path}`;
+    location.hash = hash;
   }
 }
 

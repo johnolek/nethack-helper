@@ -123,8 +123,11 @@
     if (link.matches(".src-mark, .src-back")) {
       event.preventDefault();
       showSource(link);
-    } else if (link.getAttribute("href") === location.hash) event.preventDefault();
-    else router.followedLink = true;
+      return;
+    }
+    router.followedLink = true;
+    // the browser sends no hashchange for the address it is already at
+    if (link.getAttribute("href") === location.hash) settle(route);
   }
 
   // A Sources number and its list entry scroll to each other. The address stays as it is.
