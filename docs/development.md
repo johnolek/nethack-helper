@@ -11,6 +11,10 @@ npm run build    # the published site, in dist/
 `POCKET_NETHACK_URL=<address> npm run build` builds a script that points at a built copy
 of the site served from that address.
 
+Specs run in node. A userscript spec that needs a page puts `// @vitest-environment happy-dom`
+on its first line. `src/userscript/fake-game.ts` stands in for nethack.app's Info menu and the
+window it opens.
+
 ## Layout
 
     index.html              the page Vite builds from
