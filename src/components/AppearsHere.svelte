@@ -1,12 +1,13 @@
 <script lang="ts">
   import { gameHero } from "../lib/game-hero.svelte";
-  import { appearances } from "../lib/monster-appears";
+  import { appearances, type LevelAlignment } from "../lib/monster-appears";
   import { colorClass, monsterHref, symbolText } from "../lib/monsters";
   import Sources from "./Sources.svelte";
 
   let experienceLevel: number | null = $state(1);
   let depth: number | null = $state(1);
   let gehennom = $state(false);
+  let alignment: LevelAlignment | "" = $state("");
 
   // The game's level and place take the fields each time the game shows a page
   $effect(() => {
@@ -17,7 +18,7 @@
     gehennom = posted.gehennom;
   });
 
-  const found = $derived(appearances({ experienceLevel: experienceLevel || 1, depth: depth || 1, gehennom }));
+  const found = $derived(appearances({ experienceLevel: experienceLevel || 1, depth: depth || 1, gehennom, alignment: alignment || null }));
 </script>
 
 <div class="wide">
@@ -27,6 +28,14 @@
       <label>Experience level<input type="number" min="1" max="30" aria-label="Experience level" bind:value={experienceLevel} /></label>
       <label>Dungeon level<input type="number" min="1" aria-label="Dungeon level" bind:value={depth} /></label>
       <label><input type="checkbox" bind:checked={gehennom} />In Gehennom</label>
+      <label
+        >Level alignment<select aria-label="Level alignment" bind:value={alignment}>
+          <option value="">None</option>
+          <option value="lawful">Lawful: the Gnomish Mines</option>
+          <option value="neutral">Neutral: Sokoban, the Oracle's level</option>
+          <option value="chaotic">Chaotic: Medusa's level, Vlad's Tower</option>
+        </select></label
+      >
     </div>
     <div class="out">
       <div class="table-wrap">
